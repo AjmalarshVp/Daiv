@@ -109,15 +109,15 @@ class _CartScreenState extends State<CartScreen> {
                         },
                       ),
 
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 1),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12.0),
+                        padding:  EdgeInsets.symmetric(horizontal: 1.w),
                         child: ShippingAddressScreen(
                           redeemText:
                               "Redeem ${state.data.mudraSavings ?? 0} Mudras",
                         ),
                       ),
-                      4.hGap,
+                      0.hGap,
                       Padding(
                         padding: EdgeInsets.symmetric(horizontal: 12.0),
                         child: Container(
@@ -184,7 +184,7 @@ class _CartScreenState extends State<CartScreen> {
                           ),
                         ),
                       ),
-                      20.hGap,
+                      30.hGap,
                       const Padding(
                         padding: EdgeInsets.only(left: 12.0),
                         child: Align(
@@ -192,7 +192,7 @@ class _CartScreenState extends State<CartScreen> {
                           child: Text(
                             'Bill Summary',
                             style: TextStyle(
-                                fontSize: 20,
+                                fontSize: 18,
                                 fontWeight: FontWeight.w700,
                                 color: Colors.black,
                                 fontFamily: "CabinetGrotesk"),

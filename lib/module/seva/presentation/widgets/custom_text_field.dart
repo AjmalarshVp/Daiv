@@ -24,35 +24,44 @@ class CustomTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        RichText(
-          text: TextSpan(
-            text: label,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w500,
-              color: Colors.black,
-            ),
-            children: [
-              if (isRequired)
-                TextSpan(
-                  text: '*',
-                  style: TextStyle(
-                    color: Colors.black,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-            ],
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
           ),
         ),
+        // RichText(
+        //   text: TextSpan(
+        //     text: label,
+        //     style: const TextStyle(
+        //       fontSize: 15,
+        //       fontWeight: FontWeight.w600,
+        //       color: Colors.black,
+        //
+        //     ),
+        //     children: [
+        //       if (isRequired)
+        //         TextSpan(
+        //           text: '*',
+        //           style: TextStyle(
+        //             color: Colors.black,
+        //             fontWeight: FontWeight.w500,
+        //           ),
+        //         ),
+        //     ],
+        //   ),
+        // ),
         SizedBox(height: 8),
         TextFormField(
           controller: controller,
           keyboardType: keyboardType,
           maxLength: maxLength,
-
           decoration: InputDecoration(
             labelText: "Enter Pincode",
-            labelStyle: const TextStyle(fontWeight: FontWeight.w600,fontSize: 12),
+            labelStyle:
+                const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),
             ),

@@ -419,10 +419,12 @@ class _HomeScreenState extends State<HomeScreen> {
                             widget.sevaLoading
                                 ? SizedBox(
                                     height: size.height * 0.32,
-                                    child: const Center(
-                                        child: CircularProgressIndicator()))
+                                    child: Center(
+                                        child: CircularProgressIndicator(
+                                      color: Theme.of(context).primaryColor,
+                                    )))
                                 : SizedBox(
-                                    height: size.height * 0.31,
+                                    height: size.height * 0.315,
                                     child: widget.exploreTemple != null &&
                                             widget.exploreTemple!.content
                                                 .isNotEmpty

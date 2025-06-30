@@ -420,12 +420,13 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         bloc: _addressBloc,
         listener: (context, state) {
           if (state is AddressAddedState) {
+            _addressBloc.add(GetAllAddress());
             CustomSnackBar(
               context: context,
               message: appLocalization.addressAddedSuccessfully,
             ).showSuccess();
             context.pop(context);
-            context.pop(context);
+            // context.pop(context);
           } else if (state is AddressUpdatedState) {
             CustomSnackBar(
               context: context,
@@ -543,6 +544,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                   value: value,
                                   onChanged: (newValue) {
                                     isDefaultAddress.value = newValue;
+                                    // isButtonEnabled.value = true;
                                   },
                                   activeColor: const Color(0xFFCD9738),
                                   inactiveThumbColor: Colors.white,

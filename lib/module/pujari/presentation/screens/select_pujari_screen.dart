@@ -3,6 +3,8 @@ import 'package:daiv/module/pujari/domain/pujari_repo_impl.dart';
 import 'package:daiv/module/pujari/presentation/arguments/pujari_screen_args.dart';
 import 'package:daiv/module/pujari/presentation/bloc/pujari_bloc.dart';
 import 'package:daiv/module/pujari/presentation/widgets/pujari_sort_filter_widget.dart';
+import 'package:daiv/module/pujari/presentation/widgets/pujari_sort_widget.dart'
+    show PujariSortWidget;
 import 'package:daiv/module/pujari/presentation/widgets/select_pujari_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -11,6 +13,11 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../../utils/common_widgets/custom_svg_icons.dart'
+    show CustomSvgIcons, SvgIcons;
+import '../widgets/pujari_filter_widget.dart';
 
 class SelectPujariScreen extends StatefulWidget {
   const SelectPujariScreen({super.key, required this.args});
@@ -22,55 +29,19 @@ class SelectPujariScreen extends StatefulWidget {
 }
 
 class SelectPujariScreenState extends State<SelectPujariScreen> {
-  // final List<Map<String, String>> products = [
-  //   {
-  //     "image": AssetsPath.ramkishan,
-  //     "text": "4.9 (1205)Ratings",
-  //     "productName": "Ramkishan Ji",
-  //     'experiance': 'Experiance : 8 years',
-  //     'place': 'Bangalore',
-  //   },
-  //   {
-  //     "image": AssetsPath.ramkishan2,
-  //     "text": "4.9 (1205)Ratings",
-  //     "productName": "Ramkishan Ji",
-  //     'experiance': 'Experiance : 8 years',
-  //     'place': 'Pune',
-  //   },
-  //   {
-  //     "image": AssetsPath.ramkishan3,
-  //     "text": "4.9 (1205)Ratings",
-  //     "productName": "Ramkishan Ji",
-  //     "amount": "50",
-  //     'experiance': 'Experiance : 8 years',
-  //     'place': 'Bangalore',
-  //   },
-  //   {
-  //     "image": AssetsPath.ramkishan4,
-  //     "text": "4.9 (1205) Ratings",
-  //     "productName": "Ramkishan Ji",
-  //     'experiance': 'Experiance: 8 years',
-  //     'place': 'Pune',
-  //   },
-  //   {
-  //     "image": AssetsPath.ramkishan2,
-  //     "text": "4.9 (1205) Ratings",
-  //     "productName": "Ramkishan Ji",
-  //     'experiance': 'Experiance: 8 years',
-  //     'place': 'Mumbai',
-  //   },
-  //   {
-  //     "image": AssetsPath.ramkishan4,
-  //     "text": "4.9 (1205)Ratings",
-  //     "productName": "Ramkishan Ji",
-  //     'experiance': 'Experiance: 8 years',
-  //     'place': 'Bangalore',
-  //   }
-  // ];
   late PujariBloc _bloc;
+  final List<String> sortingValue = [
+    "Recommended",
+    "Popularity",
+    "Customer Rating",
+    "Price (Low to High)",
+    "Price (High to Low)"
+  ];
+  late int selectedIndex;
 
   @override
   void initState() {
+    selectedIndex = -1;
     _bloc = PujariBloc(PujariRepoImpl())
       ..add(
         GetFilteredPujari(
@@ -143,7 +114,149 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: const FilterWidget(),
+      bottomNavigationBar: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: [
+          _buildActionButton("Sort", SvgIcons.sortingIcon, () {
+            _showCustomBottomSheet(
+                context,
+                MediaQuery.of(context).size.height / 2 - 60,
+                ListView.builder(
+                  itemCount: sortingValue.length,
+                  itemBuilder: (context, index) => ListTile(
+                    leading: Container(
+                      height: 20,
+                      width: 20,
+                      decoration: BoxDecoration(
+                        border: Border.all(color: const Color(0xffcd9738)),
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        selectedIndex == index ? Icons.circle : null,
+                        color: const Color(0xffcd9738),
+                        size: 15,
+                      ),
+                    ),
+                    title: Text(sortingValue[index]),
+                    onTap: () {
+                      _bloc = PujariBloc(PujariRepoImpl())
+                        ..add(
+                          GetFilteredPujari(
+                              caste: widget.args.caste,
+                              mode: widget.args.mode,
+                              state: widget.args.state,
+                              date: widget.args.date,
+                              subCategoryId: widget.args.subCategory),
+                        );
+
+                      setState(() {
+                        selectedIndex = index;
+                      });
+                      context.pop();
+                      print("..1......$selectedIndex");
+                    },
+                  ),
+                ),
+                // PujariSortWidget(
+                //   selectedIndex: selectedIndex,
+                // ),
+                true);
+          }),
+          Container(
+            height: 30,
+            width: 2,
+            color: Colors.grey.shade300,
+          ),
+          _buildActionButton("Filter", SvgIcons.filterIcon, () {
+            _showCustomBottomSheet(context, MediaQuery.of(context).size.height,
+                const PujariFilterWidget(), false);
+          }),
+        ],
+      ),
+      // const FilterWidget(),
+    );
+  }
+
+  Widget _buildActionButton(String label, String icon, VoidCallback onTap) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(8.0),
+          splashColor: Colors.blueAccent.withOpacity(0.2),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 15),
+            child: Row(
+              children: [
+                CustomSvgIcons(icon: icon),
+                const SizedBox(width: 8),
+                Text(
+                  label,
+                  style: const TextStyle(
+                    color: Color(0xffAE6F29),
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showCustomBottomSheet(
+      BuildContext context, double height, Widget widget, bool isSorting) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      isDismissible: isSorting ? true : false,
+      barrierColor: isSorting ? null : Colors.white,
+      useSafeArea: isSorting ? false : true,
+      enableDrag: isSorting ? true : false,
+      builder: (BuildContext context) {
+        return SizedBox(
+            height: height,
+            child: Column(
+              children: [
+                if (isSorting)
+                  Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(top: 20),
+                        child: Container(
+                          height: 6.0,
+                          width: 60.0,
+                          decoration: BoxDecoration(
+                            color: Colors.grey,
+                            borderRadius: BorderRadius.circular(5.0),
+                          ),
+                        ),
+                      ),
+                      Row(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(
+                                left: 30, top: 25, bottom: 7),
+                            child: Text(
+                              "Sort by",
+                              style: Theme.of(context)
+                                  .extension<TextStyleThemeExtension>()
+                                  ?.bold18!
+                                  .copyWith(color: Colors.black, fontSize: 20),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                Expanded(child: widget),
+              ],
+            ));
+      },
     );
   }
 }

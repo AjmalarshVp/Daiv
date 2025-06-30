@@ -311,9 +311,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
       // create: (context) => sevaBloc,
       child: BlocListener<SevaBloc, SevaState>(
         listener: (context, state) {
-          print("..........seva.......$state");
           if (state is ExploreTempleDataFetchedState) {
-            print("........aaaaaaaaaaaaaaaaaaaaaaaaaa..seva.......$state");
             setState(() {
               firstFavLoading = false;
               exploreTemples = state.templeExplores;
@@ -323,7 +321,6 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                 }
               }
             });
-            // firstFavLoading = false;
           }
           if (state is FavLoading) {
             isFavLoading = true;
@@ -442,7 +439,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                           .extension<TextStyleThemeExtension>()
                                           ?.bold12,
                                     ),
-                                    5.hGap,
+                                    4.hGap,
                                     Row(
                                       children: [
                                         Expanded(
@@ -467,8 +464,10 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                     Row(
                                       children: [
                                         CustomSvgIcons(
-                                            icon: SvgIcons.locationIcon),
-                                        5.wGap,
+                                          icon: SvgIcons.locationIcon,
+                                          height: 16.w,
+                                        ),
+                                        2.wGap,
                                         Expanded(
                                           child: Text(
                                             temple.address ?? '',
@@ -477,7 +476,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                             style: Theme.of(context)
                                                 .extension<
                                                     TextStyleThemeExtension>()
-                                                ?.medium13!
+                                                ?.medium12!
                                                 .copyWith(color: Colors.black),
                                           ),
                                         ),

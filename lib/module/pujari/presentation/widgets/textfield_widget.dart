@@ -41,8 +41,9 @@ class _TextFieldWidgetState extends State<TextFieldWidget> {
               color: Colors.black,
               fontFamily: "CabinetGrotesk"),
         ),
+        10.hGap,
         Padding(
-          padding: const EdgeInsets.only(top: 8.0),
+          padding: const EdgeInsets.only(top: 0.0),
           child: SizedBox(
             width: 379.w,
             height: 52,

@@ -10,6 +10,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../widgets/circular_select_button.dart';
@@ -56,34 +57,83 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                       )
                       .then((v) => _bloc.add(GetAllAddress()));
                 },
-                child: Container(
-                  height: 60,
-
-                  decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.all(Radius.circular(10)),
-                      border: Border.all(color: Colors.grey)),
-                  child: SizedBox(
-                    height: 52.h,
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 12.w),
+                  child: Container(
+                    height: 60.h,
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFFFFFFF),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withOpacity(0.3),
+                          blurRadius: 8,
+                          offset: const Offset(2, 2),
+                        ),
+                      ],
+                      borderRadius: BorderRadius.circular(8),
+                      gradient: const LinearGradient(
+                        colors: [
+                          Color(0xffAE6F29),
+                          Color(0xffF2CF66),
+                          Color(0xffFFD55D),
+                          Color(0xffCD9738),
+                        ],
+                      ),
+                    ),
                     child: Padding(
-                      padding: const EdgeInsets.only(left: 20),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 14),
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            appLocalization.addNewAddress,
-                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          Padding(
+                            padding: EdgeInsets.only(top: 0.w),
+                            child: SvgPicture.asset(
+                              SvgIcons.plus2,
+                              height: 13,
+                              width: 13,
+                              color: Colors.black,
+                            ),
                           ),
-                          5.wGap,
-                          const Icon(
-                            Icons.add,
-                            color: Color(0xff67687C),
-                            size: 25.0,
+                          const SizedBox(width: 8),
+                          Text(
+                            'Add Address',
+                            style: style.bold14,
                           ),
                         ],
                       ),
                     ),
                   ),
                 ),
+
+                // Container(
+                //   height: 60,
+                //
+                //   decoration: BoxDecoration(
+                //       borderRadius: const BorderRadius.all(Radius.circular(10)),
+                //       border: Border.all(color: Colors.grey)),
+                //   child: SizedBox(
+                //     height: 52.h,
+                //     child: Padding(
+                //       padding: const EdgeInsets.only(left: 20),
+                //       child: Row(
+                //         mainAxisAlignment: MainAxisAlignment.start,
+                //         children: [
+                //           Text(
+                //             appLocalization.addNewAddress,
+                //             style: const TextStyle(fontWeight: FontWeight.w700),
+                //           ),
+                //           5.wGap,
+                //           const Icon(
+                //             Icons.add,
+                //             color: Color(0xff67687C),
+                //             size: 25.0,
+                //           ),
+                //         ],
+                //       ),
+                //     ),
+                //   ),
+                // ),
               ),
               22.hGap,
               BlocProvider(
@@ -103,6 +153,9 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                             itemCount: state.addresses.addresses.length,
                             itemBuilder: (context, index) {
                               final data = state.addresses.addresses[index];
+                              if (data.isDefault) {
+                                _isSwitched.value = index;
+                              }
                               return GestureDetector(
                                 onTap: () {
                                   _isSwitched.value = index;
@@ -110,23 +163,10 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                 child: Row(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    // Padding(
-                                    //   padding: EdgeInsets.symmetric(
-                                    //       horizontal: 10.w, vertical: 10.h),
-                                    //   child: ValueListenableBuilder(
-                                    //       valueListenable: _isSwitched,
-                                    //       builder: (context, val, child) {
-                                    //         return CircularSelectButton(
-                                    //           isSelected: val == index,
-                                    //         );
-                                    //       }),
-                                    // ),
                                     10.wGap,
                                     Container(
                                       decoration: BoxDecoration(
-                                          color: const Color(
-                                            0xffF1F1F1,
-                                          ),
+                                          color: Colors.white,
                                           borderRadius:
                                               BorderRadius.circular(12)),
                                       width: MediaQuery.of(context).size.width -
@@ -141,33 +181,59 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                           children: [
                                             Row(
                                               children: [
+                                                Padding(
+                                                  padding: EdgeInsets.symmetric(
+                                                      horizontal: 1.w,
+                                                      vertical: 10.h),
+                                                  child: ValueListenableBuilder(
+                                                      valueListenable:
+                                                          _isSwitched,
+                                                      builder: (context, val,
+                                                          child) {
+                                                        return CircularSelectButton(
+                                                          isSelected:
+                                                              val == index,
+                                                        );
+                                                      }),
+                                                ),
+                                                10.wGap,
+                                                const Text(
+                                                  "Set as default",
+                                                  style: TextStyle(
+                                                      fontWeight:
+                                                          FontWeight.w600,
+                                                      color: Color(0xffCD9738)),
+                                                )
+                                              ],
+                                            ),
+                                            Row(
+                                              children: [
                                                 TextWidget(
                                                   textContent: data.name,
                                                   tStyle: style.bold14!,
-
                                                 ),
                                                 7.wGap,
-                                                Visibility(
-                                                  visible: data.isDefault,
-                                                  child: Container(
-                                                    padding:
-                                                        const EdgeInsets.all(5),
-                                                    decoration: BoxDecoration(
-                                                      color: const Color(
-                                                          0xFFE4E4E4),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              8),
-                                                    ),
-                                                    child: TextWidget(
-                                                      textContent:
-                                                          appLocalization
-                                                              .byDefault,
-                                                      tStyle: style.regular14!,
-                                                    ),
-                                                  ),
-                                                ),
-                                                 const Spacer(),
+                                                // Visibility(
+                                                //   visible: data.isDefault,
+                                                //   child: Container(
+                                                //     padding:
+                                                //         const EdgeInsets.all(5),
+                                                //     decoration: BoxDecoration(
+                                                //       color: const Color(
+                                                //           0xFFE4E4E4),
+                                                //       borderRadius:
+                                                //           BorderRadius.circular(
+                                                //               8),
+                                                //     ),
+                                                //     child: TextWidget(
+                                                //       textContent:
+                                                //           appLocalization
+                                                //               .byDefault,
+                                                //       tStyle: style.regular14!,
+                                                //     ),
+                                                //   ),
+                                                // ),
+                                                const Spacer(),
                                                 Align(
                                                   alignment:
                                                       Alignment.centerRight,
@@ -199,13 +265,15 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                             ),
                                             5.hGap,
                                             SizedBox(
-                                              width: MediaQuery.of(context).size.width -
+                                              width: MediaQuery.of(context)
+                                                      .size
+                                                      .width -
                                                   40,
                                               child: TextWidget(
                                                 textContent:
                                                     '${data.addressLine1}, ${data.addressLine2} ${data.pinCode}',
-                                                tStyle:
-                                                    style.medium14Black!.copyWith(
+                                                tStyle: style.medium14Black!
+                                                    .copyWith(
                                                   color: Colors.black,
                                                 ),
                                                 tAlign: TextAlign.left,
@@ -240,7 +308,7 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                             },
                             separatorBuilder:
                                 (BuildContext context, int index) {
-                              return 5.hGap;
+                              return 20.hGap;
                             },
                           ),
                         );

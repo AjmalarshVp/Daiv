@@ -208,8 +208,10 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                             ? Colors.white
                             : Colors.black,
                         fontWeight: selectedCategoryIndex == index
-                            ? FontWeight.bold
-                            : FontWeight.normal,
+                            ? FontWeight.w500
+                            : FontWeight.w500,
+                        fontSize: 13,
+                        fontFamily: "Manrope"
                       ),
                     ),
                     selected: selectedCategoryIndex == index,
@@ -228,7 +230,7 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                 children: [
                   if (categories[selectedCategoryIndex] == "Price")
                     Padding(
-                      padding: const EdgeInsets.all(16.0),
+                      padding: const EdgeInsets.all(13.0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -274,10 +276,11 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                           categories[selectedCategoryIndex] == "Category"
                               ? SizedBox()
                               : const Padding(
-                                  padding: EdgeInsets.all(8.0),
+                                  padding: EdgeInsets.all(0.0),
                                 ),
                           Expanded(
                             child: ListView.builder(
+                              padding: EdgeInsets.zero,
                               itemCount: categoryOptions[
                                       categories[selectedCategoryIndex]]!
                                   .where((option) => option['name']!
@@ -321,8 +324,8 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                                 return InkWell(
                                   child: Container(
                                     margin: const EdgeInsets.symmetric(
-                                        vertical: 4.0, horizontal: 8.0),
-                                    padding: const EdgeInsets.all(8.0),
+                                        vertical: 0.0, horizontal: 0.0),
+                                    padding: const EdgeInsets.all(0.0),
                                     child: Row(
                                       children: [
                                         // If multi-selection is enabled, display a checkbox
@@ -371,11 +374,11 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                                                 },
                                               ),
                                               const SizedBox(width: 10),
-                                              Image.asset(
-                                                option['imageUrl'] ?? '',
-                                                height: 30,
-                                                width: 30,
-                                              ),
+                                              // Image.asset(
+                                              //   option['imageUrl'] ?? '',
+                                              //   height: 30,
+                                              //   width: 30,
+                                              // ),
                                             ],
                                           ),
 
@@ -405,7 +408,7 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                                               Text("${index + 1}",
                                                   style: const TextStyle(
                                                     fontWeight: FontWeight.w500,
-                                                    fontSize: 18,
+                                                    fontSize: 15,
                                                     color: Colors.black,
                                                   )),
                                               CustomSvgIcons(
@@ -418,6 +421,7 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                                                 style: TextStyle(
                                                   fontWeight: FontWeight.w500,
                                                   color: Colors.black,
+                                                  fontSize: 15
                                                 ),
                                               ),
                                             ],
@@ -464,8 +468,8 @@ class _PujariFilterWidgetState extends State<PujariFilterWidget> {
                                           child: Text(
                                             option['name']!,
                                             style: const TextStyle(
-                                              fontSize: 18,
-                                              fontWeight: FontWeight.w400,
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.w500,
                                               color: Colors.black,
                                             ),
                                           ),

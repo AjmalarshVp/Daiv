@@ -8,14 +8,15 @@ import '../../../../../utils/constants/assets_path.dart';
 class StoreLandingWidget2 extends StatelessWidget {
   final String imagePath;
   final String categoryText;
+  final bool isPujari;
   final void Function() onCategorySelected;
 
-  const StoreLandingWidget2({
-    super.key,
-    required this.imagePath,
-    required this.categoryText,
-    required this.onCategorySelected,
-  });
+  const StoreLandingWidget2(
+      {super.key,
+      required this.imagePath,
+      required this.categoryText,
+      required this.onCategorySelected,
+      required this.isPujari});
 
   @override
   Widget build(BuildContext context) {
@@ -31,17 +32,20 @@ class StoreLandingWidget2 extends StatelessWidget {
           borderRadius: BorderRadius.circular(8),
         ),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.start,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            // 9.hGap,
-            Image.asset(
-              imagePath,
-              // width: 50.w,
-              // height: 50.w,
-              fit: BoxFit.fill,
+            9.wGap,
+            Container(
+              // color: Colors.grey,
+              child: Image.asset(
+                imagePath,
+                width: 45.w,
+                height: 40.w,
+                fit: BoxFit.fill,
+              ),
             ),
-            7.wGap,
+            isPujari ? 0.wGap : 10.wGap,
             SizedBox(
               child: Text(
                 categoryText,
@@ -254,8 +258,8 @@ class StoreLandingWidget extends StatelessWidget {
           onCategorySelected.call();
         },
         child: Container(
-          width: 73.w,
-          height: 69.w,
+          width: 103.w,
+          height: 75.w,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
             gradient: const LinearGradient(

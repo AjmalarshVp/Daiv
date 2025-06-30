@@ -255,7 +255,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: theme
                   .extension<TextStyleThemeExtension>()
-                  ?.medium12!
+                  ?.bold12!
                   .copyWith(
                       color: Color(0xff8C5E26),
                       decoration: TextDecoration.underline,

@@ -348,14 +348,17 @@ class ShippingAddressScreenState extends State<ShippingAddressScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              12.hGap,
-              const Text(
-                'Shipping Address',
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w600,
-                  color: Colors.black,
-                  fontFamily: 'CabinetGrotesk',
+              // 12.hGap,
+              Padding(
+                padding: EdgeInsets.only(left: 7.w),
+                child: const Text(
+                  'Shipping Address',
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: Colors.black,
+                    fontFamily: 'CabinetGrotesk',
+                  ),
                 ),
               ),
               10.hGap,
@@ -428,6 +431,7 @@ class ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                   textContent: defaultAddress.addressLine2,
                                   tStyle: style.medium14!,
                                 ),
+                                10.hGap,
                                 Align(
                                   alignment: Alignment.centerRight,
                                   child: GestureDetector(
@@ -458,7 +462,7 @@ class ShippingAddressScreenState extends State<ShippingAddressScreen> {
                   }
                 },
               ),
-              18.hGap,
+              1.hGap,
             ],
           ),
         ),
@@ -469,47 +473,50 @@ class ShippingAddressScreenState extends State<ShippingAddressScreen> {
   Widget _buildAddAddressButton(TextStyleThemeExtension style) {
     return GestureDetector(
       onTap: () => context.push(Routes.ecommAddressLandingScreen),
-      child: Container(
-        height: 55.h,
-        decoration: BoxDecoration(
-          color: const Color(0xFFFFFFFF),
-          boxShadow: [
-            BoxShadow(
-              color: Colors.black.withOpacity(0.3),
-              blurRadius: 8,
-              offset: const Offset(2, 2),
+      child: Padding(
+        padding: EdgeInsets.only(left: 10.w, right: 10.w, bottom: 15.w),
+        child: Container(
+          height: 60.h,
+          decoration: BoxDecoration(
+            color: const Color(0xFFFFFFFF),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.3),
+                blurRadius: 8,
+                offset: const Offset(2, 2),
+              ),
+            ],
+            borderRadius: BorderRadius.circular(8),
+            gradient: const LinearGradient(
+              colors: [
+                Color(0xffAE6F29),
+                Color(0xffF2CF66),
+                Color(0xffFFD55D),
+                Color(0xffCD9738),
+              ],
             ),
-          ],
-          borderRadius: BorderRadius.circular(8),
-          gradient: const LinearGradient(
-            colors: [
-              Color(0xffAE6F29),
-              Color(0xffF2CF66),
-              Color(0xffFFD55D),
-              Color(0xffCD9738),
-            ],
           ),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Padding(
-                padding: EdgeInsets.only(top: 0.w),
-                child: SvgPicture.asset(
-                  SvgIcons.plus2,
-                  height: 13,
-                  width: 13,
-                  color: Colors.black,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(top: 0.w),
+                  child: SvgPicture.asset(
+                    SvgIcons.plus2,
+                    height: 13,
+                    width: 13,
+                    color: Colors.black,
+                  ),
                 ),
-              ),
-              const SizedBox(width: 8),
-              Text(
-                'Add Address',
-                style: style.bold14,
-              ),
-            ],
+                const SizedBox(width: 8),
+                Text(
+                  'Add Address',
+                  style: style.bold14,
+                ),
+              ],
+            ),
           ),
         ),
       ),
