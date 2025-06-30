@@ -159,9 +159,9 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                     }
                     int length = content.length > 2 ? 2 : content.length;
                     return Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 15.w),
+                      padding: EdgeInsets.symmetric(horizontal: 17.w),
                       child: Row(
-                        mainAxisAlignment: MainAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: List<Widget>.generate(
                               length,
                               (index) => ValueListenableBuilder<int>(
@@ -184,7 +184,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                                                   index == 0 ? false : true));
                                     },
                                     child: Padding(
-                                      padding: const EdgeInsets.only(right: 10),
+                                      padding: const EdgeInsets.only(right: 15),
                                       child: CategoryWidget(
                                           imagePath: content[index].icon,
                                           categoryText:

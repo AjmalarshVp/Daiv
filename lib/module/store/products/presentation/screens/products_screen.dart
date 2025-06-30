@@ -137,12 +137,12 @@ class _ProductsScreenState extends State<ProductsScreen>
                       ? const Expanded(
                           child: Center(child: CircularProgressIndicator()))
                       : data.content == null
-                          ? Expanded(
-                              child: const Center(child: Text("No Data")))
+                          ? const Expanded(
+                              child: Center(child: Text("No Data")))
                           : data.content!.isEmpty
-                              ? Expanded(
+                              ? const Expanded(
                                   child:
-                                      const Center(child: Text("No Products")))
+                                      Center(child: Text("No Products")))
                               : Expanded(
                                   child: ProductGridsWidget(
                                     data: data,

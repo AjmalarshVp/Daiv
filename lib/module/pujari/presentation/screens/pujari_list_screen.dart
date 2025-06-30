@@ -67,7 +67,18 @@ class PujariListLandingScreenState extends State<PujariListLandingScreen> {
                           return PujariCardWidget(
                             assets: state.data[index].thumbnailUrl,
                             title: state.data[index].subcategoryName,
-                            onTap: () {},
+                            onTap: () {
+                              context.push(
+                                Routes.pujaDetailScreen,
+                                extra: PoojaDetailArgs(
+                                  pujaType:  state.data[index]
+                                      .subcategoryName,
+                                  imagePath:
+                                  state.data[index].thumbnailUrl,
+                                  id: state.data[index].id,
+                                ),
+                              );
+                            },
                             onButtonTap: () {},
                           );
                         });

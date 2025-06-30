@@ -182,7 +182,7 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                       }
                     },
                   ),
-                  16.hGap,
+                  10.hGap,
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 10.0),
                     child: ValueListenableBuilder(
@@ -194,7 +194,7 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                               const Text(
                                 'Select Puja Date/Time',
                                 style: TextStyle(
-                                    fontWeight: FontWeight.w500,
+                                    fontWeight: FontWeight.w600,
                                     fontSize: 18,
                                     fontFamily: "CabinetGrotesk"),
                               ),
@@ -255,7 +255,7 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                             //     hintText: 'Caste', selectedValue: caste,
                             //     // headline: fields[index]['headline'],
                             //   ),
-                            10.hGap,
+                            13.hGap,
                             if (state.data.states.isNotEmpty)
                               TextFieldWidget(
                                 text: 'Select State',
@@ -263,7 +263,7 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                                 hintText: 'State', selectedValue: selectedState,
                                 // headline: fields[index]['headline'],
                               ),
-                            10.hGap,
+                            17.hGap,
                             if (state.data.availabilityModes.isNotEmpty)
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -276,6 +276,7 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                                         color: Colors.black,
                                         fontFamily: "CabinetGrotesk"),
                                   ),
+                                  6.hGap,
                                   const Text.rich(TextSpan(
                                       style: TextStyle(
                                         fontSize: 14,

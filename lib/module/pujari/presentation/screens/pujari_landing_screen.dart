@@ -113,7 +113,7 @@ class PujariLandingScreenState extends State<PujariLandingScreen> {
                                       children: [
                                         Text(
                                           state.data[index].categoryName,
-                                          style: style.bold16!,
+                                          style: style.bold14!,
                                         ),
                                         GestureDetector(
                                           onTap: () {
@@ -130,19 +130,19 @@ class PujariLandingScreenState extends State<PujariLandingScreen> {
                                           child: const Text(
                                             'See more',
                                             style: TextStyle(
-                                              fontSize: 14,
+                                              fontSize: 13,
                                               fontWeight: FontWeight.w500,
                                               decoration:
                                                   TextDecoration.underline,
                                               decorationColor:
-                                                  Color(0xffa06329),
+                                                  Color(0xffA06329),
                                               color: Color(0xffa06329),
                                             ),
                                           ),
                                         ),
                                       ],
                                     ),
-                                    20.hGap,
+                                    5.hGap,
                                     SizedBox(
                                       height: 230.h,
                                       width: double.infinity,
@@ -180,7 +180,7 @@ class PujariLandingScreenState extends State<PujariLandingScreen> {
                                         },
                                       ),
                                     ),
-                                    5.hGap,
+                                    20.hGap,
                                   ],
                                 ),
                               );

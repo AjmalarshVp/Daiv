@@ -351,7 +351,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 ],
                               ),
                               8.hGap,
-                              const SizedBox(height: 8),
+                              const SizedBox(height: 3),
                               Row(
                                 children: [
                                   Expanded(
@@ -400,7 +400,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   ),
                                 ],
                               ),
-                              const SizedBox(height: 6),
                               Row(
                                 children: [
                                   SvgPicture.asset(
@@ -426,9 +425,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   Text(
                                     'Add Quantity',
                                     style: TextStyle(
-                                      fontSize: 12,
+                                      fontSize: 14,
                                       fontWeight: FontWeight.bold,
-                                      color: Colors.black,
                                     ),
                                   ),
                                 ],
@@ -520,7 +518,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   ),
                                 ],
                               ),
-                              16.hGap,
+                              1.hGap,
                               // ],
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -529,7 +527,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   const Text(
                                     'Product Description',
                                     style: TextStyle(
-                                        fontSize: 18,
+                                        fontSize: 20,
                                         color: Colors.black,
                                         fontWeight: FontWeight.w600,
                                         fontFamily: "CabinetGrotesk"),
@@ -538,7 +536,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   Row(
                                     children: [
                                       const Text(
-                                        'Units ',
+                                        'Units :',
                                         style: TextStyle(
                                           fontSize: 14,
                                           fontWeight: FontWeight.w600,
@@ -595,7 +593,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
-                                  const SizedBox(height: 12),
+                                  const SizedBox(height: 0),
                                   BlocProvider(
                                     create: (BuildContext context) =>
                                         ReviewBloc(reviewApi: ReviewApiImpl())
@@ -616,29 +614,34 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                             ? 3
                                             : review.length;
 
-                                        return ListView.builder(
-                                          shrinkWrap: true,
-                                          physics:
-                                              const NeverScrollableScrollPhysics(),
-                                          itemCount: length,
-                                          itemBuilder: (context, index) {
-                                            return Column(
-                                              children: [
-                                                ReviewWidget(
-                                                  reviewerName:
-                                                      review[index].name,
-                                                  reviewText:
-                                                      review[index].comments,
-                                                  rating: review[index].rating,
-                                                  reviewDate: '',
-                                                  profilePic: review[index]
-                                                      .profilePicUrl,
-                                                ),
-                                                16.hGap,
-                                              ],
-                                            );
-                                          },
-                                        );
+                                        return review.isEmpty
+                                            ? Text("No Review yet")
+                                            : ListView.builder(
+                                                shrinkWrap: true,
+                                                physics:
+                                                    const NeverScrollableScrollPhysics(),
+                                                itemCount: length,
+                                                itemBuilder: (context, index) {
+                                                  return Column(
+                                                    children: [
+                                                      ReviewWidget(
+                                                        reviewerName:
+                                                            review[index].name,
+                                                        reviewText:
+                                                            review[index]
+                                                                .comments,
+                                                        rating: review[index]
+                                                            .rating,
+                                                        reviewDate: '',
+                                                        profilePic:
+                                                            review[index]
+                                                                .profilePicUrl,
+                                                      ),
+                                                      16.hGap,
+                                                    ],
+                                                  );
+                                                },
+                                              );
                                       }
                                       return const SizedBox();
                                     }),
@@ -704,8 +707,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                           0,
                                       itemBuilder: (context, index) {
                                         return Padding(
-                                          padding:  EdgeInsets.only(
-                                              right: 10.0.w),
+                                          padding:
+                                              EdgeInsets.only(right: 10.0.w),
                                           child: SimilarProducts(
                                             productName: state
                                                     .details
@@ -715,7 +718,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                             rating: state
                                                     .details
                                                     .similarProducts?[index]
-                                                    .noOfRatings!.toInt() ??
+                                                    .noOfRatings!
+                                                    .toInt() ??
                                                 0,
                                             productPrize: state
                                                     .details
@@ -734,6 +738,28 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                                     .averageRatings
                                                     .toString() ??
                                                 "",
+                                            onTap: () {
+                                              context.push(
+                                                  Routes.productDetailsScreen,
+                                                  extra:
+                                                      ProductDetailsScreenArgs(
+                                                    productId: state
+                                                            .details
+                                                            .similarProducts?[
+                                                                index]
+                                                            .id ??
+                                                        0,
+                                                    context: context,
+                                                    productType: state
+                                                            .details
+                                                            .similarProducts?[
+                                                                index]
+                                                            .productType ??
+                                                        "",
+                                                    // categoryId: 7,
+                                                    // productsBloc: widget.bloc,
+                                                  ));
+                                            },
                                           ),
                                         );
                                       },

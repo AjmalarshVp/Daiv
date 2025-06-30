@@ -27,14 +27,19 @@ class GradientBorderContainer extends StatelessWidget {
         borderRadius: borderRadius,
       ),
       child: Padding(
-        padding: const EdgeInsets.all(3.0),
+        padding:  EdgeInsets.all(1.w),
         child: Container(
-          color: Colors.white,
+
           alignment: Alignment.center,
           height: height,
           width: width,
+          
           padding: padding ?? EdgeInsets.all(
             12.w,
+          ),
+          decoration: BoxDecoration(
+              color: Colors.white,
+            borderRadius: BorderRadius.circular(12)
           ),
           child: child,
         ),
@@ -57,7 +62,7 @@ class GradientBorderPainter extends CustomPainter {
         end: Alignment.bottomRight,
       ).createShader(Rect.fromLTWH(0, 0, size.width, size.height))
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 2;
+      ..strokeWidth = 1.5;
 
     final Rect rect = Rect.fromLTWH(0, 0, size.width, size.height);
     final RRect rrect = RRect.fromRectAndRadius(rect, Radius.circular(borderRadius ??  12));

@@ -153,7 +153,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          10.hGap,
+                          0.hGap,
                           Padding(
                             padding: EdgeInsets.all(15.w),
                             child: Row(
@@ -174,7 +174,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                     categoryText: categories[0]['text']!,
                                     onCategorySelected: () {
                                       context.push(Routes.pujariLandingScreen);
-                                    },
+                                    }, isPujari: false,
                                   ),
                                 ),
 
@@ -196,7 +196,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                           Routes.productsAndCategoryScreen,
                                           extra: ProductsCategoryScreenArgs(
                                               context: context));
-                                    },
+                                    }, isPujari: true,
                                   ),
                                 ),
 

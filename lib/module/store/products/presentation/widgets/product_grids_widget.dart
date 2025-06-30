@@ -242,7 +242,7 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                             ),
                             Positioned(
                               top: 20,
-                              right: 10,
+                              right: 20,
                               child: GestureDetector(
                                 onTap: () {
                                   // BlocProvider.of<FavouriteBloc>(context)

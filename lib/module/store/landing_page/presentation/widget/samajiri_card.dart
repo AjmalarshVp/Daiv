@@ -29,7 +29,7 @@ class SamajiriCardWidget extends StatelessWidget {
               Container(
                 width: 145.w,
                 height: 183.h,
-                margin: EdgeInsets.only(top: 7.w, left: 5.w, right: 5.w),
+                margin: EdgeInsets.only(top: 10.w, left: 10.w, right: 10.w),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(10),
                   image: DecorationImage(

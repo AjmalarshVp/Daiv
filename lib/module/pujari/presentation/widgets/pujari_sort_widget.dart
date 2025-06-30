@@ -12,7 +12,6 @@ class PujariSortWidget extends StatefulWidget {
 class PujariSortWidgetState extends State<PujariSortWidget> {
   final List<String> sortingValue = [
     "Recommended",
-    "New Arrivals",
     "Popularity",
     "Customer Rating",
     "Price (Low to High)",
