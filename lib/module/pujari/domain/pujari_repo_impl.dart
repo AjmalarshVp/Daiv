@@ -1,13 +1,20 @@
+import 'dart:convert';
+
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
+import 'package:daiv/module/pujari/data/model/booking_model.dart';
 import 'package:daiv/module/pujari/data/model/category_detail_model.dart';
 import 'package:daiv/module/pujari/data/model/category_model.dart';
 import 'package:daiv/module/pujari/data/model/filter_json_model.dart';
 import 'package:daiv/module/pujari/data/model/filtered_pujari_model.dart';
+import 'package:daiv/module/pujari/data/model/get_pujari_cart.dart';
 import 'package:daiv/module/pujari/data/model/option_model.dart';
 import 'package:daiv/module/pujari/data/model/sub_category_model.dart';
 import 'package:daiv/module/pujari/domain/pujari_repo.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
+
+import '../../../common_import.dart';
+import '../data/model/booking_pooja.dart';
 
 class PujariRepoImpl extends PujariRepo {
   final NetworkService service = NetworkService();
@@ -96,6 +103,38 @@ class PujariRepoImpl extends PujariRepo {
       FilteredPujariModel model =
           FilteredPujariModel.fromJson(responseModel.body);
       return model.content ?? [];
+    } catch (e) {
+      throw e.toString();
+    }
+  }
+
+  @override
+  Future<GetPujariCart> addToPujariCart(BookingRequest request) async {
+    try {
+      NetworkResponseModel responseModel = await service.get(
+          endpoint: ApiEndPoints.getPurohitCart, data: request.toJson());
+
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      GetPujariCart model = GetPujariCart.fromJson(responseModel.body);
+      return model;
+    } catch (e) {
+      throw e.toString();
+    }
+  }
+
+  @override
+  Future<bool> bookingPooja(BookingPooja request) async {
+    try {
+      NetworkResponseModel responseModel = await service.post(
+          endpoint: ApiEndPoints.bookingPooja, data: request.toJson());
+
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      // GetPujariCart model = GetPujariCart.fromJson(responseModel.body);
+      return true;
     } catch (e) {
       throw e.toString();
     }

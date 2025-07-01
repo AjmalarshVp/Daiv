@@ -96,6 +96,10 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
                               experiance: state.data[index].experience ?? "",
                               place: state.data[index].city ?? "",
                               pujariContent: state.data[index],
+                              purohitId: state.data[index].id ?? 0,
+                              subCategoryId: widget.args.subCategory ?? 0,
+                              dateTime: widget.args.date ?? "",
+                              mode: widget.args.mode ?? "", bloc: _bloc,
                             );
                           });
                     } else {

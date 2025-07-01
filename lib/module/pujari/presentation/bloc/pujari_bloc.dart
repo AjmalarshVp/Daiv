@@ -1,12 +1,18 @@
+import 'package:daiv/module/pujari/data/model/booking_model.dart'
+    show BookingRequest;
 import 'package:daiv/module/pujari/data/model/category_detail_model.dart';
 import 'package:daiv/module/pujari/data/model/category_model.dart';
 import 'package:daiv/module/pujari/data/model/filter_json_model.dart';
 import 'package:daiv/module/pujari/data/model/filtered_pujari_model.dart';
+import 'package:daiv/module/pujari/data/model/get_pujari_cart.dart'
+    show GetPujariCart;
 import 'package:daiv/module/pujari/data/model/option_model.dart';
 import 'package:daiv/module/pujari/data/model/sub_category_model.dart';
 import 'package:daiv/module/pujari/domain/pujari_repo.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../../data/model/booking_pooja.dart';
 
 part 'pujari_event.dart';
 
@@ -21,6 +27,8 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
     on<GetSubCategoryDetail>(_getSubCategoryDetail);
     on<GetAllOptions>(_getAllOptions);
     on<GetFilteredPujari>(_getFilteredPujari);
+    on<AddToPujariCart>(_addToPujariCart);
+    on<BookingPujaEvent>(_bookingPuja);
   }
 
   _getAllPujariCategory(
@@ -57,5 +65,15 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
 
     List<PujariContent> data = await repository.getFilteredPujari(model);
     emit(FilteredPujariState(data: data));
+  }
+
+  _addToPujariCart(AddToPujariCart event, Emitter<PujariState> emit) async {
+    GetPujariCart data = await repository.addToPujariCart(event.requestModel);
+    emit(GetCartItemsCart(data: data));
+  }
+
+  _bookingPuja(BookingPujaEvent event, Emitter<PujariState> emit) async {
+    final data = await repository.bookingPooja(event.bookingPuja);
+    emit(BookingPujaSuccessState());
   }
 }

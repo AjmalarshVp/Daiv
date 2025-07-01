@@ -32,3 +32,15 @@ class GetFilteredPujari extends PujariEvent {
   GetFilteredPujari(
       {this.caste, this.mode, this.state, this.date, this.subCategoryId});
 }
+
+class AddToPujariCart extends PujariEvent {
+  final BookingRequest requestModel;
+
+  AddToPujariCart({required this.requestModel});
+}
+
+class BookingPujaEvent extends PujariEvent {
+  final BookingPooja bookingPuja;
+
+  BookingPujaEvent({required this.bookingPuja});
+}

@@ -146,6 +146,8 @@ class ApiEndPoints {
   static const getPujariCategory = 'purohit/puja/categories/all';
   static const getAllOptions = 'purohit/states/caste';
   static const getFilteredPujari = 'purohit/getAll';
+  static const getPurohitCart = 'purohit/booking/cart';
+  static const bookingPooja = 'purohit/booking';
 
   static String getPujariSubCategory(int categoryId) =>
       'purohit/category/$categoryId/subcategories';
