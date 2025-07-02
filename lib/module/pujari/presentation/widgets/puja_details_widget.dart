@@ -85,16 +85,16 @@ class _PujaDetailsWidgetState extends State<PujaDetailsWidget> {
                   if (index == 0) {
                     return Image.network(
                       widget.imagePath,
-                      width: 343,
+                      width: MediaQuery.of(context).size.width,
                       height: 245,
-                      fit: BoxFit.contain,
+                      fit: BoxFit.fill,
                     );
                   } else {
                     return Image.network(
                       widget.imageUrls[index - 1],
-                      width: 343,
+                      width: MediaQuery.of(context).size.width,
                       height: 245,
-                      fit: BoxFit.contain,
+                      fit: BoxFit.fill,
                     );
                   }
                 },
@@ -108,11 +108,11 @@ class _PujaDetailsWidgetState extends State<PujaDetailsWidget> {
                   duration: const Duration(milliseconds: 300),
                   margin: const EdgeInsets.symmetric(horizontal: 4.0),
                   width: _currentIndex == index ? 12.0 : 8.0,
-                  height: 8.0,
+                  height: _currentIndex == index ? 8 : 7.0,
                   decoration: BoxDecoration(
                     color: _currentIndex == index
                         ? const Color(0xFF6F7380)
-                        : Colors.grey,
+                        : const Color(0xFFDFE2E8),
                     shape: BoxShape.circle,
                   ),
                 );

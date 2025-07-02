@@ -176,8 +176,6 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                           cur is PujaFavAddedState);
                     },
                     builder: (context, state) {
-                      print("..........out..statepujari.......${state}");
-
                       if (state is SubCategoryDetailState) {
                         return PujaDetailsWidget(
                           imageUrls: state.data.imagesUrl,

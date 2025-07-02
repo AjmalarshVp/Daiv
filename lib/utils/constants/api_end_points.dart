@@ -175,4 +175,5 @@ class ApiEndPoints {
   static const getOtherUserReels = '/reels/{targetUserId}';
   static const musicCategoryByIdWithoutToken = "song/category/songs";
   static const getSamaGriLp = "e-commerce/product/categories/lp";
+  static const getPurohitLp = "purohit/explore-puja";
 }

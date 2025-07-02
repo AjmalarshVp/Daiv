@@ -5,7 +5,7 @@ class CategoryDetailModel {
   String subCategoryImageUrl;
   List<String> imagesUrl;
   String description;
-  String specialDescription;
+  String? specialDescription;
   String language;
   DateTime createdAt;
   DateTime updatedAt;
@@ -18,7 +18,7 @@ class CategoryDetailModel {
     required this.subCategoryImageUrl,
     required this.imagesUrl,
     required this.description,
-    required this.specialDescription,
+    this.specialDescription,
     required this.language,
     required this.createdAt,
     required this.updatedAt,

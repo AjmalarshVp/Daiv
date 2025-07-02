@@ -7,6 +7,10 @@ import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/greeting_header.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/pujari/presentation/arguments/puja_details_args.dart'
+    show PoojaDetailArgs;
+import 'package:daiv/module/pujari/presentation/arguments/puja_list_args.dart'
+    show PujaListArgs;
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
@@ -36,6 +40,7 @@ import '../../../../../utils/common_widgets/custom_border_widget.dart';
 
 // import '../../../../../utils/common_widgets/common_border.dart';
 import '../../../../astro/data/models/astro_panchang_model.dart';
+import '../../data/model/purohit_category_model.dart' show PurohitCategoryData;
 
 class StoreLandingScreen extends StatefulWidget {
   const StoreLandingScreen({
@@ -57,7 +62,9 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
   List<HomeBanner> banner = [];
   int _currentBannerIndex = 0;
   List<ProductCategory>? productCategories = [];
+  List<PurohitCategoryData>? purohitCategories = [];
   bool isSamaGriLoading = true;
+  bool isPujariLoading = true;
 
   @override
   void initState() {
@@ -120,7 +127,8 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
               BlocProvider(
                 create: (context) =>
                     BannerBloc(storeLandingApi: StoreLandingApiImpl())
-                      ..add(GetSamaGri()),
+                      ..add(GetSamaGri())
+                      ..add(GetPurohit()),
               ),
             ],
             child: BlocListener<BannerBloc, BannerState>(
@@ -129,6 +137,10 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                 if (state is SamaGriList) {
                   isSamaGriLoading = false;
                   productCategories = state.productCategories;
+                }
+                if (state is PurohitCategoryList) {
+                  isPujariLoading = false;
+                  purohitCategories = state.purohitCategories;
                 }
               },
               child: CustomScrollView(
@@ -174,7 +186,8 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                     categoryText: categories[0]['text']!,
                                     onCategorySelected: () {
                                       context.push(Routes.pujariLandingScreen);
-                                    }, isPujari: false,
+                                    },
+                                    isPujari: false,
                                   ),
                                 ),
 
@@ -196,7 +209,8 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                           Routes.productsAndCategoryScreen,
                                           extra: ProductsCategoryScreenArgs(
                                               context: context));
-                                    }, isPujari: true,
+                                    },
+                                    isPujari: true,
                                   ),
                                 ),
 
@@ -309,79 +323,101 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
 
                           /// till here
                           10.hGap,
-                          // Padding(
-                          //   padding: EdgeInsets.symmetric(horizontal: 8.w),
-                          //   child: CommonSeeMoreListTile(
-                          //     txt: "Explore puja types and book Purohit",
-                          //     // appLocalization.exploreTemple,
-                          //     seeMoreText: "Explore",
-                          //     isSeeMore: true,
-                          //     onTap: () {
-                          //       // context.push(
-                          //       //   Routes.allExploreTempleScreen,
-                          //       //   extra: exploreTemples,
-                          //       // );
-                          //     },
-                          //   ),
-                          // ),
-                          // 15.hGap,
-                          // BlocBuilder<BannerBloc, BannerState>(
-                          //   builder: (context, state) {
-                          //     return SizedBox(
-                          //       height: 240.h,
-                          //       child: isSamaGriLoading
-                          //           ? const Center(
-                          //               child: CircularProgressIndicator())
-                          //           : productCategories != null &&
-                          //                   productCategories!.isNotEmpty
-                          //               ? Padding(
-                          //                   padding: EdgeInsets.only(left: 8.w),
-                          //                   child: ListView.builder(
-                          //                     itemCount:
-                          //                         productCategories?.length ??
-                          //                             0,
-                          //                     scrollDirection: Axis.horizontal,
-                          //                     itemBuilder: (context, index) {
-                          //                       return SamajiriCardWidget(
-                          //                         imageUrl:
-                          //                             productCategories![index]
-                          //                                     .iconUrl ??
-                          //                                 "",
-                          //                         title:
-                          //                             productCategories![index]
-                          //                                     .name ??
-                          //                                 "",
-                          //                         onTap: () {
-                          //                           context.push(
-                          //                               Routes
-                          //                                   .productDetailsScreen,
-                          //                               extra: ProductDetailsScreenArgs(
-                          //                                   productId:
-                          //                                       productCategories![
-                          //                                                   index]
-                          //                                               .id ??
-                          //                                           0,
-                          //                                   context: context,
-                          //                                   productType:
-                          //                                       productCategories![
-                          //                                                   index]
-                          //                                               .productType ??
-                          //                                           ""));
-                          //                         },
-                          //                         price:
-                          //                             productCategories![index]
-                          //                                     .startingPrice
-                          //                                     .toString() ??
-                          //                                 "",
-                          //                       );
-                          //                     },
-                          //                   ),
-                          //                 )
-                          //               : SizedBox(),
-                          //     );
-                          //   },
-                          // ),
-                          // 20.hGap,
+                          Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 8.w),
+                            child: CommonSeeMoreListTile(
+                              txt: "Explore puja types and book Purohit",
+                              // appLocalization.exploreTemple,
+                              seeMoreText: "Explore",
+                              isSeeMore: true,
+                              onTap: () {
+                                context.push(Routes.pujariLandingScreen);
+
+                                // context.push(
+                                //   Routes.allExploreTempleScreen,
+                                //   extra: exploreTemples,
+                                // );
+                              },
+                            ),
+                          ),
+                          15.hGap,
+                          BlocBuilder<BannerBloc, BannerState>(
+                            builder: (context, state) {
+                              return SizedBox(
+                                height: 250.h,
+                                child: isPujariLoading
+                                    ? const Center(
+                                        child: CircularProgressIndicator())
+                                    : purohitCategories != null &&
+                                            purohitCategories!.isNotEmpty
+                                        ? Padding(
+                                            padding: EdgeInsets.only(left: 8.w),
+                                            child: ListView.builder(
+                                              itemCount:
+                                                  purohitCategories?.length ??
+                                                      0,
+                                              scrollDirection: Axis.horizontal,
+                                              itemBuilder: (context, index) {
+                                                return SamajiriCardWidget(
+                                                  imageUrl:
+                                                      purohitCategories![index]
+                                                              .imageUrl ??
+                                                          "",
+                                                  title: purohitCategories![
+                                                              index]
+                                                          .subCategoryName ??
+                                                      "",
+                                                  onTap: () {
+                                                    context.push(
+                                                      Routes.pujaDetailScreen,
+                                                      extra: PoojaDetailArgs(
+                                                        pujaType:
+                                                            purohitCategories![
+                                                                        index]
+                                                                    .subCategoryName ??
+                                                                "",
+                                                        imagePath:
+                                                            purohitCategories![
+                                                                        index]
+                                                                    .imageUrl ??
+                                                                ""
+                                                                    "",
+                                                        id: purohitCategories![
+                                                                    index]
+                                                                .subCategoryId ??
+                                                            0,
+                                                      ),
+                                                    );
+                                                    // context.push(
+                                                    //   Routes
+                                                    //       .pujariListLandingScreen,
+                                                    //   extra: PujaListArgs(
+                                                    //     categoryName:
+                                                    //         purohitCategories![
+                                                    //                     index]
+                                                    //                 .subCategoryName ??
+                                                    //             "",
+                                                    //     id: purohitCategories![
+                                                    //                 index]
+                                                    //             .subCategoryId ??
+                                                    //         0,
+                                                    //   ),
+                                                    // );
+                                                  },
+                                                  price:
+                                                      purohitCategories![index]
+                                                              .startingPrice
+                                                              .toString() ??
+                                                          "",
+                                                );
+                                              },
+                                            ),
+                                          )
+                                        : SizedBox(),
+                              );
+                            },
+                          ),
+                          20.hGap,
                           Padding(
                             padding: EdgeInsets.symmetric(horizontal: 8.w),
                             child: CommonSeeMoreListTile(
@@ -390,10 +426,9 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                               seeMoreText: "Explore",
                               isSeeMore: true,
                               onTap: () {
-                                // context.push(
-                                //   Routes.allExploreTempleScreen,
-                                //   extra: exploreTemples,
-                                // );
+                                context.push(Routes.productsAndCategoryScreen,
+                                    extra: ProductsCategoryScreenArgs(
+                                        context: context));
                               },
                             ),
                           ),

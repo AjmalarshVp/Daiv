@@ -6,3 +6,4 @@ sealed class BannerEvent {
 
 class GetBanner extends BannerEvent {}
 class GetSamaGri extends BannerEvent {}
+class GetPurohit extends BannerEvent {}
