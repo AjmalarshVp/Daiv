@@ -275,8 +275,8 @@ class _GreetingHeaderState extends State<GreetingHeader> {
             children: [
               15.wGap,
               BlocProvider(
-                create: (context) => NotificationBloc(NotificationRepoImpl())
-                  ..add(GetNotification(type: '')),
+                create: (context) => NotificationBloc(NotificationRepoImpl()),
+                  // ..add(GetNotification(type: '')),
                 child: BlocBuilder<NotificationBloc, NotificationState>(
                   builder: (context, state) {
                     final hasNotification = state is AllNotificationState &&
