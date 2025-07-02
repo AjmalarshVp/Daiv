@@ -86,7 +86,7 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                   crossAxisCount: 2,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
-                  childAspectRatio: 0.53.h,
+                  childAspectRatio: 0.56,
                 ),
                 itemCount: widget.data.content!.length,
                 itemBuilder: (_, index) {
