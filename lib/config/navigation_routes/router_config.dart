@@ -186,7 +186,7 @@ final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
-        path: Routes.root, builder: (context, state) => const MainTab()),
+        path: Routes.root, builder: (context, state) => const SplashScreen()),
     GoRoute(
       path: Routes.walkThroughScreen,
       builder: (context, state) => const OnboardingScreen(),

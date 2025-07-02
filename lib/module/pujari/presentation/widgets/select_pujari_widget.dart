@@ -34,6 +34,8 @@ class SelectPujariWidget extends StatefulWidget {
   final String dateTime;
   final String mode;
   final PujariBloc bloc;
+  final VoidCallback favTap;
+  final bool isFavourite;
 
   const SelectPujariWidget({
     required this.imagePath,
@@ -47,6 +49,8 @@ class SelectPujariWidget extends StatefulWidget {
     required this.dateTime,
     required this.mode,
     required this.bloc,
+    required this.favTap,
+    required this.isFavourite,
     super.key,
   });
 
@@ -201,30 +205,6 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                                   overflow: TextOverflow.ellipsis,
                                   maxLines: 1,
                                 ),
-
-                                // const SizedBox(height: 4),
-                                // Row(
-                                //   mainAxisAlignment: MainAxisAlignment.start,
-                                //   children: [
-                                //     SvgPicture.asset(
-                                //       SvgIcons.starIcon,
-                                //       height: 16,
-                                //       width: 16,
-                                //       fit: BoxFit.cover,
-                                //     ),
-                                //     const SizedBox(
-                                //       width: 2,
-                                //     ),
-                                //     Text(
-                                //       widget.categoryText,
-                                //       style: const TextStyle(
-                                //         fontSize: 12,
-                                //         color: Colors.grey,
-                                //         fontFamily: 'Manrope',
-                                //       ),
-                                //     ),
-                                //   ],
-                                // ),
                                 7.hGap,
                                 Row(
                                   mainAxisAlignment:
@@ -272,12 +252,17 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                       ),
                     ),
                     Positioned(
-                        right: 15,
-                        bottom: 20,
+                      right: 15,
+                      bottom: 20,
+                      child: GestureDetector(
+                        onTap: widget.favTap,
                         child: CustomSvgIcons(
-                          icon: SvgIcons.favIcon,
-                          onTap: () {},
-                        ))
+                          icon: widget.isFavourite
+                              ? SvgIcons.favFilledIcon
+                              : SvgIcons.favIcon,
+                        ),
+                      ),
+                    )
                   ],
                 ),
                 collapsed: const SizedBox(),
@@ -382,31 +367,6 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                       },
                       isDisable: false,
                     ),
-                  // Align(
-                  //   child: Wrap(
-                  //     alignment: WrapAlignment.start,
-                  //     spacing: 18,
-                  //     runSpacing: 10,
-                  //     children: dynamicItems.map((item) {
-                  //       return  Padding(
-                  //         padding: const EdgeInsets.only(bottom: 1.0, top: 1.0),
-                  //         // Vertical padding
-                  //         child: CreatePreferWidget(
-                  //           prize: item['prize'] ?? '0',
-                  //           name: item['name'] ?? '',
-                  //           isSelected: selectedPreference == item['name'],
-                  //           onSelected: () {
-                  //             setState(() {
-                  //               selectedPreference = item['name']!;
-                  //               selectedPrize = item['prize']!;
-                  //             });
-                  //           },
-                  //           isDisable: false,
-                  //         ),
-                  //       );
-                  //     }).toList(),
-                  //   ),
-                  // ),
                 ],
               ),
               const SizedBox(height: 4),
@@ -426,16 +386,6 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                                 samagriStatus: selectedPreference,
                                 dateTime: isoDateTime,
                                 availabilityMode: widget.mode)));
-                        // context.pop();
-                        // context.push(
-                        //   Routes.myCartPujariScreen,
-                        //   extra: MyCartPujariArgs(
-                        //     imagepath: widget.imagePath,
-                        //     pujariName: widget.productName,
-                        //     selectedPrize: selectedPrize,
-                        //     selectedPreference: selectedPreference,
-                        //   ),
-                        // );
                       },
                       label: 'Book',
                     ),

@@ -20,6 +20,7 @@ class MyCartWidget extends StatefulWidget {
   final String productType;
   final num mrp;
   final int tax;
+  final VoidCallback onTap;
 
   // final CartBloc cartBloc;
 
@@ -36,6 +37,7 @@ class MyCartWidget extends StatefulWidget {
     required this.productId,
     required this.tax,
     required this.mrp,
+    required this.onTap,
     // required this.cartBloc
   });
 
@@ -130,186 +132,189 @@ class MyCartWidgetState extends State<MyCartWidget> {
         .toString();
     return CustomPaint(
       painter: GradientBorderPainter(),
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16),
-          color: Colors.transparent,
-        ),
-        padding: EdgeInsets.all(15),
-        child: Row(
-          children: [
-            Container(
-              width: 90.w,
-              height: 90.w,
-              decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(15),
-                  image:
-                      DecorationImage(image: NetworkImage(widget.cartImage))),
-            ),
-            const SizedBox(width: 12),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      widget.cartName.isNotEmpty
-                          ? widget.cartName
-                          : 'Unknown Item',
-                      maxLines: 1,
-                      style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 16,
-                        fontFamily: 'CabinetGrotesk',
+      child: GestureDetector(
+        onTap: widget.onTap,
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(16),
+            color: Colors.transparent,
+          ),
+          padding: EdgeInsets.all(15),
+          child: Row(
+            children: [
+              Container(
+                width: 90.w,
+                height: 90.w,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(15),
+                    image:
+                        DecorationImage(image: NetworkImage(widget.cartImage))),
+              ),
+              const SizedBox(width: 12),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Text(
+                        widget.cartName.isNotEmpty
+                            ? widget.cartName
+                            : 'Unknown Item',
+                        maxLines: 1,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                          fontFamily: 'CabinetGrotesk',
+                        ),
                       ),
-                    ),
-                  ],
-                ),
+                    ],
+                  ),
 
-                2.hGap,
-                Row(children: [
-                  Text(
-                    "₹${widget.cartPrize.toStringAsFixed(2)}",
-                    style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        color: Colors.black,
-                        fontFamily: "CabinetGrotesk"),
-                  ),
-                  4.wGap,
-                  Text(
-                    "₹${widget.mrp}",
-                    style: const TextStyle(
-                        fontSize: 11,
-                        fontWeight: FontWeight.w500,
-                        color: Color(0xff8D8E9F),
-                        decoration: TextDecoration.lineThrough,
-                        fontFamily: "Manrope"),
-                  ),
-                  2.wGap,
-                  Text(
-                    "$off% OFF",
-                    style: const TextStyle(
+                  2.hGap,
+                  Row(children: [
+                    Text(
+                      "₹${widget.cartPrize.toStringAsFixed(2)}",
+                      style: const TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.black,
+                          fontFamily: "CabinetGrotesk"),
+                    ),
+                    4.wGap,
+                    Text(
+                      "₹${widget.mrp}",
+                      style: const TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w500,
+                          color: Color(0xff8D8E9F),
+                          decoration: TextDecoration.lineThrough,
+                          fontFamily: "Manrope"),
+                    ),
+                    2.wGap,
+                    Text(
+                      "$off% OFF",
+                      style: const TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          color: Color(0xFFCD9738),
+                          fontFamily: "CabinetGrotesk"),
+                    ),
+                  ]),
+                  // Row(
+                  //   children: [
+                  //     Text(
+                  //       widget.cartPrize.isNotEmpty ? widget.cartPrize : '₹0',
+                  //       style: const TextStyle(
+                  //         color: Colors.black,
+                  //         fontWeight: FontWeight.bold,
+                  //         fontSize: 14,
+                  //       ),
+                  //     ),
+                  //     SizedBox(width: 8),
+                  //     // Text(
+                  //     //   widget.cartRating,
+                  //     //   style: const TextStyle(
+                  //     //     fontSize: 11,
+                  //     //     color: Colors.grey,
+                  //     //     decoration: TextDecoration.lineThrough,
+                  //     //   ),
+                  //     // ),
+                  //     const SizedBox(width: 8),
+                  //     Text(
+                  //       widget.cartOffer,
+                  //       style: const TextStyle(
+                  //         fontSize: 13,
+                  //         fontWeight: FontWeight.bold,
+                  //         color: Color(0xFFCD9738),
+                  //       ),
+                  //     ),
+                  //   ],
+                  // ),
+                  // const SizedBox(height: 3),
+                  const Text(
+                    "Delivery By 7 oct 2025",
+                    style: TextStyle(
                         fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: Color(0xFFCD9738),
-                        fontFamily: "CabinetGrotesk"),
+                        color: Colors.black,
+                        fontWeight: FontWeight.w600),
                   ),
-                ]),
-                // Row(
-                //   children: [
-                //     Text(
-                //       widget.cartPrize.isNotEmpty ? widget.cartPrize : '₹0',
-                //       style: const TextStyle(
-                //         color: Colors.black,
-                //         fontWeight: FontWeight.bold,
-                //         fontSize: 14,
-                //       ),
-                //     ),
-                //     SizedBox(width: 8),
-                //     // Text(
-                //     //   widget.cartRating,
-                //     //   style: const TextStyle(
-                //     //     fontSize: 11,
-                //     //     color: Colors.grey,
-                //     //     decoration: TextDecoration.lineThrough,
-                //     //   ),
-                //     // ),
-                //     const SizedBox(width: 8),
-                //     Text(
-                //       widget.cartOffer,
-                //       style: const TextStyle(
-                //         fontSize: 13,
-                //         fontWeight: FontWeight.bold,
-                //         color: Color(0xFFCD9738),
-                //       ),
-                //     ),
-                //   ],
-                // ),
-                // const SizedBox(height: 3),
-                const Text(
-                  "Delivery By 7 oct 2025",
-                  style: TextStyle(
-                      fontSize: 12,
-                      color: Colors.black,
-                      fontWeight: FontWeight.w600),
-                ),
-                10.hGap,
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  children: [
-                    GestureDetector(
-                      onTap: quantity > 0
-                          ? decrementQuantity
-                          : null, // Disable tap if quantity is 0
-                      child: Container(
-                        width: 29.w,
-                        height: 29.w,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: CustomPaint(
-                          painter: GradientBorderPainter(),
-                          child: Center(
-                            child: SvgPicture.asset(
-                              SvgIcons.minus,
-                              width: 11,
-                              // height: 24,
-                              color: quantity > 0
-                                  ? Colors.black
-                                  : Colors
-                                      .grey, // Dimmed icon color when quantity is 0
-                            ),
+                  10.hGap,
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: [
+                      GestureDetector(
+                        onTap: quantity > 0
+                            ? decrementQuantity
+                            : null, // Disable tap if quantity is 0
+                        child: Container(
+                          width: 29.w,
+                          height: 29.w,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
                           ),
-                        ),
-                      ),
-                    ),
-                    5.wGap,
-                    SizedBox(
-                      width: 29.w,
-                      height: 29.w,
-                      child: Center(
-                        child: Text(
-                          quantity.toString().padLeft(2, '0'),
-                          style: const TextStyle(
-                            fontSize: 14,
-                            fontWeight: FontWeight.w700,
-                            color: Colors.black,
-                          ),
-                        ),
-                      ),
-                    ),
-                    5.wGap,
-                    GestureDetector(
-                      onTap: quantity < 5 ? incrementQuantity : null,
-                      child: Container(
-                        width: 29.w,
-                        height: 29.w,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: CustomPaint(
-                          painter: GradientBorderPainter(),
-                          child: const Center(
-                            child: Text(
-                              '+',
-                              style: TextStyle(
-                                fontSize: 20,
-                                color: Colors.black,
+                          child: CustomPaint(
+                            painter: GradientBorderPainter(),
+                            child: Center(
+                              child: SvgPicture.asset(
+                                SvgIcons.minus,
+                                width: 11,
+                                // height: 24,
+                                color: quantity > 0
+                                    ? Colors.black
+                                    : Colors
+                                        .grey, // Dimmed icon color when quantity is 0
                               ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ],
+                      5.wGap,
+                      SizedBox(
+                        width: 29.w,
+                        height: 29.w,
+                        child: Center(
+                          child: Text(
+                            quantity.toString().padLeft(2, '0'),
+                            style: const TextStyle(
+                              fontSize: 14,
+                              fontWeight: FontWeight.w700,
+                              color: Colors.black,
+                            ),
+                          ),
+                        ),
+                      ),
+                      5.wGap,
+                      GestureDetector(
+                        onTap: quantity < 5 ? incrementQuantity : null,
+                        child: Container(
+                          width: 29.w,
+                          height: 29.w,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          child: CustomPaint(
+                            painter: GradientBorderPainter(),
+                            child: const Center(
+                              child: Text(
+                                '+',
+                                style: TextStyle(
+                                  fontSize: 20,
+                                  color: Colors.black,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );

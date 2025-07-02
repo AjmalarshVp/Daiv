@@ -17,6 +17,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_svg_icons.dart'
     show CustomSvgIcons, SvgIcons;
+import '../../data/model/filtered_pujari_model.dart';
 import '../widgets/pujari_filter_widget.dart';
 
 class SelectPujariScreen extends StatefulWidget {
@@ -38,6 +39,10 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
     "Price (High to Low)"
   ];
   late int selectedIndex;
+  bool isFav = false;
+  bool isLoading = true;
+  List<PujariContent> data = [];
+  List<int> favList = [];
 
   @override
   void initState() {
@@ -68,50 +73,96 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
               create: (context) => _bloc,
               child: SizedBox(
                 height: MediaQuery.of(context).size.height,
-                child: BlocBuilder<PujariBloc, PujariState>(
-                  builder: (context, state) {
+                child: BlocListener<PujariBloc, PujariState>(
+                  listener: (context, state) {
                     if (state is FilteredPujariState) {
-                      if (state.data.isEmpty) {
-                        return Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            TextWidget(
-                              textContent: 'No results found',
-                              tStyle: Theme.of(context)
-                                  .extension<TextStyleThemeExtension>()!
-                                  .medium20!,
-                            )
-                          ],
-                        );
-                      }
-                      return ListView.builder(
-                          itemCount: state.data.length,
-                          itemBuilder: (context, index) {
-                            return SelectPujariWidget(
-                              imagePath:
-                                  state.data[index].profilePictureUrl ?? "",
-                              categoryText:
-                                  state.data[index].raingCount.toString(),
-                              productName: state.data[index].purohitName ?? "",
-                              experiance: state.data[index].experience ?? "",
-                              place: state.data[index].city ?? "",
-                              pujariContent: state.data[index],
-                              purohitId: state.data[index].id ?? 0,
-                              subCategoryId: widget.args.subCategory ?? 0,
-                              dateTime: widget.args.date ?? "",
-                              mode: widget.args.mode ?? "", bloc: _bloc,
-                            );
-                          });
-                    } else {
-                      return Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const CircularProgressIndicator(),
-                          130.hGap,
-                        ],
-                      );
+                      data = state.data;
+                      isLoading = false;
+                      favList = state.data
+                          .where((item) => item.favourite == true)
+                          .map((item) => item.id!)
+                          .toList();
                     }
                   },
+                  child: BlocBuilder<PujariBloc, PujariState>(
+                    builder: (context, state) {
+                      return data.isEmpty && !isLoading
+                          ? Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                TextWidget(
+                                  textContent: 'No results found',
+                                  tStyle: Theme.of(context)
+                                      .extension<TextStyleThemeExtension>()!
+                                      .medium20!,
+                                )
+                              ],
+                            )
+                          : ListView.builder(
+                              itemCount: data.length,
+                              itemBuilder: (context, index) {
+                                final pujari = data[index];
+                                return SelectPujariWidget(
+                                    imagePath: pujari.profilePictureUrl ?? "",
+                                    categoryText: pujari.raingCount.toString(),
+                                    productName: pujari.purohitName ?? "",
+                                    experiance: pujari.experience ?? "",
+                                    place: pujari.city ?? "",
+                                    pujariContent: pujari,
+                                    purohitId: pujari.id ?? 0,
+                                    subCategoryId: widget.args.subCategory ?? 0,
+                                    dateTime: widget.args.date ?? "",
+                                    mode: widget.args.mode ?? "",
+                                    bloc: _bloc,
+                                    isFavourite: favList.contains(pujari.id),
+                                    favTap: () {
+                                      final currentId = pujari.id!;
+                                      final updatedData = data.map((e) {
+                                        if (e.id == currentId) {
+                                          return e.copyWith(
+                                              favourite:
+                                                  !(e.favourite ?? false));
+                                        }
+                                        return e;
+                                      }).toList();
+                                      setState(() {
+                                        data = updatedData;
+                                        favList = updatedData
+                                            .where((item) =>
+                                                item.favourite == true)
+                                            .map((item) => item.id!)
+                                            .toList();
+                                      });
+
+                                      _bloc.add(
+                                          PujariFavOnTap(purohitId: currentId));
+                                    });
+                              }
+
+                              // itemBuilder: (context, index) {
+                              //   return SelectPujariWidget(
+                              //     imagePath:
+                              //         state.data[index].profilePictureUrl ?? "",
+                              //     categoryText:
+                              //         state.data[index].raingCount.toString(),
+                              //     productName: state.data[index].purohitName ?? "",
+                              //     experiance: state.data[index].experience ?? "",
+                              //     place: state.data[index].city ?? "",
+                              //     pujariContent: state.data[index],
+                              //     purohitId: state.data[index].id ?? 0,
+                              //     subCategoryId: widget.args.subCategory ?? 0,
+                              //     dateTime: widget.args.date ?? "",
+                              //     mode: widget.args.mode ?? "",
+                              //     bloc: _bloc,
+                              //     favTap: () {
+                              //       _bloc.add(PujariFavOnTap(
+                              //           purohitId: state.data[index].id ?? 0));
+                              //     },
+                              //   );
+                              // },
+                              );
+                    },
+                  ),
                 ),
               ),
             ),

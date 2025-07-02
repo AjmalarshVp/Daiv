@@ -23,4 +23,6 @@ abstract class PujariRepo {
   Future<GetPujariCart> addToPujariCart(BookingRequest request);
 
   Future<bool> bookingPooja(BookingPooja request);
+  Future<bool> addToFav(int  pujariId);
+  Future<bool> addToFavPuja(int  pujariId);
 }

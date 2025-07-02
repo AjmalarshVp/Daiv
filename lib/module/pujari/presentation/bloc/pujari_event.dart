@@ -44,3 +44,21 @@ class BookingPujaEvent extends PujariEvent {
 
   BookingPujaEvent({required this.bookingPuja});
 }
+
+class PujariFavOnTap extends PujariEvent {
+  final int purohitId;
+
+  PujariFavOnTap({
+    required this.purohitId,
+  });
+}
+
+class PujaFavOnTap extends PujariEvent {
+  final int pujaId;
+
+  PujaFavOnTap({
+    required this.pujaId,
+  });
+}
+
+

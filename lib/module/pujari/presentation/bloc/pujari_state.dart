@@ -42,4 +42,13 @@ class GetCartItemsCart extends PujariState {
 
   GetCartItemsCart({required this.data});
 }
-class BookingPujaSuccessState extends PujariState{}
+
+class BookingPujaSuccessState extends PujariState {}
+
+class PujaFavAddedState extends PujariState {
+  final bool isAdded;
+
+  PujaFavAddedState({required this.isAdded});
+}
+
+class PujaFavLoading extends PujariState {}

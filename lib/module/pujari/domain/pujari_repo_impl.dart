@@ -139,4 +139,37 @@ class PujariRepoImpl extends PujariRepo {
       throw e.toString();
     }
   }
+
+  @override
+  Future<bool> addToFav(int pujariId) async {
+    try {
+      NetworkResponseModel responseModel = await service.post(
+          endpoint: ApiEndPoints.addToPujariFav,
+          queryParameters: {"purohitId": pujariId});
+
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      return true;
+    } catch (e) {
+      throw e.toString();
+    }
+  }
+
+  @override
+  Future<bool> addToFavPuja(int pujariId) async {
+    try {
+      NetworkResponseModel responseModel = await service.post(
+          endpoint: ApiEndPoints.addToPujaFav,
+          queryParameters: {"pujaId": pujariId});
+
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      print("resp[once........${responseModel.body}");
+      return responseModel.body;
+    } catch (e) {
+      throw e.toString();
+    }
+  }
 }

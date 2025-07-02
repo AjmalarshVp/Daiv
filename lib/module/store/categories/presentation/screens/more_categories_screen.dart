@@ -26,6 +26,14 @@ class MoreCategoriesScreen extends StatefulWidget {
 
 class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
   ValueNotifier<int> selectedCategory = ValueNotifier(-1);
+  late CategoryBloc categoryBloc;
+
+  @override
+  void initState() {
+    categoryBloc = CategoryBloc(categoryApi: CategoryApiImpl())
+      ..add(GetCategories());
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,10 +41,9 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
       appBar: CustomAppBar(title: 'Categories'),
       body: MultiBlocProvider(
         providers: [
-          BlocProvider(
-              create: (BuildContext context) =>
-                  CategoryBloc(categoryApi: CategoryApiImpl())
-                    ..add(GetCategories())),
+          BlocProvider(create: (BuildContext context) => categoryBloc),
+          // CategoryBloc(categoryApi: CategoryApiImpl());
+          //   ..add(GetCategories())),
           BlocProvider(
               create: (BuildContext context) =>
                   SubCategoryBloc(categoryApi: CategoryApiImpl())),
@@ -93,7 +100,7 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
                       ),
                     ),
                     Container(
-                      color:  const Color(0xFFCFCFCF).withOpacity(0.4),
+                      color: const Color(0xFFCFCFCF).withOpacity(0.4),
                       height: double.infinity,
                       width: 1,
                     ),

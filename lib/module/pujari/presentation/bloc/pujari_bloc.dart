@@ -1,3 +1,4 @@
+import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/module/pujari/data/model/booking_model.dart'
     show BookingRequest;
 import 'package:daiv/module/pujari/data/model/category_detail_model.dart';
@@ -29,6 +30,8 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
     on<GetFilteredPujari>(_getFilteredPujari);
     on<AddToPujariCart>(_addToPujariCart);
     on<BookingPujaEvent>(_bookingPuja);
+    on<PujariFavOnTap>(_favOnTap);
+    on<PujaFavOnTap>(_pujaOnTap);
   }
 
   _getAllPujariCategory(
@@ -75,5 +78,19 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
   _bookingPuja(BookingPujaEvent event, Emitter<PujariState> emit) async {
     final data = await repository.bookingPooja(event.bookingPuja);
     emit(BookingPujaSuccessState());
+  }
+
+  _favOnTap(PujariFavOnTap event, Emitter<PujariState> emit) async {
+    bool data = await repository.addToFav(event.purohitId);
+  }
+
+  _pujaOnTap(PujaFavOnTap event, Emitter<PujariState> emit) async {
+    emit(PujaFavLoading());
+    try {
+      bool data = await repository.addToFavPuja(event.pujaId);
+      print("calling.....$data");
+      emit(PujaFavAddedState(isAdded: data));
+      print("ys");
+    } on NetworkResponseModel catch (e) {}
   }
 }

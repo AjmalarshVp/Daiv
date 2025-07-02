@@ -9,6 +9,7 @@ class CategoryDetailModel {
   String language;
   DateTime createdAt;
   DateTime updatedAt;
+  final bool? favourite;
 
   CategoryDetailModel({
     required this.id,
@@ -21,6 +22,7 @@ class CategoryDetailModel {
     required this.language,
     required this.createdAt,
     required this.updatedAt,
+    this.favourite,
   });
 
   factory CategoryDetailModel.fromJson(Map<String, dynamic> json) =>
@@ -35,6 +37,7 @@ class CategoryDetailModel {
         language: json["language"],
         createdAt: DateTime.parse(json["createdAt"]),
         updatedAt: DateTime.parse(json["updatedAt"]),
+        favourite: json["favourite"],
       );
 
   Map<String, dynamic> toJson() => {
@@ -48,5 +51,6 @@ class CategoryDetailModel {
         "language": language,
         "createdAt": createdAt.toIso8601String(),
         "updatedAt": updatedAt.toIso8601String(),
+        "favourite": favourite,
       };
 }
