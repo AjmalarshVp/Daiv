@@ -5,10 +5,10 @@ sealed class HomeState {}
 
 final class HomeInitial extends HomeState {}
 
-final class BannerState extends HomeState {
+final class BannerHomeState extends HomeState {
   List<HomeBanner> banner;
 
-  BannerState({required this.banner});
+  BannerHomeState({required this.banner});
 }
 
 final class BannerLoading extends HomeState {}

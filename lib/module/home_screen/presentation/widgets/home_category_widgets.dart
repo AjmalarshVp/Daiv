@@ -13,7 +13,6 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class HomeCategoryWidgets extends StatelessWidget {
   HomeCategoryWidgets({super.key});
 
-
   final List<String> image = [
     AssetsPath.homeGameIcon,
     AssetsPath.homeBookPrasadam,
@@ -33,7 +32,7 @@ class HomeCategoryWidgets extends StatelessWidget {
     final theme = Theme.of(context);
     final appLocalization = AppLocalizations.of(context)!;
     final List<String> category = [
-     appLocalization.funZone,
+      appLocalization.funZone,
       appLocalization.bookPrasadam,
       // "Puja Essentials",
       // "Book Purohit",

@@ -13,7 +13,6 @@ class CategoryApiImpl extends CategoryApi {
   Future<CategoriesModel> getCategories() async {
     NetworkResponseModel response = await networkService.get(
       endpoint: ApiEndPoints.eCommCategories,
-
     );
     if (response.error) {
       throw response;
@@ -26,7 +25,6 @@ class CategoryApiImpl extends CategoryApi {
   Future<SubCategoriesModel> getSubCategories(int categoryId) async {
     NetworkResponseModel response = await networkService.get(
       endpoint: ApiEndPoints.eCommSubCategories(categoryId),
-
     );
     if (response.error) {
       throw response;

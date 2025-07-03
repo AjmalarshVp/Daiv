@@ -71,10 +71,8 @@ class PujariListLandingScreenState extends State<PujariListLandingScreen> {
                               context.push(
                                 Routes.pujaDetailScreen,
                                 extra: PoojaDetailArgs(
-                                  pujaType:  state.data[index]
-                                      .subcategoryName,
-                                  imagePath:
-                                  state.data[index].thumbnailUrl,
+                                  pujaType: state.data[index].subcategoryName,
+                                  imagePath: state.data[index].thumbnailUrl,
                                   id: state.data[index].id,
                                 ),
                               );
@@ -83,9 +81,12 @@ class PujariListLandingScreenState extends State<PujariListLandingScreen> {
                           );
                         });
                   } else {
-                    return const Column(
+                    return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height / 25.h,
+                        ),
                         CircularProgressIndicator(),
                       ],
                     );

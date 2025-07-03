@@ -258,8 +258,8 @@ class StoreLandingWidget extends StatelessWidget {
           onCategorySelected.call();
         },
         child: Container(
-          width: 103.w,
-          height: 75.w,
+            width: 93.w,
+            height: 70.w,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(8),
             gradient: const LinearGradient(

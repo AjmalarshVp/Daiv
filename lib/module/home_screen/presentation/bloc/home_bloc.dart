@@ -14,15 +14,15 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final IHomeRepository repository;
 
   HomeBloc(this.repository) : super(HomeInitial()) {
-    on<GetBanner>(_getBanner);
+    on<GetHomeBanner>(_getBanner);
     on<GetCreateDaivMandirBannerEvent>(_getCreateDaivMandirBannerEvent);
   }
 
-  _getBanner(GetBanner event, emit) async {
+  _getBanner(GetHomeBanner event, emit) async {
     emit(BannerLoading());
     try {
       final res = await repository.getBanner();
-      return emit(BannerState(banner: res));
+      return emit(BannerHomeState(banner: res));
     } catch (e) {
       return emit(HomeErrorState());
     }

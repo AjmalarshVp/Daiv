@@ -112,224 +112,229 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return CustomScaffold(
-      backgroundColor: Colors.white,
-      appBar: CustomAppBar(
-        title: 'Filter',
-      ),
-      body: SafeArea(
-        child: Row(
-          children: [
-            Container(
-              width: 125,
-              decoration: BoxDecoration(
-                  border: Border(
-                right: BorderSide(color: Colors.grey.shade200, width: 1),
-                bottom: BorderSide(color: Colors.grey.shade200, width: 1),
-              )),
-              child: Material(
-                color: Colors.transparent,
-                child: ListView.builder(
-                  padding: EdgeInsets.zero,
-                  itemCount: categories.length,
-                  itemBuilder: (context, index) {
-                    return ListTile(
-                      selectedTileColor: const Color(0xffcd9738),
-                      tileColor: Colors.transparent,
-                      title: Center(
-                        child: Text(
-                          categories[index],
-                          style: TextStyle(
-                            color: selectedCategoryIndex == index
-                                ? Colors.white
-                                : Colors.black,
-                            fontWeight: selectedCategoryIndex == index
-                                ? FontWeight.bold
-                                : FontWeight.normal,
+    return Padding(
+      padding:  EdgeInsets.only(top: 26.h),
+      child: SafeArea(
+        child: CustomScaffold(
+          backgroundColor: Colors.white,
+          appBar: CustomAppBar(
+            title: 'Filter',
+          ),
+          body: SafeArea(
+            child: Row(
+              children: [
+                Container(
+                  width: 125,
+                  decoration: BoxDecoration(
+                      border: Border(
+                    right: BorderSide(color: Colors.grey.shade200, width: 1),
+                    bottom: BorderSide(color: Colors.grey.shade200, width: 1),
+                  )),
+                  child: Material(
+                    color: Colors.transparent,
+                    child: ListView.builder(
+                      padding: EdgeInsets.zero,
+                      itemCount: categories.length,
+                      itemBuilder: (context, index) {
+                        return ListTile(
+                          selectedTileColor: const Color(0xffcd9738),
+                          tileColor: Colors.transparent,
+                          title: Center(
+                            child: Text(
+                              categories[index],
+                              style: TextStyle(
+                                color: selectedCategoryIndex == index
+                                    ? Colors.white
+                                    : Colors.black,
+                                fontWeight: selectedCategoryIndex == index
+                                    ? FontWeight.bold
+                                    : FontWeight.normal,
+                              ),
+                            ),
+                          ),
+                          selected: selectedCategoryIndex == index,
+                          onTap: () {
+                            setState(() {
+                              selectedCategoryIndex = index;
+                            });
+                          },
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      if (categories[selectedCategoryIndex] == "Price")
+                        Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              20.hGap,
+                              const Text("Select price range"),
+                              5.hGap,
+                              SliderTheme(
+                                data: SliderTheme.of(context).copyWith(
+                                  activeTrackColor: const Color(0xffcd9738),
+                                  inactiveTrackColor: Colors.grey.shade300,
+                                  thumbColor: Colors.white,
+                                  overlayColor: const Color(0x29cd9738),
+                                  valueIndicatorColor: const Color(0xffcd9738),
+                                  activeTickMarkColor: Colors.transparent,
+                                  inactiveTickMarkColor: Colors.transparent,
+                                  trackHeight: 6.0,
+                                  thumbShape: const _CustomThumbShape(),
+                                ),
+                                child: RangeSlider(
+                                  values: _priceRange,
+                                  min: 0,
+                                  max: 5000,
+                                  divisions: 30,
+                                  labels: RangeLabels(
+                                    "₹${_priceRange.start.toInt()}",
+                                    "₹${_priceRange.end.toInt()}",
+                                  ),
+                                  onChanged: (RangeValues values) {
+                                    setState(() {
+                                      _priceRange = values;
+                                    });
+                                  },
+                                ),
+                              ),
+                            ],
                           ),
                         ),
-                      ),
-                      selected: selectedCategoryIndex == index,
-                      onTap: () {
-                        setState(() {
-                          selectedCategoryIndex = index;
-                        });
-                      },
-                    );
-                  },
-                ),
-              ),
-            ),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (categories[selectedCategoryIndex] == "Price")
-                    Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          20.hGap,
-                          const Text("Select price range"),
-                          5.hGap,
-                          SliderTheme(
-                            data: SliderTheme.of(context).copyWith(
-                              activeTrackColor: const Color(0xffcd9738),
-                              inactiveTrackColor: Colors.grey.shade300,
-                              thumbColor: Colors.white,
-                              overlayColor: const Color(0x29cd9738),
-                              valueIndicatorColor: const Color(0xffcd9738),
-                              activeTickMarkColor: Colors.transparent,
-                              inactiveTickMarkColor: Colors.transparent,
-                              trackHeight: 6.0,
-                              thumbShape: const _CustomThumbShape(),
-                            ),
-                            child: RangeSlider(
-                              values: _priceRange,
-                              min: 0,
-                              max: 5000,
-                              divisions: 30,
-                              labels: RangeLabels(
-                                "₹${_priceRange.start.toInt()}",
-                                "₹${_priceRange.end.toInt()}",
-                              ),
-                              onChanged: (RangeValues values) {
-                                setState(() {
-                                  _priceRange = values;
-                                });
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
 
-                  if (categories[selectedCategoryIndex] != "Price")
-                    Expanded(
-                      child: Column(
-                        children: [
-                          categories[selectedCategoryIndex] == "Category"
-                              ? SizedBox()
-                              : const Padding(
-                                  padding: EdgeInsets.all(8.0),
-                                ),
-                          Expanded(
-                            child: ListView.builder(
-                              itemCount: categoryOptions[
-                                      categories[selectedCategoryIndex]]!
-                                  .where((option) => option['name']!
-                                      .toLowerCase()
-                                      .contains(
-                                          searchController.text.toLowerCase()))
-                                  .length,
-                              itemBuilder: (context, index) {
-                                var filteredOptions = categoryOptions[
-                                        categories[selectedCategoryIndex]]!
-                                    .where((option) => option['name']!
-                                        .toLowerCase()
-                                        .contains(searchController.text
-                                            .toLowerCase()))
-                                    .toList();
-                                var option = filteredOptions[index];
-                                int optionIndex = categoryOptions[
-                                        categories[selectedCategoryIndex]]!
-                                    .indexOf(option);
-
-                                bool isMultiSelectionCategory =
-                                    categories[selectedCategoryIndex] ==
-                                            "Category" ||
-                                        categories[selectedCategoryIndex] ==
-                                            "Discounts";
-                                return InkWell(
-                                  child: Container(
-                                    margin: const EdgeInsets.symmetric(
-                                        vertical: 4.0, horizontal: 8.0),
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Row(
-                                      children: [
-                                        if (isMultiSelectionCategory)
-                                          Checkbox(
-                                            activeColor:
-                                                const Color(0xffcd9738),
-                                            checkColor: Colors.white,
-                                            shape: RoundedRectangleBorder(
-                                              borderRadius:
-                                                  BorderRadius.circular(5),
-                                            ),
-                                            value: categorySelection[categories[
-                                                    selectedCategoryIndex]]![
-                                                optionIndex],
-                                            onChanged: (bool? value) {
-                                              setState(() {
-                                                categorySelection[categories[
-                                                        selectedCategoryIndex]]![
-                                                    optionIndex] = value!;
-                                              });
-                                            },
-                                          ),
-                                        const SizedBox(width: 5),
-                                        Expanded(
-                                          child: Text(
-                                            option['name']!,
-                                            style: const TextStyle(
-                                              fontSize: 18,
-                                              // Increased font size for better visibility
-                                              fontWeight: FontWeight.w500,
-                                              // Slightly bolder text for emphasis
-                                              color: Colors.black, // Text color
-                                            ),
-                                          ),
-                                        ),
-                                      ],
+                      if (categories[selectedCategoryIndex] != "Price")
+                        Expanded(
+                          child: Column(
+                            children: [
+                              categories[selectedCategoryIndex] == "Category"
+                                  ? SizedBox()
+                                  : const Padding(
+                                      padding: EdgeInsets.all(8.0),
                                     ),
-                                  ),
-                                );
-                              },
-                            ),
+                              Expanded(
+                                child: ListView.builder(
+                                  itemCount: categoryOptions[
+                                          categories[selectedCategoryIndex]]!
+                                      .where((option) => option['name']!
+                                          .toLowerCase()
+                                          .contains(
+                                              searchController.text.toLowerCase()))
+                                      .length,
+                                  itemBuilder: (context, index) {
+                                    var filteredOptions = categoryOptions[
+                                            categories[selectedCategoryIndex]]!
+                                        .where((option) => option['name']!
+                                            .toLowerCase()
+                                            .contains(searchController.text
+                                                .toLowerCase()))
+                                        .toList();
+                                    var option = filteredOptions[index];
+                                    int optionIndex = categoryOptions[
+                                            categories[selectedCategoryIndex]]!
+                                        .indexOf(option);
+
+                                    bool isMultiSelectionCategory =
+                                        categories[selectedCategoryIndex] ==
+                                                "Category" ||
+                                            categories[selectedCategoryIndex] ==
+                                                "Discounts";
+                                    return InkWell(
+                                      child: Container(
+                                        margin: const EdgeInsets.symmetric(
+                                            vertical: 4.0, horizontal: 8.0),
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Row(
+                                          children: [
+                                            if (isMultiSelectionCategory)
+                                              Checkbox(
+                                                activeColor:
+                                                    const Color(0xffcd9738),
+                                                checkColor: Colors.white,
+                                                shape: RoundedRectangleBorder(
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
+                                                ),
+                                                value: categorySelection[categories[
+                                                        selectedCategoryIndex]]![
+                                                    optionIndex],
+                                                onChanged: (bool? value) {
+                                                  setState(() {
+                                                    categorySelection[categories[
+                                                            selectedCategoryIndex]]![
+                                                        optionIndex] = value!;
+                                                  });
+                                                },
+                                              ),
+                                            const SizedBox(width: 5),
+                                            Expanded(
+                                              child: Text(
+                                                option['name']!,
+                                                style: const TextStyle(
+                                                  fontSize: 18,
+                                                  // Increased font size for better visibility
+                                                  fontWeight: FontWeight.w500,
+                                                  // Slightly bolder text for emphasis
+                                                  color: Colors.black, // Text color
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
-                      ),
-                    ),
-                  // Bottom buttons
-                ],
-              ),
+                        ),
+                      // Bottom buttons
+                    ],
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
-      bottomNavigationBar: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Row(
-          children: [
-            Expanded(
-              child: CommonElevatedButton(
-                label: "Clear All",
-                onPressed: () {
-                  setState(() {
-                    _priceRange = const RangeValues(0, 10000);
-                    categorySelection.forEach((key, value) {
-                      for (int i = 0; i < value.length; i++) {
-                        value[i] = false;
-                      }
-                    });
-                    searchController.clear();
-                  });
-                },
-                shadow: true,
-                bgColor: Colors.white,
-                textColor: Colors.black,
-              ),
+          ),
+          bottomNavigationBar: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Row(
+              children: [
+                Expanded(
+                  child: CommonElevatedButton(
+                    label: "Clear All",
+                    onPressed: () {
+                      setState(() {
+                        _priceRange = const RangeValues(0, 10000);
+                        categorySelection.forEach((key, value) {
+                          for (int i = 0; i < value.length; i++) {
+                            value[i] = false;
+                          }
+                        });
+                        searchController.clear();
+                      });
+                    },
+                    shadow: true,
+                    bgColor: Colors.white,
+                    textColor: Colors.black,
+                  ),
+                ),
+                const SizedBox(width: 16),
+                Expanded(
+                  child: CommonElevatedButton(
+                    label: "Apply",
+                    onPressed: () => applyFilters(context),
+                    shadow: true,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: CommonElevatedButton(
-                label: "Apply",
-                onPressed: () => applyFilters(context),
-                shadow: true,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

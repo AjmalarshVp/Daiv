@@ -43,12 +43,19 @@ import '../../../../astro/data/models/astro_panchang_model.dart';
 import '../../data/model/purohit_category_model.dart' show PurohitCategoryData;
 
 class StoreLandingScreen extends StatefulWidget {
-  const StoreLandingScreen({
-    super.key,
-    required this.panchangData,
-  });
+  StoreLandingScreen(
+      {super.key,
+      required this.panchangData,
+      required this.isStoreLoading,
+      required this.isPujariLoading,
+      this.purohitCategories,
+      this.productCategories});
 
   final AstroPanchang? panchangData;
+  final bool isStoreLoading;
+  final bool isPujariLoading;
+  List<ProductCategory>? productCategories = [];
+  List<PurohitCategoryData>? purohitCategories = [];
 
   @override
   StoreLandingScreenState createState() => StoreLandingScreenState();
@@ -61,10 +68,11 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
   bool isLoadingBanner = true;
   List<HomeBanner> banner = [];
   int _currentBannerIndex = 0;
-  List<ProductCategory>? productCategories = [];
-  List<PurohitCategoryData>? purohitCategories = [];
-  bool isSamaGriLoading = true;
-  bool isPujariLoading = true;
+
+  // List<ProductCategory>? productCategories = [];
+  // List<PurohitCategoryData>? purohitCategories = [];
+  // bool isSamaGriLoading = true;
+  // bool isPujariLoading = true;
 
   @override
   void initState() {
@@ -133,15 +141,15 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
             ],
             child: BlocListener<BannerBloc, BannerState>(
               listener: (context, state) {
-                print("..........$state.......state");
-                if (state is SamaGriList) {
-                  isSamaGriLoading = false;
-                  productCategories = state.productCategories;
-                }
-                if (state is PurohitCategoryList) {
-                  isPujariLoading = false;
-                  purohitCategories = state.purohitCategories;
-                }
+                // print("..........$state.......state");
+                // if (state is SamaGriList) {
+                //   isSamaGriLoading = false;
+                //   productCategories = state.productCategories;
+                // }
+                // if (state is PurohitCategoryList) {
+                //   isPujariLoading = false;
+                //   purohitCategories = state.purohitCategories;
+                // }
               },
               child: CustomScrollView(
                 controller: _scrollController,
@@ -345,25 +353,28 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                             builder: (context, state) {
                               return SizedBox(
                                 height: 250.h,
-                                child: isPujariLoading
+                                child: widget.isPujariLoading
                                     ? const Center(
                                         child: CircularProgressIndicator())
-                                    : purohitCategories != null &&
-                                            purohitCategories!.isNotEmpty
+                                    : widget.purohitCategories != null &&
+                                            widget.purohitCategories!.isNotEmpty
                                         ? Padding(
                                             padding: EdgeInsets.only(left: 8.w),
                                             child: ListView.builder(
-                                              itemCount:
-                                                  purohitCategories?.length ??
-                                                      0,
+                                              itemCount: widget
+                                                      .purohitCategories
+                                                      ?.length ??
+                                                  0,
                                               scrollDirection: Axis.horizontal,
                                               itemBuilder: (context, index) {
                                                 return SamajiriCardWidget(
-                                                  imageUrl:
-                                                      purohitCategories![index]
-                                                              .imageUrl ??
-                                                          "",
-                                                  title: purohitCategories![
+                                                  imageUrl: widget
+                                                          .purohitCategories![
+                                                              index]
+                                                          .imageUrl ??
+                                                      "",
+                                                  title: widget
+                                                          .purohitCategories![
                                                               index]
                                                           .subCategoryName ??
                                                       "",
@@ -371,18 +382,19 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                                     context.push(
                                                       Routes.pujaDetailScreen,
                                                       extra: PoojaDetailArgs(
-                                                        pujaType:
-                                                            purohitCategories![
-                                                                        index]
-                                                                    .subCategoryName ??
+                                                        pujaType: widget
+                                                                .purohitCategories![
+                                                                    index]
+                                                                .subCategoryName ??
+                                                            "",
+                                                        imagePath: widget
+                                                                .purohitCategories![
+                                                                    index]
+                                                                .imageUrl ??
+                                                            ""
                                                                 "",
-                                                        imagePath:
-                                                            purohitCategories![
-                                                                        index]
-                                                                    .imageUrl ??
-                                                                ""
-                                                                    "",
-                                                        id: purohitCategories![
+                                                        id: widget
+                                                                .purohitCategories![
                                                                     index]
                                                                 .subCategoryId ??
                                                             0,
@@ -404,11 +416,12 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                                     //   ),
                                                     // );
                                                   },
-                                                  price:
-                                                      purohitCategories![index]
-                                                              .startingPrice
-                                                              .toString() ??
-                                                          "",
+                                                  price: widget
+                                                          .purohitCategories![
+                                                              index]
+                                                          .startingPrice
+                                                          .toString() ??
+                                                      "",
                                                 );
                                               },
                                             ),
@@ -437,50 +450,54 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                             builder: (context, state) {
                               return SizedBox(
                                 height: 250.h,
-                                child: isSamaGriLoading
+                                child: widget.isStoreLoading
                                     ? const Center(
                                         child: CircularProgressIndicator())
-                                    : productCategories != null &&
-                                            productCategories!.isNotEmpty
+                                    : widget.productCategories != null &&
+                                            widget.productCategories!.isNotEmpty
                                         ? Padding(
                                             padding: EdgeInsets.only(left: 8.w),
                                             child: ListView.builder(
-                                              itemCount:
-                                                  productCategories?.length ??
-                                                      0,
+                                              itemCount: widget
+                                                      .productCategories
+                                                      ?.length ??
+                                                  0,
                                               scrollDirection: Axis.horizontal,
                                               itemBuilder: (context, index) {
                                                 return SamajiriCardWidget(
-                                                  imageUrl:
-                                                      productCategories![index]
-                                                              .iconUrl ??
-                                                          "",
-                                                  title:
-                                                      productCategories![index]
-                                                              .name ??
-                                                          "",
+                                                  imageUrl: widget
+                                                          .productCategories![
+                                                              index]
+                                                          .iconUrl ??
+                                                      "",
+                                                  title: widget
+                                                          .productCategories![
+                                                              index]
+                                                          .name ??
+                                                      "",
                                                   onTap: () {
                                                     context.push(
                                                         Routes
                                                             .productDetailsScreen,
                                                         extra: ProductDetailsScreenArgs(
-                                                            productId:
-                                                                productCategories![
-                                                                            index]
-                                                                        .id ??
-                                                                    0,
+                                                            productId: widget
+                                                                    .productCategories![
+                                                                        index]
+                                                                    .id ??
+                                                                0,
                                                             context: context,
-                                                            productType:
-                                                                productCategories![
-                                                                            index]
-                                                                        .productType ??
-                                                                    ""));
+                                                            productType: widget
+                                                                    .productCategories![
+                                                                        index]
+                                                                    .productType ??
+                                                                ""));
                                                   },
-                                                  price:
-                                                      productCategories![index]
-                                                              .startingPrice
-                                                              .toString() ??
-                                                          "",
+                                                  price: widget
+                                                          .productCategories![
+                                                              index]
+                                                          .startingPrice
+                                                          .toString() ??
+                                                      "",
                                                 );
                                               },
                                             ),
@@ -488,7 +505,9 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                         : SizedBox(),
                               );
                             },
-                          )
+                          ),
+
+                          50.hGap,
                           // BlocProvider(
                           //   create: (BuildContext context) => BannerBloc(
                           //       storeLandingApi: StoreLandingApiImpl())

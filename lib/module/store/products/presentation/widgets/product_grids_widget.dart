@@ -21,19 +21,22 @@ import 'package:go_router/go_router.dart';
 import '../../../favourite/presentation/bloc/favourite_bloc.dart';
 
 class ProductGridsWidget extends StatefulWidget {
-  const ProductGridsWidget(
-      {super.key,
-      required this.data,
-      this.isScrollable = false,
-      required this.bloc,
-      required this.favList,
-      required this.context});
+  const ProductGridsWidget({
+    super.key,
+    required this.data,
+    this.isScrollable = false,
+    required this.bloc,
+    required this.favList,
+    required this.context,
+    this.onFavUpdated,
+  });
 
   final ProductListModel data;
   final bool isScrollable;
   final ProductsBloc bloc;
   final List<int> favList;
   final BuildContext context;
+  final Function()? onFavUpdated;
 
   @override
   State<ProductGridsWidget> createState() => _ProductGridsWidgetState();
@@ -82,11 +85,11 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                 physics: (widget.isScrollable)
                     ? null
                     : const NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
-                  childAspectRatio: 0.56,
+                  childAspectRatio: 0.51,
                 ),
                 itemCount: widget.data.content!.length,
                 itemBuilder: (_, index) {
@@ -107,15 +110,29 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                             CustomPaint(
                               painter: GradientBorderPainter(),
                               child: GestureDetector(
-                                onTap: () =>
-                                    context.push(Routes.productDetailsScreen,
-                                        extra: ProductDetailsScreenArgs(
-                                          productId: product.productId,
-                                          context: context,
-                                          productType: product.productType,
-                                          // categoryId: 7,
-                                          // productsBloc: widget.bloc,
-                                        )),
+                                onTap: () async {
+                                  final result = await context.push(
+                                      Routes.productDetailsScreen,
+                                      extra: ProductDetailsScreenArgs(
+                                        productId: product.productId,
+                                        context: context,
+                                        productType: product.productType,
+                                      ));
+
+                                  if (result == true &&
+                                      widget.onFavUpdated != null) {
+                                    widget.onFavUpdated!();
+                                  }
+                                },
+                                // >
+                                // context.push(Routes.productDetailsScreen,
+                                //     extra: ProductDetailsScreenArgs(
+                                //       productId: product.productId,
+                                //       context: context,
+                                //       productType: product.productType,
+                                //       // categoryId: 7,
+                                //       // productsBloc: widget.bloc,
+                                //     )),
                                 child: Container(
                                   color: Colors.transparent,
                                   height: 275.h,
