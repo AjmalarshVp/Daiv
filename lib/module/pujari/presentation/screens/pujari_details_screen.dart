@@ -33,6 +33,7 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
   final ValueNotifier<String> caste = ValueNotifier<String>('');
   final ValueNotifier<String> selectedState = ValueNotifier<String>('');
   final ValueNotifier<String> mode = ValueNotifier<String>('');
+  final ValueNotifier<bool> isFormValid = ValueNotifier<bool>(false);
 
   Future<void> _pickDateTime(BuildContext context) async {
     DateTime? pickedDate = await showDatePicker(
@@ -136,8 +137,17 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
     }
   }
 
+  void _validateForm() {
+    isFormValid.value = dateTime.value != 'DD/MM/YYYY - HH,AM/PM' &&
+        selectedState.value.isNotEmpty &&
+        mode.value.isNotEmpty;
+  }
+
   @override
   void initState() {
+    dateTime.addListener(_validateForm);
+    selectedState.addListener(_validateForm);
+    mode.addListener(_validateForm);
     _bloc = PujariBloc(PujariRepoImpl())
       ..add(GetSubCategoryDetail(id: widget.args.id));
 
@@ -162,7 +172,8 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                 children: [
                   BlocBuilder<PujariBloc, PujariState>(
                     buildWhen: (pre, cur) {
-                      return (cur is SubCategoryDetailState);
+                      return (cur is SubCategoryDetailState ||
+                          cur is PujaFavAddedState);
                     },
                     builder: (context, state) {
                       if (state is SubCategoryDetailState) {
@@ -171,6 +182,9 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                           categoryText: state.data.subCategoryNames,
                           imagePath: state.data.subCategoryImageUrl,
                           description: state.data.description,
+                          isFav: state.data.favourite ?? false,
+                          pujaId: state.data.id,
+                          pujariBloc: _bloc,
                         );
                       } else {
                         return SizedBox(
@@ -328,20 +342,44 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                     },
                   ),
                   30.hGap,
-                  CommonElevatedButton(
-                    onPressed: () {
-                      context.push(
-                        Routes.selectPujariScreen,
-                        extra: PujariScreenArgs(
-                            date: dateTime.value,
-                            state: selectedState.value,
-                            caste: caste.value,
-                            mode: mode.value,
-                            subCategory: widget.args.id),
+                  ValueListenableBuilder<bool>(
+                    valueListenable: isFormValid,
+                    builder: (context, isEnabled, _) {
+                      return CommonElevatedButton(
+                        isDisable: !isEnabled,
+                        onPressed: isEnabled
+                            ? () {
+                                context.push(
+                                  Routes.selectPujariScreen,
+                                  extra: PujariScreenArgs(
+                                    date: dateTime.value,
+                                    state: selectedState.value,
+                                    caste: caste.value,
+                                    mode: mode.value,
+                                    subCategory: widget.args.id,
+                                  ),
+                                );
+                              }
+                            : null, // disables the button
+                        label: 'Select Pujari',
                       );
                     },
-                    label: 'Select Pujari', // Label of the button
                   ),
+
+                  // CommonElevatedButton(
+                  //   onPressed: () {
+                  //     context.push(
+                  //       Routes.selectPujariScreen,
+                  //       extra: PujariScreenArgs(
+                  //           date: dateTime.value,
+                  //           state: selectedState.value,
+                  //           caste: caste.value,
+                  //           mode: mode.value,
+                  //           subCategory: widget.args.id),
+                  //     );
+                  //   },
+                  //   label: 'Select Pujari', // Label of the button
+                  // ),
                   15.hGap,
                 ],
               ),

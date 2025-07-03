@@ -146,6 +146,10 @@ class ApiEndPoints {
   static const getPujariCategory = 'purohit/puja/categories/all';
   static const getAllOptions = 'purohit/states/caste';
   static const getFilteredPujari = 'purohit/getAll';
+  static const getPurohitCart = 'purohit/booking/cart';
+  static const bookingPooja = 'purohit/booking';
+  static const addToPujariFav = 'purohit/purohit/favourite/toggle';
+  static const addToPujaFav = 'purohit/puja/favourite/toggle';
 
   static String getPujariSubCategory(int categoryId) =>
       'purohit/category/$categoryId/subcategories';
@@ -171,4 +175,5 @@ class ApiEndPoints {
   static const getOtherUserReels = '/reels/{targetUserId}';
   static const musicCategoryByIdWithoutToken = "song/category/songs";
   static const getSamaGriLp = "e-commerce/product/categories/lp";
+  static const getPurohitLp = "purohit/explore-puja";
 }

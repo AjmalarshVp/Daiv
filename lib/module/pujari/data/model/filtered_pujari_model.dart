@@ -518,7 +518,6 @@ class FilteredPujariModel {
     "empty": empty,
   };
 }
-
 class PujariContent {
   final int? id;
   final String? purohitName;
@@ -620,7 +619,154 @@ class PujariContent {
     "withoutSamagriPrice": withoutSamagriPrice,
     "favourite": favourite,
   };
+
+  PujariContent copyWith({
+    int? id,
+    String? purohitName,
+    String? aboutYourself,
+    String? profilePictureUrl,
+    String? city,
+    int? avgRating,
+    int? raingCount,
+    String? experience,
+    List<String>? languages,
+    List<String>? rituals,
+    List<String>? pujaOfferings,
+    List<Lineage>? lineages,
+    String? profilePicture,
+    List<String>? pujaPictures,
+    List<String>? pujaVideos,
+    String? phoneNumber,
+    dynamic withSamagriPrice,
+    dynamic withoutSamagriPrice,
+    bool? favourite,
+  }) {
+    return PujariContent(
+      id: id ?? this.id,
+      purohitName: purohitName ?? this.purohitName,
+      aboutYourself: aboutYourself ?? this.aboutYourself,
+      profilePictureUrl: profilePictureUrl ?? this.profilePictureUrl,
+      city: city ?? this.city,
+      avgRating: avgRating ?? this.avgRating,
+      raingCount: raingCount ?? this.raingCount,
+      experience: experience ?? this.experience,
+      languages: languages ?? this.languages,
+      rituals: rituals ?? this.rituals,
+      pujaOfferings: pujaOfferings ?? this.pujaOfferings,
+      lineages: lineages ?? this.lineages,
+      profilePicture: profilePicture ?? this.profilePicture,
+      pujaPictures: pujaPictures ?? this.pujaPictures,
+      pujaVideos: pujaVideos ?? this.pujaVideos,
+      phoneNumber: phoneNumber ?? this.phoneNumber,
+      withSamagriPrice: withSamagriPrice ?? this.withSamagriPrice,
+      withoutSamagriPrice: withoutSamagriPrice ?? this.withoutSamagriPrice,
+      favourite: favourite ?? this.favourite,
+    );
+  }
 }
+
+// class PujariContent {
+//   final int? id;
+//   final String? purohitName;
+//   final String? aboutYourself;
+//   final String? profilePictureUrl;
+//   final String? city;
+//   final int? avgRating;
+//   final int? raingCount;
+//   final String? experience;
+//   final List<String>? languages;
+//   final List<String>? rituals;
+//   final List<String>? pujaOfferings;
+//   final List<Lineage>? lineages;
+//   final String? profilePicture;
+//   final List<String>? pujaPictures;
+//   final List<String>? pujaVideos;
+//   final String? phoneNumber;
+//   final dynamic withSamagriPrice;
+//   final dynamic withoutSamagriPrice;
+//   final bool? favourite;
+//
+//   PujariContent({
+//     this.id,
+//     this.purohitName,
+//     this.aboutYourself,
+//     this.profilePictureUrl,
+//     this.city,
+//     this.avgRating,
+//     this.raingCount,
+//     this.experience,
+//     this.languages,
+//     this.rituals,
+//     this.pujaOfferings,
+//     this.lineages,
+//     this.profilePicture,
+//     this.pujaPictures,
+//     this.pujaVideos,
+//     this.phoneNumber,
+//     this.withSamagriPrice,
+//     this.withoutSamagriPrice,
+//     this.favourite,
+//   });
+//
+//   factory PujariContent.fromJson(Map<String, dynamic> json) => PujariContent(
+//     id: json["id"],
+//     purohitName: json["purohitName"],
+//     aboutYourself: json["aboutYourself"],
+//     profilePictureUrl: json["profilePictureUrl"],
+//     city: json["city"],
+//     avgRating: json["avgRating"],
+//     raingCount: json["raingCount"],
+//     experience: json["experience"],
+//     languages: json["languages"] == null
+//         ? []
+//         : List<String>.from(json["languages"].map((x) => x)),
+//     rituals: json["rituals"] == null
+//         ? []
+//         : List<String>.from(json["rituals"].map((x) => x)),
+//     pujaOfferings: json["pujaOfferings"] == null
+//         ? []
+//         : List<String>.from(json["pujaOfferings"].map((x) => x)),
+//     lineages: json["lineages"] == null
+//         ? []
+//         : List<Lineage>.from(
+//         json["lineages"].map((x) => Lineage.fromJson(x))),
+//     profilePicture: json["profilePicture"],
+//     pujaPictures: json["pujaPictures"] == null
+//         ? []
+//         : List<String>.from(json["pujaPictures"].map((x) => x)),
+//     pujaVideos: json["pujaVideos"] == null
+//         ? []
+//         : List<String>.from(json["pujaVideos"].map((x) => x)),
+//     phoneNumber: json["phoneNumber"],
+//     withSamagriPrice: json["withSamagriPrice"],
+//     withoutSamagriPrice: json["withoutSamagriPrice"],
+//     favourite: json["favourite"],
+//   );
+//
+//   Map<String, dynamic> toJson() => {
+//     "id": id,
+//     "purohitName": purohitName,
+//     "aboutYourself": aboutYourself,
+//     "profilePictureUrl": profilePictureUrl,
+//     "city": city,
+//     "avgRating": avgRating,
+//     "raingCount": raingCount,
+//     "experience": experience,
+//     "languages": languages ?? [],
+//     "rituals": rituals ?? [],
+//     "pujaOfferings": pujaOfferings ?? [],
+//     "lineages": lineages == null
+//         ? []
+//         : List<dynamic>.from(lineages!.map((x) => x.toJson())),
+//     "profilePicture": profilePicture,
+//     "pujaPictures": pujaPictures ?? [],
+//     "pujaVideos": pujaVideos ?? [],
+//     "phoneNumber": phoneNumber,
+//     "withSamagriPrice": withSamagriPrice,
+//     "withoutSamagriPrice": withoutSamagriPrice,
+//     "favourite": favourite,
+//   };
+// }
 
 class Lineage {
   final String? lineAgeOrTradition;

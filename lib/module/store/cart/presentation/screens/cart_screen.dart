@@ -1,9 +1,6 @@
-import 'package:daiv/config/ui_themes/style/custom_colors.dart';
-import 'package:daiv/module/pujari/presentation/screens/booked_pujari_screen.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/my_cart_widget.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/shipping_address_widget.dart';
-import 'package:daiv/module/store_module/presentation/widget/bill_summary_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -13,8 +10,10 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-
-import '../bloc/price_update/priceupdate_bloc.dart';
+import 'package:daiv/module/store/cart/presentation/bloc/price_update/priceupdate_bloc.dart';
+import 'package:go_router/go_router.dart';
+import '../../../../../utils/constants/routes_name.dart';
+import '../../../product_details/presentation/screens/arguments/product_details_screen_args.dart';
 import 'arguments/cart_screen_args.dart';
 
 class CartScreen extends StatefulWidget {
@@ -101,6 +100,18 @@ class _CartScreenState extends State<CartScreen> {
                                   tax: state
                                       .data.cartItems[index].taxPriceForEachUnit
                                       .toInt(),
+                                  onTap: () {
+                                    context.push(Routes.productDetailsScreen,
+                                        extra: ProductDetailsScreenArgs(
+                                          productId: state
+                                              .data.cartItems[index].productId,
+                                          context: context,
+                                          productType: state.data
+                                              .cartItems[index].productType,
+                                          // categoryId: 7,
+                                          // productsBloc: widget.bloc,
+                                        ));
+                                  },
                                 ),
                               ),
                               15.hGap,
@@ -108,10 +119,9 @@ class _CartScreenState extends State<CartScreen> {
                           );
                         },
                       ),
-
                       const SizedBox(height: 1),
                       Padding(
-                        padding:  EdgeInsets.symmetric(horizontal: 1.w),
+                        padding: EdgeInsets.symmetric(horizontal: 1.w),
                         child: ShippingAddressScreen(
                           redeemText:
                               "Redeem ${state.data.mudraSavings ?? 0} Mudras",
@@ -119,7 +129,7 @@ class _CartScreenState extends State<CartScreen> {
                       ),
                       0.hGap,
                       Padding(
-                        padding: EdgeInsets.symmetric(horizontal: 12.0),
+                        padding: const EdgeInsets.symmetric(horizontal: 12.0),
                         child: Container(
                           height: 60.h,
                           decoration: BoxDecoration(
@@ -133,13 +143,13 @@ class _CartScreenState extends State<CartScreen> {
                             ),
                             borderRadius: BorderRadius.circular(8),
                           ),
-                          padding: EdgeInsets.all(1.5),
+                          padding: const EdgeInsets.all(1.5),
                           child: Container(
                             decoration: BoxDecoration(
                               color: Colors.white,
                               borderRadius: BorderRadius.circular(8),
                             ),
-                            padding: EdgeInsets.symmetric(
+                            padding: const EdgeInsets.symmetric(
                                 horizontal: 12, vertical: 8),
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -152,7 +162,7 @@ class _CartScreenState extends State<CartScreen> {
                                       width: 20,
                                       fit: BoxFit.contain,
                                     ),
-                                    SizedBox(width: 8),
+                                    const SizedBox(width: 8),
                                     Text(
                                       "Redeem ${state.data.mudraSavings ?? 0} Mudras",
                                       style: const TextStyle(
@@ -200,7 +210,6 @@ class _CartScreenState extends State<CartScreen> {
                         ),
                       ),
                       const SizedBox(height: 12),
-
                       Padding(
                         padding: const EdgeInsets.only(right: 12, left: 12),
                         child: Column(
@@ -208,7 +217,7 @@ class _CartScreenState extends State<CartScreen> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
+                                const Text(
                                   "Item Total ",
                                   style: TextStyle(
                                     fontSize: 16,
@@ -251,7 +260,6 @@ class _CartScreenState extends State<CartScreen> {
                                     color: Color(0xff8C5E26),
                                   ),
                                 ),
-
                                 BlocBuilder<PriceupdateBloc, PriceupdateState>(
                                   builder: (context, state) {
                                     if (state is UpdateProductPriceState) {
@@ -264,15 +272,6 @@ class _CartScreenState extends State<CartScreen> {
                                     return const SizedBox();
                                   },
                                 ),
-                                // Text(
-                                //   "₹1400",
-                                //   style: TextStyle(
-                                //     fontSize: 17,
-                                //     fontWeight: FontWeight.w600,
-                                //     fontFamily: "CabinetGrotesk",
-                                //     color: Color(0xff8C5E26),
-                                //   ),
-                                // )
                               ],
                             ),
                             10.hGap,
@@ -302,7 +301,7 @@ class _CartScreenState extends State<CartScreen> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
+                                const Text(
                                   "Total Amount",
                                   style: TextStyle(
                                     fontSize: 16,
@@ -330,27 +329,6 @@ class _CartScreenState extends State<CartScreen> {
                           ],
                         ),
                       ),
-
-                      // ListView.builder(
-                      //   shrinkWrap: true,
-                      //   physics: const NeverScrollableScrollPhysics(),
-                      //   itemCount: items.length,
-                      //   itemBuilder: (context, index) {
-                      //     String itemAmount = items[index]['itemAmount'] ?? '';
-                      //     // Check if the amount is negative
-                      //     bool isNegative = itemAmount.contains('-');
-                      //
-                      //     return BillSummaryWidget(
-                      //       itemName: items[index]['itemName'] ?? '',
-                      //       itemAmount: itemAmount,
-                      //       itemAmountColor: isNegative
-                      //           ? Colors.red
-                      //           : Colors
-                      //               .black, // Apply red color for negative amounts
-                      //     );
-                      //   },
-                      // ),
-
                       130.hGap
                     ],
                   ),
@@ -361,7 +339,6 @@ class _CartScreenState extends State<CartScreen> {
           return const SizedBox();
         }),
       ),
-
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       floatingActionButton: Container(
         color: Colors.transparent,
@@ -376,38 +353,13 @@ class _CartScreenState extends State<CartScreen> {
             child: Center(
               child: CommonElevatedButton(
                 width: MediaQuery.of(context).size.width,
-                onPressed: () {
-                  // context.push(
-                  //   Routes.cartWithoutAddressScreen,
-                  //   extra: MyCartPujariArgs(
-                  //     imagepath: widget.args.imagepath,
-                  //     pujariName: widget.args.pujariName,
-                  //     selectedPrize: 'selectedPrize',
-                  //     selectedPreference: 'selectedPreference',
-                  //   ),
-                  // );
-                },
+                onPressed: () {},
                 label: 'Proceed to Checkout',
               ),
             ),
           ),
         ),
       ),
-      // bottomSheet: Container(
-      //   height: 84.h,
-      //   color: themeData.extension<CustomColors>()!.blackColor.primary,
-      //   padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 18.0),
-      //   child: ValueListenableBuilder(
-      //       valueListenable: isDisabled,
-      //       builder: (context, value, _) {
-      //         return CommonElevatedButton(
-      //           label: "Proceed to Checkout",
-      //           width: MediaQuery.of(context).size.width,
-      //           isDisable: value,
-      //         );
-      //       }),
-      // ),
-      // floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
     );
   }
 }

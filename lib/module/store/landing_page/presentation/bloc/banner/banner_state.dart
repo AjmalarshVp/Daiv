@@ -30,3 +30,8 @@ class SamaGriListError extends BannerState {
 
   SamaGriListError({required this.errorMessage});
 }
+class PurohitCategoryList extends BannerState {
+  final List<PurohitCategoryData>? purohitCategories;
+
+  PurohitCategoryList({required this.purohitCategories});
+}

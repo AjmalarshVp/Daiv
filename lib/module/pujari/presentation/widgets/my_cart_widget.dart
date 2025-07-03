@@ -126,31 +126,31 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                     Text(
                       widget.PujariName.isNotEmpty ? widget.PujariName : '₹0',
                       style: const TextStyle(
-                        fontWeight: FontWeight.w600,
-                        fontSize: 20,
-                        fontFamily: 'CabinetGrotesk',
-                      ),
+                          fontWeight: FontWeight.w600,
+                          fontSize: 20,
+                          fontFamily: 'CabinetGrotesk',
+                          overflow: TextOverflow.ellipsis),
                     ),
                   ],
                 ),
-                SizedBox(height: 4),
+                SizedBox(height: 0),
                 Row(
                   children: [
                     Text(
                       widget.selectedPrize,
                       style: const TextStyle(
-                        color: Colors.black,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 16,
-                      ),
+                          color: Colors.black,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                          overflow: TextOverflow.ellipsis),
                     ),
-                    SizedBox(width: 8),
+                    8.wGap,
                     Text(
                       widget.selectedPreference,
                       style: const TextStyle(
-                        fontSize: 11,
-                        color: Colors.grey,
-                      ),
+                          fontSize: 11,
+                          color: Colors.grey,
+                          overflow: TextOverflow.ellipsis),
                     ),
                   ],
                 ),
@@ -165,8 +165,8 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                 Text(widget.mode, style: style.regular14),
                 4.hGap,
                 Container(
-                  padding: const EdgeInsets.symmetric(
-                      vertical: 8.0, horizontal: 16.0),
+                  padding:
+                      EdgeInsets.symmetric(vertical: 8.w, horizontal: 10.w),
                   decoration: BoxDecoration(
                     color: Colors.white,
                     border: Border.all(

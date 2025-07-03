@@ -151,15 +151,16 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                   builder: (context, state) {
                     return Row(
                       children: [
-                        10.wGap,
+                        13.wGap,
                         userData != null && userData!.profilePicturePath != null
                             ? CircleAvatar(
-                                radius: size.width * 0.07,
+                                radius: 25.w,
+                                backgroundColor: Colors.white,
                                 backgroundImage:
                                     NetworkImage(userData!.profilePicturePath),
                               )
                             : CircleAvatar(
-                                radius: 22.w,
+                                radius: 25.w,
                                 backgroundColor: Colors.transparent,
                                 child: ProfileImageWidget(
                                   isHome: true,
@@ -275,8 +276,8 @@ class _GreetingHeaderState extends State<GreetingHeader> {
             children: [
               15.wGap,
               BlocProvider(
-                create: (context) => NotificationBloc(NotificationRepoImpl())
-                  ..add(GetNotification(type: '')),
+                create: (context) => NotificationBloc(NotificationRepoImpl()),
+                // ..add(GetNotification(type: '')),
                 child: BlocBuilder<NotificationBloc, NotificationState>(
                   builder: (context, state) {
                     final hasNotification = state is AllNotificationState &&

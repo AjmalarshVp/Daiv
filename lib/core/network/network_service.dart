@@ -34,31 +34,36 @@ class NetworkService {
 
   Future<NetworkResponseModel> get({
     required String endpoint,
+    Map<String, dynamic>? data,
     Map<String, dynamic>? queryParameters,
   }) async {
     try {
       final response = await _dio.get(
         endpoint,
+        data: data,
         queryParameters: queryParameters,
       );
       return NetworkResponseModel(
-          message: response.statusMessage!,
-          code: response.statusCode!,
-          body: response.data);
+        message: response.statusMessage ?? '',
+        code: response.statusCode ?? 0,
+        body: response.data,
+      );
     } on DioException catch (dioException) {
       return NetworkResponseModel(
-          error: true,
-          errorType: dioException.type.name,
-          message: dioException.response?.data.toString() ??
-              dioException.message ??
-              '',
-          code: dioException.response?.statusCode ?? outOfScopeErrorCode);
+        error: true,
+        errorType: dioException.type.name,
+        message: dioException.response?.data.toString() ??
+            dioException.message ??
+            '',
+        code: dioException.response?.statusCode ?? outOfScopeErrorCode,
+      );
     } catch (e) {
       return NetworkResponseModel(
-          error: true,
-          errorType: localErrorType,
-          message: e.toString(),
-          code: localErrorCode);
+        error: true,
+        errorType: localErrorType,
+        message: e.toString(),
+        code: localErrorCode,
+      );
     }
   }
 

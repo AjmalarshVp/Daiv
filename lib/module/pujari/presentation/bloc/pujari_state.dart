@@ -8,26 +8,47 @@ sealed class PujariState extends Equatable {
 class PujariInitial extends PujariState {}
 
 class PujariCategoryState extends PujariState {
-  List<Response> data;
+  final List<Response> data;
+
   PujariCategoryState({required this.data});
 }
 
 class PujariSubCategoryState extends PujariState {
-  List<SubCategoryResponse> data;
+  final List<SubCategoryResponse> data;
+
   PujariSubCategoryState({required this.data});
 }
 
 class SubCategoryDetailState extends PujariState {
-  CategoryDetailModel data;
+  final CategoryDetailModel data;
+
   SubCategoryDetailState({required this.data});
 }
 
 class OptionsState extends PujariState {
-  OptionsModel data;
+  final OptionsModel data;
+
   OptionsState({required this.data});
 }
 
 class FilteredPujariState extends PujariState {
-  List<PujariContent> data;
+  final List<PujariContent> data;
+
   FilteredPujariState({required this.data});
 }
+
+class GetCartItemsCart extends PujariState {
+  final GetPujariCart data;
+
+  GetCartItemsCart({required this.data});
+}
+
+class BookingPujaSuccessState extends PujariState {}
+
+class PujaFavAddedState extends PujariState {
+  final bool isAdded;
+
+  PujaFavAddedState({required this.isAdded});
+}
+
+class PujaFavLoading extends PujariState {}
