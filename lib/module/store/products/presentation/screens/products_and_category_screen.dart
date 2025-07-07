@@ -2,6 +2,8 @@ import 'package:daiv/config/ui_themes/style/custom_colors.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
+import 'package:daiv/module/store/cart/presentation/screens/arguments/cart_screen_args.dart'
+    show CartScreenArgs;
 import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
 import 'package:daiv/module/store/categories/data/model/categories_model.dart';
 import 'package:daiv/module/store/categories/domain/repositories/category_api_impl.dart';
@@ -31,6 +33,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../../core/network/auth_service.dart';
+import '../../../../../utils/common_widgets/login_prompt_dialog.dart';
 import '../../../../store_module/data/model/product_category_model.dart'
     show ProductCategory;
 import '../../../landing_page/data/model/samagiri_model.dart';
@@ -101,6 +105,9 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
     final themeData = Theme.of(context);
     return MultiBlocProvider(
       providers: [
+        // BlocProvider(
+        //     create: (_) => CartBloc(cartApi: CartApiImpl())..add(GetCart())),
+
         BlocProvider.value(
             value: BlocProvider.of<CartBloc>(widget.args.context)
               ..add(GetCart())),
@@ -118,7 +125,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
             title: "Samagri",
             action: [
               CustomSvgIcons(onTap: () {}, icon: SvgIcons.searchIcon),
-              20.wGap,
+              10.wGap,
               CustomSvgIcons(
                 onTap: () {
                   context.push(Routes.eCommFavouriteScreen,
@@ -127,9 +134,81 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                 icon: SvgIcons.favIcon,
                 color: const Color(0xff67687c),
               ),
-              20.wGap,
-              const CartIcon(),
-              20.wGap,
+              10.wGap,
+              GestureDetector(
+                onTap: () async {
+                  if (!AuthService.isLoggedIn) {
+                    showLoginPromptDialog(context);
+                  } else {
+                    final result = await context.push(
+                      Routes.cartScreen,
+                      extra: CartScreenArgs(context: context),
+                    );
+
+                    // When you return from Cart screen
+                    if (result == true) {
+                      print(".........calling............");
+                      // context.read<CartBloc>().add(GetCart());
+
+                      productsBloc.add(GetProductsByCategory(
+                        categoryId: selectedCategory.value,
+                        isProduct: isProduct,
+                      ));
+                    }
+                  }
+                },
+
+
+                // onTap: () => !AuthService.isLoggedIn
+                //     ? showLoginPromptDialog(context)
+                //     : context.push(Routes.cartScreen,
+                //         extra: CartScreenArgs(context: context)),
+                child: SizedBox(
+                  height: 32.h,
+                  width: 32.w,
+                  child: Stack(
+                    alignment: Alignment.centerLeft,
+                    children: [
+                      CustomSvgIcons(
+                        icon: SvgIcons.cart_icon,
+                      ),
+                      BlocBuilder<CartBloc, CartState>(
+                        buildWhen: (previous, current) {
+                          return current is Cart;
+                        },
+                        builder: (context, state) {
+                          if (state is Cart &&
+                              state.data.cartItems.isNotEmpty) {
+                            return Positioned(
+                              top: 0,
+                              right: 5.w,
+                              child: Container(
+                                height: 18.h,
+                                width: 18.w,
+                                alignment: Alignment.center,
+                                decoration: const BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Color(0xff810000)),
+                                child: Text(
+                                  '${state.data.cartItems.length}',
+                                  style: const TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 10,
+                                      fontWeight: FontWeight.bold,
+                                      fontFamily: "CabinetGrotesk"),
+                                ),
+                              ),
+                            );
+                          }
+                          return const SizedBox();
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              // CartIcon(),
+              10.wGap,
             ],
           ),
           body: SafeArea(
@@ -179,7 +258,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                                         );
                                   },
                                   child: Padding(
-                                    padding:  EdgeInsets.only(right: 10.w),
+                                    padding: EdgeInsets.only(right: 10.w),
                                     child: CategoryWidget(
                                       imagePath: content[index].iconUrl ?? "",
                                       categoryText: content[index].name ?? "",

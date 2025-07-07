@@ -21,25 +21,27 @@ class MyCartWidget extends StatefulWidget {
   final num mrp;
   final int tax;
   final VoidCallback onTap;
+  final VoidCallback increment;
+  final VoidCallback decrement;
 
-  // final CartBloc cartBloc;
-
-  const MyCartWidget({
-    super.key,
-    required this.cartImage,
-    required this.cartPrize,
-    required this.cartRating,
-    required this.cartName,
-    required this.cartDelivery,
-    required this.cartOffer,
-    required this.itemAddedIntCard,
-    required this.productType,
-    required this.productId,
-    required this.tax,
-    required this.mrp,
-    required this.onTap,
-    // required this.cartBloc
-  });
+  const MyCartWidget(
+      {super.key,
+      required this.cartImage,
+      required this.cartPrize,
+      required this.cartRating,
+      required this.cartName,
+      required this.cartDelivery,
+      required this.cartOffer,
+      required this.itemAddedIntCard,
+      required this.productType,
+      required this.productId,
+      required this.tax,
+      required this.mrp,
+      required this.onTap,
+      required this.decrement,
+      required this.increment
+      // required this.cartBloc
+      });
 
   @override
   MyCartWidgetState createState() => MyCartWidgetState();
@@ -170,7 +172,6 @@ class MyCartWidgetState extends State<MyCartWidget> {
                       ),
                     ],
                   ),
-
                   2.hGap,
                   Row(children: [
                     Text(
@@ -201,37 +202,6 @@ class MyCartWidgetState extends State<MyCartWidget> {
                           fontFamily: "CabinetGrotesk"),
                     ),
                   ]),
-                  // Row(
-                  //   children: [
-                  //     Text(
-                  //       widget.cartPrize.isNotEmpty ? widget.cartPrize : '₹0',
-                  //       style: const TextStyle(
-                  //         color: Colors.black,
-                  //         fontWeight: FontWeight.bold,
-                  //         fontSize: 14,
-                  //       ),
-                  //     ),
-                  //     SizedBox(width: 8),
-                  //     // Text(
-                  //     //   widget.cartRating,
-                  //     //   style: const TextStyle(
-                  //     //     fontSize: 11,
-                  //     //     color: Colors.grey,
-                  //     //     decoration: TextDecoration.lineThrough,
-                  //     //   ),
-                  //     // ),
-                  //     const SizedBox(width: 8),
-                  //     Text(
-                  //       widget.cartOffer,
-                  //       style: const TextStyle(
-                  //         fontSize: 13,
-                  //         fontWeight: FontWeight.bold,
-                  //         color: Color(0xFFCD9738),
-                  //       ),
-                  //     ),
-                  //   ],
-                  // ),
-                  // const SizedBox(height: 3),
                   const Text(
                     "Delivery By 7 oct 2025",
                     style: TextStyle(
@@ -245,8 +215,17 @@ class MyCartWidgetState extends State<MyCartWidget> {
                     children: [
                       GestureDetector(
                         onTap: quantity > 0
-                            ? decrementQuantity
-                            : null, // Disable tap if quantity is 0
+                            ? () {
+                                widget.decrement();
+                                decrementQuantity();
+                                BlocProvider.of<CartBloc>(context).add(
+                                  AddToCart(
+                                      productId: widget.productId ?? 0,
+                                      quantity: quantity,
+                                      productType: widget.productType ?? ""),
+                                );
+                              }
+                            : null,
                         child: Container(
                           width: 29.w,
                           height: 29.w,
@@ -287,7 +266,18 @@ class MyCartWidgetState extends State<MyCartWidget> {
                       ),
                       5.wGap,
                       GestureDetector(
-                        onTap: quantity < 5 ? incrementQuantity : null,
+                        onTap: quantity < 5
+                            ? () {
+                                widget.increment();
+                                incrementQuantity();
+                                BlocProvider.of<CartBloc>(context).add(
+                                  AddToCart(
+                                      productId: widget.productId ?? 0,
+                                      quantity: quantity,
+                                      productType: widget.productType ?? ""),
+                                );
+                              }
+                            : null,
                         child: Container(
                           width: 29.w,
                           height: 29.w,

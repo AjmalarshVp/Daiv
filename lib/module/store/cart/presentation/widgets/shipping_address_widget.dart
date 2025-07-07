@@ -25,10 +25,10 @@ class ShippingAddressScreen extends StatefulWidget {
   const ShippingAddressScreen({super.key, required this.redeemText});
 
   @override
-  ShippingAddressScreenState createState() => ShippingAddressScreenState();
+  State<ShippingAddressScreen> createState() => _ShippingAddressScreenState();
 }
 
-class ShippingAddressScreenState extends State<ShippingAddressScreen> {
+class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
   late AddressBloc _bloc;
 
   @override
@@ -41,143 +41,131 @@ class ShippingAddressScreenState extends State<ShippingAddressScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    return SingleChildScrollView(
-      child: BlocProvider(
-        create: (context) => _bloc,
-        child: BlocListener<AddressBloc, AddressState>(
-          listener: (context, state) {
-            if (state is AddressDeletedState) {
-              _bloc.add(GetAllAddress());
-            }
-          },
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              // 12.hGap,
-              Padding(
-                padding: EdgeInsets.only(left: 7.w),
-                child: const Text(
-                  'Shipping Address',
-                  style: TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black,
-                    fontFamily: 'CabinetGrotesk',
-                  ),
+
+    return BlocProvider(
+      create: (context) => _bloc,
+      child: BlocListener<AddressBloc, AddressState>(
+        listener: (context, state) {
+          if (state is AddressDeletedState) {
+            context.read<AddressBloc>().add(GetAllAddress());
+          }
+        },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: EdgeInsets.only(left: 7.w),
+              child: const Text(
+                'Shipping Address',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w600,
+                  color: Colors.black,
+                  fontFamily: 'CabinetGrotesk',
                 ),
               ),
-              10.hGap,
-              BlocBuilder<AddressBloc, AddressState>(
-                builder: (context, state) {
-                  if (state is ShippingAddressState) {
-                    if (state.addresses.addresses.isNotEmpty) {
-                      final defaultAddress =
-                          state.addresses.addresses.firstWhere(
-                        (e) => e.isDefault == true,
-                        // orElse: () => null,
-                      );
+            ),
+            10.hGap,
+            BlocBuilder<AddressBloc, AddressState>(
+              builder: (context, state) {
+                if (state is ShippingAddressState) {
+                  if (state.addresses.addresses.isNotEmpty) {
+                    final defaultAddress = state.addresses.addresses.firstWhere(
+                      (e) => e.isDefault == true,
+                      orElse: () => state.addresses.addresses.first,
+                    );
 
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 16.0),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.transparent,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          width: MediaQuery.of(context).size.width - 40,
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    TextWidget(
-                                      textContent:
-                                          defaultAddress.name ?? "No Name",
-                                      tStyle: style.bold14!,
-                                    ),
-                                    7.wGap,
-                                    // Container(
-                                    //   padding: const EdgeInsets.all(5),
-                                    //   decoration: BoxDecoration(
-                                    //     color: const Color(0xFFE4E4E4),
-                                    //     borderRadius: BorderRadius.circular(8),
-                                    //   ),
-                                    //   child: TextWidget(
-                                    //     textContent: "Default",
-                                    //     tStyle: style.regular14!,
-                                    //   ),
-                                    // ),
-                                    const Spacer(),
-                                    // GestureDetector(
-                                    //   onTap: () => context
-                                    //       .push(
-                                    //         Routes.addAddressScreen,
-                                    //         extra: defaultAddress,
-                                    //       )
-                                    //       .then((val) =>
-                                    //           _bloc.add(GetAllAddress())),
-                                    //   child: CustomSvgIcons(
-                                    //       icon: SvgIcons.editIcon),
-                                    // ),
-                                  ],
-                                ),
-                                5.hGap,
-                                TextWidget(
-                                  textContent:
-                                      '${defaultAddress.addressLine1}, ${defaultAddress.addressLine2} ${defaultAddress.pinCode}',
-                                  tStyle: style.medium14Black!
-                                      .copyWith(color: Colors.black),
-                                  overFlow: TextOverflow.ellipsis,
-                                ),
-                                5.hGap,
-                                TextWidget(
-                                  textContent: defaultAddress.addressLine2,
-                                  tStyle: style.medium14!,
-                                ),
-                                10.hGap,
-                                Align(
-                                  alignment: Alignment.centerRight,
-                                  child: GestureDetector(
-                                    onTap: () => context
-                                        .push(Routes.ecommAddressLandingScreen),
-                                    child: const Text(
-                                      "Change Address",
-                                      style: TextStyle(
-                                          color: Color(0xffA06329),
-                                          fontSize: 15,
-                                          decoration: TextDecoration.underline),
-                                    ),
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: 16.0),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: Colors.transparent,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        width: MediaQuery.of(context).size.width - 40,
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                children: [
+                                  TextWidget(
+                                    textContent:
+                                        defaultAddress.name ?? "No Name",
+                                    tStyle: style.bold14!,
+                                  ),
+                                  7.wGap,
+                                  const Spacer(),
+                                ],
+                              ),
+                              5.hGap,
+                              TextWidget(
+                                textContent:
+                                    '${defaultAddress.addressLine1}, ${defaultAddress.addressLine2} ${defaultAddress.pinCode}',
+                                tStyle: style.medium14Black!
+                                    .copyWith(color: Colors.black),
+                                overFlow: TextOverflow.ellipsis,
+                              ),
+                              5.hGap,
+                              TextWidget(
+                                textContent: defaultAddress.addressLine2,
+                                tStyle: style.medium14!,
+                              ),
+                              10.hGap,
+                              Align(
+                                alignment: Alignment.centerRight,
+                                child: GestureDetector(
+                                  onTap: () async {
+                                    final result = await context
+                                        .push(Routes.ecommAddressLandingScreen);
+                                    if (result == true) {
+                                      context
+                                          .read<AddressBloc>()
+                                          .add(GetAllAddress());
+                                    }
+                                  },
+                                  child: const Text(
+                                    "Change Address",
+                                    style: TextStyle(
+                                        color: Color(0xffA06329),
+                                        fontSize: 15,
+                                        decoration: TextDecoration.underline),
                                   ),
                                 ),
-                              ],
-                            ),
+                              ),
+                            ],
                           ),
                         ),
-                      );
-                    } else {
-                      return _buildAddAddressButton(style);
-                    }
-                  } else {
-                    return const Padding(
-                      padding: EdgeInsets.all(16),
-                      child: Center(child: CircularProgressIndicator()),
+                      ),
                     );
+                  } else {
+                    return _buildAddAddressButton(style, context);
                   }
-                },
-              ),
-              1.hGap,
-            ],
-          ),
+                }
+
+                return const Padding(
+                  padding: EdgeInsets.all(16),
+                  child: Center(child: CircularProgressIndicator()),
+                );
+              },
+            ),
+            1.hGap,
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildAddAddressButton(TextStyleThemeExtension style) {
+  Widget _buildAddAddressButton(
+      TextStyleThemeExtension style, BuildContext context) {
     return GestureDetector(
-      onTap: () => context.push(Routes.ecommAddressLandingScreen),
+      onTap: () async {
+        final result = await context.push(Routes.ecommAddressLandingScreen);
+        if (result == true) {
+          context.read<AddressBloc>().add(GetAllAddress());
+        }
+      },
       child: Padding(
         padding: EdgeInsets.only(left: 10.w, right: 10.w, bottom: 15.w),
         child: Container(
@@ -228,3 +216,277 @@ class ShippingAddressScreenState extends State<ShippingAddressScreen> {
     );
   }
 }
+
+// class ShippingAddressScreen extends StatefulWidget {
+//   final String redeemText;
+//
+//   const ShippingAddressScreen({super.key, required this.redeemText});
+//
+//   @override
+//   ShippingAddressScreenState createState() => ShippingAddressScreenState();
+// }
+//
+// class ShippingAddressScreenState extends State<ShippingAddressScreen> {
+//   late AddressBloc _bloc;
+//
+//   @override
+//   void initState() {
+//     _bloc = AddressBloc(addressRepo: AddressRepoImpl())..add(GetAllAddress());
+//     super.initState();
+//   }
+//
+//
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     final theme = Theme.of(context);
+//     final style = theme.extension<TextStyleThemeExtension>()!;
+//     return SingleChildScrollView(
+//       child: BlocProvider(
+//         create: (context) => _bloc,
+//         child: BlocListener<AddressBloc, AddressState>(
+//           listener: (context, state) {
+//             if (state is AddressDeletedState) {
+//               _bloc.add(GetAllAddress());
+//             }
+//           },
+//           child: Column(
+//             crossAxisAlignment: CrossAxisAlignment.start,
+//             children: [
+//               // 12.hGap,
+//               Padding(
+//                 padding: EdgeInsets.only(left: 7.w),
+//                 child: const Text(
+//                   'Shipping Address',
+//                   style: TextStyle(
+//                     fontSize: 18,
+//                     fontWeight: FontWeight.w600,
+//                     color: Colors.black,
+//                     fontFamily: 'CabinetGrotesk',
+//                   ),
+//                 ),
+//               ),
+//               10.hGap,
+//               BlocBuilder<AddressBloc, AddressState>(
+//                 builder: (context, state) {
+//                   if (state is ShippingAddressState) {
+//                     if (state.addresses.addresses.isNotEmpty) {
+//                       final defaultAddress =
+//                           state.addresses.addresses.firstWhere(
+//                         (e) => e.isDefault == true,
+//                         // orElse: () => null,
+//                       );
+//
+//                       return Padding(
+//                         padding: const EdgeInsets.only(bottom: 16.0),
+//                         child: Container(
+//                           decoration: BoxDecoration(
+//                             color: Colors.transparent,
+//                             borderRadius: BorderRadius.circular(12),
+//                           ),
+//                           width: MediaQuery.of(context).size.width - 40,
+//                           child: Padding(
+//                             padding: const EdgeInsets.all(8.0),
+//                             child: Column(
+//                               crossAxisAlignment: CrossAxisAlignment.start,
+//                               children: [
+//                                 Row(
+//                                   children: [
+//                                     TextWidget(
+//                                       textContent:
+//                                           defaultAddress.name ?? "No Name",
+//                                       tStyle: style.bold14!,
+//                                     ),
+//                                     7.wGap,
+//                                     // Container(
+//                                     //   padding: const EdgeInsets.all(5),
+//                                     //   decoration: BoxDecoration(
+//                                     //     color: const Color(0xFFE4E4E4),
+//                                     //     borderRadius: BorderRadius.circular(8),
+//                                     //   ),
+//                                     //   child: TextWidget(
+//                                     //     textContent: "Default",
+//                                     //     tStyle: style.regular14!,
+//                                     //   ),
+//                                     // ),
+//                                     const Spacer(),
+//                                     // GestureDetector(
+//                                     //   onTap: () => context
+//                                     //       .push(
+//                                     //         Routes.addAddressScreen,
+//                                     //         extra: defaultAddress,
+//                                     //       )
+//                                     //       .then((val) =>
+//                                     //           _bloc.add(GetAllAddress())),
+//                                     //   child: CustomSvgIcons(
+//                                     //       icon: SvgIcons.editIcon),
+//                                     // ),
+//                                   ],
+//                                 ),
+//                                 5.hGap,
+//                                 TextWidget(
+//                                   textContent:
+//                                       '${defaultAddress.addressLine1}, ${defaultAddress.addressLine2} ${defaultAddress.pinCode}',
+//                                   tStyle: style.medium14Black!
+//                                       .copyWith(color: Colors.black),
+//                                   overFlow: TextOverflow.ellipsis,
+//                                 ),
+//                                 5.hGap,
+//                                 TextWidget(
+//                                   textContent: defaultAddress.addressLine2,
+//                                   tStyle: style.medium14!,
+//                                 ),
+//                                 10.hGap,
+//                                 Align(
+//                                   alignment: Alignment.centerRight,
+//                                   child: GestureDetector(
+//                                     onTap: () => context
+//                                         .push(Routes.ecommAddressLandingScreen),
+//                                     child: const Text(
+//                                       "Change Address",
+//                                       style: TextStyle(
+//                                           color: Color(0xffA06329),
+//                                           fontSize: 15,
+//                                           decoration: TextDecoration.underline),
+//                                     ),
+//                                   ),
+//                                 ),
+//                               ],
+//                             ),
+//                           ),
+//                         ),
+//                       );
+//                     } else {
+//                       return GestureDetector(
+//                         onTap: () async {
+//                           final result = await context.push(Routes.ecommAddressLandingScreen);
+//                           if (result == true) {
+//                             _bloc = AddressBloc(addressRepo: AddressRepoImpl())
+//                               ..add(GetAllAddress());
+//                           }
+//                         },
+//                         child: Padding(
+//                           padding: EdgeInsets.only(left: 10.w, right: 10.w, bottom: 15.w),
+//                           child: Container(
+//                             height: 60.h,
+//                             decoration: BoxDecoration(
+//                               color: const Color(0xFFFFFFFF),
+//                               boxShadow: [
+//                                 BoxShadow(
+//                                   color: Colors.black.withOpacity(0.3),
+//                                   blurRadius: 8,
+//                                   offset: const Offset(2, 2),
+//                                 ),
+//                               ],
+//                               borderRadius: BorderRadius.circular(8),
+//                               gradient: const LinearGradient(
+//                                 colors: [
+//                                   Color(0xffAE6F29),
+//                                   Color(0xffF2CF66),
+//                                   Color(0xffFFD55D),
+//                                   Color(0xffCD9738),
+//                                 ],
+//                               ),
+//                             ),
+//                             child: Padding(
+//                               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+//                               child: Row(
+//                                 mainAxisAlignment: MainAxisAlignment.center,
+//                                 children: [
+//                                   Padding(
+//                                     padding: EdgeInsets.only(top: 0.w),
+//                                     child: SvgPicture.asset(
+//                                       SvgIcons.plus2,
+//                                       height: 13,
+//                                       width: 13,
+//                                       color: Colors.black,
+//                                     ),
+//                                   ),
+//                                   const SizedBox(width: 8),
+//                                   Text(
+//                                     'Add Address',
+//                                     style: style.bold14,
+//                                   ),
+//                                 ],
+//                               ),
+//                             ),
+//                           ),
+//                         ),
+//                       );;
+//                     }
+//                   } else {
+//                     return const Padding(
+//                       padding: EdgeInsets.all(16),
+//                       child: Center(child: CircularProgressIndicator()),
+//                     );
+//                   }
+//                 },
+//               ),
+//               1.hGap,
+//             ],
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+//
+//   Widget _buildAddAddressButton(TextStyleThemeExtension style) {
+//     return GestureDetector(
+//       onTap: () async {
+//         final result = await context.push(Routes.ecommAddressLandingScreen);
+//
+//         if (result == true) {
+//           _bloc = AddressBloc(addressRepo: AddressRepoImpl())
+//             ..add(GetAllAddress());
+//         }
+//       },
+//       child: Padding(
+//         padding: EdgeInsets.only(left: 10.w, right: 10.w, bottom: 15.w),
+//         child: Container(
+//           height: 60.h,
+//           decoration: BoxDecoration(
+//             color: const Color(0xFFFFFFFF),
+//             boxShadow: [
+//               BoxShadow(
+//                 color: Colors.black.withOpacity(0.3),
+//                 blurRadius: 8,
+//                 offset: const Offset(2, 2),
+//               ),
+//             ],
+//             borderRadius: BorderRadius.circular(8),
+//             gradient: const LinearGradient(
+//               colors: [
+//                 Color(0xffAE6F29),
+//                 Color(0xffF2CF66),
+//                 Color(0xffFFD55D),
+//                 Color(0xffCD9738),
+//               ],
+//             ),
+//           ),
+//           child: Padding(
+//             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+//             child: Row(
+//               mainAxisAlignment: MainAxisAlignment.center,
+//               children: [
+//                 Padding(
+//                   padding: EdgeInsets.only(top: 0.w),
+//                   child: SvgPicture.asset(
+//                     SvgIcons.plus2,
+//                     height: 13,
+//                     width: 13,
+//                     color: Colors.black,
+//                   ),
+//                 ),
+//                 const SizedBox(width: 8),
+//                 Text(
+//                   'Add Address',
+//                   style: style.bold14,
+//                 ),
+//               ],
+//             ),
+//           ),
+//         ),
+//       ),
+//     );
+//   }
+// }
