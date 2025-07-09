@@ -658,7 +658,9 @@ class _CartScreenState extends State<CartScreen> {
         child: CustomScaffold(
           appBar: CustomAppBar(
             title: "My Cart",
-            leadingWidget: BackButton(onPressed: () => context.pop(true)),
+            leadingWidget: BackButton(
+              onPressed: () => context.pop(true),
+            ),
           ),
           body: MultiBlocProvider(
             providers: [
@@ -815,8 +817,6 @@ class _CartScreenState extends State<CartScreen> {
                                 "Redeem ${localCartItems.mudraSavings ?? 0} Mudras",
                           ),
                         ),
-
-                        
                         0.hGap,
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12.0),
@@ -913,8 +913,8 @@ class _CartScreenState extends State<CartScreen> {
                                   const Text(
                                     "Item Total ",
                                     style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w400,
+                                      fontSize: 15,
+                                      fontWeight: FontWeight.w500,
                                       fontFamily: "Manrope",
                                       color: Colors.black,
                                     ),
@@ -943,7 +943,7 @@ class _CartScreenState extends State<CartScreen> {
                                     "Tax ",
                                     style: TextStyle(
                                       fontSize: 16,
-                                      fontWeight: FontWeight.w400,
+                                      fontWeight: FontWeight.w500,
                                       fontFamily: "Manrope",
                                       color: Color(0xff8C5E26),
                                     ),
@@ -964,29 +964,30 @@ class _CartScreenState extends State<CartScreen> {
                                 ],
                               ),
                               10.hGap,
-                              const Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    "Saving using Daiv  Mudras ",
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w400,
-                                      fontFamily: "Manrope",
-                                      color: Colors.black,
+                              if (isChecked)
+                                Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    const Text(
+                                      "Saving using Daiv Mudras ",
+                                      style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w400,
+                                        fontFamily: "Manrope",
+                                        color: Colors.black,
+                                      ),
                                     ),
-                                  ),
-                                  Text(
-                                    "-50",
-                                    style: TextStyle(
-                                        fontSize: 17,
-                                        fontWeight: FontWeight.w600,
-                                        color: Color(0xff47B881),
-                                        fontFamily: "CabinetGrotesk"),
-                                  )
-                                ],
-                              ),
+                                    Text(
+                                      "-${localCartItems.mudraSavings}",
+                                      style: const TextStyle(
+                                          fontSize: 17,
+                                          fontWeight: FontWeight.w600,
+                                          color: Color(0xff47B881),
+                                          fontFamily: "CabinetGrotesk"),
+                                    )
+                                  ],
+                                ),
                               10.hGap,
                               Row(
                                 mainAxisAlignment:
@@ -1004,9 +1005,14 @@ class _CartScreenState extends State<CartScreen> {
                                   BlocBuilder<PriceupdateBloc,
                                       PriceupdateState>(
                                     builder: (context, state) {
+                                      double value =
+                                          localCartItems.mudraSavings ?? 0;
+
+                                      print(
+                                          ".....mudra...${localCartItems.mudraSavings}");
                                       if (state is UpdateProductPriceState) {
                                         return Text(
-                                          '₹${(state.totalPrice + state.tax) - (isChecked ? mudraCoin : 0)}',
+                                          '₹${(state.totalPrice + state.tax) - (isChecked ? value ?? 0 : 0)}',
                                           style: const TextStyle(
                                               fontSize: 19,
                                               fontWeight: FontWeight.w600,

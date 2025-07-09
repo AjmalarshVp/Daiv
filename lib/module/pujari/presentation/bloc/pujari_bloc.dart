@@ -71,6 +71,7 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
   }
 
   _addToPujariCart(AddToPujariCart event, Emitter<PujariState> emit) async {
+    emit(BookingLoading());
     GetPujariCart data = await repository.addToPujariCart(event.requestModel);
     emit(GetCartItemsCart(data: data));
   }

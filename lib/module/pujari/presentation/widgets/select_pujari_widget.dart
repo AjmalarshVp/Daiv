@@ -82,6 +82,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
       create: (context) => _bloc,
       child: BlocListener<PujariBloc, PujariState>(
         listener: (context, state) {
+          print("..........state.....$state");
           if (state is GetCartItemsCart) {
             context.pop();
             context.push(
@@ -305,7 +306,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
       context: context,
       showDragHandle: false,
       isDismissible: false,
-      builder: (ctx) => CustomBottomSheetContent(
+      builder: (context) => CustomBottomSheetContent(
         height: 300.h,
         outerPadding: EdgeInsets.zero,
         widget: StatefulBuilder(builder: (context, StateSetter setState) {

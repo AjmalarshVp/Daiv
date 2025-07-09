@@ -54,10 +54,24 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     if (quantity.value > 1) {
       quantity.value--;
     }
+    BlocProvider.of<CartBloc>(context).add(
+      AddToCart(
+        productId: widget.args.productId ?? 0,
+        quantity: quantity.value,
+        productType: widget.args.productType ?? "",
+      ),
+    );
   }
 
   void incrementQuantity() {
     quantity.value++;
+    BlocProvider.of<CartBloc>(context).add(
+      AddToCart(
+        productId: widget.args.productId ?? 0,
+        quantity: quantity.value,
+        productType: widget.args.productType ?? "",
+      ),
+    );
   }
 
   @override
