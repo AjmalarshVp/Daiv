@@ -69,7 +69,8 @@ class MyOrderCard extends StatelessWidget {
     String mudrasSaving = "100";
     String platformFee = "50";
     String totalAmount = "3000";
-    String poojaImage = AssetsPath.mudraTopCoin; // Replace with actual image path
+    String poojaImage =
+        AssetsPath.mudraTopCoin; // Replace with actual image path
 
     // Navigate and pass data
     Navigator.push(
@@ -239,13 +240,13 @@ class MyOrderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      elevation: 5,
-      margin: EdgeInsets.symmetric(vertical: 10),
+      elevation: 0,
+      margin: EdgeInsets.symmetric(vertical: 6.w),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(15),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: EdgeInsets.all(13.w),
         child: Row(
           children: [
             Expanded(
@@ -254,13 +255,13 @@ class MyOrderCard extends StatelessWidget {
                 children: [
                   Text(
                     data.title,
-                    style: TextStyle(
-                      fontSize: 18,
+                    style: const TextStyle(
+                      fontSize: 15,
                       fontWeight: FontWeight.bold,
                       color: Colors.black, // Apply the desired color
                     ),
                   ),
-                  SizedBox(height: 8),
+                  const SizedBox(height: 8),
                   Text(
                     '${data.subtitle1}',
                     style: TextStyle(
@@ -269,7 +270,7 @@ class MyOrderCard extends StatelessWidget {
                       color: Colors.grey.shade600, // Apply the desired color
                     ),
                   ),
-                  SizedBox(height: 4),
+                  const SizedBox(height: 4),
                   Text(
                     '${data.subtitle2}',
                     style: TextStyle(
@@ -284,18 +285,15 @@ class MyOrderCard extends StatelessWidget {
                       child: Row(
                         children: [
                           SvgPicture.asset(
-                            SvgIcons
-                                .location, // Replace with your actual icon asset
-                            height: 30, // Set the size of the icon as needed
-                            width: 30,
+                            SvgIcons.location,
+                            height: 20, // Set the size of the icon as needed
+                            width: 20,
                           ),
-
-                          SizedBox(
-                              width: 8), // Space between the icon and the text
+                          const SizedBox(width: 8),
                           Text(
                             '${data.location}',
-                            style: TextStyle(
-                              fontSize: 18,
+                            style: const TextStyle(
+                              fontSize: 14,
                               fontWeight: FontWeight.bold,
                               color:
                                   Color(0xFFAE6F29), // Apply the desired color
@@ -327,7 +325,7 @@ class MyOrderCard extends StatelessWidget {
                             end: Alignment.bottomCenter,
                           )
                         : data.status == 'Pending'
-                            ? LinearGradient(
+                            ? const LinearGradient(
                                 colors: [
                                   Color(0x66E5E506), // Yellow with 40% opacity
                                   Colors.white,
@@ -345,7 +343,7 @@ class MyOrderCard extends StatelessWidget {
                                     begin: Alignment.topCenter,
                                     end: Alignment.bottomCenter,
                                   )
-                                : LinearGradient(
+                                : const LinearGradient(
                                     colors: [
                                       Colors
                                           .white, // Default gradient for other cases
@@ -359,7 +357,7 @@ class MyOrderCard extends StatelessWidget {
                     // Center the text
                     child: Text(
                       data.status,
-                      style: TextStyle(
+                      style: const TextStyle(
                         color: Colors.black,
                         fontSize: 12,
                         fontWeight: FontWeight.bold,
@@ -375,8 +373,8 @@ class MyOrderCard extends StatelessWidget {
                         data.status); // Call handleOrderTap with the status
                   },
                   icon: SvgIcons.view_more,
-                  height: 40,
-                  width: 40,
+                  height: 35,
+                  width: 35,
                 ),
               ],
             ),

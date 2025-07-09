@@ -223,37 +223,36 @@ class _MyOrdersState extends State<MyOrders> {
                     ],
                   ),
                 ),
-                10.hGap,
-                SizedBox(
-                  height: 600.h,
-                  child: Center(
-                    child: Text(appLocalization.noOrdersFound),
+                // 10.hGap,
+                // SizedBox(
+                //   height: 600.h,
+                //   child: Center(
+                //     child: Text(appLocalization.noOrdersFound),
+                //   ),
+                // ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.vertical,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(30),
+                          topRight: Radius.circular(30),
+                        ),
+                      ),
+                      child: Column(
+                        children: _getFilteredOrders().map((order) {
+                          return Column(
+                            children: [
+                              MyOrderCard(data: order),
+                              SizedBox(height: 5),
+                            ],
+                          );
+                        }).toList(),
+                      ),
+                    ),
                   ),
                 ),
-                // const Expanded(
-                //   child: SingleChildScrollView(
-                //     scrollDirection: Axis.vertical,
-                // child: Container(
-                //   decoration: BoxDecoration(
-                //     borderRadius: BorderRadius.only(
-                //       topLeft: Radius.circular(30),
-                //       topRight: Radius.circular(30),
-                //     ),
-                //   ),
-                //   child: Column(
-                //     children: _getFilteredOrders().map((order) {
-                //       return Column(
-                //         children: [
-                //           MyOrderCard(data: order),
-                //           SizedBox(height: 5),
-                //         ],
-                //       );
-                //     }).toList(),
-                //   ),
-                // ),
-
-                //   ),
-                // ),
               ],
             ),
           ),

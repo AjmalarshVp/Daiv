@@ -83,6 +83,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
       child: BlocListener<PujariBloc, PujariState>(
         listener: (context, state) {
           if (state is GetCartItemsCart) {
+            context.pop();
             context.push(
               Routes.myCartPujariScreen,
               extra: MyCartPujariArgs(
