@@ -32,6 +32,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../../authentication/presentation/bloc/auth_bloc.dart';
 import '../../../seva/presentation/widgets/temple_explore_widget.dart';
+import '../../../store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
 import '../../domain/home_repository.dart';
 import '../widgets/daily_dive.dart';
 import '../widgets/greeting_header.dart';
@@ -331,15 +332,12 @@ class _HomeScreenState extends State<HomeScreen> {
                                         imagePath: AssetsPath.category2,
                                         onTap: () => !AuthService.isLoggedIn
                                             ? showLoginPromptDialog(context)
-                                            : context
-                                                .push(
-                                                  Routes.allExploreTempleScreen,
-                                                  extra: widget.exploreTemple,
-                                                )
-                                                .then(
-                                                  (value) => sevaBloc.add(
-                                                      GetAllExploreTempleEvent()),
-                                                )),
+                                            : context.push(
+                                                Routes
+                                                    .productsAndCategoryScreen,
+                                                extra:
+                                                    ProductsCategoryScreenArgs(
+                                                        context: context))),
                                     TextWidget(
                                       textContent: appLocalization.samagri,
                                       tStyle: const TextStyle(
@@ -357,15 +355,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                         imagePath: AssetsPath.category3,
                                         onTap: () => !AuthService.isLoggedIn
                                             ? showLoginPromptDialog(context)
-                                            : context
-                                                .push(
-                                                  Routes.allExploreTempleScreen,
-                                                  extra: widget.exploreTemple,
-                                                )
-                                                .then(
-                                                  (value) => sevaBloc.add(
-                                                      GetAllExploreTempleEvent()),
-                                                )),
+                                            : context.push(
+                                                Routes.pujariLandingScreen)),
                                     TextWidget(
                                       textContent: appLocalization.purohith,
                                       tStyle: const TextStyle(
@@ -554,6 +545,8 @@ class _HomeScreenState extends State<HomeScreen> {
     Widget imageWidget = Image.asset(
       imagePath,
       fit: BoxFit.fill,
+      height: 50,
+      width: 50,
     );
     Widget content = Stack(
       children: [

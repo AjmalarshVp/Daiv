@@ -11,11 +11,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'core/network/auth_service.dart';
 import 'firebase_options.dart';
+import 'module/store/cart/domain/repositories/cart_api_impl.dart';
+import 'module/store/cart/presentation/bloc/cart_bloc.dart';
+import 'module/store/cart/presentation/bloc/price_update/priceupdate_bloc.dart';
 import 'module/temple/model/local_temple.g.dart';
 import 'module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen2.dart';
 
@@ -58,6 +60,10 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               ProfileBloc(profileRepository: ProfileRepository()),
+        ),
+        BlocProvider(create: (_) => CartBloc(cartApi: CartApiImpl())),
+        BlocProvider(
+          create: (context) => PriceupdateBloc(),
         ),
       ],
       child: BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(

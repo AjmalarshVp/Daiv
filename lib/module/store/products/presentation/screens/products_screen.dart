@@ -141,8 +141,7 @@ class _ProductsScreenState extends State<ProductsScreen>
                               child: Center(child: Text("No Data")))
                           : data.content!.isEmpty
                               ? const Expanded(
-                                  child:
-                                      Center(child: Text("No Products")))
+                                  child: Center(child: Text("No Products")))
                               : Expanded(
                                   child: ProductGridsWidget(
                                     data: data,
@@ -153,6 +152,12 @@ class _ProductsScreenState extends State<ProductsScreen>
                                         .map((item) => item.productId)
                                         .toList(),
                                     context: widget.args.context,
+                                    onFavUpdated: () {
+                                      productsBloc.add(GetProductsBySubCategory(
+                                          subCategoryId:
+                                              widget.args.subCategoryId,
+                                          categoryId: widget.args.category));
+                                    },
                                   ),
                                 );
 

@@ -90,7 +90,8 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                                       "",
                               timeslot: widget.args.getPujariCart.time ?? "",
                               scheduleDate:
-                                  widget.args.getPujariCart.date.toString() ?? "",
+                                  widget.args.getPujariCart.date.toString() ??
+                                      "",
                             ),
                             const SizedBox(height: 12),
                           ],
@@ -266,28 +267,29 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                           ],
                         ),
                         10.hGap,
-                        const Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text(
-                              "Saving using Daiv  Mudras ",
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
-                                fontFamily: "Manrope",
-                                color: Colors.black,
+                        if (isChecked)
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              const Text(
+                                "Saving using Daiv  Mudras ",
+                                style: TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.w400,
+                                  fontFamily: "Manrope",
+                                  color: Colors.black,
+                                ),
                               ),
-                            ),
-                            Text(
-                              "-50",
-                              style: TextStyle(
-                                  fontSize: 17,
-                                  fontWeight: FontWeight.w600,
-                                  color: Color(0xff47B881),
-                                  fontFamily: "CabinetGrotesk"),
-                            )
-                          ],
-                        ),
+                              Text(
+                                "${widget.args.getPujariCart.savingsUsingMudras}",
+                                style: const TextStyle(
+                                    fontSize: 17,
+                                    fontWeight: FontWeight.w600,
+                                    color: Color(0xff47B881),
+                                    fontFamily: "CabinetGrotesk"),
+                              )
+                            ],
+                          ),
                         10.hGap,
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,

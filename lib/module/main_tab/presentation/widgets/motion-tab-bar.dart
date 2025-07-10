@@ -1,6 +1,7 @@
 library motiontabbar;
 
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'motion-tab-controller.dart';
 import 'motion-tab-item.dart';
@@ -263,10 +264,17 @@ class _MotionTabBarState extends State<MotionTabBar>
                               height: index == 0 ? 70 : widget.tabSize,
                               width: index == 0 ? 70 : widget.tabSize,
                               child: Container(
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: widget.tabSelectedColor,
-                                ),
+                                decoration: const BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    gradient: LinearGradient(
+                                        end: Alignment.bottomCenter,
+                                        colors: [
+                                          // Color(0xffFFFFFF),
+                                          Color(0xffF89838),
+                                          Color(0xffB62B25),
+                                        ])
+                                    // color: widget.tabSelectedColor,
+                                    ),
                                 child: Opacity(
                                   opacity: fabIconAlpha,
                                   child: Stack(
@@ -275,12 +283,11 @@ class _MotionTabBarState extends State<MotionTabBar>
                                       Positioned(
                                         right: size * 0.001,
                                         left: 0,
-                                        top: index == 0 ? 0 : 10,
+                                        top: index == 0 ? 0 : 14.w,
                                         child: CustomSvgIcons(
                                           icon: activeIcon ?? SvgIcons.homeIcon,
-                                          color: index != 0
-                                              ? const Color(0xffAE6F29)
-                                              : null,
+                                          color:
+                                              index != 0 ? Colors.white : null,
                                           // widget.tabIconSelectedColor,
                                           height: index == 0 ? 70 : 25,
                                           width: index == 0 ? 70 : null,
@@ -299,32 +306,24 @@ class _MotionTabBarState extends State<MotionTabBar>
                                       // )
                                       //     : SizedBox(),
 
-
-
                                       Align(
                                         alignment: Alignment.bottomCenter,
                                         child: Padding(
-                                          padding: const EdgeInsets.only(bottom: 2.0),  // Add padding only to the bottom
+                                          padding: EdgeInsets.only(bottom: 6.w),
+                                          // Add padding only to the bottom
                                           child: Text(
-                                            index == 0 ? "" : widget.labelsAppLocalization[index]!,
+                                            index == 0
+                                                ? ""
+                                                : widget.labelsAppLocalization[
+                                                    index]!,
                                             textAlign: TextAlign.center,
                                             style: const TextStyle(
                                               fontSize: 10,
-                                              color: Color(0xffAE6F29),
+                                              color: Colors.white,
                                             ),
                                           ),
                                         ),
                                       ),
-
-
-
-
-
-
-
-
-
-
 
                                       // Positioned(
                                       //   bottom: 10,

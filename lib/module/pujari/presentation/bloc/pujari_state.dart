@@ -52,3 +52,6 @@ class PujaFavAddedState extends PujariState {
 }
 
 class PujaFavLoading extends PujariState {}
+
+
+class BookingLoading extends PujariState {}

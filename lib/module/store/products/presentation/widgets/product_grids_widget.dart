@@ -21,19 +21,22 @@ import 'package:go_router/go_router.dart';
 import '../../../favourite/presentation/bloc/favourite_bloc.dart';
 
 class ProductGridsWidget extends StatefulWidget {
-  const ProductGridsWidget(
-      {super.key,
-      required this.data,
-      this.isScrollable = false,
-      required this.bloc,
-      required this.favList,
-      required this.context});
+  const ProductGridsWidget({
+    super.key,
+    required this.data,
+    this.isScrollable = false,
+    required this.bloc,
+    required this.favList,
+    required this.context,
+    this.onFavUpdated,
+  });
 
   final ProductListModel data;
   final bool isScrollable;
   final ProductsBloc bloc;
   final List<int> favList;
   final BuildContext context;
+  final Function()? onFavUpdated;
 
   @override
   State<ProductGridsWidget> createState() => _ProductGridsWidgetState();
@@ -41,13 +44,23 @@ class ProductGridsWidget extends StatefulWidget {
 
 class _ProductGridsWidgetState extends State<ProductGridsWidget> {
   bool isFav = false;
+  List<int> quantityList = [];
+
+  // int quantity = 0;
 
   // List<int> favList = [];
   late FavouriteBloc favBloc;
 
   @override
   void initState() {
+    print("..........yuppppppworking");
     favBloc = FavouriteBloc(favouriteApi: FavouriteApiImpl());
+    quantityList = [];
+
+    quantityList =
+        widget.data.content!.map((e) => e.numberOfItemsInCart ?? 0).toList();
+
+    print("....list...>$quantityList");
     // favList = [];
     // favList = widget.favList ?? [];
 
@@ -61,9 +74,25 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
     super.initState();
   }
 
+  // @override
+  // void didChangeDependencies() {
+  //
+  //   super.didChangeDependencies();
+  //
+  //   quantityList =
+  //       widget.data.content!.map((e) => e.numberOfItemsInCart ?? 0).toList();
+  // }
+
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
+  void didUpdateWidget(covariant ProductGridsWidget oldWidget) {
+    print("..........yuppppppworking......3");
+
+    super.didUpdateWidget(oldWidget);
+
+    if (oldWidget.data != widget.data) {
+      quantityList =
+          widget.data.content!.map((e) => e.numberOfItemsInCart ?? 0).toList();
+    }
   }
 
   @override
@@ -82,14 +111,14 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                 physics: (widget.isScrollable)
                     ? null
                     : const NeverScrollableScrollPhysics(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   crossAxisSpacing: 10,
                   mainAxisSpacing: 10,
-                  childAspectRatio: 0.56,
+                  childAspectRatio: 0.51,
                 ),
                 itemCount: widget.data.content!.length,
-                itemBuilder: (_, index) {
+                itemBuilder: (BuildContext, index) {
                   ProductOverview product = widget.data.content![index];
 
                   bool showOff = product.sellingPrice < product.mrp;
@@ -98,6 +127,8 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                           product.mrp)
                       .ceil()
                       .toString();
+                  // int quantity =
+                  //     widget.data.content![index].numberOfItemsInCart ?? 0;
 
                   return Container(
                     child: Column(
@@ -107,15 +138,29 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                             CustomPaint(
                               painter: GradientBorderPainter(),
                               child: GestureDetector(
-                                onTap: () =>
-                                    context.push(Routes.productDetailsScreen,
-                                        extra: ProductDetailsScreenArgs(
-                                          productId: product.productId,
-                                          context: context,
-                                          productType: product.productType,
-                                          // categoryId: 7,
-                                          // productsBloc: widget.bloc,
-                                        )),
+                                onTap: () async {
+                                  final result = await context.push(
+                                      Routes.productDetailsScreen,
+                                      extra: ProductDetailsScreenArgs(
+                                        productId: product.productId,
+                                        context: context,
+                                        productType: product.productType,
+                                      ));
+
+                                  if (result == true &&
+                                      widget.onFavUpdated != null) {
+                                    widget.onFavUpdated!();
+                                  }
+                                },
+                                // >
+                                // context.push(Routes.productDetailsScreen,
+                                //     extra: ProductDetailsScreenArgs(
+                                //       productId: product.productId,
+                                //       context: context,
+                                //       productType: product.productType,
+                                //       // categoryId: 7,
+                                //       // productsBloc: widget.bloc,
+                                //     )),
                                 child: Container(
                                   color: Colors.transparent,
                                   height: 275.h,
@@ -270,16 +315,6 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                       } else {
                                         widget.favList?.remove(state.productId);
                                       }
-                                      // if (!favList.contains(state.productId)) {
-                                      //   setState(() {
-                                      //     favList.add(state.productId);
-                                      //
-                                      //   });
-                                      // } else {
-                                      //   setState(() {
-                                      //     favList.remove(state.productId);
-                                      //   });
-                                      // }
                                     } else if (state is FavouriteError) {
                                       // Optionally show error
                                       ScaffoldMessenger.of(context)
@@ -288,31 +323,6 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                             content: Text(state.errorMessage)),
                                       );
                                     }
-                                    // print("........isFav......>$state");
-                                    //
-                                    // print("........isFav......>$state");
-                                    // if (state is FavouriteAdded) {
-                                    //   print(
-                                    //       "........isFav......>${state.productId}");
-                                    //   // isFav = !isFav;
-                                    //   print(state.isAdded);
-                                    //   print(state.isAdded);
-                                    //   if (state.isAdded) {
-                                    //     favList.add(widget
-                                    //         .data.content![index].productId);
-                                    //   } else {
-                                    //     favList.remove(widget
-                                    //         .data.content![index].productId);
-                                    //   }
-                                    //
-                                    //
-                                    //   print(favList);
-                                    //   // if (!favList.contains(widget
-                                    //   //     .data.content![index].productId)) {
-                                    //   //   favList.add(widget
-                                    //   //       .data.content![index].productId);
-                                    //   // }
-                                    // }
                                   },
                                   child: BlocBuilder<FavouriteBloc,
                                       FavouriteState>(
@@ -333,24 +343,385 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                           ],
                         ),
                         15.hGap,
-
-                        ProductCartButton(
-                          product: product,
-                          context: widget.context,
-                        ),
-                        // CommonElevatedButton(
-                        //   label: 'Add to Bag',
-                        //   width: 159.w,
-                        //   height: 40.h,
-                        //   onPressed: () {
-                        //     BlocProvider.of<CartBloc>(context).add(
-                        //       AddToCart(
-                        //           productId: product.productId ?? 0,
-                        //           quantity: 1,
-                        //           productType: product.productType ?? ""),
-                        //     );
-                        //   },
+                        // ProductCartButton(
+                        //   product: widget.data.content![index],
+                        //   context: widget.context,
                         // ),
+
+                        product.totalStock == 0
+                            ? CommonElevatedButton(
+                                label: 'Out Of Stock',
+                                width: 159.w,
+                                height: 40.h,
+                                isDisable: true,
+                                labelTStyle: const TextStyle(
+                                    fontSize: 14, color: Colors.white),
+                              )
+                            : quantityList[index] == 0
+                                ? CommonElevatedButton(
+                                    label: 'Add to Bag',
+                                    width: 159.w,
+                                    height: 40.h,
+                                    labelTStyle: const TextStyle(
+                                        fontSize: 14,
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w600),
+                                    onPressed: () {
+                                      setState(() {
+                                        quantityList[index] = 1;
+                                      });
+
+                                      BlocProvider.of<CartBloc>(widget.context)
+                                          .add(
+                                        AddToCart(
+                                          productId: product.productId ?? 0,
+                                          quantity: quantityList[index],
+                                          productType:
+                                              product.productType ?? "",
+                                        ),
+                                      );
+
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
+                                        SnackBar(
+                                          content: const Row(
+                                            children: [
+                                              Icon(Icons.check_circle,
+                                                  color: Colors.white),
+                                              SizedBox(width: 12),
+                                              Expanded(
+                                                child: Text(
+                                                  "Added to cart",
+                                                  style:
+                                                      TextStyle(fontSize: 12),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          behavior: SnackBarBehavior.floating,
+                                          backgroundColor:
+                                              const Color(0xffFA6D00),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(12),
+                                          ),
+                                          margin: const EdgeInsets.symmetric(
+                                              horizontal: 16, vertical: 12),
+                                          duration: const Duration(seconds: 2),
+                                          elevation: 8,
+                                        ),
+                                      );
+                                    },
+                                  )
+                                : Container(
+                                    width: 159,
+                                    height: 40,
+                                    decoration: const BoxDecoration(
+                                      color: Colors.transparent,
+                                    ),
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceEvenly,
+                                      children: [
+                                        /// Minus Button
+                                        GestureDetector(
+                                          onTap: () {
+                                            if (quantityList[index] > 0) {
+                                              setState(() {
+                                                quantityList[index]--;
+                                              });
+
+                                              BlocProvider.of<CartBloc>(context)
+                                                  .add(
+                                                AddToCart(
+                                                  productId:
+                                                      product.productId ?? 0,
+                                                  quantity: quantityList[index],
+                                                  productType:
+                                                      product.productType ?? "",
+                                                ),
+                                              );
+
+                                              if (quantityList[index] == 0) {
+                                                ScaffoldMessenger.of(context)
+                                                    .showSnackBar(
+                                                  SnackBar(
+                                                    content: const Row(
+                                                      children: [
+                                                        Icon(Icons.check_circle,
+                                                            color:
+                                                                Colors.white),
+                                                        SizedBox(width: 12),
+                                                        Expanded(
+                                                          child: Text(
+                                                            "Removed",
+                                                            style: TextStyle(
+                                                                fontSize: 12),
+                                                          ),
+                                                        ),
+                                                      ],
+                                                    ),
+                                                    behavior: SnackBarBehavior
+                                                        .floating,
+                                                    backgroundColor:
+                                                        Colors.grey.shade600,
+                                                    shape:
+                                                        RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              12),
+                                                    ),
+                                                    margin: const EdgeInsets
+                                                        .symmetric(
+                                                        horizontal: 10,
+                                                        vertical: 10),
+                                                    duration: const Duration(
+                                                        seconds: 2),
+                                                    elevation: 8,
+                                                  ),
+                                                );
+                                              }
+                                            }
+                                          },
+                                          child: CustomPaint(
+                                            painter: GradientBorderPainter(),
+                                            child: const SizedBox(
+                                              width: 35,
+                                              height: 35,
+                                              child:
+                                                  Icon(Icons.remove, size: 18),
+                                            ),
+                                          ),
+                                        ),
+
+                                        /// Quantity
+                                        Text(
+                                          quantityList[index]
+                                              .toString()
+                                              .padLeft(2, '0'),
+                                          style: const TextStyle(
+                                            fontWeight: FontWeight.bold,
+                                            fontSize: 16,
+                                          ),
+                                        ),
+
+                                        /// Plus Button
+                                        GestureDetector(
+                                          onTap: () {
+                                            setState(() {
+                                              quantityList[index]++;
+                                            });
+
+                                            BlocProvider.of<CartBloc>(context)
+                                                .add(
+                                              AddToCart(
+                                                productId:
+                                                    product.productId ?? 0,
+                                                quantity: quantityList[index],
+                                                productType:
+                                                    product.productType ?? "",
+                                              ),
+                                            );
+                                          },
+                                          child: CustomPaint(
+                                            painter: GradientBorderPainter(),
+                                            child: const SizedBox(
+                                              width: 35,
+                                              height: 35,
+                                              child: Icon(Icons.add, size: 18),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  )
+
+                        // product.totalStock == 0
+                        //     ? CommonElevatedButton(
+                        //         label: 'Out Of Stock',
+                        //         width: 159.w,
+                        //         height: 40.h,
+                        //         isDisable: true,
+                        //         labelTStyle: const TextStyle(
+                        //             fontSize: 14, color: Colors.white),
+                        //       )
+                        //     : quantity == 0
+                        //         ? CommonElevatedButton(
+                        //             label: 'Add to Bag',
+                        //             width: 159.w,
+                        //             height: 40.h,
+                        //             labelTStyle: const TextStyle(
+                        //                 fontSize: 14,
+                        //                 color: Colors.white,
+                        //                 fontWeight: FontWeight.w600),
+                        //             onPressed: () {
+                        //               setState(() {
+                        //                 quantity = 1;
+                        //               });
+                        //
+                        //               BlocProvider.of<CartBloc>(widget.context)
+                        //                   .add(
+                        //                 AddToCart(
+                        //                     productId: product.productId ?? 0,
+                        //                     quantity: quantity,
+                        //                     productType:
+                        //                         product.productType ?? ""),
+                        //               );
+                        //               ScaffoldMessenger.of(context)
+                        //                   .showSnackBar(
+                        //                 SnackBar(
+                        //                   content: const Row(
+                        //                     children: [
+                        //                       Icon(Icons.check_circle,
+                        //                           color: Colors.white),
+                        //                       SizedBox(width: 12),
+                        //                       Expanded(
+                        //                         child: Text(
+                        //                           "Added to cart",
+                        //                           style:
+                        //                               TextStyle(fontSize: 12),
+                        //                         ),
+                        //                       ),
+                        //                     ],
+                        //                   ),
+                        //                   behavior: SnackBarBehavior.floating,
+                        //                   backgroundColor:
+                        //                       const Color(0xffFA6D00),
+                        //                   shape: RoundedRectangleBorder(
+                        //                     borderRadius:
+                        //                         BorderRadius.circular(12),
+                        //                   ),
+                        //                   margin: const EdgeInsets.symmetric(
+                        //                       horizontal: 16, vertical: 12),
+                        //                   duration: const Duration(seconds: 2),
+                        //                   elevation: 8,
+                        //                 ),
+                        //               );
+                        //             },
+                        //           )
+                        //         : Container(
+                        //             width: 159,
+                        //             height: 40,
+                        //             decoration: const BoxDecoration(
+                        //               color: Colors.transparent,
+                        //               // border: Border.all(color: Colors.orange),
+                        //               // borderRadius: BorderRadius.circular(8),
+                        //             ),
+                        //             child: Row(
+                        //               mainAxisAlignment:
+                        //                   MainAxisAlignment.spaceEvenly,
+                        //               children: [
+                        //                 // Minus button
+                        //                 GestureDetector(
+                        //                   onTap: () {
+                        //                     setState(() {
+                        //                       quantity--;
+                        //                       quantityList[index]--;
+                        //                       if (quantity == 0) {
+                        //                         // switch back to "Add to Cart"
+                        //                       }
+                        //                     });
+                        //                     BlocProvider.of<CartBloc>(context)
+                        //                         .add(
+                        //                       AddToCart(
+                        //                           productId:
+                        //                               product.productId ?? 0,
+                        //                           quantity: quantity,
+                        //                           productType:
+                        //                               product.productType ??
+                        //                                   ""),
+                        //                     );
+                        //                     if (quantity == 0) {
+                        //                       ScaffoldMessenger.of(context)
+                        //                           .showSnackBar(
+                        //                         SnackBar(
+                        //                           content: const Row(
+                        //                             children: [
+                        //                               Icon(Icons.check_circle,
+                        //                                   color: Colors.white),
+                        //                               SizedBox(width: 12),
+                        //                               Expanded(
+                        //                                 child: Text(
+                        //                                   "Removed",
+                        //                                   style: TextStyle(
+                        //                                       fontSize: 12),
+                        //                                 ),
+                        //                               ),
+                        //                             ],
+                        //                           ),
+                        //                           behavior:
+                        //                               SnackBarBehavior.floating,
+                        //                           backgroundColor:
+                        //                               Colors.grey.shade600,
+                        //                           shape: RoundedRectangleBorder(
+                        //                             borderRadius:
+                        //                                 BorderRadius.circular(
+                        //                                     12),
+                        //                           ),
+                        //                           margin: const EdgeInsets
+                        //                               .symmetric(
+                        //                               horizontal: 10,
+                        //                               vertical: 10),
+                        //                           duration: const Duration(
+                        //                               seconds: 2),
+                        //                           elevation: 8,
+                        //                         ),
+                        //                       );
+                        //                     }
+                        //                   },
+                        //                   child: CustomPaint(
+                        //                     painter: GradientBorderPainter(),
+                        //                     child: const SizedBox(
+                        //                       width: 35,
+                        //                       height: 35,
+                        //                       child:
+                        //                           Icon(Icons.remove, size: 18),
+                        //                     ),
+                        //                   ),
+                        //                 ),
+                        //
+                        //                 // Quantity display
+                        //                 Text(
+                        //                   quantityList[index]
+                        //                       .toString()
+                        //                       .padLeft(2, '0'),
+                        //                   // quantity.toString().padLeft(2, '0'),
+                        //                   style: const TextStyle(
+                        //                     fontWeight: FontWeight.bold,
+                        //                     fontSize: 16,
+                        //                   ),
+                        //                 ),
+                        //
+                        //                 // Plus button
+                        //                 GestureDetector(
+                        //                   onTap: () {
+                        //                     setState(() {
+                        //                       quantityList[index]++;
+                        //                       quantity++;
+                        //                     });
+                        //                     BlocProvider.of<CartBloc>(context)
+                        //                         .add(
+                        //                       AddToCart(
+                        //                           productId:
+                        //                               product.productId ?? 0,
+                        //                           quantity: quantity,
+                        //                           productType:
+                        //                               product.productType ??
+                        //                                   ""),
+                        //                     );
+                        //                   },
+                        //                   child: CustomPaint(
+                        //                     painter: GradientBorderPainter(),
+                        //                     child: const SizedBox(
+                        //                       width: 35,
+                        //                       height: 35,
+                        //                       child: Icon(Icons.add, size: 18),
+                        //                     ),
+                        //                   ),
+                        //                 ),
+                        //               ],
+                        //             ),
+                        //           )
                       ],
                     ),
                   );

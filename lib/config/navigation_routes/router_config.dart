@@ -145,6 +145,7 @@ import 'package:daiv/module/store/categories/presentation/screens/arguments/more
 import 'package:daiv/module/store/categories/presentation/screens/more_categories_screen.dart';
 import 'package:daiv/module/store/favourite/presentation/screens/arguments/favourite_screen_args.dart';
 import 'package:daiv/module/store/favourite/presentation/screens/favourite_screen.dart';
+import 'package:daiv/module/store/landing_page/data/model/purohit_category_model.dart';
 import 'package:daiv/module/store/landing_page/presentation/screens/store_landing_screen.dart';
 import 'package:daiv/module/store/product_details/presentation/screens/arguments/product_details_screen_args.dart';
 import 'package:daiv/module/store/product_details/presentation/screens/product_details_screen.dart';
@@ -178,6 +179,7 @@ import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
 import '../../module/seva/presentation/screens/single_seemore_temple_community.dart';
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
+import '../../module/store/landing_page/data/model/samagiri_model.dart';
 import '../../module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen2.dart';
 import '../../module/temple/presentation/screens/temple_screen_2.0.dart';
 import '../../module/terms_conditions/test_mandir/mandir.dart';
@@ -837,11 +839,18 @@ final router = GoRouter(
       path: Routes.storeLandingScreen,
       builder: (context, state) => StoreLandingScreen(
         panchangData: state.extra as AstroPanchang,
+        isStoreLoading: state.extra as bool,
+        isPujariLoading: state.extra as bool,
+        productCategories: state.extra as List<ProductCategory>,
+        purohitCategories: state.extra as List<PurohitCategoryData>,
       ),
     ),
     GoRoute(
       path: Routes.sevaLandingScreen,
-      builder: (context, state) => SevaLandingScreen(),
+      builder: (context, state) => SevaLandingScreen(
+        exploreTemple: state.extra as exploretemple.TempleExploreModel,
+        sevaLoading: state.extra as bool ?? false,
+      ),
     ),
     GoRoute(
       path: Routes.otherProfileLandingScreen,

@@ -191,7 +191,14 @@ class PujariLandingScreenState extends State<PujariLandingScreen> {
                         ),
                       );
                     } else {
-                      return const CircularProgressIndicator();
+                      return Column(
+                        children: [
+                          SizedBox(
+                            height: MediaQuery.of(context).size.height / 3.h,
+                          ),
+                          Center(child: const CircularProgressIndicator()),
+                        ],
+                      );
                     }
                   },
                 ),

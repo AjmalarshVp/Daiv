@@ -24,6 +24,8 @@ import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
+import 'package:daiv/module/pujari/presentation/bloc/pujari_bloc.dart';
+import 'package:daiv/module/pujari/presentation/bloc/pujari_bloc.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
@@ -46,6 +48,10 @@ import 'package:intl/intl.dart';
 import 'package:path_provider/path_provider.dart';
 
 import '../../../seva/domain/seva_repository_impl.dart';
+import '../../../store/landing_page/data/model/purohit_category_model.dart';
+import '../../../store/landing_page/data/model/samagiri_model.dart';
+import '../../../store/landing_page/domain/repository/store_landing_page_api_impl.dart';
+import '../../../store/landing_page/presentation/bloc/banner/banner_bloc.dart';
 import '../../../temple/presentation/screens/create_temple/presentation/bloc/create_temple_bloc.dart';
 
 class MainTab extends StatefulWidget {
@@ -91,7 +97,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
       _createTempleBloc = CreateTempleBloc(repository: TempleRepoImpl());
     }
 
-    _homeBloc = HomeBloc(HomeRepository())..add(GetBanner());
+    _homeBloc = HomeBloc(HomeRepository())..add(GetHomeBanner());
     _bloc = MainTabBloc();
 
     appLinks.uriLinkStream
@@ -122,6 +128,10 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   AstroPanchang? panchangData;
   List<String> panchangList = [];
   bool isPanchnagDataLoading = false;
+  List<ProductCategory>? productCategories = [];
+  List<PurohitCategoryData>? purohitCategories = [];
+  bool isSamaGriLoading = true;
+  bool isPujariLoading = true;
 
   @override
   void dispose() {
@@ -212,6 +222,12 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                 astroRepository: AstroRepositoryImpl(NetworkService()))
               ..add(FetchAstroPanchangEvent(selectedDate)),
           ),
+          BlocProvider(
+            create: (context) =>
+                BannerBloc(storeLandingApi: StoreLandingApiImpl())
+                  ..add(GetSamaGri())
+                  ..add(GetPurohit()),
+          ),
         ],
         child: MultiBlocListener(
           listeners: [
@@ -235,18 +251,6 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                   for (var i in state.allDeity) {
                     selectedIndex.addAll(
                         state.allDeity.map((e) => e.parentId.toString()));
-                    // await downloadAndSaveFile(
-                    //     i.beejMantraUrl,
-                    //     '${i.parentId}-beejMantra.mp3',
-                    //     i.parentId,
-                    //     i.parentDietyUrl,
-                    //     i.deityData);
-                    // await downloadAndSaveFile(
-                    //     i.stotraUrl,
-                    //     '${i.parentId}-stotra.mp3',
-                    //     i.parentId,
-                    //     i.parentDietyUrl,
-                    //     i.deityData);
                   }
 
                   HiveHelper.saveSelectedDeities(
@@ -257,6 +261,18 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                 }
               },
             ),
+            BlocListener<BannerBloc, BannerState>(
+              listener: (context, state) {
+                if (state is SamaGriList) {
+                  isSamaGriLoading = false;
+                  productCategories = state.productCategories;
+                }
+                if (state is PurohitCategoryList) {
+                  isPujariLoading = false;
+                  purohitCategories = state.purohitCategories;
+                }
+              },
+            )
           ],
           child: TabBarView(
             physics: const NeverScrollableScrollPhysics(),
@@ -267,7 +283,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                 listeners: [
                   BlocListener<HomeBloc, HomeState>(
                     listener: (context, state) {
-                      if (state is BannerState) {
+                      if (state is BannerHomeState) {
                         isLoading = false;
                         banner = state.banner;
                       }
@@ -281,7 +297,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                     listener: (context, state) {
                       if (state is ExploreTempleDataFetchedState) {
                         isSevaLoading = false;
-                        exploreTemples = null;
+                        // exploreTemples = null;
                         exploreTemples = state.templeExplores;
                       }
                       if (state is AllDeitiesFetchedState) {
@@ -297,14 +313,24 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                     if (state is AstroPanchangLoadedState) {
                       panchangData = state.panchang;
                       isPanchnagDataLoading = true;
-                      print('--------panchang data----------');
-                      print(panchangData);
                       panchangList.add(panchangData!.tithi);
                       panchangList.add(panchangData!.nakshatra);
                       panchangList.add(panchangData!.paksha);
                       panchangList.add(panchangData!.yoga);
                     }
-                  })
+                  }),
+                  BlocListener<HomeBloc, HomeState>(
+                    listener: (context, state) {
+                      if (state is BannerHomeState) {
+                        isLoading = false;
+                        banner = state.banner;
+                      }
+                      if (state is HomeErrorState) {
+                        isLoading = false;
+                        banner = [];
+                      }
+                    },
+                  ),
                 ],
                 child: BlocBuilder<AstroBloc, AstroState>(
                     builder: (context, state) {
@@ -333,11 +359,25 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
               MediaLandingPage(
                 panchangData: panchangData,
               ),
-              SevaLandingScreen(
-                panchangData: panchangData,
+              BlocBuilder<SevaBloc, SevaState>(
+                builder: (context, state) {
+                  return SevaLandingScreen(
+                    panchangData: panchangData,
+                    exploreTemple: exploreTemples,
+                    sevaLoading: isSevaLoading,
+                  );
+                },
               ),
-              StoreLandingScreen(
-                panchangData: panchangData,
+              BlocBuilder<BannerBloc, BannerState>(
+                builder: (context, state) {
+                  return StoreLandingScreen(
+                    panchangData: panchangData,
+                    isStoreLoading: isSamaGriLoading,
+                    isPujariLoading: isSamaGriLoading,
+                    productCategories: productCategories,
+                    purohitCategories: purohitCategories,
+                  );
+                },
               ),
             ],
           ),

@@ -59,7 +59,7 @@ class PujariRepoImpl extends PujariRepo {
   Future<CategoryDetailModel> getCategoryDetail(int id) async {
     try {
       NetworkResponseModel responseModel = await service.get(
-        endpoint: ApiEndPoints.getCategoryDetail(37),
+        endpoint: ApiEndPoints.getCategoryDetail(id),
       );
 
       if (responseModel.error) {
