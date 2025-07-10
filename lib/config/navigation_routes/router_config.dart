@@ -847,7 +847,10 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.sevaLandingScreen,
-      builder: (context, state) => SevaLandingScreen(),
+      builder: (context, state) => SevaLandingScreen(
+        exploreTemple: state.extra as exploretemple.TempleExploreModel,
+        sevaLoading: state.extra as bool ?? false,
+      ),
     ),
     GoRoute(
       path: Routes.otherProfileLandingScreen,

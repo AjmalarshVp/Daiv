@@ -8,13 +8,13 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/search_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 
 class SevaListScreen extends StatefulWidget {
   const SevaListScreen({super.key});
@@ -99,29 +99,57 @@ class SevaListScreenState extends State<SevaListScreen> {
                     )
                   else
                     const Center(child: CircularProgressIndicator()),
-                  Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: CommonElevatedButton(
-                      label: appLocalization.apply,
-                      isDisable: selectedItemId.isEmpty,
-                      onPressed: () {
-                        context.push(
-                          Routes.templeExploreLandingScreen,
-                          extra: TempleExploreArgs(
-                            itemId: selectedItemId,
-                            item: 'SEVA',
-                          ),
-                        );
-                      },
-                    ),
-                  ),
+
+
+                   // 110.hGap,
                 ],
               ),
             ),
+
+            floatingActionButtonLocation:
+            FloatingActionButtonLocation.centerFloat,
+            bottomNavigationBar: Container(
+              color: Colors.transparent,
+              child: Container(
+                height: 110.h,
+                decoration: const BoxDecoration(
+                    borderRadius: BorderRadius.only(
+                        topRight: Radius.circular(15),
+                        topLeft: Radius.circular(15)),
+                    color: Colors.white),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Center(
+                    child: CommonElevatedButton(
+                      width: MediaQuery.of(context).size.width,
+                      onPressed: () {},
+                      label: appLocalization.apply,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            // floatingActionButtonLocation:
+            //     FloatingActionButtonLocation.centerDocked,
+            // floatingActionButton: Padding(
+            //   padding: const EdgeInsets.all(16.0),
+            //   child: CommonElevatedButton(
+            //     label: appLocalization.apply,
+            //     isDisable: selectedItemId.isEmpty,
+            //     onPressed: () {
+            //       context.push(
+            //         Routes.templeExploreLandingScreen,
+            //         extra: TempleExploreArgs(
+            //           itemId: selectedItemId,
+            //           item: 'SEVA',
+            //         ),
+            //       );
+            //     },
+            //   ),
+            // ),
           );
         },
       ),
     );
   }
 }
-

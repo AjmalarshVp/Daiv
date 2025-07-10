@@ -251,18 +251,6 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                   for (var i in state.allDeity) {
                     selectedIndex.addAll(
                         state.allDeity.map((e) => e.parentId.toString()));
-                    // await downloadAndSaveFile(
-                    //     i.beejMantraUrl,
-                    //     '${i.parentId}-beejMantra.mp3',
-                    //     i.parentId,
-                    //     i.parentDietyUrl,
-                    //     i.deityData);
-                    // await downloadAndSaveFile(
-                    //     i.stotraUrl,
-                    //     '${i.parentId}-stotra.mp3',
-                    //     i.parentId,
-                    //     i.parentDietyUrl,
-                    //     i.deityData);
                   }
 
                   HiveHelper.saveSelectedDeities(
@@ -309,7 +297,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                     listener: (context, state) {
                       if (state is ExploreTempleDataFetchedState) {
                         isSevaLoading = false;
-                        exploreTemples = null;
+                        // exploreTemples = null;
                         exploreTemples = state.templeExplores;
                       }
                       if (state is AllDeitiesFetchedState) {
@@ -325,8 +313,6 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                     if (state is AstroPanchangLoadedState) {
                       panchangData = state.panchang;
                       isPanchnagDataLoading = true;
-                      print('--------panchang data----------');
-                      print(panchangData);
                       panchangList.add(panchangData!.tithi);
                       panchangList.add(panchangData!.nakshatra);
                       panchangList.add(panchangData!.paksha);
@@ -373,8 +359,14 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
               MediaLandingPage(
                 panchangData: panchangData,
               ),
-              SevaLandingScreen(
-                panchangData: panchangData,
+              BlocBuilder<SevaBloc, SevaState>(
+                builder: (context, state) {
+                  return SevaLandingScreen(
+                    panchangData: panchangData,
+                    exploreTemple: exploreTemples,
+                    sevaLoading: isSevaLoading,
+                  );
+                },
               ),
               BlocBuilder<BannerBloc, BannerState>(
                 builder: (context, state) {

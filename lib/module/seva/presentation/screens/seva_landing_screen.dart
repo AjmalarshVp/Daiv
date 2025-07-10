@@ -93,8 +93,15 @@ import 'dummy_temple/dummy_json.dart';
 //   ''';
 
 class SevaLandingScreen extends StatefulWidget {
-  const SevaLandingScreen({super.key, this.panchangData});
+  const SevaLandingScreen(
+      {super.key,
+      this.panchangData,
+      required this.exploreTemple,
+      required this.sevaLoading});
+
   final AstroPanchang? panchangData;
+  final TempleExploreModel? exploreTemple;
+  final bool sevaLoading;
 
   @override
   State<SevaLandingScreen> createState() => _SevaLandingScreenState();
@@ -143,7 +150,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
     final appLocalization = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    final List<String> images=[];
+    final List<String> images = [];
     return BlocProvider<SevaBloc>(
       create: (context) => _sevaBloc,
       child: BlocListener<SevaBloc, SevaState>(listener: (context, state) {
@@ -184,401 +191,445 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                     delegate: SearchBarDelegate(isPinned: isSearchBarPinned),
                   ),
                   SliverToBoxAdapter(
-                    child: Stack(
-                      children: [
-                        Container(
-                          height: size.height,
-                          width: size.width,
-                          // decoration: const BoxDecoration(
-                          //     image: DecorationImage(
-                          //         image: AssetImage(AssetsPath.bg),
-                          //         fit: BoxFit.fill)),
-                        ),
-                        SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              // TempleImage(
-                              //   templeImages:images,
-                              // ),
-                              // 24.hGap,
-                              Padding(
-                                padding: const EdgeInsets.all(16.0),
-                                child: Row(
-                                mainAxisAlignment:MainAxisAlignment.start,
-                                  children: [
-                                    Container(
-                                        width:32.w,
-                                        height: 32.h,
-                                        child: Image.asset(AssetsPath.deepImage)
-                                    ),
-                                    Text('Choose your Offerings',
-                                    style: style.bold16?.copyWith(
-                                      fontFamily: "CabinetGrotesk",
-                                      fontWeight: FontWeight.w700,
-                                    ),),
-                                  ],
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(left: 16.0,right: 16.0),
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Container(
-                                      width: 80.w,
-                                      height: 80.h,
-                                      decoration: BoxDecoration(
-                                        color:Colors.white,
-                                        borderRadius: BorderRadius.circular(15),
-                                      ),
-                                      child:Image.asset(
-                                          AssetsPath.namasteImage,
-                                          width: 54.w,
-                                          height: 44.h,
-                                          fit: BoxFit.scaleDown,
-                                      ),
-                                    ),
-                                    Container(
-                                      width: 80.w,
-                                      height: 80.h,
-                                      decoration: BoxDecoration(
-                                        color:Colors.white,
-                                        borderRadius: BorderRadius.circular(15),
-                                      ),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          30.hGap,
+                          // TempleImage(
+                          //   templeImages:images,
+                          // ),
+                          // 24.hGap,
+                          // Padding(
+                          //   padding: const EdgeInsets.all(16.0),
+                          //   child: Row(
+                          //     mainAxisAlignment: MainAxisAlignment.start,
+                          //     children: [
+                          //       Container(
+                          //           width: 32.w,
+                          //           height: 32.h,
+                          //           child:
+                          //               Image.asset(AssetsPath.deepImage)),
+                          //       Text(
+                          //         'Choose your Offerings',
+                          //         style: style.bold16?.copyWith(
+                          //           fontFamily: "CabinetGrotesk",
+                          //           fontWeight: FontWeight.w700,
+                          //         ),
+                          //       ),
+                          //     ],
+                          //   ),
+                          // ),
+                          // Padding(
+                          //   padding: const EdgeInsets.only(
+                          //       left: 16.0, right: 16.0),
+                          //   child: Row(
+                          //     mainAxisAlignment:
+                          //         MainAxisAlignment.spaceBetween,
+                          //     children: [
+                          //       Container(
+                          //         width: 80.w,
+                          //         height: 80.h,
+                          //         decoration: BoxDecoration(
+                          //           color: Colors.white,
+                          //           borderRadius: BorderRadius.circular(15),
+                          //         ),
+                          //         child: Image.asset(
+                          //           AssetsPath.namasteImage,
+                          //           width: 54.w,
+                          //           height: 44.h,
+                          //           fit: BoxFit.scaleDown,
+                          //         ),
+                          //       ),
+                          //       Container(
+                          //         width: 80.w,
+                          //         height: 80.h,
+                          //         decoration: BoxDecoration(
+                          //           color: Colors.white,
+                          //           borderRadius: BorderRadius.circular(15),
+                          //         ),
+                          //         child: Image.asset(
+                          //           AssetsPath.ganeshaImage,
+                          //           width: 54.w,
+                          //           height: 44.h,
+                          //           fit: BoxFit.scaleDown,
+                          //         ),
+                          //       ),
+                          //       Container(
+                          //         width: 80.w,
+                          //         height: 80.h,
+                          //         decoration: BoxDecoration(
+                          //           color: Colors.white,
+                          //           borderRadius: BorderRadius.circular(15),
+                          //         ),
+                          //         child: Image.asset(
+                          //           AssetsPath.donationImage,
+                          //           width: 54.w,
+                          //           height: 44.h,
+                          //           fit: BoxFit.scaleDown,
+                          //         ),
+                          //       ),
+                          //       Container(
+                          //         width: 80.w,
+                          //         height: 80.h,
+                          //         decoration: BoxDecoration(
+                          //           color: Colors.white,
+                          //           borderRadius: BorderRadius.circular(15),
+                          //         ),
+                          //         child: Image.asset(
+                          //           AssetsPath.stateImage,
+                          //           width: 54.w,
+                          //           height: 44.h,
+                          //           fit: BoxFit.scaleDown,
+                          //         ),
+                          //       ),
+                          //     ],
+                          //   ),
+                          // ),
+                          // SpiritualServiceWidget(),
+                          // SevaComingsoon(),
+                          // GestureDetector(
+                          //   onTap: () => context.push(Routes.sevaListScreen),
+                          //   child: Padding(
+                          //     padding: const EdgeInsets.all(8.0),
+                          //     child: Container(
+                          //       height: size.height * 0.2,
+                          //       width: size.width,
+                          //       decoration: BoxDecoration(
+                          //           image: const DecorationImage(
+                          //               image: AssetImage(
+                          //                 AssetsPath.sevaBanner,
+                          //               ),
+                          //               fit: BoxFit.fill),
+                          //           color: Colors.black,
+                          //           borderRadius: BorderRadius.circular(12)),
+                          //       child: Padding(
+                          //         padding: const EdgeInsets.all(12.0),
+                          //         child: Stack(
+                          //           children: [
+                          //             SizedBox(
+                          //               width: size.width / 2 - 20,
+                          //               child: Column(
+                          //                 crossAxisAlignment:
+                          //                     CrossAxisAlignment.start,
+                          //                 children: [
+                          //                   Text(
+                          //                     "Book a Seva and ",
+                          //                     style: Theme.of(context)
+                          //                         .extension<
+                          //                             TextStyleThemeExtension>()
+                          //                         ?.bold14!
+                          //                         .copyWith(
+                          //                             color: Colors.white,
+                          //                             fontSize: 22),
+                          //                   ),
+                          //                   RichText(
+                          //                     textAlign: TextAlign.start,
+                          //                     text: TextSpan(
+                          //                       children: [
+                          //                         TextSpan(
+                          //                           text: 'Get ',
+                          //                           style: Theme.of(context)
+                          //                               .extension<
+                          //                                   TextStyleThemeExtension>()
+                          //                               ?.medium20!
+                          //                               .copyWith(
+                          //                                   color:
+                          //                                       Colors.white,
+                          //                                   fontSize: 20),
+                          //                         ),
+                          //                         TextSpan(
+                          //                           text: '20%',
+                          //                           style: Theme.of(context)
+                          //                               .extension<
+                          //                                   TextStyleThemeExtension>()
+                          //                               ?.medium20!
+                          //                               .copyWith(
+                          //                                   color:
+                          //                                       Colors.white,
+                          //                                   fontSize: 24),
+                          //                         ),
+                          //                         TextSpan(
+                          //                           text: ' off ',
+                          //                           style: Theme.of(context)
+                          //                               .extension<
+                          //                                   TextStyleThemeExtension>()
+                          //                               ?.medium20!
+                          //                               .copyWith(
+                          //                                   color:
+                          //                                       Colors.white,
+                          //                                   fontSize: 18),
+                          //                         ),
+                          //                       ],
+                          //                     ),
+                          //                   ),
+                          //                   10.hGap,
+                          //                   Text("Use Code : Daiv20 ",
+                          //                       style: Theme.of(context)
+                          //                           .extension<
+                          //                               TextStyleThemeExtension>()
+                          //                           ?.greyRegular10!
+                          //                           .copyWith(
+                          //                               color: Colors.grey,
+                          //                               fontSize: 12))
+                          //                 ],
+                          //               ),
+                          //             ),
+                          //             Positioned(
+                          //               bottom: 10,
+                          //               right: 20,
+                          //               child: CommonElevatedButton(
+                          //                 label: "Book",
+                          //                 width: 100,
+                          //                 height: 40,
+                          //               ),
+                          //             )
+                          //           ],
+                          //         ),
+                          //       ),
+                          //     ),
+                          //   ),
+                          // ),
+                          // SevaCategoryWidget(),
+                          SevaCategoryWidget(),
+                          24.hGap,
 
-                                      child:Image.asset(
-                                        AssetsPath.ganeshaImage,
-                                        width: 54.w,
-                                        height: 44.h,
-                                        fit: BoxFit.scaleDown,
-                                      ),
-                                    ),
-                                    Container(
-                                      width: 80.w,
-                                      height: 80.h,
-                                      decoration: BoxDecoration(
-                                        color:Colors.white,
-                                        borderRadius: BorderRadius.circular(15),
-                                      ),
-
-                                      child:Image.asset(
-                                        AssetsPath.donationImage,
-                                        width: 54.w,
-                                        height: 44.h,
-                                        fit: BoxFit.scaleDown,
-                                      ),
-                                    ),
-                                    Container(
-                                      width: 80.w,
-                                      height: 80.h,
-                                      decoration: BoxDecoration(
-                                        color:Colors.white,
-                                        borderRadius: BorderRadius.circular(15),
-                                      ),
-
-                                      child:Image.asset(
-                                        AssetsPath.stateImage,
-                                        width: 54.w,
-                                        height: 44.h,
-                                        fit: BoxFit.scaleDown,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              // SpiritualServiceWidget(),
-                              // SevaComingsoon(),
-                              // GestureDetector(
-                              //   onTap: () => context.push(Routes.sevaListScreen),
-                              //   child: Padding(
-                              //     padding: const EdgeInsets.all(8.0),
-                              //     child: Container(
-                              //       height: size.height * 0.2,
-                              //       width: size.width,
-                              //       decoration: BoxDecoration(
-                              //           image: const DecorationImage(
-                              //               image: AssetImage(
-                              //                 AssetsPath.sevaBanner,
-                              //               ),
-                              //               fit: BoxFit.fill),
-                              //           color: Colors.black,
-                              //           borderRadius: BorderRadius.circular(12)),
-                              //       child: Padding(
-                              //         padding: const EdgeInsets.all(12.0),
-                              //         child: Stack(
-                              //           children: [
-                              //             SizedBox(
-                              //               width: size.width / 2 - 20,
-                              //               child: Column(
-                              //                 crossAxisAlignment:
-                              //                     CrossAxisAlignment.start,
-                              //                 children: [
-                              //                   Text(
-                              //                     "Book a Seva and ",
-                              //                     style: Theme.of(context)
-                              //                         .extension<
-                              //                             TextStyleThemeExtension>()
-                              //                         ?.bold14!
-                              //                         .copyWith(
-                              //                             color: Colors.white,
-                              //                             fontSize: 22),
-                              //                   ),
-                              //                   RichText(
-                              //                     textAlign: TextAlign.start,
-                              //                     text: TextSpan(
-                              //                       children: [
-                              //                         TextSpan(
-                              //                           text: 'Get ',
-                              //                           style: Theme.of(context)
-                              //                               .extension<
-                              //                                   TextStyleThemeExtension>()
-                              //                               ?.medium20!
-                              //                               .copyWith(
-                              //                                   color:
-                              //                                       Colors.white,
-                              //                                   fontSize: 20),
-                              //                         ),
-                              //                         TextSpan(
-                              //                           text: '20%',
-                              //                           style: Theme.of(context)
-                              //                               .extension<
-                              //                                   TextStyleThemeExtension>()
-                              //                               ?.medium20!
-                              //                               .copyWith(
-                              //                                   color:
-                              //                                       Colors.white,
-                              //                                   fontSize: 24),
-                              //                         ),
-                              //                         TextSpan(
-                              //                           text: ' off ',
-                              //                           style: Theme.of(context)
-                              //                               .extension<
-                              //                                   TextStyleThemeExtension>()
-                              //                               ?.medium20!
-                              //                               .copyWith(
-                              //                                   color:
-                              //                                       Colors.white,
-                              //                                   fontSize: 18),
-                              //                         ),
-                              //                       ],
-                              //                     ),
-                              //                   ),
-                              //                   10.hGap,
-                              //                   Text("Use Code : Daiv20 ",
-                              //                       style: Theme.of(context)
-                              //                           .extension<
-                              //                               TextStyleThemeExtension>()
-                              //                           ?.greyRegular10!
-                              //                           .copyWith(
-                              //                               color: Colors.grey,
-                              //                               fontSize: 12))
-                              //                 ],
-                              //               ),
-                              //             ),
-                              //             Positioned(
-                              //               bottom: 10,
-                              //               right: 20,
-                              //               child: CommonElevatedButton(
-                              //                 label: "Book",
-                              //                 width: 100,
-                              //                 height: 40,
-                              //               ),
-                              //             )
-                              //           ],
-                              //         ),
-                              //       ),
-                              //     ),
-                              //   ),
-                              // ),
-                              // SevaCategoryWidget(),
-                              24.hGap,
-                              if (exploreTemples != null)
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Padding(
-                                      padding: EdgeInsets.only(
-                                        left: 15.w,
-                                        right: 10.w,
-                                      ),
-                                      child: CommonSeeMoreListTile(
-                                        txt: appLocalization.exploreTemple,
-                                        seeMoreText: appLocalization.showMore,
-                                        isSeeMore: true,
-                                        onTap: () {
-                                          context.push(
-                                            Routes.allExploreTempleScreen,
-                                            extra: exploreTemples,
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: EdgeInsets.only(left: 15.w),
-                                      child: SizedBox(
-                                        height: size.height * 0.32,
-                                        child: BlocProvider<SevaBloc>.value(
-                                          value: _sevaBloc,
-                                          child: TempleExploreWidget(
-                                            temples: exploreTemples!.content,
-                                            exploreTemples: exploreTemples,
-                                            // onFavTap: () {
-                                            //   // _sevaBloc.add(AddTempleToFavEvent(exploreTemples!.content[0].templeId.toString()));
-                                            // },
-                                          ),
-                                        ),
-                                      ),
-                                    )
-                                  ],
-                                )
-                              else
-                                const Center(
-                                    child: CircularProgressIndicator()),
-                              12.hGap,
-                              Stack(
-                                children: [
-                                  // Background image
-                                  Padding(
-                                    padding: const EdgeInsets.all(16.0),
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(24),
-                                      child: Image.asset(
-                                        AssetsPath.sevaBannerImage,
-                                        width: MediaQuery.of(context).size.width,
-                                        height: 200.h,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                  // Content on top of image
-                                   Padding(
-                                    padding: EdgeInsets.only(left: 34.0,top:34.0),
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        const Text(
-                                          'Join the Divine Mission',
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 20,
-                                              fontWeight: FontWeight.w700,
-                                              fontFamily: 'Red Hat Display'),
-                                        ),
-                                        12.hGap,
-                                         Row(
-                                          children: [
-                                            const Text(
-                                              'Register as',
-                                              style: TextStyle(
-                                                  color:Colors.white,
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.w500,
-                                                  fontFamily: 'Red Hat Display'),
-                                            ),
-                                            4.wGap,
-                                            const Text(
-                                              'Seva Karyakarta',
-                                              style: TextStyle(
-                                                  color:Color(0xFFFFFB00),
-                                                  fontSize: 14,
-                                                  fontWeight: FontWeight.w500,
-                                                  fontFamily: 'Red Hat Display'),
-                                            ),
-                                          ],
-                                        ),
-                                        12.hGap,
-                                        const Text(
-                                          '– Serve with devotion!',
-                                          style: TextStyle(
-                                              color: Colors.white,
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w500,
-                                              fontFamily: 'Red Hat Display'),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              // if (allDeityResponse != null)
-                              //   Column(
-                              //     crossAxisAlignment: CrossAxisAlignment.start,
-                              //     children: [
-                              // Padding(
-                              //   padding:
-                              //       EdgeInsets.only(left: 15, right: 10),
-                              //   child: CommonSeeMoreListTile(
-                              //     txt: 'God of Your Choice',
-                              //     isSeeMore: true,
-                              //     onTap: () {
-                              //       context.push(
-                              //         Routes.selectDeityScreen,
-                              //         extra: allDeityResponse,
-                              //       );
-                              //     },
-                              //   ),
-                              // ),
-                              // Padding(
-                              //   padding: const EdgeInsets.only(left: 5),
-                              //   child: SizedBox(
-                              //     height: 130,
-                              //     child: SevaCircleAvatarWidget(
-                              //       allDeitiesList:
-                              //           allDeityResponse!.content,
-                              //     ),
-                              //   ),
-                              // ),
-                              //   ],
-                              // )
-                              // else
-                              //   const Center(child: CircularProgressIndicator()),
-
-
-                              // Column(
-                              //   crossAxisAlignment: CrossAxisAlignment.start,
-                              //   children: [
-                              //     Padding(
-                              //       padding: const EdgeInsets.only(
-                              //         left: 15,
-                              //         right: 10,
-                              //       ),
-                              //       child: CommonSeeMoreListTile(
-                              //         txt: appLocalization.topTemples,
-                              //         seeMoreText: appLocalization.showMore,
-                              //         isSeeMore: true,
-                              //         onTap: () {
-                              //           Navigator.push(
-                              //               context,
-                              //               MaterialPageRoute(
-                              //                 builder: (context) =>
-                              //                     AllDExploreTempleScreen(
-                              //                         templeData: templeData,
-                              //                         language:
-                              //                             language ?? "en_US"),
-                              //               ));
-                              //         },
-                              //       ),
-                              //     ),
-                              //     Padding(
-                              //       padding: const EdgeInsets.only(
-                              //         left: 15,
-                              //         right: 10,
-                              //       ),
-                              //       child: SizedBox(
-                              //         height: size.height * 0.30,
-                              //         child: DTempleExploreWidget(
-                              //             templeData: templeData,
-                              //             language: language ?? "en_Us"),
-                              //       ),
-                              //     ),
-                              //     50.hGap,
-                              //   ],
-                              // )
-                            ],
+                          Padding(
+                            padding: EdgeInsets.only(left: 17.w,right: 5.w),
+                            child: CommonSeeMoreListTile(
+                              txt: "Discover & Book Sevas",
+                              // appLocalization.exploreTemple,
+                              seeMoreText: appLocalization.showMore,
+                              isSeeMore: true,
+                              onTap: () {
+                                context.push(
+                                  Routes.allExploreTempleScreen,
+                                  extra: exploreTemples,
+                                );
+                              },
+                            ),
                           ),
-                        ),
-                      ],
+
+                          widget.sevaLoading
+                              ? SizedBox(
+                                  height: size.height * 0.32,
+                                  child: Center(
+                                      child: CircularProgressIndicator(
+                                    color: Theme.of(context).primaryColor,
+                                  )))
+                              : SizedBox(
+                                  height: size.height * 0.315,
+                                  child: widget.exploreTemple != null &&
+                                          widget.exploreTemple!.content
+                                              .isNotEmpty
+                                      ? Padding(
+                                          padding: EdgeInsets.only(
+                                              left: 18.w, top: 10.h),
+                                          child: BlocBuilder<SevaBloc,
+                                              SevaState>(
+                                            builder: (context, state) {
+                                              return TempleExploreWidget(
+                                                temples: widget
+                                                    .exploreTemple!.content,
+                                                exploreTemples:
+                                                    widget.exploreTemple!,
+                                                // onFavTap: () {},
+                                              );
+                                            },
+                                          ),
+                                        )
+                                      : const Center(
+                                          child: Text("No Data Found")),
+                                )
+                          // if (exploreTemples != null)
+                          //   Column(
+                          //     crossAxisAlignment: CrossAxisAlignment.start,
+                          //     children: [
+                          //       Padding(
+                          //         padding: EdgeInsets.only(
+                          //           left: 15.w,
+                          //           right: 10.w,
+                          //         ),
+                          //         child: CommonSeeMoreListTile(
+                          //           txt: appLocalization.exploreTemple,
+                          //           seeMoreText: appLocalization.showMore,
+                          //           isSeeMore: true,
+                          //           onTap: () {
+                          //             context.push(
+                          //               Routes.allExploreTempleScreen,
+                          //               extra: exploreTemples,
+                          //             );
+                          //           },
+                          //         ),
+                          //       ),
+                          //       Padding(
+                          //         padding: EdgeInsets.only(left: 15.w),
+                          //         child: SizedBox(
+                          //           height: size.height * 0.32,
+                          //           child: BlocProvider<SevaBloc>.value(
+                          //             value: _sevaBloc,
+                          //             child: TempleExploreWidget(
+                          //               temples: exploreTemples!.content,
+                          //               exploreTemples: exploreTemples,
+                          //               // onFavTap: () {
+                          //               //   // _sevaBloc.add(AddTempleToFavEvent(exploreTemples!.content[0].templeId.toString()));
+                          //               // },
+                          //             ),
+                          //           ),
+                          //         ),
+                          //       )
+                          //     ],
+                          //   )
+                          // else
+                          //   const Center(
+                          //       child: CircularProgressIndicator()),
+                          // 12.hGap,
+                          // Stack(
+                          //   children: [
+                          //     // Background image
+                          //     Padding(
+                          //       padding: const EdgeInsets.all(16.0),
+                          //       child: ClipRRect(
+                          //         borderRadius: BorderRadius.circular(24),
+                          //         child: Image.asset(
+                          //           AssetsPath.sevaBannerImage,
+                          //           width:
+                          //               MediaQuery.of(context).size.width,
+                          //           height: 200.h,
+                          //           fit: BoxFit.cover,
+                          //         ),
+                          //       ),
+                          //     ),
+                          //     // Content on top of image
+                          //     Padding(
+                          //       padding:
+                          //           EdgeInsets.only(left: 34.0, top: 34.0),
+                          //       child: Column(
+                          //         crossAxisAlignment:
+                          //             CrossAxisAlignment.start,
+                          //         mainAxisAlignment:
+                          //             MainAxisAlignment.center,
+                          //         children: [
+                          //           const Text(
+                          //             'Join the Divine Mission',
+                          //             style: TextStyle(
+                          //                 color: Colors.white,
+                          //                 fontSize: 20,
+                          //                 fontWeight: FontWeight.w700,
+                          //                 fontFamily: 'Red Hat Display'),
+                          //           ),
+                          //           12.hGap,
+                          //           Row(
+                          //             children: [
+                          //               const Text(
+                          //                 'Register as',
+                          //                 style: TextStyle(
+                          //                     color: Colors.white,
+                          //                     fontSize: 14,
+                          //                     fontWeight: FontWeight.w500,
+                          //                     fontFamily:
+                          //                         'Red Hat Display'),
+                          //               ),
+                          //               4.wGap,
+                          //               const Text(
+                          //                 'Seva Karyakarta',
+                          //                 style: TextStyle(
+                          //                     color: Color(0xFFFFFB00),
+                          //                     fontSize: 14,
+                          //                     fontWeight: FontWeight.w500,
+                          //                     fontFamily:
+                          //                         'Red Hat Display'),
+                          //               ),
+                          //             ],
+                          //           ),
+                          //           12.hGap,
+                          //           const Text(
+                          //             '– Serve with devotion!',
+                          //             style: TextStyle(
+                          //                 color: Colors.white,
+                          //                 fontSize: 12,
+                          //                 fontWeight: FontWeight.w500,
+                          //                 fontFamily: 'Red Hat Display'),
+                          //           ),
+                          //         ],
+                          //       ),
+                          //     ),
+                          //   ],
+                          // ),
+                          // if (allDeityResponse != null)
+                          //   Column(
+                          //     crossAxisAlignment: CrossAxisAlignment.start,
+                          //     children: [
+                          // Padding(
+                          //   padding:
+                          //       EdgeInsets.only(left: 15, right: 10),
+                          //   child: CommonSeeMoreListTile(
+                          //     txt: 'God of Your Choice',
+                          //     isSeeMore: true,
+                          //     onTap: () {
+                          //       context.push(
+                          //         Routes.selectDeityScreen,
+                          //         extra: allDeityResponse,
+                          //       );
+                          //     },
+                          //   ),
+                          // ),
+                          // Padding(
+                          //   padding: const EdgeInsets.only(left: 5),
+                          //   child: SizedBox(
+                          //     height: 130,
+                          //     child: SevaCircleAvatarWidget(
+                          //       allDeitiesList:
+                          //           allDeityResponse!.content,
+                          //     ),
+                          //   ),
+                          // ),
+                          //   ],
+                          // )
+                          // else
+                          //   const Center(child: CircularProgressIndicator()),
+
+                          // Column(
+                          //   crossAxisAlignment: CrossAxisAlignment.start,
+                          //   children: [
+                          //     Padding(
+                          //       padding: const EdgeInsets.only(
+                          //         left: 15,
+                          //         right: 10,
+                          //       ),
+                          //       child: CommonSeeMoreListTile(
+                          //         txt: appLocalization.topTemples,
+                          //         seeMoreText: appLocalization.showMore,
+                          //         isSeeMore: true,
+                          //         onTap: () {
+                          //           Navigator.push(
+                          //               context,
+                          //               MaterialPageRoute(
+                          //                 builder: (context) =>
+                          //                     AllDExploreTempleScreen(
+                          //                         templeData: templeData,
+                          //                         language:
+                          //                             language ?? "en_US"),
+                          //               ));
+                          //         },
+                          //       ),
+                          //     ),
+                          //     Padding(
+                          //       padding: const EdgeInsets.only(
+                          //         left: 15,
+                          //         right: 10,
+                          //       ),
+                          //       child: SizedBox(
+                          //         height: size.height * 0.30,
+                          //         child: DTempleExploreWidget(
+                          //             templeData: templeData,
+                          //             language: language ?? "en_Us"),
+                          //       ),
+                          //     ),
+                          //     50.hGap,
+                          //   ],
+                          // )
+                        ],
+                      ),
                     ),
                   ),
                 ],
@@ -619,8 +670,8 @@ class SearchBarDelegate extends SliverPersistentHeaderDelegate {
       onTap: !AuthService.isLoggedIn
           ? () => showLoginPromptDialog(context)
           : () {
-        context.push(Routes.globalSearchScreen);
-      },
+              context.push(Routes.globalSearchScreen);
+            },
       child: Container(
         color: isPinned ? Colors.white : Colors.transparent,
         child: Padding(
@@ -632,8 +683,8 @@ class SearchBarDelegate extends SliverPersistentHeaderDelegate {
                   onTap: !AuthService.isLoggedIn
                       ? () => showLoginPromptDialog(context)
                       : () {
-                    context.push(Routes.globalSearchScreen);
-                  },
+                          context.push(Routes.globalSearchScreen);
+                        },
                   child: Container(
                     width: MediaQuery.of(context).size.width,
                     height: 60,

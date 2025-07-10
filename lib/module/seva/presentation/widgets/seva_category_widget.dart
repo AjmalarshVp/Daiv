@@ -4,114 +4,51 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
-
-// class SevaCategoryWidget extends StatelessWidget {
-//   const SevaCategoryWidget({super.key});
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     List<Map<String, String>> data = [
-//       {
-//         "image": "assets/png/seva_png.png",
-//         "name": "Seva",
-//       },
-//       {
-//         "image": "assets/png/ladu.png",
-//         "name": "Prasad",
-//       },
-//       {
-//         "image": "assets/png/donation.png",
-//         "name": "Donation",
-//       },
-//       {
-//         "image": "assets/png/state.png",
-//         "name": "State",
-//       },
-//     ];
-//     final size = MediaQuery.of(context).size;
-//
-//     return ListView.builder(
-//       scrollDirection: Axis.horizontal,
-//       itemCount: 4,
-//       itemBuilder: (context, index) => Padding(
-//         padding: const EdgeInsets.all(8.0),
-//         child: Column(
-//           children: [
-//             Container(
-//               height: size.height * 0.12,
-//               width: size.width / 4 - 15,
-//               decoration: BoxDecoration(
-//                   image: DecorationImage(
-//                     image: AssetImage(data[index]["image"]!),
-//                   ),
-//                   boxShadow: [
-//                     BoxShadow(
-//                       color: const Color(0xFF000000).withOpacity(0.14),
-//                       blurRadius: 3,
-//                       spreadRadius: 1,
-//                       offset: const Offset(0, 5),
-//                     ),
-//                   ],
-//                   color: Colors.white,
-//                   borderRadius: BorderRadius.circular(12)),
-//             ),
-//             10.hGap,
-//             Text(
-//               data[index]["name"]!,
-//               style: Theme.of(context)
-//                   .extension<TextStyleThemeExtension>()
-//                   ?.medium20!
-//                   .copyWith(color: Colors.black, fontSize: 17),
-//             ),
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SevaCategoryWidget extends StatelessWidget {
   SevaCategoryWidget({super.key});
 
   final List<Map<String, String>> data = [
     {
-      "image": "assets/png/seva_png.png",
+      "image": AssetsPath.namasteImage,
       "name": "Seva",
     },
     {
-      "image": "assets/png/ladu.png",
-      "name": "Prasad",
+      "image": AssetsPath.ganeshaImage,
+      "name": "Deities",
     },
     {
-      "image": "assets/png/donation.png",
+      "image": AssetsPath.donationImage,
       "name": "Donation",
     },
     {
-      "image": "assets/png/state.png",
+      "image": AssetsPath.stateImage,
       "name": "State",
     },
   ];
 
   @override
   Widget build(BuildContext context) {
+    final appLocalization = AppLocalizations.of(context)!;
+
+    final theme = Theme.of(context);
     final size = MediaQuery.of(context).size;
+    final style = theme.extension<TextStyleThemeExtension>()!;
 
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(12),
-          child: Row(
-            children: [
-              Image.asset(AssetsPath.Group3),
-              Text(
-                'Fullfill Wishes',
-                style: Theme.of(context)
-                    .extension<TextStyleThemeExtension>()!
-                    .bold14,
-              ),
-            ],
+          padding: EdgeInsets.only(left: 17.w, right: 5.w),
+          child: CommonSeeMoreListTile(
+            txt: 'Choose your Offerings',
+            // appLocalization.exploreTemple,
+            seeMoreText: appLocalization.showMore,
+            isSeeMore: false,
+            onTap: () {},
           ),
         ),
+        15.hGap,
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
@@ -169,20 +106,12 @@ class SevaCategoryWidget extends StatelessWidget {
       child: Column(
         children: [
           Container(
-            height: size.height * 0.10,
+            height: size.height * 0.09,
             width: size.width / 4 - 15,
             decoration: BoxDecoration(
               image: DecorationImage(
                 image: AssetImage(imagePath),
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: const Color(0xFF000000).withOpacity(0.14),
-                  blurRadius: 3,
-                  spreadRadius: 1,
-                  offset: const Offset(0, 5),
-                ),
-              ],
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
             ),
@@ -192,8 +121,10 @@ class SevaCategoryWidget extends StatelessWidget {
             title,
             style: Theme.of(context)
                 .extension<TextStyleThemeExtension>()
-                ?.medium20!
-                .copyWith(color: Colors.black, fontSize: 14),
+                ?.bold12!
+                .copyWith(
+                  color: Colors.black,
+                ),
           ),
         ],
       ),
@@ -231,7 +162,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
             )),
         8.wGap,
         SizedBox(
-          width: MediaQuery.of(context).size.width * 0.72,
+          width: MediaQuery.of(context).size.width * 0.67.w,
           child: Padding(
             padding: const EdgeInsets.only(top: 5),
             child: Text(
@@ -257,7 +188,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
                   .extension<TextStyleThemeExtension>()
                   ?.bold12!
                   .copyWith(
-                      color: Color(0xff8C5E26),
+                      color: const Color(0xff8C5E26),
                       decoration: TextDecoration.underline,
                       decorationColor: Color(0xff8C5E26)),
             ),
