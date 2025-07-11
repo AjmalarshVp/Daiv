@@ -1,6 +1,7 @@
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
+import 'package:daiv/module/seva/data/book_seva_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/data/seva_model.dart' as seva;
@@ -15,6 +16,7 @@ import '../data/single_temple_community_info_model.dart';
 
 abstract interface class ISevaRepository {
   Future<seva.SevaModel> getItemsByType({required String itemType});
+
   Future<AvailableTypeTempleModel> getTemplesByItemId({
     required String itemId,
     required String itemType,
@@ -63,14 +65,21 @@ abstract interface class ISevaRepository {
     required double amount,
     required String campaignId,
   });
+
   Future<TempleExploreModel> getExploreTemples();
+
   Future<ExploreTempleDataWithAllItems> getAllItemsByTempleId(String templeId);
+
   Future<SingleTempleCommunityInfoModel> getSingleTempleCommunityInfo(
       String templeId);
 
   Future<AllDeityModel> getAllDeities();
+
   Future<TempleDataByDeityModel> getAllTemplesByDeity(String deityName);
+
   Future<bool> addTempleToFav(String templeId);
+
   Future<TimeSlotModel> fetchTimeSlot(int templeId);
 
+  Future<bool> bookSeva(SevaBookingRequest requestBody);
 }
