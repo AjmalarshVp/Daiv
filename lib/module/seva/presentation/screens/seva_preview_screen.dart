@@ -1,4 +1,6 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/pujari/presentation/screens/booked_pujari_screen.dart';
+import 'package:daiv/module/seva/data/book_seva_model.dart';
 import 'package:daiv/module/seva/data/details_args_screen.dart';
 import 'package:daiv/module/seva/presentation/args/add_seva_details_args.dart';
 import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
@@ -250,7 +252,7 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                                     Text(
                                       '₹ ${seva.price}',
                                       style: const TextStyle(
-                                        fontSize: 20,
+                                        fontSize: 18,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.black,
                                       ),
@@ -263,28 +265,28 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                         },
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              context.pop();
-                              context.pop();
-                            },
-                            child: const Text(
-                              'Edit date & time',
-                              style: TextStyle(
-                                color: Color(0xFF8C5E26),
-                                decoration: TextDecoration.underline,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    // Padding(
+                    //   padding: const EdgeInsets.only(right: 8.0),
+                    //   child: Row(
+                    //     mainAxisAlignment: MainAxisAlignment.end,
+                    //     children: [
+                    //       GestureDetector(
+                    //         onTap: () {
+                    //           context.pop();
+                    //           context.pop();
+                    //         },
+                    //         child: const Text(
+                    //           'Edit date & time',
+                    //           style: TextStyle(
+                    //             color: Color(0xFF8C5E26),
+                    //             decoration: TextDecoration.underline,
+                    //             fontWeight: FontWeight.w500,
+                    //           ),
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
                   ],
                 ),
               ),
@@ -309,9 +311,28 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
           width: MediaQuery.of(context).size.width,
           height: 50,
           onPressed: () {
-            context.pop();
-            context.pop();
-            context.pop();
+            List<Participant> participants =
+                widget.args.addresses.map((address) {
+              return Participant(
+                name: address.name ?? '',
+                gotra: address.gotra ?? '',
+                rashi: address.rashi ?? '',
+                nakshatra: address.nakshatra ?? '',
+              );
+            }).toList();
+
+            _sevaBloc.add(BookSevaEvent(
+                sevaBookingRequest: SevaBookingRequest(
+                    sevaId: widget.args.id,
+                    participants: participants,
+                    sevaDate: "2025-07-11",
+                    startTime: SevaStartTime(
+                        hour: 2, minute: 10, second: 10, nano: 10),
+                    countryCode: "+91",
+                    phoneNumber: "8122857394")));
+            // context.pop();
+            // context.pop();
+            // context.pop();
           },
         ),
       ),

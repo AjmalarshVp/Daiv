@@ -158,3 +158,9 @@ class FetchTimeSlotEvent extends SevaEvent {
 
   FetchTimeSlotEvent({required this.templeId});
 }
+
+class BookSevaEvent extends SevaEvent {
+  final SevaBookingRequest sevaBookingRequest;
+
+  BookSevaEvent({required this.sevaBookingRequest});
+}

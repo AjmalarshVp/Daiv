@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
+import 'package:daiv/module/seva/data/book_seva_model.dart';
 import 'package:daiv/module/seva/data/donation_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
@@ -48,6 +49,7 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     on<GetTempleByDietyNameEvent>(_getTempleByDietyNameEvent);
     on<AddTempleToFavEvent>(_addTempleToFavEvent);
     on<FetchTimeSlotEvent>(_fetchTimeSlot);
+    on<BookSevaEvent>(_bookSeva);
   }
 
   List<Map<String, int>> donationList = [];
@@ -346,6 +348,19 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     try {
       final res = await repository.fetchTimeSlot(event.templeId);
       return emit(TimeSlotState(timeSlotModel: res));
+    } catch (e) {
+      // return emit();
+    }
+  }
+
+  void _bookSeva(
+    BookSevaEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(FavLoading());
+    try {
+      final res = await repository.bookSeva(event.sevaBookingRequest);
+      return emit(BookingSeveState(booked: res));
     } catch (e) {
       // return emit();
     }

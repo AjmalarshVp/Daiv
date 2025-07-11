@@ -260,7 +260,7 @@ final class SevaRepositoryImpl implements ISevaRepository {
 
   @override
   Future<bool> bookSeva(SevaBookingRequest requestBody) async {
-    final res = await _networkService.get(
+    final res = await _networkService.post(
         endpoint: ApiEndPoints.bookSeva, data: requestBody.toJson());
 
     return true;

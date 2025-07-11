@@ -868,7 +868,6 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.SevaPreviewScreen,
-      // name: Routes.SevaPreviewScreen,
       builder: (context, state) {
         return SevaPreviewScreen(
           args: state.extra as SevaAddDetailsArgsAddress,

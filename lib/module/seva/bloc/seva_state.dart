@@ -169,3 +169,9 @@ final class TimeSlotState extends SevaState {
 
   TimeSlotState({required this.timeSlotModel});
 }
+
+class BookingSeveState extends SevaState {
+  final bool booked;
+
+  BookingSeveState({required this.booked});
+}

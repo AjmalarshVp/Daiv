@@ -573,9 +573,26 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                     if (_tabController.index == 1)
                       DonationWidget(
                         donations: templeData?.donations ?? [],
-                        onDonationAdd1: (v, title) {},
-                        onDonationAdd2: (v, title) {},
-                        onDonationAdd3: (v, title) {},
+                        onDonationAdd: (seva) {
+                          setState(() {
+                            final existingIndex = AllData.sevas
+                                .indexWhere((s) => s.itemId == seva.itemId);
+
+                            if (existingIndex != -1) {
+                              final existingSeva = AllData.sevas[existingIndex];
+
+                              if (existingSeva.price == seva.price) {
+                                return;
+                              } else {
+                                AllData.sevas[existingIndex] = seva;
+                              }
+                            } else {
+                              AllData.sevas.add(seva);
+                            }
+                            allTotalAmount = 0;
+                            calculateTotalAmount();
+                          });
+                        },
                       ),
                   ],
                 ),
@@ -985,17 +1002,17 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                             child: TextWidget(
                               textContent: 'support@daiv.co.in',
                               tStyle: style.bold12!.copyWith(
-                                color: Color(0xFFA06329),
+                                color: const Color(0xFFA06329),
                                 decoration: TextDecoration.underline,
-                                decorationColor: Color(0xFFA06329),
+                                decorationColor: const Color(0xFFA06329),
                               ),
                             ),
                           ),
                           const Spacer(),
                           GestureDetector(
                             onTap: () {
-                              Clipboard.setData(
-                                  ClipboardData(text: 'support@daiv.co.in'));
+                              Clipboard.setData(const ClipboardData(
+                                  text: 'support@daiv.co.in'));
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                     content: Text(appLocalization
@@ -1027,9 +1044,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                             child: TextWidget(
                               textContent: '+91 8951264763',
                               tStyle: style.bold12!.copyWith(
-                                color: Color(0xFFA06329),
+                                color: const Color(0xFFA06329),
                                 decoration: TextDecoration.underline,
-                                decorationColor: Color(0xFFA06329),
+                                decorationColor: const Color(0xFFA06329),
                               ),
                             ),
                           ),
@@ -1037,7 +1054,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                           GestureDetector(
                             onTap: () {
                               Clipboard.setData(
-                                  ClipboardData(text: '+91 8951264763'));
+                                  const ClipboardData(text: '+91 8951264763'));
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                     content: Text(
@@ -1140,20 +1157,20 @@ class PrasadhamTempModel {
 class DonationWidget extends StatelessWidget {
   const DonationWidget({
     super.key,
-    required this.onDonationAdd1,
-    required this.onDonationAdd2,
-    required this.onDonationAdd3,
+    required this.onDonationAdd,
+    // required this.onDonationAdd2,
+    // required this.onDonationAdd3,
     required this.donations,
   });
 
-  final void Function(int, String) onDonationAdd1;
-  final void Function(int, String) onDonationAdd2;
-  final void Function(int, String) onDonationAdd3;
+  final void Function(Seva) onDonationAdd;
+
+  // final void Function(int, String) onDonationAdd2;
+  // final void Function(int, String) onDonationAdd3;
   final List<temple.Donation> donations;
 
   @override
   Widget build(BuildContext context) {
-    print("..........amontList....${donations[0].amounts}");
     final appLocalizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
@@ -1180,7 +1197,14 @@ class DonationWidget extends StatelessWidget {
                     title: donations[index].itemName ?? "",
                     description: donations[index].description ?? "",
                     onDonateButtonClick: (v) {
-                      onDonationAdd1(v, 'Anna Danam');
+                      onDonationAdd(Seva(
+                        itemType: '',
+                        itemId: donations[index].itemId,
+                        thumbnailUrl: donations[index].thumbnailUrl,
+                        price: v,
+                        description: donations[index].description,
+                        itemName: donations[index].itemName,
+                      ));
                     },
                     prices: (donations[index].amounts ?? [])
                         .map((e) => e.toInt())
@@ -1265,23 +1289,25 @@ class DonationItem extends StatefulWidget {
 }
 
 class _DonationItemState extends State<DonationItem> {
-  bool isTextFieldVisible = false;
-
-  // int minimumAmount = 800;
+  final ValueNotifier<int?> selectedIndex = ValueNotifier<int?>(null);
   final _donateController = TextEditingController();
 
   @override
+  void dispose() {
+    selectedIndex.dispose();
+    _donateController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final appLocalization = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 12.0),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.w),
       child: Container(
         width: 393.w,
-        height: 160.h,
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          // border: Border.all(color: Colors.grey.shade300),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1305,73 +1331,217 @@ class _DonationItemState extends State<DonationItem> {
                       Text(
                         widget.title,
                         style: const TextStyle(
-                          fontSize: 16,
+                          fontSize: 14,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Cause:${widget.description}',
+                        'Cause: ${widget.description}',
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            fontSize: 14,
-                            color: Colors.black,
-                            fontWeight: FontWeight.w500),
+                          fontSize: 13,
+                          color: Colors.black,
+                          fontWeight: FontWeight.w500,
+                        ),
                       ),
                     ],
                   ),
                 ),
               ],
             ),
+
             const SizedBox(height: 16),
-            SizedBox(
-              width: 343.w,
-              height: 70.h,
-              // Adjust height as per item count
-              child: GridView.builder(
-                physics: const NeverScrollableScrollPhysics(),
-                // So it doesn’t scroll inside main view
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 3,
-                  mainAxisSpacing: 10,
-                  crossAxisSpacing: 10,
-                  childAspectRatio: 93 / 56,
-                ),
-                itemCount: widget.prices.length,
-                itemBuilder: (context, index) {
-                  final amount = widget.prices[index];
-                  return GestureDetector(
-                    onTap: () {
-                      widget.onDonateButtonClick(amount);
-                    },
-                    child: Container(
-                      width: 93.w,
-                      height: 56.h,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: Colors.black12),
-                        borderRadius: BorderRadius.circular(16),
-                        color: Colors.white,
-                      ),
-                      alignment: Alignment.center,
-                      child: Text(
-                        '₹ $amount',
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
-                      ),
+
+            /// Donation options with ValueListenableBuilder
+            Container(
+              padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 5.h),
+              width: 323.w,
+              child: ValueListenableBuilder<int?>(
+                valueListenable: selectedIndex,
+                builder: (context, value, _) {
+                  return GridView.builder(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 3,
+                      mainAxisSpacing: 10.h,
+                      crossAxisSpacing: 10.w,
+                      childAspectRatio: 79.w / 46.h,
                     ),
+                    itemCount: widget.prices.length,
+                    itemBuilder: (context, index) {
+                      final amount = widget.prices[index];
+                      final isSelected = index == value;
+
+                      return GestureDetector(
+                        onTap: () {
+                          selectedIndex.value = index;
+                          widget.onDonateButtonClick(amount);
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(6),
+                            border: Border.all(
+                              color:
+                                  isSelected ? Colors.orange : Colors.black12,
+                              width: isSelected ? 2.w : 1.w,
+                            ),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            '₹ $amount',
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                              color: Colors.black87,
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   );
                 },
               ),
-            ),
+            )
           ],
         ),
       ),
     );
   }
 }
+
+// class DonationItem extends StatefulWidget {
+//   final String imageUrl;
+//   final String title;
+//   final String description;
+//   final void Function(int) onDonateButtonClick;
+//   final int price;
+//   final List<int> prices;
+//
+//   const DonationItem({
+//     super.key,
+//     required this.imageUrl,
+//     required this.title,
+//     required this.description,
+//     required this.onDonateButtonClick,
+//     required this.price,
+//     required this.prices,
+//   });
+//
+//   @override
+//   State<DonationItem> createState() => _DonationItemState();
+// }
+//
+// class _DonationItemState extends State<DonationItem> {
+//   bool isTextFieldVisible = false;
+//
+//   // int minimumAmount = 800;
+//   final _donateController = TextEditingController();
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     final appLocalization = AppLocalizations.of(context)!;
+//     return Padding(
+//       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.w),
+//       child: Container(
+//         width: 393.w,
+//         height: 180.h,
+//         decoration: BoxDecoration(
+//           color: Colors.white,
+//           borderRadius: BorderRadius.circular(16),
+//           // border: Border.all(color: Colors.grey.shade300),
+//         ),
+//         child: Column(
+//           crossAxisAlignment: CrossAxisAlignment.start,
+//           children: [
+//             Row(
+//               children: [
+//                 ClipRRect(
+//                   borderRadius: BorderRadius.circular(8),
+//                   child: Image.network(
+//                     widget.imageUrl,
+//                     height: 60.h,
+//                     width: 60.w,
+//                     fit: BoxFit.cover,
+//                   ),
+//                 ),
+//                 const SizedBox(width: 10),
+//                 Expanded(
+//                   child: Column(
+//                     crossAxisAlignment: CrossAxisAlignment.start,
+//                     children: [
+//                       Text(
+//                         widget.title,
+//                         style: const TextStyle(
+//                           fontSize: 16,
+//                           fontWeight: FontWeight.bold,
+//                         ),
+//                       ),
+//                       const SizedBox(height: 4),
+//                       Text(
+//                         'Cause:${widget.description}',
+//                         maxLines: 3,
+//                         overflow: TextOverflow.ellipsis,
+//                         style: const TextStyle(
+//                             fontSize: 14,
+//                             color: Colors.black,
+//                             fontWeight: FontWeight.w500),
+//                       ),
+//                     ],
+//                   ),
+//                 ),
+//               ],
+//             ),
+//             const SizedBox(height: 16),
+//             Container(
+//               padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 5.h),
+//               width: 323.w,
+//               decoration: BoxDecoration(
+//                 borderRadius: BorderRadius.circular(8),
+//               ),
+//               child: GridView.builder(
+//                 shrinkWrap: true,
+//                 physics: const NeverScrollableScrollPhysics(),
+//                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+//                   crossAxisCount: 3,
+//                   mainAxisSpacing: 10.h,
+//                   crossAxisSpacing: 10.w,
+//                   childAspectRatio: 79.w / 46.h, // ✅ Responsive ratio
+//                 ),
+//                 itemCount: widget.prices.length,
+//                 itemBuilder: (context, index) {
+//                   final amount = widget.prices[index];
+//                   return GestureDetector(
+//                     onTap: () => widget.onDonateButtonClick(amount),
+//                     child: Container(
+//                       decoration: BoxDecoration(
+//                         color: Colors.white,
+//                         borderRadius: BorderRadius.circular(6),
+//                         border: Border.all(color: Colors.black12),
+//                       ),
+//                       alignment: Alignment.center,
+//                       child: Text(
+//                         '₹ $amount',
+//                         style: const TextStyle(
+//                           fontWeight: FontWeight.bold,
+//                           fontSize: 14,
+//                           color: Colors.black87,
+//                         ),
+//                       ),
+//                     ),
+//                   );
+//                 },
+//               ),
+//             )
+//           ],
+//         ),
+//       ),
+//     );
+//   }
+// }
 
 class PrasadhamWidget extends StatelessWidget {
   const PrasadhamWidget({
@@ -1398,7 +1568,7 @@ class PrasadhamWidget extends StatelessWidget {
         child: ExpansionTile(
           title: Text(
             appLocalization.prasadam,
-            style: TextStyle(
+            style: const TextStyle(
               fontSize: 16,
               fontWeight: FontWeight.w600,
               color: Color(0xFF8D8E9F),
