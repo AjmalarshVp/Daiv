@@ -424,7 +424,8 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
                             sevas: widget.args.sevas,
                             addresses:addresses,
                             temple:widget.args.temple,
-                            selectedDate:widget.args.selectedDate,
+                            selectedDate: DateTime.now()
+                            // selectedDate:widget.args.selectedDate,
                           ),
                         );
                       }
