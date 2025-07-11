@@ -152,3 +152,9 @@ final class AddTempleToFavEvent extends SevaEvent {
 
   AddTempleToFavEvent(this.templeId);
 }
+
+class FetchTimeSlotEvent extends SevaEvent {
+  final int templeId;
+
+  FetchTimeSlotEvent({required this.templeId});
+}

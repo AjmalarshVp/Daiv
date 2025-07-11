@@ -8,6 +8,7 @@ import 'package:daiv/module/seva/data/temple_data_by_diety_model.dart';
 import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
 import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
+import 'package:daiv/module/seva/data/time_slot_model.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 
 import '../data/single_temple_community_info_model.dart';
@@ -70,5 +71,6 @@ abstract interface class ISevaRepository {
   Future<AllDeityModel> getAllDeities();
   Future<TempleDataByDeityModel> getAllTemplesByDeity(String deityName);
   Future<bool> addTempleToFav(String templeId);
+  Future<TimeSlotModel> fetchTimeSlot(int templeId);
 
 }

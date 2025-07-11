@@ -176,4 +176,5 @@ class ApiEndPoints {
   static const musicCategoryByIdWithoutToken = "song/category/songs";
   static const getSamaGriLp = "e-commerce/product/categories/lp";
   static const getPurohitLp = "purohit/explore-puja";
+  static const fetchTimeSLot = "temple/seva/available/slots/";
 }

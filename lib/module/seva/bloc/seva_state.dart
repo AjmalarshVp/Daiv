@@ -159,7 +159,13 @@ final class TempleAddedFavState extends SevaState {
   final bool isAdded;
   final int id;
 
-  TempleAddedFavState(this.isAdded,this.id);
+  TempleAddedFavState(this.isAdded, this.id);
 }
 
 final class FavLoading extends SevaState {}
+
+final class TimeSlotState extends SevaState {
+  final TimeSlotModel timeSlotModel;
+
+  TimeSlotState({required this.timeSlotModel});
+}

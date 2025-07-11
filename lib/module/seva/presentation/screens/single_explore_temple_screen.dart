@@ -5,6 +5,7 @@ import 'package:daiv/module/astro/presentation/widgets/calender_widget.dart';
 import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
 import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.dart';
 import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
+import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/details_args_screen.dart';
 import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
@@ -13,6 +14,7 @@ import 'package:daiv/module/seva/data/new_details_screen_args.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/screens/donation_screen.dart';
+import 'package:daiv/module/seva/presentation/args/time_slot_args.dart';
 import 'package:daiv/module/seva/presentation/widgets/donation_items_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_calender_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_details_widget.dart';
@@ -57,7 +59,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
   List<Content> exploreCommList = [];
   List<String> templeImages = [];
   late TabController _tabController;
-  DateTime _selectedDate = DateTime.now();
+  final DateTime _selectedDate = DateTime.now();
   String selectedSlot = '4pm - 6pm';
 
   void toggleSeva(Seva seva) {
@@ -135,10 +137,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
 
   @override
   Widget build(BuildContext context) {
-    print('------------sanjay------------------');
-    print(AllData.sevas.length);
-    print(widget.temple);
-    print(AllData.sevas);
     final appLocalizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
@@ -154,7 +152,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
             fontSize: 18,
           ),
           searchIcon: false,
-          notificationIcon: true,
+          notificationIcon: false,
           favIcon: true,
         ),
         body: SafeArea(
@@ -611,9 +609,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                 fontSize: 18,
                               ),
                             ),
-                            const Text(
-                              '3 Item',
-                              style: TextStyle(
+                            Text(
+                              '${AllData.sevas.length} Item',
+                              style: const TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w400,
                               ),
@@ -623,7 +621,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                         CustomSvgIcons(
                             icon: SvgIcons.dropdowncollapse,
                             width: 9.w,
-                            height: 16.h,
+                            height: 10.h,
                             onTap: () {
                               showModalBottomSheet(
                                 context: context,
@@ -719,16 +717,15 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                                     ),
                                                   ],
                                                 ),
-                                                CustomSvgIcons(
-                                                  icon:
-                                                      SvgIcons.dropdowncollapse,
-                                                  width: 9.w,
-                                                  height: 16.h,
-                                                  onTap: () {},
-                                                ),
+                                                // CustomSvgIcons(
+                                                //   icon:
+                                                //       SvgIcons.dropdowncollapse,
+                                                //   width: 9.w,
+                                                //   height: 6.h,
+                                                //   onTap: () {},
+                                                // ),
                                                 Container(
                                                   width: 224.w,
-                                                  height: 70.h,
                                                   padding: const EdgeInsets
                                                       .symmetric(
                                                       vertical: 10,
@@ -885,9 +882,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                         // ),
                         Container(
                           width: 190.w,
-                          height: 65.h,
+                          height: 75.h,
                           padding: const EdgeInsets.symmetric(
-                              vertical: 10, horizontal: 5),
+                              vertical: 0, horizontal: 0),
                           decoration: BoxDecoration(
                             // color: Colors.transparent,
                             borderRadius: BorderRadius.circular(12),
@@ -1156,6 +1153,7 @@ class DonationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print("..........amontList....${donations[0].amounts}");
     final appLocalizations = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
@@ -1175,17 +1173,20 @@ class DonationWidget extends StatelessWidget {
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Padding(
-                    padding: const EdgeInsets.all(7),
-                    child: DonationItem(
-                      price: donations[index].price?.toInt() ?? 0,
-                      imageUrl: donations[index].thumbnailUrl ?? '',
-                      title: donations[index].itemName ?? "",
-                      description: donations[index].description ?? "",
-                      onDonateButtonClick: (v) {
-                        onDonationAdd1(v, 'Anna Danam');
-                      },
-                      prices: donations[index].amounts ?? [],
-                    ),),
+                  padding: const EdgeInsets.all(7),
+                  child: DonationItem(
+                    price: donations[index].price?.toInt() ?? 0,
+                    imageUrl: donations[index].thumbnailUrl ?? '',
+                    title: donations[index].itemName ?? "",
+                    description: donations[index].description ?? "",
+                    onDonateButtonClick: (v) {
+                      onDonationAdd1(v, 'Anna Danam');
+                    },
+                    prices: (donations[index].amounts ?? [])
+                        .map((e) => e.toInt())
+                        .toList(),
+                  ),
+                ),
                 // children: [
                 //   // Seva List
                 //   SevaItem(
@@ -1746,6 +1747,8 @@ class SevaWidget extends StatelessWidget {
                       allTotalAmount: allTotalAmount,
                       selectedSlot: selectedSlot,
                       temple: templeData,
+                      id: seva[index].itemId ?? 0,
+                      seva: seva[index],
                     )),
                 // children: [
                 //   // Seva List
@@ -1812,6 +1815,8 @@ class SevaItem extends StatefulWidget {
   final int allTotalAmount;
   final String selectedSlot;
   final temp.Content temple;
+  final int id;
+  final Donation seva;
 
   const SevaItem({
     super.key,
@@ -1824,6 +1829,8 @@ class SevaItem extends StatefulWidget {
     required this.allTotalAmount,
     required this.selectedSlot,
     required this.temple,
+    required this.id,
+    required this.seva,
   });
 
   @override
@@ -1849,6 +1856,18 @@ class _SevaItemState extends State<SevaItem> {
                   height: 70,
                   width: 70,
                   fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      height: 70,
+                      width: 70,
+                      color: Colors.grey[300],
+                      alignment: Alignment.center,
+                      child: Icon(
+                        Icons.broken_image,
+                        color: Colors.grey[700],
+                      ),
+                    );
+                  },
                 ),
               ),
               const SizedBox(width: 10),
@@ -1948,58 +1967,46 @@ class _SevaItemState extends State<SevaItem> {
                         border: Border.all(color: Colors.grey.shade300),
                         borderRadius: BorderRadius.circular(12),
                       ),
-                      child: Row(
-                        children: [
-                          Expanded(
-                            child: Text(
-                              'DD/MM/YYYY, 00am - 00pm',
-                              style: TextStyle(
-                                color: Colors.grey.shade500,
-                                fontSize: 14,
-                              ),
+                      child: GestureDetector(
+                        onTap: () {
+                          showModalBottomSheet(
+                            context: context,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius: BorderRadius.vertical(
+                                  top: Radius.circular(16)),
                             ),
-                          ),
-                          CustomSvgIcons(
-                            icon: SvgIcons.calendar2,
-                            width: 20.w,
-                            height: 20.h,
-                            onTap: () {
-                              showModalBottomSheet(
-                                context: context,
-                                shape: const RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.vertical(
-                                      top: Radius.circular(16)),
-                                ),
-                                isScrollControlled: true,
-                                // Optional: use if calendar needs full height
-                                builder: (context) {
-                                  return SizedBox(
-                                    height: MediaQuery.of(context).size.height *
-                                        0.98.h,
-                                    child: Padding(
-                                      padding: EdgeInsets.only(
-                                          // bottom: MediaQuery.of(context)
-                                          //     .viewInsets
-                                          //     .bottom,
-                                          ),
-                                      child: SevaCalenderWidget(
-                                          args: DetailsScreenArgs(
-                                              itemType: 'Seva',
-                                              itemId: '101',
-                                              totalAmount:
-                                                  widget.allTotalAmount,
-                                              selectedDay: 'monday',
-                                              selectedSlot: widget.selectedSlot,
-                                              sevas: AllData.sevas,
-                                              addresses: [],
-                                              temple: widget.temple)),
-                                    ),
-                                  );
-                                },
+                            isScrollControlled: true,
+                            // Optional: use if calendar needs full height
+                            builder: (context) {
+                              return SizedBox(
+                                height:
+                                    MediaQuery.of(context).size.height * 0.98.h,
+                                child: SevaCalenderWidget(
+                                    args: TimeSlotArgs(
+                                        sevaId: widget.id, seva: widget.seva)),
                               );
                             },
-                          )
-                        ],
+                          );
+                        },
+                        child: Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                'DD/MM/YYYY, 00am - 00pm',
+                                style: TextStyle(
+                                  color: Colors.grey.shade500,
+                                  fontSize: 14,
+                                ),
+                              ),
+                            ),
+                            CustomSvgIcons(
+                              icon: SvgIcons.calendar2,
+                              width: 20.w,
+                              height: 20.h,
+                              onTap: () {},
+                            )
+                          ],
+                        ),
                       ),
                     ),
                   ],

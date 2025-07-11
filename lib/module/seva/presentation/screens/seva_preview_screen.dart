@@ -1,5 +1,6 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/seva/data/details_args_screen.dart';
+import 'package:daiv/module/seva/presentation/args/add_seva_details_args.dart';
 import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/widgets/dottedline_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
@@ -15,7 +16,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 class SevaPreviewScreen extends StatefulWidget {
   const SevaPreviewScreen({super.key,required this.args});
-  final DetailsScreenArgs args;
+  final SevaAddDetailsArgsAddress args;
+
 
   @override
   State<SevaPreviewScreen> createState() => _SevaPreviewScreenState();
@@ -141,7 +143,8 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                            Text(
-                            widget.args.temple.templeName!,
+                             "",
+                            // widget.args.temple.templeName!,
                             style: const TextStyle(
                               fontWeight: FontWeight.w700,
                               fontSize: 20,
@@ -162,11 +165,11 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                     // Seva Card
                     SizedBox(
                       child: ListView.builder(
-                        itemCount:widget.args.sevas.length,
+                        itemCount:1,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemBuilder: (context, index) {
-                          final seva =widget.args.sevas[index];
+                          final seva =widget.args.seva;
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 16.0),
                             child: Container(
@@ -182,7 +185,7 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      widget.args.itemType,
+                                     "itemType",
                                       style: style.bold16?.copyWith(
                                         fontFamily: "CabinetGrotesk",
                                         fontWeight: FontWeight.w700,
@@ -194,15 +197,16 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          '${DateFormat('d MMMM yyyy').format(widget.args.selectedDate!)},${widget.args.selectedDay}',
-                                          style: const TextStyle(
+                                      "Time"
+                                          // '${DateFormat('d MMMM yyyy').format(widget.args.selectedDate!)},${widget.args.selectedDay}',
+                                         , style: const TextStyle(
                                             color: Color(0xFF67687C),
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
                                          Text(
-                                          widget.args.selectedSlot,
+                                          widget.args.timeSlot,
                                           style: const TextStyle(
                                             color: Color(0xFF9893B1),
                                             fontSize: 14,

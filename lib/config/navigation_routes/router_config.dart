@@ -176,6 +176,7 @@ import '../../module/media/presentation/screens/videos/presentation/screens/tren
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
+import '../../module/seva/presentation/args/add_seva_details_args.dart';
 import '../../module/seva/presentation/screens/single_seemore_temple_community.dart';
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
@@ -589,7 +590,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.newDetailsScreen,
       builder: (context, state) => NewDetailsScreen(
-        args: state.extra as DetailsScreenArgs,
+        args: state.extra as SevaAddDetailsArgs,
       ),
     ),
     GoRoute(
@@ -867,10 +868,10 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.SevaPreviewScreen,
-      name: Routes.SevaPreviewScreen,
+      // name: Routes.SevaPreviewScreen,
       builder: (context, state) {
         return SevaPreviewScreen(
-          args: state.extra as DetailsScreenArgs,
+          args: state.extra as SevaAddDetailsArgsAddress,
         );
       },
     ),
