@@ -6,16 +6,17 @@ class CartModel {
   final double? mudraSavings;
   final double? platformFee;
   final double? totalAmount;
+  final int? cartId;
 
-  CartModel({
-    required this.cartItems,
-    this.totalCartPrice,
-    this.couponDiscount,
-    this.tax,
-    this.mudraSavings,
-    this.platformFee,
-    this.totalAmount,
-  });
+  CartModel(
+      {required this.cartItems,
+      this.totalCartPrice,
+      this.couponDiscount,
+      this.tax,
+      this.mudraSavings,
+      this.platformFee,
+      this.totalAmount,
+      this.cartId});
 
   factory CartModel.fromJson(Map<String, dynamic> json) => CartModel(
         cartItems: List<CartItem>.from(
@@ -26,6 +27,7 @@ class CartModel {
         mudraSavings: json["mudraSavings"],
         platformFee: json["platformFee"],
         totalAmount: json["totalAmount"],
+        cartId: json["cartId"],
       );
 }
 

@@ -326,8 +326,7 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                     sevaId: widget.args.id,
                     participants: participants,
                     sevaDate: "2025-07-11",
-                    startTime: SevaStartTime(
-                        hour: 2, minute: 10, second: 10, nano: 10),
+                    startTime: "08:00:00",
                     countryCode: "+91",
                     phoneNumber: "8122857394")));
             // context.pop();

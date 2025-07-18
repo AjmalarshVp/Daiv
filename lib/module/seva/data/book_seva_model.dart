@@ -2,7 +2,7 @@ class SevaBookingRequest {
   final int sevaId;
   final List<Participant> participants;
   final String sevaDate;
-  final SevaStartTime startTime;
+  final String startTime;
   final String countryCode;
   final String phoneNumber;
 
@@ -22,7 +22,7 @@ class SevaBookingRequest {
           .map((e) => Participant.fromJson(e))
           .toList(),
       sevaDate: json['sevaDate'],
-      startTime: SevaStartTime.fromJson(json['startTime']),
+      startTime: json['startTime'],
       countryCode: json['countryCode'],
       phoneNumber: json['phoneNumber'],
     );
@@ -33,7 +33,7 @@ class SevaBookingRequest {
       'sevaId': sevaId,
       'participants': participants.map((e) => e.toJson()).toList(),
       'sevaDate': sevaDate,
-      'startTime': startTime.toJson(),
+      'startTime': startTime,
       'countryCode': countryCode,
       'phoneNumber': phoneNumber,
     };

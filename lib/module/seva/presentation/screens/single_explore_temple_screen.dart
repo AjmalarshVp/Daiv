@@ -678,8 +678,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                             ],
                                           ),
                                           20.hGap,
-
-                                          // ✅ Dynamically build donation/seva cards
                                           Expanded(
                                             child: ListView.builder(
                                               itemCount: AllData.sevas.length,
@@ -701,9 +699,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                               },
                                             ),
                                           ),
-
                                           10.hGap,
-
                                           Padding(
                                             padding: const EdgeInsets.all(8.0),
                                             child: Row(
@@ -2009,6 +2005,16 @@ class SevaItem extends StatefulWidget {
 
 class _SevaItemState extends State<SevaItem> {
   bool isAdded = false;
+  bool isAddedDate = false;
+
+  @override
+  void initState() {
+    if (widget.seva.bookingDate != null) {
+      isAdded = true;
+      isAddedDate = true;
+    }
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -2134,47 +2140,57 @@ class _SevaItemState extends State<SevaItem> {
                       height: 52.h,
                       padding: const EdgeInsets.symmetric(horizontal: 12),
                       decoration: BoxDecoration(
+                        color: isAddedDate && isAdded ? Colors.grey : null,
                         border: Border.all(color: Colors.grey.shade300),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: GestureDetector(
-                        onTap: () {
-                          showModalBottomSheet(
-                            context: context,
-                            shape: const RoundedRectangleBorder(
-                              borderRadius: BorderRadius.vertical(
-                                  top: Radius.circular(16)),
-                            ),
-                            isScrollControlled: true,
-                            // Optional: use if calendar needs full height
-                            builder: (context) {
-                              return SizedBox(
-                                height:
-                                    MediaQuery.of(context).size.height * 0.98.h,
-                                child: SevaCalenderWidget(
-                                    args: TimeSlotArgs(
-                                        sevaId: widget.id, seva: widget.seva)),
-                              );
-                            },
-                          );
-                        },
+                        onTap: isAddedDate && isAdded
+                            ? () {}
+                            : () {
+                                showModalBottomSheet(
+                                  context: context,
+                                  shape: const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.vertical(
+                                        top: Radius.circular(16)),
+                                  ),
+                                  isScrollControlled: true,
+                                  // Optional: use if calendar needs full height
+                                  builder: (context) {
+                                    return SizedBox(
+                                      height:
+                                          MediaQuery.of(context).size.height *
+                                              0.68.h,
+                                      child: SevaCalenderWidget(
+                                          args: TimeSlotArgs(
+                                              sevaId: widget.id,
+                                              seva: widget.seva)),
+                                    );
+                                  },
+                                );
+                              },
                         child: Row(
                           children: [
                             Expanded(
                               child: Text(
-                                'DD/MM/YYYY, 00am - 00pm',
+                                isAddedDate && isAdded
+                                    ? widget.seva.bookingDate ?? ""
+                                    : 'DD/MM/YYYY, 00am - 00pm',
                                 style: TextStyle(
-                                  color: Colors.grey.shade500,
+                                  color: isAddedDate && isAdded
+                                      ? Colors.black
+                                      : Colors.grey.shade500,
                                   fontSize: 14,
                                 ),
                               ),
                             ),
-                            CustomSvgIcons(
-                              icon: SvgIcons.calendar2,
-                              width: 20.w,
-                              height: 20.h,
-                              onTap: () {},
-                            )
+                            if (!(isAddedDate && isAdded))
+                              CustomSvgIcons(
+                                icon: SvgIcons.calendar2,
+                                width: 20.w,
+                                height: 20.h,
+                                onTap: () {},
+                              )
                           ],
                         ),
                       ),

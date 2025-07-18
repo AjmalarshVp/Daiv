@@ -534,7 +534,7 @@ class Donation {
   final String? quantity;
   final List<num>? amounts;
   final String? benefits;
-  final dynamic bookingDate;
+  final String? bookingDate;
 
   Donation({
     this.itemId,

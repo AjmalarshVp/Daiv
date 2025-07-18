@@ -178,4 +178,5 @@ class ApiEndPoints {
   static const getPurohitLp = "purohit/explore-puja";
   static const fetchTimeSLot = "temple/seva/available/slots/";
   static const bookSeva = "temple/user/order/seva";
+  static String getOrderDetails = 'e-commerce/order/create';
 }

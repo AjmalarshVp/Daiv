@@ -21,8 +21,13 @@ import 'package:go_router/go_router.dart';
 
 class ShippingAddressScreen extends StatefulWidget {
   final String redeemText;
+  final void Function(String addressId)? onAddressFetched;
 
-  const ShippingAddressScreen({super.key, required this.redeemText});
+  const ShippingAddressScreen({
+    super.key,
+    required this.redeemText,
+    this.onAddressFetched,
+  });
 
   @override
   State<ShippingAddressScreen> createState() => _ShippingAddressScreenState();
@@ -74,6 +79,10 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                       (e) => e.isDefault == true,
                       orElse: () => state.addresses.addresses.first,
                     );
+                    WidgetsBinding.instance.addPostFrameCallback((_) {
+                      widget.onAddressFetched
+                          ?.call(defaultAddress.addressId.toString() ?? "0");
+                    });
 
                     return Padding(
                       padding: const EdgeInsets.only(bottom: 16.0),

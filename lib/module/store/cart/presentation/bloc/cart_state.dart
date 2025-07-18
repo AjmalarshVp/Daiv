@@ -22,8 +22,23 @@ class CartError extends CartState {
   CartError({required this.errorMessage});
 }
 
-// class UpdateProductPriceState extends CartState {
-//   final int totalPrice;
-//
-//   UpdateProductPriceState({required this.totalPrice});
-// }
+class PaymentSession extends CartState {
+  final PymnetOrderDetailsModel data;
+
+  PaymentSession({required this.data});
+}
+
+class PaymentErrorState extends CartState {
+  final String data;
+
+  PaymentErrorState({required this.data});
+}
+
+class PaymentVerificationState extends CartState {
+  final PaymenttVerifyModel data;
+
+  PaymentVerificationState({required this.data});
+
+  @override
+  List<Object> get props => [Random().nextDouble()];
+}

@@ -3,6 +3,8 @@ import 'dart:math';
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/module/store/cart/data/model/add_to_cart_model.dart';
 import 'package:daiv/module/store/cart/data/model/cart_model.dart';
+import 'package:daiv/module/store/cart/data/model/order_model.dart';
+import 'package:daiv/module/store/cart/data/model/payment_verify_model.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart'
     show CartApiImpl;
@@ -19,6 +21,9 @@ class CartBloc extends Bloc<CartEvent, CartState> {
   CartBloc({required this.cartApi}) : super(InitialState()) {
     on<AddToCart>(_addedToCart);
     on<GetCart>(_getCart);
+    on<InitiatePayment>(_initiatePayment);
+    on<VerifyPaymentEvent>(_verifyPaymentEvent);
+
     // on<UpdateProductPrice>(_updatePrice);
   }
 
@@ -45,9 +50,25 @@ class CartBloc extends Bloc<CartEvent, CartState> {
     }
   }
 
-// void _updatePrice(UpdateProductPrice event, Emitter<CartState> emit) async {
-//   emit(UpdateProductPriceState(totalPrice: event.totalPrice));
-// }
+  _initiatePayment(InitiatePayment event, Emitter<CartState> emit) async {
+    print(".........payment${event.cartId},${event.addressId}");
+    try {
+      PymnetOrderDetailsModel res =
+          await cartApi.initiatePayment(event.cartId, event.addressId);
+      emit(PaymentSession(data: res));
+    } catch (e) {
+      emit(PaymentErrorState(data: e.toString()));
+    }
+  }
+
+  _verifyPaymentEvent(VerifyPaymentEvent event, Emitter<CartState> emit) async {
+    try {
+      PaymenttVerifyModel res = await cartApi.verifyPayment(event.id);
+      emit(PaymentVerificationState(data: res));
+    } catch (e) {
+      emit(PaymentErrorState(data: e.toString()));
+    }
+  }
 }
 
 // class CartBlocSingleton {
