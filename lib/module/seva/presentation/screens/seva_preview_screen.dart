@@ -311,8 +311,12 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
           width: MediaQuery.of(context).size.width,
           height: 50,
           onPressed: () {
+            context.pop();
+            context.pop();
+            context.pop();
+            context.pop();
             context
-                .pushNamed(
+                .push(
               Routes.singleExploreTempleScreen,
               extra: widget.args.sevaContent,
             )
