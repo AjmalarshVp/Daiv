@@ -425,7 +425,8 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
                             seva: widget.args.seva,
                             date: widget.args.date,
                             timeSlot: widget.args.timeSlot,
-                            addresses: addresses));
+                            addresses: addresses,
+                            sevaContent: widget.args.sevaContent));
                   }
                 }),
           ),

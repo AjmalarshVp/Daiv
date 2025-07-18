@@ -15,7 +15,7 @@ class DetailsScreenArgs {
   final String selectedSlot;
   final List<Seva> sevas;
   final List<CheckOutAddressModel> addresses;
-  final Content temple;
+  final SevaContent temple;
 
   DetailsScreenArgs({
     required this.itemType,

@@ -554,7 +554,8 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
                             id: widget.args.sevaId,
                             seva: widget.args.seva,
                             date: selectedSlot ?? "",
-                            timeSlot: _selectedDay.toString() ?? ''));
+                            timeSlot: _selectedDay.toString() ?? '',
+                            sevaContent: widget.args.sevaContent));
                   },
                 ),
               ),

@@ -13,7 +13,7 @@ class TempleExploreModel {
     required this.empty,
   });
 
-  final List<Content> content;
+  final List<SevaContent> content;
   final Pageable? pageable;
   final num? totalElements;
   final num? totalPages;
@@ -26,7 +26,7 @@ class TempleExploreModel {
   final bool? empty;
 
   TempleExploreModel copyWith({
-    List<Content>? content,
+    List<SevaContent>? content,
     Pageable? pageable,
     num? totalElements,
     num? totalPages,
@@ -55,7 +55,7 @@ class TempleExploreModel {
 
   factory TempleExploreModel.fromJson(Map<String, dynamic> json){
     return TempleExploreModel(
-      content: json["content"] == null ? [] : List<Content>.from(json["content"]!.map((x) => Content.fromJson(x))),
+      content: json["content"] == null ? [] : List<SevaContent>.from(json["content"]!.map((x) => SevaContent.fromJson(x))),
       pageable: json["pageable"] == null ? null : Pageable.fromJson(json["pageable"]),
       totalElements: json["totalElements"],
       totalPages: json["totalPages"],
@@ -85,8 +85,8 @@ class TempleExploreModel {
 
 }
 
-class Content {
-  Content({
+class SevaContent {
+  SevaContent({
     required this.templeId,
     required this.templeName,
     required this.mainDeityName,
@@ -110,7 +110,7 @@ class Content {
   final String? templeThumbnailUrl;
   final bool? favourite;
 
-  Content copyWith({
+  SevaContent copyWith({
     num? templeId,
     String? templeName,
     String? mainDeityName,
@@ -122,7 +122,7 @@ class Content {
     String? templeThumbnailUrl,
     bool? favourite,
   }) {
-    return Content(
+    return SevaContent(
       templeId: templeId ?? this.templeId,
       templeName: templeName ?? this.templeName,
       mainDeityName: mainDeityName ?? this.mainDeityName,
@@ -136,8 +136,8 @@ class Content {
     );
   }
 
-  factory Content.fromJson(Map<String, dynamic> json){
-    return Content(
+  factory SevaContent.fromJson(Map<String, dynamic> json){
+    return SevaContent(
       templeId: json["templeId"],
       templeName: json["templeName"],
       mainDeityName: json["mainDeityName"],

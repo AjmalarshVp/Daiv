@@ -21,7 +21,7 @@ class TempleExploreWidget extends StatefulWidget {
     required this.exploreTemples,
   });
 
-  final List<Content> temples;
+  final List<SevaContent> temples;
   TempleExploreModel? exploreTemples;
 
   @override

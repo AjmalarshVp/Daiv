@@ -804,7 +804,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.singleExploreTempleScreen,
       builder: (context, state) => SingleExploreTempleScreen(
-        temple: state.extra as temp.Content,
+        temple: state.extra as temp.SevaContent,
       ),
     ),
 

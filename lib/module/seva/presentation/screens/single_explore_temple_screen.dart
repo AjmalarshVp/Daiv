@@ -45,7 +45,7 @@ import 'package:daiv/module/seva/data/explore_temple_model.dart' as temp;
 class SingleExploreTempleScreen extends StatefulWidget {
   const SingleExploreTempleScreen({super.key, required this.temple});
 
-  final temp.Content temple;
+  final temp.SevaContent temple;
 
   @override
   State<SingleExploreTempleScreen> createState() =>
@@ -56,7 +56,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
     with SingleTickerProviderStateMixin {
   int allTotalAmount = 0;
   bool isLoading = false;
-  List<Content> exploreCommList = [];
+  List<SevaContent> exploreCommList = [];
   List<String> templeImages = [];
   late TabController _tabController;
   final DateTime _selectedDate = DateTime.now();
@@ -168,6 +168,20 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                 templeImages.addAll(templeData?.templeExteriorImagesUrls ?? []);
                 templeImages.addAll(templeData?.templeInteriorImagesUrls ?? []);
                 isLoading = false;
+                if (templeData != null && templeData!.sevas!.isNotEmpty) {
+                  AllData.sevas = templeData!.sevas!
+                      .where((d) => d.bookingDate != null)
+                      .map((d) => Seva(
+                            itemId: d.itemId,
+                            itemName: d.itemName,
+                            description: d.description,
+                            price: d.price,
+                            thumbnailUrl: d.thumbnailUrl,
+                            itemType: d.itemType,
+                          ))
+                      .toList();
+                  calculateTotalAmount();
+                }
               }
             },
             builder: (context, state) {
@@ -200,69 +214,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ),
-                              // const SizedBox(width: 10),
-                              // BlocProvider(
-                              //   create: (context) =>
-                              //       CommunityBloc(CommunityRepositoryImpl()),
-                              //   child:
-                              //       BlocBuilder<CommunityBloc, CommunityState>(
-                              //     builder: (context, state) {
-                              //       if (isLoading) {
-                              //         return const Center(
-                              //           child: CircularProgressIndicator(),
-                              //         );
-                              //       }
-                              //       return CustomButton(
-                              //         label: isJoined
-                              //             ? appLocalization.leave
-                              //             : appLocalization.join,
-                              //
-                              //         textColor: Colors.black,
-                              //         textAlign: TextAlign
-                              //             .center, // Add this line if supported
-                              //
-                              //         bgColor: Colors.white,
-                              //         onPressed: () {
-                              //           context.read<CommunityBloc>().add(
-                              //                 JoinCommunityEvent(
-                              //                   widget.temple.templeId
-                              //                       .toString(),
-                              //                 ),
-                              //               );
-                              //           setState(() {
-                              //             isJoined = !isJoined;
-                              //             if (isJoined) {
-                              //               CustomSnackBar(
-                              //                 message:
-                              //                     appLocalization.channelJoined,
-                              //                 context: context,
-                              //               ).showSuccess();
-                              //             } else {
-                              //               CustomSnackBar(
-                              //                 message:
-                              //                     appLocalization.channelLeft,
-                              //                 context: context,
-                              //               ).showSuccess();
-                              //             }
-                              //           });
-                              //         },
-                              //       );
-                              //     },
-                              //   ),
-                              // )
                             ],
                           ),
-                          // 8.hGap,
-                          // Text(
-                          //   widget.temple.mainDeityName ?? '',
-                          //   maxLines: 1,
-                          //   overflow: TextOverflow.ellipsis,
-                          //   style: const TextStyle(
-                          //     fontSize: 16,
-                          //     fontWeight: FontWeight.bold,
-                          //     color: Colors.black87,
-                          //   ),
-                          // ),
                           16.hGap,
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -349,7 +302,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                               ),
                             ],
                           ),
-
                           const SizedBox(height: 3),
                           Text(
                             templeData?.templeHistory ??
@@ -361,7 +313,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                               color: Colors.black87,
                             ),
                           ),
-
                           GestureDetector(
                             onTap: () {
                               context.push(
@@ -382,60 +333,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                               ),
                             ),
                           ),
-
                           const SizedBox(height: 8),
-                          /*Row(
-                            children: [
-                              ..._buildRatingStars(
-                                  widget.temple.rating!.toDouble()),
-                              const SizedBox(width: 8),
-                              Text(
-                                '${widget.temple.rating}',
-                                style: const TextStyle(
-                                  fontSize: 14,
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.black87,
-                                ),
-                              ),
-                            ],
-                          ),*/
                           const SizedBox(height: 4),
-                          // Row(
-                          //   mainAxisAlignment: MainAxisAlignment.end,
-                          //   children: [
-                          //     /*Text(
-                          //       formatReviewCount(0),
-                          //       style: const TextStyle(
-                          //         fontSize: 12,
-                          //         color: Colors.black54,
-                          //       ),
-                          //     ),*/
-                          //     // GestureDetector(
-                          //     //   onTap: () async {
-                          //     //     ShareResult result;
-                          //     //     if (canShare) {
-                          //     //       canShare = false;
-                          //     //
-                          //     //       result = await Share.share(
-                          //     //           appLocalizations.templeShare(
-                          //     //               widget.temple.templeName ?? ''));
-                          //     //
-                          //     //       if (result.status ==
-                          //     //               ShareResultStatus.dismissed ||
-                          //     //           result.status ==
-                          //     //               ShareResultStatus.success) {
-                          //     //         canShare = true;
-                          //     //       }
-                          //     //     }
-                          //     //   },
-                          //     //   child: CustomSvgIcons(
-                          //     //     icon: SvgIcons.shareIcon,
-                          //     //     height: 15,
-                          //     //     width: 15,
-                          //     //   ),
-                          //     // ),
-                          //   ],
-                          // ),
                         ],
                       ),
                     ),
@@ -600,332 +499,353 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
             },
           ),
         ),
-        bottomNavigationBar: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            // Divider(
-            //   color: Theme.of(context).disabledColor,
-            // ),
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: allTotalAmount == 0
-                  ? CommonElevatedButton(
-                      label: "PROCEED",
-                      isDisable: true,
-                    )
-                  : Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
+        bottomNavigationBar: BlocBuilder<SevaBloc, SevaState>(
+          builder: (context, state) {
+            return Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                // Divider(
+                //   color: Theme.of(context).disabledColor,
+                // ),
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: allTotalAmount == 0
+                      ? CommonElevatedButton(
+                          label: "PROCEED",
+                          isDisable: true,
+                        )
+                      : Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text(
-                              '₹$allTotalAmount',
-                              style: style.bold16?.copyWith(
-                                fontFamily: "CabinetGrotesk",
-                                fontWeight: FontWeight.w700,
-                                fontSize: 18,
-                              ),
+                            Column(
+                              children: [
+                                Text(
+                                  '₹$allTotalAmount',
+                                  style: style.bold16?.copyWith(
+                                    fontFamily: "CabinetGrotesk",
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 18,
+                                  ),
+                                ),
+                                Text(
+                                  '${AllData.sevas.length} Item',
+                                  style: const TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w400,
+                                  ),
+                                ),
+                              ],
                             ),
-                            Text(
-                              '${AllData.sevas.length} Item',
-                              style: const TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.w400,
-                              ),
-                            ),
-                          ],
-                        ),
-                        CustomSvgIcons(
-                            icon: SvgIcons.dropdowncollapse,
-                            width: 9.w,
-                            height: 10.h,
-                            onTap: () {
-                              showModalBottomSheet(
-                                context: context,
-                                isScrollControlled: true,
-                                builder: (BuildContext sheetContext) {
-                                  return Container(
-                                    height: MediaQuery.of(context).size.height *
-                                        0.65,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(24.0),
-                                      child: Column(
-                                        children: [
-                                          Row(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.center,
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
+                            CustomSvgIcons(
+                                icon: SvgIcons.dropdowncollapse,
+                                width: 9.w,
+                                height: 10.h,
+                                onTap: () {
+                                  showModalBottomSheet(
+                                    context: context,
+                                    isScrollControlled: true,
+                                    builder: (BuildContext sheetContext) {
+                                      return Container(
+                                        height:
+                                            MediaQuery.of(context).size.height *
+                                                0.65,
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(20),
+                                        ),
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(24.0),
+                                          child: Column(
                                             children: [
-                                              TextWidget(
-                                                textContent:
-                                                    appLocalizations.review,
-                                                tStyle: style.bold16!.copyWith(
-                                                  color: Colors.black,
+                                              Row(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.center,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment
+                                                        .spaceBetween,
+                                                children: [
+                                                  TextWidget(
+                                                    textContent:
+                                                        appLocalizations.review,
+                                                    tStyle:
+                                                        style.bold16!.copyWith(
+                                                      color: Colors.black,
+                                                    ),
+                                                  ),
+                                                  CustomSvgIcons(
+                                                    onTap: () {
+                                                      Navigator.of(sheetContext)
+                                                          .pop();
+                                                    },
+                                                    icon: SvgIcons.closeIcon,
+                                                  ),
+                                                ],
+                                              ),
+                                              20.hGap,
+                                              Expanded(
+                                                child: ListView.builder(
+                                                  itemCount:
+                                                      AllData.sevas.length,
+                                                  itemBuilder:
+                                                      (context, index) {
+                                                    final seva =
+                                                        AllData.sevas[index];
+                                                    return DonationItemCard(
+                                                      title:
+                                                          appLocalizations.seva,
+                                                      itemName: seva.itemName ??
+                                                          'Seva',
+                                                      amount:
+                                                          '₹ ${seva.price?.toString() ?? '0'}',
+                                                      onAddMorePressed: () {
+                                                        Navigator.of(context)
+                                                            .pop();
+                                                        _tabController
+                                                            .animateTo(
+                                                                0); // Seva tab
+                                                      },
+                                                    );
+                                                  },
                                                 ),
                                               ),
-                                              CustomSvgIcons(
-                                                onTap: () {
-                                                  Navigator.of(sheetContext)
-                                                      .pop();
-                                                },
-                                                icon: SvgIcons.closeIcon,
-                                              ),
-                                            ],
-                                          ),
-                                          20.hGap,
-                                          Expanded(
-                                            child: ListView.builder(
-                                              itemCount: AllData.sevas.length,
-                                              itemBuilder: (context, index) {
-                                                final seva =
-                                                    AllData.sevas[index];
-                                                return DonationItemCard(
-                                                  title: appLocalizations.seva,
-                                                  itemName:
-                                                      seva.itemName ?? 'Seva',
-                                                  amount:
-                                                      '₹ ${seva.price?.toString() ?? '0'}',
-                                                  onAddMorePressed: () {
-                                                    Navigator.of(context).pop();
-                                                    _tabController.animateTo(
-                                                        0); // Seva tab
-                                                  },
-                                                );
-                                              },
-                                            ),
-                                          ),
-                                          10.hGap,
-                                          Padding(
-                                            padding: const EdgeInsets.all(8.0),
-                                            child: Row(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment
-                                                      .spaceBetween,
-                                              children: [
-                                                Column(
+                                              10.hGap,
+                                              Padding(
+                                                padding:
+                                                    const EdgeInsets.all(8.0),
+                                                child: Row(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
                                                   children: [
-                                                    Text(
-                                                      '₹$allTotalAmount',
-                                                      style: style.bold16
-                                                          ?.copyWith(
-                                                        fontFamily:
-                                                            "CabinetGrotesk",
-                                                        fontWeight:
-                                                            FontWeight.w700,
-                                                        fontSize: 18,
-                                                      ),
+                                                    Column(
+                                                      children: [
+                                                        Text(
+                                                          '₹$allTotalAmount',
+                                                          style: style.bold16
+                                                              ?.copyWith(
+                                                            fontFamily:
+                                                                "CabinetGrotesk",
+                                                            fontWeight:
+                                                                FontWeight.w700,
+                                                            fontSize: 18,
+                                                          ),
+                                                        ),
+                                                        Text(
+                                                          '${AllData.sevas.length} Item',
+                                                          style:
+                                                              const TextStyle(
+                                                            fontSize: 16,
+                                                            fontWeight:
+                                                                FontWeight.w400,
+                                                          ),
+                                                        ),
+                                                      ],
                                                     ),
-                                                    Text(
-                                                      '${AllData.sevas.length} Item',
-                                                      style: const TextStyle(
-                                                        fontSize: 16,
-                                                        fontWeight:
-                                                            FontWeight.w400,
+                                                    // CustomSvgIcons(
+                                                    //   icon:
+                                                    //       SvgIcons.dropdowncollapse,
+                                                    //   width: 9.w,
+                                                    //   height: 6.h,
+                                                    //   onTap: () {},
+                                                    // ),
+                                                    Container(
+                                                      width: 224.w,
+                                                      padding: const EdgeInsets
+                                                          .symmetric(
+                                                          vertical: 10,
+                                                          horizontal: 5),
+                                                      decoration: BoxDecoration(
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(12),
+                                                      ),
+                                                      child:
+                                                          CommonElevatedButton(
+                                                        label:
+                                                            AppLocalizations.of(
+                                                                    context)!
+                                                                .proceed,
+                                                        isDisable: false,
+                                                        bgColor: null,
+                                                        onPressed: () {
+                                                          context.push(
+                                                            Routes.sevaCheckout,
+                                                            extra:
+                                                                DetailsScreenArgs(
+                                                              itemType: 'Seva',
+                                                              itemId: '101',
+                                                              totalAmount:
+                                                                  allTotalAmount,
+                                                              selectedDay:
+                                                                  'monday',
+                                                              selectedSlot:
+                                                                  selectedSlot,
+                                                              sevas:
+                                                                  AllData.sevas,
+                                                              addresses: [],
+                                                              temple:
+                                                                  widget.temple,
+                                                              selectedDate:
+                                                                  _selectedDate,
+                                                            ),
+                                                          );
+                                                        },
                                                       ),
                                                     ),
                                                   ],
                                                 ),
-                                                // CustomSvgIcons(
-                                                //   icon:
-                                                //       SvgIcons.dropdowncollapse,
-                                                //   width: 9.w,
-                                                //   height: 6.h,
-                                                //   onTap: () {},
-                                                // ),
-                                                Container(
-                                                  width: 224.w,
-                                                  padding: const EdgeInsets
-                                                      .symmetric(
-                                                      vertical: 10,
-                                                      horizontal: 5),
-                                                  decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            12),
-                                                  ),
-                                                  child: CommonElevatedButton(
-                                                    label: AppLocalizations.of(
-                                                            context)!
-                                                        .proceed,
-                                                    isDisable: false,
-                                                    bgColor: null,
-                                                    onPressed: () {
-                                                      context.push(
-                                                        Routes.sevaCheckout,
-                                                        extra:
-                                                            DetailsScreenArgs(
-                                                          itemType: 'Seva',
-                                                          itemId: '101',
-                                                          totalAmount:
-                                                              allTotalAmount,
-                                                          selectedDay: 'monday',
-                                                          selectedSlot:
-                                                              selectedSlot,
-                                                          sevas: AllData.sevas,
-                                                          addresses: [],
-                                                          temple: widget.temple,
-                                                          selectedDate:
-                                                              _selectedDate,
-                                                        ),
-                                                      );
-                                                    },
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
+                                              ),
+                                            ],
                                           ),
-                                        ],
-                                      ),
-                                    ),
+                                        ),
+                                      );
+                                    },
                                   );
+                                }),
+                            // CustomSvgIcons(
+                            //   icon: SvgIcons.dropdowncollapse,
+                            //   width: 9.w,
+                            //   height: 16.h,
+                            //   onTap: () {
+                            //     showModalBottomSheet(
+                            //       context: context,
+                            //       isScrollControlled: true,
+                            //       shape: const RoundedRectangleBorder(
+                            //         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                            //       ),
+                            //       builder: (BuildContext sheetContext) {
+                            //         return Container(
+                            //           height: MediaQuery.of(sheetContext).size.height * 0.6,
+                            //           decoration: BoxDecoration(
+                            //             color: Colors.white,
+                            //             borderRadius: BorderRadius.circular(20),
+                            //           ),
+                            //           child: Padding(
+                            //             padding: const EdgeInsets.all(24.0),
+                            //             child: ListView(
+                            //               children: [
+                            //                 Row(
+                            //                   crossAxisAlignment: CrossAxisAlignment.center,
+                            //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            //                   children: [
+                            //                     TextWidget(
+                            //                       textContent: appLocalizations.review,
+                            //                       tStyle: style.bold16!.copyWith(color: Colors.black),
+                            //                     ),
+                            //                     CustomSvgIcons(
+                            //                       onTap: () {
+                            //                         Navigator.of(sheetContext).pop(); // ✅ Correct context
+                            //                       },
+                            //                       icon: SvgIcons.closeIcon,
+                            //                     ),
+                            //                   ],
+                            //                 ),
+                            //                 20.hGap,
+                            //                 DonationItemCard(
+                            //                   title: appLocalizations.donation,
+                            //                   itemName: 'Anna Danam',
+                            //                   amount: '₹ 2000',
+                            //                   onAddMorePressed: () {},
+                            //                 ),
+                            //                 DonationItemCard(
+                            //                   title: appLocalizations.seva,
+                            //                   itemName: 'Archana Seva',
+                            //                   amount: '₹ 800',
+                            //                   onAddMorePressed: () {},
+                            //                 ),
+                            //                 10.hGap,
+                            //                 Row(
+                            //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            //                   children: [
+                            //                     Column(
+                            //                       children: [
+                            //                         Text(
+                            //                           '₹$allTotalAmount',
+                            //                           style: style.bold16?.copyWith(
+                            //                             fontFamily: "CabinetGrotesk",
+                            //                             fontWeight: FontWeight.w700,
+                            //                             fontSize: 18,
+                            //                           ),
+                            //                         ),
+                            //                         const Text(
+                            //                           '3 Item',
+                            //                           style: TextStyle(
+                            //                             fontSize: 16,
+                            //                             fontWeight: FontWeight.w400,
+                            //                           ),
+                            //                         ),
+                            //                       ],
+                            //                     ),
+                            //                     CustomSvgIcons(
+                            //                       icon: SvgIcons.dropdowncollapse,
+                            //                       width: 9.w,
+                            //                       height: 16.h,
+                            //                       onTap: () {},
+                            //                     ),
+                            //                     Container(
+                            //                       width: 224.w,
+                            //                       height: 70.h,
+                            //                       padding: const EdgeInsets.symmetric(
+                            //                           vertical: 10, horizontal: 5),
+                            //                       decoration: BoxDecoration(
+                            //                         borderRadius: BorderRadius.circular(12),
+                            //                       ),
+                            //                       child: CommonElevatedButton(
+                            //                         label: AppLocalizations.of(context)!.proceed,
+                            //                         isDisable: false,
+                            //                         bgColor: null,
+                            //                         onPressed: () {
+                            //
+                            //                         },
+                            //                       ),
+                            //                     ),
+                            //                   ],
+                            //                 ),
+                            //               ],
+                            //             ),
+                            //           ),
+                            //         );
+                            //       },
+                            //     );
+                            //   },
+                            // ),
+                            Container(
+                              width: 190.w,
+                              height: 75.h,
+                              padding: const EdgeInsets.symmetric(
+                                  vertical: 0, horizontal: 0),
+                              decoration: BoxDecoration(
+                                // color: Colors.transparent,
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: CommonElevatedButton(
+                                label: AppLocalizations.of(context)!.proceed,
+                                isDisable:
+                                    AllData.sevas.isNotEmpty ? false : true,
+                                bgColor: null,
+                                onPressed: () {
+                                  context.push(Routes.sevaCheckout,
+                                      extra: DetailsScreenArgs(
+                                        itemType: 'Seva',
+                                        itemId: '101',
+                                        totalAmount: allTotalAmount,
+                                        selectedDay: 'monday',
+                                        selectedSlot: selectedSlot,
+                                        sevas: AllData.sevas,
+                                        addresses: [],
+                                        temple: widget.temple,
+                                        selectedDate: _selectedDate,
+                                      ));
                                 },
-                              );
-                            }),
-                        // CustomSvgIcons(
-                        //   icon: SvgIcons.dropdowncollapse,
-                        //   width: 9.w,
-                        //   height: 16.h,
-                        //   onTap: () {
-                        //     showModalBottomSheet(
-                        //       context: context,
-                        //       isScrollControlled: true,
-                        //       shape: const RoundedRectangleBorder(
-                        //         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-                        //       ),
-                        //       builder: (BuildContext sheetContext) {
-                        //         return Container(
-                        //           height: MediaQuery.of(sheetContext).size.height * 0.6,
-                        //           decoration: BoxDecoration(
-                        //             color: Colors.white,
-                        //             borderRadius: BorderRadius.circular(20),
-                        //           ),
-                        //           child: Padding(
-                        //             padding: const EdgeInsets.all(24.0),
-                        //             child: ListView(
-                        //               children: [
-                        //                 Row(
-                        //                   crossAxisAlignment: CrossAxisAlignment.center,
-                        //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        //                   children: [
-                        //                     TextWidget(
-                        //                       textContent: appLocalizations.review,
-                        //                       tStyle: style.bold16!.copyWith(color: Colors.black),
-                        //                     ),
-                        //                     CustomSvgIcons(
-                        //                       onTap: () {
-                        //                         Navigator.of(sheetContext).pop(); // ✅ Correct context
-                        //                       },
-                        //                       icon: SvgIcons.closeIcon,
-                        //                     ),
-                        //                   ],
-                        //                 ),
-                        //                 20.hGap,
-                        //                 DonationItemCard(
-                        //                   title: appLocalizations.donation,
-                        //                   itemName: 'Anna Danam',
-                        //                   amount: '₹ 2000',
-                        //                   onAddMorePressed: () {},
-                        //                 ),
-                        //                 DonationItemCard(
-                        //                   title: appLocalizations.seva,
-                        //                   itemName: 'Archana Seva',
-                        //                   amount: '₹ 800',
-                        //                   onAddMorePressed: () {},
-                        //                 ),
-                        //                 10.hGap,
-                        //                 Row(
-                        //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        //                   children: [
-                        //                     Column(
-                        //                       children: [
-                        //                         Text(
-                        //                           '₹$allTotalAmount',
-                        //                           style: style.bold16?.copyWith(
-                        //                             fontFamily: "CabinetGrotesk",
-                        //                             fontWeight: FontWeight.w700,
-                        //                             fontSize: 18,
-                        //                           ),
-                        //                         ),
-                        //                         const Text(
-                        //                           '3 Item',
-                        //                           style: TextStyle(
-                        //                             fontSize: 16,
-                        //                             fontWeight: FontWeight.w400,
-                        //                           ),
-                        //                         ),
-                        //                       ],
-                        //                     ),
-                        //                     CustomSvgIcons(
-                        //                       icon: SvgIcons.dropdowncollapse,
-                        //                       width: 9.w,
-                        //                       height: 16.h,
-                        //                       onTap: () {},
-                        //                     ),
-                        //                     Container(
-                        //                       width: 224.w,
-                        //                       height: 70.h,
-                        //                       padding: const EdgeInsets.symmetric(
-                        //                           vertical: 10, horizontal: 5),
-                        //                       decoration: BoxDecoration(
-                        //                         borderRadius: BorderRadius.circular(12),
-                        //                       ),
-                        //                       child: CommonElevatedButton(
-                        //                         label: AppLocalizations.of(context)!.proceed,
-                        //                         isDisable: false,
-                        //                         bgColor: null,
-                        //                         onPressed: () {
-                        //
-                        //                         },
-                        //                       ),
-                        //                     ),
-                        //                   ],
-                        //                 ),
-                        //               ],
-                        //             ),
-                        //           ),
-                        //         );
-                        //       },
-                        //     );
-                        //   },
-                        // ),
-                        Container(
-                          width: 190.w,
-                          height: 75.h,
-                          padding: const EdgeInsets.symmetric(
-                              vertical: 0, horizontal: 0),
-                          decoration: BoxDecoration(
-                            // color: Colors.transparent,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: CommonElevatedButton(
-                            label: AppLocalizations.of(context)!.proceed,
-                            isDisable: AllData.sevas.isNotEmpty ? false : true,
-                            bgColor: null,
-                            onPressed: () {
-                              context.push(Routes.sevaCheckout,
-                                  extra: DetailsScreenArgs(
-                                    itemType: 'Seva',
-                                    itemId: '101',
-                                    totalAmount: allTotalAmount,
-                                    selectedDay: 'monday',
-                                    selectedSlot: selectedSlot,
-                                    sevas: AllData.sevas,
-                                    addresses: [],
-                                    temple: widget.temple,
-                                    selectedDate: _selectedDate,
-                                  ));
-                            },
-                          ),
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-            ),
-          ],
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
@@ -1108,37 +1028,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
 }
 
 class AllData {
-  static final List<Donation> donations = [
-    // Donation(
-    //   itemId: 101,
-    //   itemName: "Suprabhata Seva",
-    //   description: "Morning prayer service to awaken the deity.",
-    //   price: 150,
-    //   thumbnailUrl:
-    //   "https://images.unsplash.com/photo-1743596259979-7c0d026abdcd?q=80&w=1976&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
-    //   itemType: "Seva",
-    //   quantity: '',
-    // ),
-  ];
+  static final List<Donation> donations = [];
   static final List<PrasadhamTempModel> prasadhams = [];
-  static final List<Seva> sevas = [
-    // Seva(
-    //   itemId: 1,
-    //   itemName: 'Ganapathi Homam',
-    //   description: 'A ritual to invoke Lord Ganesha and seek blessings for success and obstacle removal.',
-    //   price: 1500,
-    //   thumbnailUrl: 'https://example.com/images/ganapathi_homam.jpg',
-    //   itemType: 'Pooja',
-    // ),
-    // Seva(
-    //   itemId: 2,
-    //   itemName: 'Satyanarayana Pooja',
-    //   description: 'A special pooja performed to please Lord Vishnu and bring prosperity.',
-    //   price: 2000,
-    //   thumbnailUrl: 'https://example.com/images/satyanarayana_pooja.jpg',
-    //   itemType: 'Pooja',
-    // ),
-  ];
+  static late List<Seva> sevas = [];
 }
 
 class PrasadhamTempModel {
@@ -1867,7 +1759,7 @@ class SevaWidget extends StatelessWidget {
   final List<temple.Donation> seva;
   final int allTotalAmount;
   final String selectedSlot;
-  final temp.Content templeData;
+  final temp.SevaContent templeData;
 
   @override
   Widget build(BuildContext context) {
@@ -1915,6 +1807,7 @@ class SevaWidget extends StatelessWidget {
                       temple: templeData,
                       id: seva[index].itemId ?? 0,
                       seva: seva[index],
+                      sevaContent: templeData,
                     )),
                 // children: [
                 //   // Seva List
@@ -1980,24 +1873,25 @@ class SevaItem extends StatefulWidget {
   final void Function(int) onAddItem;
   final int allTotalAmount;
   final String selectedSlot;
-  final temp.Content temple;
+  final temp.SevaContent temple;
   final int id;
   final Donation seva;
+  final SevaContent sevaContent;
 
-  const SevaItem({
-    super.key,
-    required this.imageUrl,
-    required this.title,
-    required this.description,
-    required this.price,
-    required this.resources,
-    required this.onAddItem,
-    required this.allTotalAmount,
-    required this.selectedSlot,
-    required this.temple,
-    required this.id,
-    required this.seva,
-  });
+  const SevaItem(
+      {super.key,
+      required this.imageUrl,
+      required this.title,
+      required this.description,
+      required this.price,
+      required this.resources,
+      required this.onAddItem,
+      required this.allTotalAmount,
+      required this.selectedSlot,
+      required this.temple,
+      required this.id,
+      required this.seva,
+      required this.sevaContent});
 
   @override
   State<SevaItem> createState() => _SevaItemState();
@@ -2097,6 +1991,7 @@ class _SevaItemState extends State<SevaItem> {
                             } else {
                               widget.onAddItem(widget.price);
                               setState(() {
+                                isAddedDate = false;
                                 isAdded = false;
                               });
                             }
@@ -2163,8 +2058,10 @@ class _SevaItemState extends State<SevaItem> {
                                               0.68.h,
                                       child: SevaCalenderWidget(
                                           args: TimeSlotArgs(
-                                              sevaId: widget.id,
-                                              seva: widget.seva)),
+                                        sevaId: widget.id,
+                                        seva: widget.seva,
+                                        sevaContent: widget.sevaContent,
+                                      )),
                                     );
                                   },
                                 );

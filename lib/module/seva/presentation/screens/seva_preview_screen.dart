@@ -311,24 +311,49 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
           width: MediaQuery.of(context).size.width,
           height: 50,
           onPressed: () {
-            List<Participant> participants =
-                widget.args.addresses.map((address) {
-              return Participant(
-                name: address.name ?? '',
-                gotra: address.gotra ?? '',
-                rashi: address.rashi ?? '',
-                nakshatra: address.nakshatra ?? '',
-              );
-            }).toList();
+            context
+                .pushNamed(
+              Routes.singleExploreTempleScreen,
+              extra: widget.args.sevaContent,
+            )
+                .then((_) {
+              _sevaBloc = SevaBloc(SevaRepositoryImpl())
+                ..add(
+                  GetAllTempleItemsByTempleIdEvent(
+                      widget.args.sevaContent.templeId.toString() ?? ""),
+                );
+            });
 
-            _sevaBloc.add(BookSevaEvent(
-                sevaBookingRequest: SevaBookingRequest(
-                    sevaId: widget.args.id,
-                    participants: participants,
-                    sevaDate: "2025-07-11",
-                    startTime: "08:00:00",
-                    countryCode: "+91",
-                    phoneNumber: "8122857394")));
+            // context.pop();
+            // context.pop();
+            // context.pop();
+            // context.replace(Routes.singleExploreTempleScreen,
+            //     extra: widget.args.sevaContent);
+            // context.push(
+            //   Routes.singleExploreTempleScreen,
+            //   extra: widget.args.sevaContent,
+            // );
+
+            // context.push(Routes.singleExploreTempleScreen,
+            //     extra: widget.args.sevaContent);
+            // List<Participant> participants =
+            //     widget.args.addresses.map((address) {
+            //   return Participant(
+            //     name: address.name ?? '',
+            //     gotra: address.gotra ?? '',
+            //     rashi: address.rashi ?? '',
+            //     nakshatra: address.nakshatra ?? '',
+            //   );
+            // }).toList();
+            //
+            // _sevaBloc.add(BookSevaEvent(
+            //     sevaBookingRequest: SevaBookingRequest(
+            //         sevaId: widget.args.id,
+            //         participants: participants,
+            //         sevaDate: "2025-07-11",
+            //         startTime: "08:00:00",
+            //         countryCode: "+91",
+            //         phoneNumber: "8122857394")));
             // context.pop();
             // context.pop();
             // context.pop();

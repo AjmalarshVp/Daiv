@@ -46,7 +46,7 @@ class _NewDetailsScreenState extends State<NewDetailsScreen> {
         ),
         body: Padding(
           padding: const EdgeInsets.all(8.0),
-          child: NewDetailsWidget(args: widget.args),
+          child: NewDetailsWidget(args: widget.args,),
         ),
       ),
     ]);
