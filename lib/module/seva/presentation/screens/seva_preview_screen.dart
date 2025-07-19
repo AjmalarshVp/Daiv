@@ -328,8 +328,7 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                 );
             });
 
-            // context.pop();
-            // context.pop();
+           
             // context.pop();
             // context.replace(Routes.singleExploreTempleScreen,
             //     extra: widget.args.sevaContent);
