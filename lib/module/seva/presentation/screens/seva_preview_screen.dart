@@ -43,58 +43,82 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
   Widget buildAddressCard(CheckOutAddressModel address) {
     return BlocProvider.value(
       value: _sevaBloc,
-      child: Column(
-        children: [
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 8,
-                  spreadRadius: 2,
-                  offset: const Offset(0, 3),
-                ),
-              ],
+      child: BlocListener<SevaBloc, SevaState>(
+        listener: (context, state) {
+          print("........sevaPreview....$state");
+          if (state is BookingSeveState) {
+            print("........booked");
+            context.pop();
+            context.pop();
+            context.pop();
+            context.pop();
+            context
+                .push(
+              Routes.singleExploreTempleScreen,
+              extra: widget.args.sevaContent,
+            )
+                .then((_) {
+              _sevaBloc = SevaBloc(SevaRepositoryImpl())
+                ..add(
+                  GetAllTempleItemsByTempleIdEvent(
+                      widget.args.sevaContent.templeId.toString() ?? ""),
+                );
+            });
+          }
+        },
+        child: Column(
+          children: [
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 8,
+                    spreadRadius: 2,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  buildLabelWithValue("Name", address.name),
+                  12.hGap,
+                  buildLabelWithValue("Gotra", address.gotra),
+                  12.hGap,
+                  buildLabelWithValue("Rashi", address.rashi),
+                  12.hGap,
+                  buildLabelWithValue("Nakshatra", address.nakshatra),
+                  12.hGap,
+                ],
+              ),
             ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                buildLabelWithValue("Name", address.name),
-                12.hGap,
-                buildLabelWithValue("Gotra", address.gotra),
-                12.hGap,
-                buildLabelWithValue("Rashi", address.rashi),
-                12.hGap,
-                buildLabelWithValue("Nakshatra", address.nakshatra),
-                12.hGap,
-              ],
-            ),
-          ),
-          8.hGap,
-          Padding(
-            padding: const EdgeInsets.only(right: 16.0),
-            child: Align(
-              alignment: Alignment.bottomRight,
-              child: GestureDetector(
-                onTap: () {
-                  context.pop();
-                },
-                child: const Text(
-                  "Edit Details",
-                  style: TextStyle(
-                    color: Color(0xFFA06329),
-                    fontWeight: FontWeight.w600,
-                    decoration: TextDecoration.underline,
+            8.hGap,
+            Padding(
+              padding: const EdgeInsets.only(right: 16.0),
+              child: Align(
+                alignment: Alignment.bottomRight,
+                child: GestureDetector(
+                  onTap: () {
+                    context.pop();
+                  },
+                  child: const Text(
+                    "Edit Details",
+                    style: TextStyle(
+                      color: Color(0xFFA06329),
+                      fontWeight: FontWeight.w600,
+                      decoration: TextDecoration.underline,
+                    ),
                   ),
                 ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -311,55 +335,32 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
           width: MediaQuery.of(context).size.width,
           height: 50,
           onPressed: () {
-            context.pop();
-            context.pop();
-            context.pop();
-            context.pop();
-            context
-                .push(
-              Routes.singleExploreTempleScreen,
-              extra: widget.args.sevaContent,
-            )
-                .then((_) {
-              _sevaBloc = SevaBloc(SevaRepositoryImpl())
-                ..add(
-                  GetAllTempleItemsByTempleIdEvent(
-                      widget.args.sevaContent.templeId.toString() ?? ""),
-                );
-            });
+            final rawDate = widget.args.date;
+            final date = DateTime.parse(rawDate);
+            final formattedDate = DateFormat('yyyy-MM-dd').format(date);
+            String raw = widget.args.timeSlot;
+            String first = raw.split('-').first.trim();
+            DateTime t = DateFormat('HH:mm').parse(first);
+            DateTime rounded = DateTime(0, 1, 1, t.hour);
+            String apiTime = DateFormat('HH:mm:ss').format(rounded);
+            List<Participant> participants =
+                widget.args.addresses.map((address) {
+              return Participant(
+                name: address.name ?? '',
+                gotra: address.gotra ?? '',
+                rashi: address.rashi ?? '',
+                nakshatra: address.nakshatra ?? '',
+              );
+            }).toList();
 
-
-            // context.pop();
-            // context.replace(Routes.singleExploreTempleScreen,
-            //     extra: widget.args.sevaContent);
-            // context.push(
-            //   Routes.singleExploreTempleScreen,
-            //   extra: widget.args.sevaContent,
-            // );
-
-            // context.push(Routes.singleExploreTempleScreen,
-            //     extra: widget.args.sevaContent);
-            // List<Participant> participants =
-            //     widget.args.addresses.map((address) {
-            //   return Participant(
-            //     name: address.name ?? '',
-            //     gotra: address.gotra ?? '',
-            //     rashi: address.rashi ?? '',
-            //     nakshatra: address.nakshatra ?? '',
-            //   );
-            // }).toList();
-            //
-            // _sevaBloc.add(BookSevaEvent(
-            //     sevaBookingRequest: SevaBookingRequest(
-            //         sevaId: widget.args.id,
-            //         participants: participants,
-            //         sevaDate: "2025-07-11",
-            //         startTime: "08:00:00",
-            //         countryCode: "+91",
-            //         phoneNumber: "8122857394")));
-            // context.pop();
-            // context.pop();
-            // context.pop();
+            _sevaBloc.add(BookSevaEvent(
+                sevaBookingRequest: SevaBookingRequest(
+                    sevaId: widget.args.id,
+                    participants: participants,
+                    sevaDate: formattedDate,
+                    startTime: apiTime,
+                    countryCode: "+91",
+                    phoneNumber: widget.args.phoneNumber)));
           },
         ),
       ),

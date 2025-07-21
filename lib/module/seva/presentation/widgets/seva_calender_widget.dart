@@ -551,11 +551,12 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
 
                     context.push(Routes.newDetailsScreen,
                         extra: SevaAddDetailsArgs(
-                            id: widget.args.sevaId,
-                            seva: widget.args.seva,
-                            date: selectedSlot ?? "",
-                            timeSlot: _selectedDay.toString() ?? '',
-                            sevaContent: widget.args.sevaContent));
+                          id: widget.args.sevaId,
+                          seva: widget.args.seva,
+                          date: _selectedDay.toString() ?? "",
+                          timeSlot: selectedSlot?? '',
+                          sevaContent: widget.args.sevaContent,
+                        ));
                   },
                 ),
               ),

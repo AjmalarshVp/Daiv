@@ -11,12 +11,13 @@ class SevaAddDetailsArgs {
   final Donation seva;
   final SevaContent sevaContent;
 
-  SevaAddDetailsArgs(
-      {required this.id,
-      required this.seva,
-      required this.date,
-      required this.timeSlot,
-      required this.sevaContent});
+  SevaAddDetailsArgs({
+    required this.id,
+    required this.seva,
+    required this.date,
+    required this.timeSlot,
+    required this.sevaContent,
+  });
 }
 
 class SevaAddDetailsArgsAddress {
@@ -26,6 +27,7 @@ class SevaAddDetailsArgsAddress {
   final Donation seva;
   final List<CheckOutAddressModel> addresses;
   final SevaContent sevaContent;
+  final String phoneNumber;
 
   SevaAddDetailsArgsAddress(
       {required this.id,
@@ -33,5 +35,6 @@ class SevaAddDetailsArgsAddress {
       required this.date,
       required this.timeSlot,
       required this.addresses,
-      required this.sevaContent});
+      required this.sevaContent,
+      required this.phoneNumber});
 }

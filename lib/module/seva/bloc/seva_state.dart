@@ -175,3 +175,9 @@ class BookingSeveState extends SevaState {
 
   BookingSeveState({required this.booked});
 }
+
+class SevaBookingLoadingState extends SevaState {}
+
+class SevaBo0kingSuccessState extends SevaState {}
+
+class SevaBo0kingFailureState extends SevaState {}

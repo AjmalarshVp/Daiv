@@ -357,12 +357,12 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     BookSevaEvent event,
     Emitter<SevaState> emit,
   ) async {
-    emit(FavLoading());
+    emit(SevaBookingLoadingState());
     try {
       final res = await repository.bookSeva(event.sevaBookingRequest);
       return emit(BookingSeveState(booked: res));
     } catch (e) {
-      // return emit();
+      emit(SevaBo0kingFailureState());
     }
   }
 }
