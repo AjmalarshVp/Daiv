@@ -449,11 +449,6 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
       }
 
       if (response.statusCode == 200 && imageRes.statusCode == 200) {
-        print("$fileName downloaded successfully!");
-        print("downloadedImagePaths");
-        print(downloadedImagePaths.length);
-        print(downloadedImagePaths.first);
-        print(downloadedImagePaths);
         LocalTemple newFile = LocalTemple(
           id: deityId,
           beejMantraPath: fileName.contains("beejMantra")

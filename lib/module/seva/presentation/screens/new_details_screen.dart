@@ -24,31 +24,8 @@ class _NewDetailsScreenState extends State<NewDetailsScreen> {
     final appLocalization = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    return Stack(children: [
-      Positioned.fill(
-        child: Image.asset(
-          AssetsPath.commonBg,
-          fit: BoxFit.cover,
-        ),
-      ),
-      Scaffold(
-        backgroundColor: Colors.transparent,
-        appBar: PreferredSize(
-          preferredSize: const Size.fromHeight(kToolbarHeight),
-          child: CustomAppBar(
-            title: 'Enter Yajamana Details',
-            titleStyle: style.bold16?.copyWith(
-              fontFamily: "CabinetGrotesk",
-              fontWeight: FontWeight.w500,
-              color: Colors.black,
-            ),
-          ),
-        ),
-        body: Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: NewDetailsWidget(args: widget.args,),
-        ),
-      ),
-    ]);
+    return NewDetailsWidget(
+      args: widget.args,
+    );
   }
 }

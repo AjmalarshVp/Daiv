@@ -17,6 +17,7 @@ import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../data/seva_cart.dart';
 import '../data/single_temple_community_info_model.dart';
 
 part 'seva_event.dart';
@@ -50,13 +51,12 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     on<AddTempleToFavEvent>(_addTempleToFavEvent);
     on<FetchTimeSlotEvent>(_fetchTimeSlot);
     on<BookSevaEvent>(_bookSeva);
+    on<BookDonation>(_bookDonation);
+    on<RemoveSevaBooking>(_removeSevaBooking);
+    on<GetSevaCart>(_getSevaCart);
   }
 
   List<Map<String, int>> donationList = [];
-
-  // factory SevaBloc(this.repository) {
-  //   // return _instance;
-  // }
 
   _onChangeButton(ChangeButtonValue event, emit) {
     emit(ChangeButtonState(isChange: event.isChange));
@@ -361,6 +361,45 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     try {
       final res = await repository.bookSeva(event.sevaBookingRequest);
       return emit(BookingSeveState(booked: res));
+    } catch (e) {
+      emit(SevaBo0kingFailureState());
+    }
+  }
+
+  void _bookDonation(
+    BookDonation event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(SevaBookingLoadingState());
+    try {
+      final res = await repository.bookDonation(event.donationId, event.amount);
+      return emit(BookingSeveState(booked: res));
+    } catch (e) {
+      emit(SevaBo0kingFailureState());
+    }
+  }
+
+  void _removeSevaBooking(
+    RemoveSevaBooking event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(SevaBookingLoadingState());
+    try {
+      final res = await repository.removeSevaBooking(event.sevaId);
+      return emit(BookingSeveState(booked: res));
+    } catch (e) {
+      emit(SevaBo0kingFailureState());
+    }
+  }
+
+  void _getSevaCart(
+    GetSevaCart event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(SevaBookingLoadingState());
+    try {
+      final res = await repository.getSevaCart();
+      return emit(GetSevaCartState(sevaCart: res));
     } catch (e) {
       emit(SevaBo0kingFailureState());
     }

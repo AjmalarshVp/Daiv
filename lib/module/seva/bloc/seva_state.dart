@@ -181,3 +181,11 @@ class SevaBookingLoadingState extends SevaState {}
 class SevaBo0kingSuccessState extends SevaState {}
 
 class SevaBo0kingFailureState extends SevaState {}
+
+class SevaRemovedState extends SevaState {}
+
+class GetSevaCartState extends SevaState {
+  final SevaCart sevaCart;
+
+  GetSevaCartState({required this.sevaCart});
+}

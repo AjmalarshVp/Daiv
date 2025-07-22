@@ -6,6 +6,7 @@ import 'package:daiv/module/seva/data/available_temple_item_model.dart';
 import 'package:daiv/module/seva/data/book_seva_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
+import 'package:daiv/module/seva/data/seva_cart.dart';
 import 'package:daiv/module/seva/data/seva_model.dart' as seva;
 import 'package:daiv/module/seva/data/temple_data_by_diety_model.dart';
 import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
@@ -264,5 +265,38 @@ final class SevaRepositoryImpl implements ISevaRepository {
         endpoint: ApiEndPoints.bookSeva, data: requestBody.toJson());
 
     return true;
+  }
+
+  @override
+  Future<bool> bookDonation(int id, double amount) async {
+    final res = await _networkService.post(
+        endpoint: ApiEndPoints.bookDonation(id),
+        queryParameters: {"amount": amount});
+
+    return true;
+  }
+
+  @override
+  Future<bool> removeSevaBooking(int id) async {
+    final res = await _networkService.post(
+      endpoint: ApiEndPoints.bookDonation(id),
+    );
+
+    return true;
+  }
+
+  @override
+  Future<SevaCart> getSevaCart() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getSevaCart,
+    );
+
+    print("............resp......$res");
+    SevaCart sevaCart = SevaCart.fromJson(res.body);
+
+    print("SevaCart..........${sevaCart}");
+    print("SevaCart..........${sevaCart.cartId}");
+
+    return SevaCart.fromJson(res.body);
   }
 }

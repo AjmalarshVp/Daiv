@@ -179,4 +179,9 @@ class ApiEndPoints {
   static const fetchTimeSLot = "temple/seva/available/slots/";
   static const bookSeva = "temple/user/order/seva";
   static String getOrderDetails = 'e-commerce/order/create';
+
+  static String bookDonation(int id) => 'temple/user/order/donate/$id';
+
+  static String removeSeva(int id) => 'temple/user/order/cart/$id';
+  static String getSevaCart='temple/user/order/cart';
 }

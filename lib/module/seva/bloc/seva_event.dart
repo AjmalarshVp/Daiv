@@ -164,3 +164,19 @@ class BookSevaEvent extends SevaEvent {
 
   BookSevaEvent({required this.sevaBookingRequest});
 }
+
+class BookDonation extends SevaEvent {
+  final int donationId;
+  final double amount;
+
+  BookDonation({required this.amount, required this.donationId});
+}
+
+class RemoveSevaBooking extends SevaEvent {
+  final int sevaId;
+
+  RemoveSevaBooking({required this.sevaId});
+}
+
+
+class GetSevaCart extends SevaEvent {}

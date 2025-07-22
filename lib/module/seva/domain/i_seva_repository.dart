@@ -12,6 +12,7 @@ import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/data/time_slot_model.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 
+import '../data/seva_cart.dart';
 import '../data/single_temple_community_info_model.dart';
 
 abstract interface class ISevaRepository {
@@ -82,4 +83,7 @@ abstract interface class ISevaRepository {
   Future<TimeSlotModel> fetchTimeSlot(int templeId);
 
   Future<bool> bookSeva(SevaBookingRequest requestBody);
+  Future<bool> bookDonation(int id,double amount);
+  Future<bool> removeSevaBooking(int id);
+  Future<SevaCart> getSevaCart();
 }

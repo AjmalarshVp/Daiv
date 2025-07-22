@@ -1,29 +1,18 @@
-import 'dart:convert';
-import 'dart:developer';
-
-import 'package:daiv/module/astro/presentation/widgets/calender_widget.dart';
-import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
-import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.dart';
 import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
-import 'package:daiv/module/seva/arguments/seva_arguments.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/details_args_screen.dart';
 import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
-import 'package:daiv/module/seva/data/new_details_screen_args.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
-import 'package:daiv/module/seva/presentation/screens/donation_screen.dart';
 import 'package:daiv/module/seva/presentation/args/time_slot_args.dart';
 import 'package:daiv/module/seva/presentation/widgets/donation_items_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_calender_widget.dart';
-import 'package:daiv/module/seva/presentation/widgets/temple_details_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_widgets.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -488,11 +477,47 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                             } else {
                               AllData.sevas.add(seva);
                             }
+
                             allTotalAmount = 0;
                             calculateTotalAmount();
                           });
                         },
+                        onDonationRemove: (itemId) {
+                          setState(() {
+                            AllData.sevas
+                                .removeWhere((s) => s.itemId == itemId);
+                            allTotalAmount = 0;
+                            calculateTotalAmount();
+                          });
+                        },
+                        sevaBloc: _sevaBloc,
                       ),
+
+                    // if (_tabController.index == 1)
+                    //   DonationWidget(
+                    //     donations: templeData?.donations ?? [],
+                    //     onDonationAdd: (seva) {
+                    //       setState(() {
+                    //         final existingIndex = AllData.sevas
+                    //             .indexWhere((s) => s.itemId == seva.itemId);
+                    //
+                    //         if (existingIndex != -1) {
+                    //           final existingSeva = AllData.sevas[existingIndex];
+                    //
+                    //           if (existingSeva.price == seva.price) {
+                    //             return;
+                    //           } else {
+                    //             AllData.sevas[existingIndex] = seva;
+                    //           }
+                    //         } else {
+                    //           AllData.sevas.add(seva);
+                    //         }
+                    //         allTotalAmount = 0;
+                    //         calculateTotalAmount();
+                    //       });
+                    //     },
+                    //     sevaBloc: _sevaBloc,
+                    //   ),
                   ],
                 ),
               );
@@ -828,7 +853,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                   context.push(Routes.sevaCheckout,
                                       extra: DetailsScreenArgs(
                                         itemType: 'Seva',
-                                        itemId: '101',
+                                        itemId: templeData!.templeId.toString(),
                                         totalAmount: allTotalAmount,
                                         selectedDay: 'monday',
                                         selectedSlot: selectedSlot,
@@ -1042,125 +1067,223 @@ class PrasadhamTempModel {
       {required this.name, required this.quantitiy, required this.price});
 }
 
-class DonationWidget extends StatelessWidget {
+class DonationWidget extends StatefulWidget {
   const DonationWidget({
     super.key,
     required this.onDonationAdd,
-    // required this.onDonationAdd2,
-    // required this.onDonationAdd3,
     required this.donations,
+    required this.sevaBloc,
+    required this.onDonationRemove,
   });
 
   final void Function(Seva) onDonationAdd;
-
-  // final void Function(int, String) onDonationAdd2;
-  // final void Function(int, String) onDonationAdd3;
   final List<temple.Donation> donations;
+  final SevaBloc sevaBloc;
+  final void Function(int) onDonationRemove;
+
+  @override
+  State<DonationWidget> createState() => _DonationWidgetState();
+}
+
+class _DonationWidgetState extends State<DonationWidget> {
+  int? selectedIndex;
+  int? selectedAmount;
+  int? lastTapTime;
+  int? doubleTapCandidate;
+
+  void onDonateTap(int index, int tappedAmount) {
+    final now = DateTime.now().millisecondsSinceEpoch;
+
+    final isDoubleTap = selectedIndex == index &&
+        selectedAmount == tappedAmount &&
+        doubleTapCandidate == index &&
+        now - (lastTapTime ?? 0) < 500;
+
+    final isSameTapAgain =
+        selectedIndex == index && selectedAmount == tappedAmount;
+
+    if (isDoubleTap || isSameTapAgain) {
+      final itemId = widget.donations[index].itemId;
+
+      widget.onDonationRemove(itemId ?? 0);
+      setState(() {
+        selectedIndex = null;
+        selectedAmount = null;
+      });
+    } else {
+      // Select new donation
+      setState(() {
+        selectedIndex = index;
+        selectedAmount = tappedAmount;
+        lastTapTime = now;
+        doubleTapCandidate = index;
+      });
+
+      widget.onDonationAdd(
+        Seva(
+          itemType: '',
+          itemId: widget.donations[index].itemId,
+          thumbnailUrl: widget.donations[index].thumbnailUrl,
+          price: tappedAmount,
+          description: widget.donations[index].description,
+          itemName: widget.donations[index].itemName,
+        ),
+      );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final appLocalizations = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final style = theme.extension<TextStyleThemeExtension>()!;
     return Padding(
       padding: const EdgeInsets.all(8.0),
-      child: SizedBox(
-        child: ListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: donations.length,
-          itemBuilder: (BuildContext context, int index) {
-            return Padding(
-              padding: const EdgeInsets.all(6),
-              child: Card(
-                elevation: 4,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(7),
-                  child: DonationItem(
-                    price: donations[index].price?.toInt() ?? 0,
-                    imageUrl: donations[index].thumbnailUrl ?? '',
-                    title: donations[index].itemName ?? "",
-                    description: donations[index].description ?? "",
-                    onDonateButtonClick: (v) {
-                      onDonationAdd(Seva(
-                        itemType: '',
-                        itemId: donations[index].itemId,
-                        thumbnailUrl: donations[index].thumbnailUrl,
-                        price: v,
-                        description: donations[index].description,
-                        itemName: donations[index].itemName,
-                      ));
-                    },
-                    prices: (donations[index].amounts ?? [])
-                        .map((e) => e.toInt())
-                        .toList(),
+      child: ListView.builder(
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
+        itemCount: widget.donations.length,
+        itemBuilder: (context, index) {
+          final donation = widget.donations[index];
+          final isSelected = selectedIndex == index;
+          final isDisabled = selectedIndex != null && !isSelected;
+
+          return Padding(
+            padding: const EdgeInsets.all(6),
+            child: Opacity(
+              opacity: isDisabled ? 0.4 : 1.0,
+              child: IgnorePointer(
+                ignoring: isDisabled,
+                child: Card(
+                  elevation: isSelected ? 6 : 0,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12),
+                    side: isSelected
+                        ? BorderSide(color: Colors.orange, width: 1.5)
+                        : BorderSide.none,
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(7),
+                    child: DonationItem(
+                      price: donation.price?.toInt() ?? 0,
+                      imageUrl: donation.thumbnailUrl ?? '',
+                      title: donation.itemName ?? "",
+                      description: donation.description ?? "",
+                      onDonateButtonClick: (amount) =>
+                          onDonateTap(index, amount),
+                      prices: (donation.amounts ?? [])
+                          .map((e) => e.toInt())
+                          .toList(),
+                      selectedAmount:
+                          selectedIndex == index ? selectedAmount : null,
+                    ),
                   ),
                 ),
-                // children: [
-                //   // Seva List
-                //   SevaItem(
-                //     imageUrl:
-                //         'https://i.ytimg.com/vi/GKXTBHAwTt8/maxresdefault.jpg',
-                //     title: 'Bhajan Seva',
-                //     description:
-                //         'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
-                //     price: 800,
-                //     resources: [
-                //       'Prasadam will be Provided',
-                //     ],
-                //     onAddItem: (v) {
-                //       onSevaAdd1(v, 'Bhajan Seva');
-                //     },
-                //   ),
-                //   SevaItem(
-                //     imageUrl:
-                //         'https://tirupatibalajitravels.co.in/wp-content/uploads/2024/02/Archana-Seva.webp',
-                //     title: 'Archana Seva',
-                //     description:
-                //         'The Meenakshi Temple complex is literally a city – one of the largest...',
-                //     price: 500,
-                //     resources: [
-                //       'Prasadam will be Provided',
-                //       'Video recording is available',
-                //     ],
-                //     onAddItem: (v) {
-                //       onSevaAdd1(v, 'Archana Seva');
-                //     },
-                //   ),
-                //   SevaItem(
-                //     imageUrl:
-                //         'https://www.ttdbookingonline.in/wp-content/uploads/2017/07/Abhishekam_Sevaa.jpg',
-                //     title: 'Abhishekam Seva',
-                //     description:
-                //         'The Meenakshi Temple complex is literally a city – one of the largest...',
-                //     price: 400,
-                //     resources: [
-                //       'Prasadam will be Provided',
-                //     ],
-                //     onAddItem: (v) {
-                //       onSevaAdd1(v, 'Abhishekam Seva');
-                //     },
-                //   ),
-                // ],
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }
 }
 
-class DonationItem extends StatefulWidget {
+// class _DonationWidgetState extends State<DonationWidget> {
+//   int? selectedIndex;
+//   int? selectedAmount;
+//   int? lastTapTime;
+//   int? doubleTapCandidate;
+//
+//   void onDonateTap(int index, int tappedAmount) {
+//     final now = DateTime.now().millisecondsSinceEpoch;
+//
+//     final isDoubleTap = selectedIndex == index &&
+//         selectedAmount == tappedAmount &&
+//         doubleTapCandidate == index &&
+//         now - (lastTapTime ?? 0) < 500;
+//
+//     final isSameAgain = selectedIndex == index && selectedAmount == tappedAmount;
+//
+//     if (isDoubleTap || isSameAgain) {
+//       // Tap again on same amount -> deselect
+//       setState(() {
+//         selectedIndex = null;
+//         selectedAmount = null;
+//       });
+//     } else {
+//       // Select new amount
+//       setState(() {
+//         selectedIndex = index;
+//         selectedAmount = tappedAmount;
+//         lastTapTime = now;
+//         doubleTapCandidate = index;
+//       });
+//
+//       widget.onDonationAdd(
+//         Seva(
+//           itemType: '',
+//           itemId: widget.donations[index].itemId,
+//           thumbnailUrl: widget.donations[index].thumbnailUrl,
+//           price: tappedAmount,
+//           description: widget.donations[index].description,
+//           itemName: widget.donations[index].itemName,
+//         ),
+//       );
+//     }
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Padding(
+//       padding: const EdgeInsets.all(8.0),
+//       child: ListView.builder(
+//         shrinkWrap: true,
+//         physics: const NeverScrollableScrollPhysics(),
+//         itemCount: widget.donations.length,
+//         itemBuilder: (context, index) {
+//           final donation = widget.donations[index];
+//           final isDisabled =
+//               selectedIndex != null && selectedIndex != index;
+//
+//           return Padding(
+//             padding: const EdgeInsets.all(6),
+//             child: Opacity(
+//               opacity: isDisabled ? 0.4 : 1.0,
+//               child: IgnorePointer(
+//                 ignoring: isDisabled,
+//                 child: Card(
+//                   elevation: selectedIndex == index ? 6 : 3,
+//                   shape: RoundedRectangleBorder(
+//                     borderRadius: BorderRadius.circular(12),
+//                   ),
+//                   child: Padding(
+//                     padding: const EdgeInsets.all(7),
+//                     child: DonationItem(
+//                       price: donation.price?.toInt() ?? 0,
+//                       imageUrl: donation.thumbnailUrl ?? '',
+//                       title: donation.itemName ?? "",
+//                       description: donation.description ?? "",
+//                       onDonateButtonClick: (amount) =>
+//                           onDonateTap(index, amount),
+//                       prices: (donation.amounts ?? [])
+//                           .map((e) => e.toInt())
+//                           .toList(),
+//                     ),
+//                   ),
+//                 ),
+//               ),
+//             ),
+//           );
+//         },
+//       ),
+//     );
+//   }
+// }
+class DonationItem extends StatelessWidget {
   final String imageUrl;
   final String title;
   final String description;
   final void Function(int) onDonateButtonClick;
   final int price;
   final List<int> prices;
+  final int? selectedAmount;
 
   const DonationItem({
     super.key,
@@ -1170,22 +1293,8 @@ class DonationItem extends StatefulWidget {
     required this.onDonateButtonClick,
     required this.price,
     required this.prices,
+    this.selectedAmount,
   });
-
-  @override
-  State<DonationItem> createState() => _DonationItemState();
-}
-
-class _DonationItemState extends State<DonationItem> {
-  final ValueNotifier<int?> selectedIndex = ValueNotifier<int?>(null);
-  final _donateController = TextEditingController();
-
-  @override
-  void dispose() {
-    selectedIndex.dispose();
-    _donateController.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -1200,15 +1309,26 @@ class _DonationItemState extends State<DonationItem> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            // Image and title
             Row(
               children: [
                 ClipRRect(
                   borderRadius: BorderRadius.circular(8),
                   child: Image.network(
-                    widget.imageUrl,
-                    height: 60.h,
+                    imageUrl,
+                    height: 60.w,
                     width: 60.w,
                     fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(
+                        height: 60.w,
+                        width: 60.w,
+                        color: Colors.grey[300],
+                        alignment: Alignment.center,
+                        child:
+                            Icon(Icons.broken_image, color: Colors.grey[700]),
+                      );
+                    },
                   ),
                 ),
                 const SizedBox(width: 10),
@@ -1217,7 +1337,7 @@ class _DonationItemState extends State<DonationItem> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        widget.title,
+                        title,
                         style: const TextStyle(
                           fontSize: 14,
                           fontWeight: FontWeight.bold,
@@ -1225,7 +1345,7 @@ class _DonationItemState extends State<DonationItem> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        'Cause: ${widget.description}',
+                        'Cause: $description',
                         maxLines: 3,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
@@ -1242,54 +1362,48 @@ class _DonationItemState extends State<DonationItem> {
 
             const SizedBox(height: 16),
 
-            /// Donation options with ValueListenableBuilder
+            // Amount grid
             Container(
               padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 5.h),
               width: 323.w,
-              child: ValueListenableBuilder<int?>(
-                valueListenable: selectedIndex,
-                builder: (context, value, _) {
-                  return GridView.builder(
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 3,
-                      mainAxisSpacing: 10.h,
-                      crossAxisSpacing: 10.w,
-                      childAspectRatio: 79.w / 46.h,
-                    ),
-                    itemCount: widget.prices.length,
-                    itemBuilder: (context, index) {
-                      final amount = widget.prices[index];
-                      final isSelected = index == value;
+              child: GridView.builder(
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 3,
+                  mainAxisSpacing: 10.h,
+                  crossAxisSpacing: 10.w,
+                  childAspectRatio: 79.w / 46.h,
+                ),
+                itemCount: prices.length,
+                itemBuilder: (context, index) {
+                  final amount = prices[index];
+                  final isSelected = selectedAmount == amount;
 
-                      return GestureDetector(
-                        onTap: () {
-                          selectedIndex.value = index;
-                          widget.onDonateButtonClick(amount);
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(6),
-                            border: Border.all(
-                              color:
-                                  isSelected ? Colors.orange : Colors.black12,
-                              width: isSelected ? 2.w : 1.w,
-                            ),
-                          ),
-                          alignment: Alignment.center,
-                          child: Text(
-                            '₹ $amount',
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                              color: Colors.black87,
-                            ),
-                          ),
-                        ),
-                      );
+                  return GestureDetector(
+                    onTap: () {
+                      onDonateButtonClick(amount);
                     },
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(
+                          color: isSelected ? Colors.orange : Colors.black12,
+                          width: isSelected ? 2.w : 1.w,
+                        ),
+                      ),
+                      alignment: Alignment.center,
+                      child: Text(
+                        '₹ $amount',
+                        style: TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 14,
+                          color: Colors.black87,
+                        ),
+                      ),
+                    ),
                   );
                 },
               ),
@@ -1308,6 +1422,9 @@ class _DonationItemState extends State<DonationItem> {
 //   final void Function(int) onDonateButtonClick;
 //   final int price;
 //   final List<int> prices;
+//   final int? selectedAmount;
+//
+//
 //
 //   const DonationItem({
 //     super.key,
@@ -1317,6 +1434,8 @@ class _DonationItemState extends State<DonationItem> {
 //     required this.onDonateButtonClick,
 //     required this.price,
 //     required this.prices,
+//     this.selectedAmount,
+//
 //   });
 //
 //   @override
@@ -1324,23 +1443,25 @@ class _DonationItemState extends State<DonationItem> {
 // }
 //
 // class _DonationItemState extends State<DonationItem> {
-//   bool isTextFieldVisible = false;
-//
-//   // int minimumAmount = 800;
+//   final ValueNotifier<int?> selectedIndex = ValueNotifier<int?>(null);
 //   final _donateController = TextEditingController();
 //
 //   @override
+//   void dispose() {
+//     selectedIndex.dispose();
+//     _donateController.dispose();
+//     super.dispose();
+//   }
+//
+//   @override
 //   Widget build(BuildContext context) {
-//     final appLocalization = AppLocalizations.of(context)!;
 //     return Padding(
 //       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.w),
 //       child: Container(
 //         width: 393.w,
-//         height: 180.h,
 //         decoration: BoxDecoration(
 //           color: Colors.white,
 //           borderRadius: BorderRadius.circular(16),
-//           // border: Border.all(color: Colors.grey.shade300),
 //         ),
 //         child: Column(
 //           crossAxisAlignment: CrossAxisAlignment.start,
@@ -1351,11 +1472,32 @@ class _DonationItemState extends State<DonationItem> {
 //                   borderRadius: BorderRadius.circular(8),
 //                   child: Image.network(
 //                     widget.imageUrl,
-//                     height: 60.h,
+//                     height: 60.w,
 //                     width: 60.w,
 //                     fit: BoxFit.cover,
+//                     errorBuilder: (context, error, stackTrace) {
+//                       return Container(
+//                         height: 60.w,
+//                         width: 60.w,
+//                         color: Colors.grey[300],
+//                         alignment: Alignment.center,
+//                         child: Icon(
+//                           Icons.broken_image,
+//                           color: Colors.grey[700],
+//                         ),
+//                       );
+//                     },
 //                   ),
 //                 ),
+//                 // ClipRRect(
+//                 //   borderRadius: BorderRadius.circular(8),
+//                 //   child: Image.network(
+//                 //     widget.imageUrl,
+//                 //     height: 60.h,
+//                 //     width: 60.w,
+//                 //     fit: BoxFit.cover,
+//                 //   ),
+//                 // ),
 //                 const SizedBox(width: 10),
 //                 Expanded(
 //                   child: Column(
@@ -1364,62 +1506,77 @@ class _DonationItemState extends State<DonationItem> {
 //                       Text(
 //                         widget.title,
 //                         style: const TextStyle(
-//                           fontSize: 16,
+//                           fontSize: 14,
 //                           fontWeight: FontWeight.bold,
 //                         ),
 //                       ),
 //                       const SizedBox(height: 4),
 //                       Text(
-//                         'Cause:${widget.description}',
+//                         'Cause: ${widget.description}',
 //                         maxLines: 3,
 //                         overflow: TextOverflow.ellipsis,
 //                         style: const TextStyle(
-//                             fontSize: 14,
-//                             color: Colors.black,
-//                             fontWeight: FontWeight.w500),
+//                           fontSize: 13,
+//                           color: Colors.black,
+//                           fontWeight: FontWeight.w500,
+//                         ),
 //                       ),
 //                     ],
 //                   ),
 //                 ),
 //               ],
 //             ),
+//
 //             const SizedBox(height: 16),
+//
+//             /// Donation options with ValueListenableBuilder
 //             Container(
 //               padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 5.h),
 //               width: 323.w,
-//               decoration: BoxDecoration(
-//                 borderRadius: BorderRadius.circular(8),
-//               ),
-//               child: GridView.builder(
-//                 shrinkWrap: true,
-//                 physics: const NeverScrollableScrollPhysics(),
-//                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-//                   crossAxisCount: 3,
-//                   mainAxisSpacing: 10.h,
-//                   crossAxisSpacing: 10.w,
-//                   childAspectRatio: 79.w / 46.h, // ✅ Responsive ratio
-//                 ),
-//                 itemCount: widget.prices.length,
-//                 itemBuilder: (context, index) {
-//                   final amount = widget.prices[index];
-//                   return GestureDetector(
-//                     onTap: () => widget.onDonateButtonClick(amount),
-//                     child: Container(
-//                       decoration: BoxDecoration(
-//                         color: Colors.white,
-//                         borderRadius: BorderRadius.circular(6),
-//                         border: Border.all(color: Colors.black12),
-//                       ),
-//                       alignment: Alignment.center,
-//                       child: Text(
-//                         '₹ $amount',
-//                         style: const TextStyle(
-//                           fontWeight: FontWeight.bold,
-//                           fontSize: 14,
-//                           color: Colors.black87,
-//                         ),
-//                       ),
+//               child: ValueListenableBuilder<int?>(
+//                 valueListenable: selectedIndex,
+//                 builder: (context, value, _) {
+//                   return GridView.builder(
+//                     shrinkWrap: true,
+//                     physics: const NeverScrollableScrollPhysics(),
+//                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+//                       crossAxisCount: 3,
+//                       mainAxisSpacing: 10.h,
+//                       crossAxisSpacing: 10.w,
+//                       childAspectRatio: 79.w / 46.h,
 //                     ),
+//                     itemCount: widget.prices.length,
+//                     itemBuilder: (context, index) {
+//                       final amount = widget.prices[index];
+//                       final isSelected = index == value;
+//
+//                       return GestureDetector(
+//                         onTap: () {
+//                           selectedIndex.value = index;
+//                           widget.onDonateButtonClick(amount);
+//                         },
+//                         child: Container(
+//                           decoration: BoxDecoration(
+//                             color: Colors.white,
+//                             borderRadius: BorderRadius.circular(6),
+//                             border: Border.all(
+//                               color:
+//                                   isSelected ? Colors.orange : Colors.black12,
+//                               width: isSelected ? 2.w : 1.w,
+//                             ),
+//                           ),
+//                           alignment: Alignment.center,
+//                           child: Text(
+//                             '₹ $amount',
+//                             style: const TextStyle(
+//                               fontWeight: FontWeight.bold,
+//                               fontSize: 14,
+//                               color: Colors.black87,
+//                             ),
+//                           ),
+//                         ),
+//                       );
+//                     },
 //                   );
 //                 },
 //               ),
@@ -1787,9 +1944,7 @@ class SevaWidget extends StatelessWidget {
                       title: seva[index].itemName ?? '',
                       description: seva[index].description ?? '',
                       price: seva[index].price?.toInt() ?? 0,
-                      resources: [
-                        // 'Prasadam will be Provided',
-                      ],
+                      resources: [],
                       onAddItem: (v) {
                         toggleSeva(
                           Seva(
@@ -1808,53 +1963,8 @@ class SevaWidget extends StatelessWidget {
                       id: seva[index].itemId ?? 0,
                       seva: seva[index],
                       sevaContent: templeData,
+                      isAddedDateData: seva[index].bookingDate != null,
                     )),
-                // children: [
-                //   // Seva List
-                //   SevaItem(
-                //     imageUrl:
-                //         'https://i.ytimg.com/vi/GKXTBHAwTt8/maxresdefault.jpg',
-                //     title: 'Bhajan Seva',
-                //     description:
-                //         'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
-                //     price: 800,
-                //     resources: [
-                //       'Prasadam will be Provided',
-                //     ],
-                //     onAddItem: (v) {
-                //       onSevaAdd1(v, 'Bhajan Seva');
-                //     },
-                //   ),
-                //   SevaItem(
-                //     imageUrl:
-                //         'https://tirupatibalajitravels.co.in/wp-content/uploads/2024/02/Archana-Seva.webp',
-                //     title: 'Archana Seva',
-                //     description:
-                //         'The Meenakshi Temple complex is literally a city – one of the largest...',
-                //     price: 500,
-                //     resources: [
-                //       'Prasadam will be Provided',
-                //       'Video recording is available',
-                //     ],
-                //     onAddItem: (v) {
-                //       onSevaAdd1(v, 'Archana Seva');
-                //     },
-                //   ),
-                //   SevaItem(
-                //     imageUrl:
-                //         'https://www.ttdbookingonline.in/wp-content/uploads/2017/07/Abhishekam_Sevaa.jpg',
-                //     title: 'Abhishekam Seva',
-                //     description:
-                //         'The Meenakshi Temple complex is literally a city – one of the largest...',
-                //     price: 400,
-                //     resources: [
-                //       'Prasadam will be Provided',
-                //     ],
-                //     onAddItem: (v) {
-                //       onSevaAdd1(v, 'Abhishekam Seva');
-                //     },
-                //   ),
-                // ],
               ),
             );
           },
@@ -1877,6 +1987,7 @@ class SevaItem extends StatefulWidget {
   final int id;
   final Donation seva;
   final SevaContent sevaContent;
+  final bool isAddedDateData;
 
   const SevaItem(
       {super.key,
@@ -1891,7 +2002,8 @@ class SevaItem extends StatefulWidget {
       required this.temple,
       required this.id,
       required this.seva,
-      required this.sevaContent});
+      required this.sevaContent,
+      required this.isAddedDateData});
 
   @override
   State<SevaItem> createState() => _SevaItemState();
@@ -2050,7 +2162,6 @@ class _SevaItemState extends State<SevaItem> {
                                         top: Radius.circular(16)),
                                   ),
                                   isScrollControlled: true,
-                                  // Optional: use if calendar needs full height
                                   builder: (context) {
                                     return SizedBox(
                                       height:
