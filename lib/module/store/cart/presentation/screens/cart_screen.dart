@@ -1,3 +1,5 @@
+import 'package:daiv/core/cash_free_pg/cash_free_pg_service.dart';
+import 'package:daiv/module/pujari/presentation/screens/booked_pujari_screen.dart';
 import 'package:daiv/module/store/cart/data/model/cart_model.dart'
     show CartItem, CartModel;
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
@@ -6,6 +8,7 @@ import 'package:daiv/module/store/cart/presentation/widgets/shipping_address_wid
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -609,12 +612,14 @@ class _CartScreenState extends State<CartScreen> {
   bool isCartLoading = true;
   List<CartItem> cartItems = [];
   Map<String, int> localQuantities = {};
+  late CartBloc cartBloc;
+  int addressIdPayment = 0;
 
   @override
   void initState() {
     super.initState();
     _updatePriceTotals();
-    final cartBloc = BlocProvider.of<CartBloc>(widget.args.context);
+    cartBloc = BlocProvider.of<CartBloc>(widget.args.context);
     cartBloc.add(GetCart());
   }
 
@@ -672,6 +677,39 @@ class _CartScreenState extends State<CartScreen> {
             ],
             child: BlocListener<CartBloc, CartState>(
               listener: (context, state) {
+                print("....statacart........$state");
+                if (state is PaymentSession) {
+                  CashFreePaymentService service = CashFreePaymentService();
+                  service.startPayment(
+                      orderId: state.data.cashFreeOrderId ?? "",
+                      sessionId: state.data.paymentSessionId ?? "",
+                      onSuccess: (String text) {
+                        CustomSnackBar(message: text, context: context)
+                            .showSuccess();
+
+                        cartBloc.add(VerifyPaymentEvent(
+                            id: state.data.cashFreeOrderId ?? ""));
+                      },
+                      onError: (_, text) {
+                        // trackTap(
+                        //     buttonName: 'On Event book Failed',
+                        //     buttonTapCount: onBuy++,
+                        //     additionalProperties: {
+                        //       'userEmail': model.totalPaid,
+                        //       'eventId': model.id,
+                        //       'reason': text,
+                        //     });
+                        CustomSnackBar(message: text, context: context)
+                            .showError();
+                      });
+                }
+                if (state is PaymentVerificationState) {
+                  context.pop();
+                  CustomSnackBar(
+                          message: 'Payment Done ${state.data.orderId}',
+                          context: context)
+                      .showSuccess();
+                }
                 if (state is Cart) {
                   if (isCartLoading) {
                     cartItems = List.from(state.data.cartItems);
@@ -815,6 +853,10 @@ class _CartScreenState extends State<CartScreen> {
                           child: ShippingAddressScreen(
                             redeemText:
                                 "Redeem ${localCartItems.mudraSavings ?? 0} Mudras",
+                            onAddressFetched: (addressId) {
+                              addressIdPayment = int.parse(addressId);
+                              // Example: _selectedAddressId = addressId;
+                            },
                           ),
                         ),
                         0.hGap,
@@ -1051,7 +1093,11 @@ class _CartScreenState extends State<CartScreen> {
                 child: Center(
                   child: CommonElevatedButton(
                     width: MediaQuery.of(context).size.width,
-                    onPressed: () {},
+                    onPressed: () {
+                      cartBloc.add(InitiatePayment(
+                          cartId: localCartItems.cartId ?? 0,
+                          addressId: addressIdPayment));
+                    },
                     label: 'Proceed to Checkout',
                   ),
                 ),

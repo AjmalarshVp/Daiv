@@ -7,7 +7,6 @@ import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/dottedline_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';

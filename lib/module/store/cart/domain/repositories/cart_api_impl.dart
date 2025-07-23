@@ -2,6 +2,8 @@ import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/core/network/network_service.dart';
 import 'package:daiv/module/store/cart/data/model/add_to_cart_model.dart';
 import 'package:daiv/module/store/cart/data/model/cart_model.dart';
+import 'package:daiv/module/store/cart/data/model/order_model.dart';
+import 'package:daiv/module/store/cart/data/model/payment_verify_model.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 
@@ -26,5 +28,28 @@ class CartApiImpl extends CartApi {
       throw response;
     }
     return CartModel.fromJson(response.body);
+  }
+
+  @override
+  Future<PymnetOrderDetailsModel> initiatePayment(
+      int cartId, int addressId) async {
+    NetworkResponseModel response = await networkService.post(
+        endpoint: ApiEndPoints.getOrderDetails,
+        queryParameters: {"cartId": cartId, "addressId": addressId});
+    if (response.error) {
+      throw response;
+    }
+    return PymnetOrderDetailsModel.fromJson(response.body);
+  }
+
+  @override
+  Future<PaymenttVerifyModel> verifyPayment(String orderId) async {
+    NetworkResponseModel response = await networkService.post(
+        endpoint: ApiEndPoints.getOrderDetails,
+        queryParameters: {"cashFreeOrderId": orderId});
+    if (response.error) {
+      throw response;
+    }
+    return PaymenttVerifyModel.fromJson(response.body);
   }
 }

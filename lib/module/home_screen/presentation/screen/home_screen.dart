@@ -31,6 +31,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../../authentication/presentation/bloc/auth_bloc.dart';
+import '../../../seva/presentation/args/ecplore_temple_by_id.dart';
 import '../../../seva/presentation/widgets/temple_explore_widget.dart';
 import '../../../store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
 import '../../domain/home_repository.dart';
@@ -293,102 +294,131 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                         20.hGap,
+
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                              children: [
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    _buildGradientBorderImage(context,
-                                        imagePath: AssetsPath.category1,
-                                        onTap: () => !AuthService.isLoggedIn
-                                            ? showLoginPromptDialog(context)
-                                            : context
-                                                .push(
-                                                  Routes.allExploreTempleScreen,
-                                                  extra: widget.exploreTemple,
-                                                )
-                                                .then(
-                                                  (value) => sevaBloc.add(
-                                                      GetAllExploreTempleEvent()),
-                                                )),
-                                    TextWidget(
-                                      textContent: appLocalization.seva,
-                                      tStyle: const TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w500,
-                                        fontFamily: 'Cabinet Grotesk',
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    _buildGradientBorderImage(context,
-                                        imagePath: AssetsPath.category2,
-                                        onTap: () => !AuthService.isLoggedIn
-                                            ? showLoginPromptDialog(context)
-                                            : context.push(
-                                                Routes
-                                                    .productsAndCategoryScreen,
-                                                extra:
-                                                    ProductsCategoryScreenArgs(
-                                                        context: context))),
-                                    TextWidget(
-                                      textContent: appLocalization.samagri,
-                                      tStyle: const TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w500,
-                                        fontFamily: 'Cabinet Grotesk',
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Column(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    _buildGradientBorderImage(context,
-                                        imagePath: AssetsPath.category3,
-                                        onTap: () => !AuthService.isLoggedIn
-                                            ? showLoginPromptDialog(context)
-                                            : context.push(
-                                                Routes.pujariLandingScreen)),
-                                    TextWidget(
-                                      textContent: appLocalization.purohith,
-                                      tStyle: const TextStyle(
-                                        fontSize: 12,
-                                        fontWeight: FontWeight.w500,
-                                        fontFamily: 'Cabinet Grotesk',
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                GestureDetector(
-                                  onTap: () => !AuthService.isLoggedIn
-                                      ? showLoginPromptDialog(context)
-                                      : context.push(Routes.gameLandingPage),
-                                  child: Column(
+                            Padding(
+                              padding: EdgeInsets.only(
+                                right: 1.w,
+                                left: 15.w,
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.end,
                                     children: [
-                                      Image.asset(
-                                        AssetsPath.category4,
-                                        fit: BoxFit.contain,
-                                      ),
-                                      TextWidget(
-                                        textContent: appLocalization.games,
-                                        tStyle: const TextStyle(
-                                          fontSize: 12,
-                                          fontWeight: FontWeight.w500,
-                                          fontFamily: 'Cabinet Grotesk',
+                                      _buildGradientBorderImage(context,
+                                          imagePath: AssetsPath.category1,
+                                          onTap: () => !AuthService.isLoggedIn
+                                              ? showLoginPromptDialog(context)
+                                              : context
+                                                  .push(
+                                                      Routes
+                                                          .allExploreTempleScreen,
+                                                      extra: ExploreTempleById(
+                                                          id: null, type: null))
+                                                  .then(
+                                                    (value) => sevaBloc.add(
+                                                        GetAllExploreTempleEvent()),
+                                                  )),
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 20),
+                                        child: TextWidget(
+                                          textContent: appLocalization.seva,
+                                          tStyle: const TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            fontFamily: 'Cabinet Grotesk',
+                                          ),
                                         ),
                                       ),
                                     ],
                                   ),
-                                ),
-                              ],
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      _buildGradientBorderImage(context,
+                                          imagePath: AssetsPath.category2,
+                                          onTap: () => !AuthService.isLoggedIn
+                                              ? showLoginPromptDialog(context)
+                                              : context.push(
+                                                  Routes
+                                                      .productsAndCategoryScreen,
+                                                  extra:
+                                                      ProductsCategoryScreenArgs(
+                                                          context: context))),
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 20),
+                                        child: TextWidget(
+                                          textContent: appLocalization.samagri,
+                                          tStyle: const TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            fontFamily: 'Cabinet Grotesk',
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      _buildGradientBorderImage(context,
+                                          imagePath: AssetsPath.category3,
+                                          onTap: () => !AuthService.isLoggedIn
+                                              ? showLoginPromptDialog(context)
+                                              : context.push(
+                                                  Routes.pujariLandingScreen)),
+                                      Padding(
+                                        padding:
+                                            const EdgeInsets.only(right: 20),
+                                        child: TextWidget(
+                                          textContent: appLocalization.purohith,
+                                          tStyle: const TextStyle(
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            fontFamily: 'Cabinet Grotesk',
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                  GestureDetector(
+                                    onTap: () => !AuthService.isLoggedIn
+                                        ? showLoginPromptDialog(context)
+                                        : context.push(Routes.gameLandingPage),
+                                    child: Column(
+                                      mainAxisAlignment: MainAxisAlignment.end,
+                                      children: [
+                                        _buildGradientBorderImage(context,
+                                            imagePath: AssetsPath.category4,
+                                            isShowLine: false,
+                                            onTap: () => !AuthService.isLoggedIn
+                                                ? showLoginPromptDialog(context)
+                                                : context.push(
+                                                    Routes.gameLandingPage)),
+                                        Padding(
+                                          padding:
+                                              const EdgeInsets.only(right: 20),
+                                          child: TextWidget(
+                                            textContent: appLocalization.games,
+                                            tStyle: const TextStyle(
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w500,
+                                              fontFamily: 'Cabinet Grotesk',
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                             25.hGap,
                             Padding(
@@ -541,6 +571,7 @@ class _HomeScreenState extends State<HomeScreen> {
     BuildContext context, {
     required String imagePath,
     VoidCallback? onTap,
+    bool isShowLine = true,
   }) {
     Widget imageWidget = Image.asset(
       imagePath,
@@ -550,28 +581,33 @@ class _HomeScreenState extends State<HomeScreen> {
     );
     Widget content = Stack(
       children: [
-        imageWidget,
-        Positioned(
-          top: 0,
-          right: 0,
-          bottom: 0,
-          width: 1.0,
-          // Thickness of the border
-          child: Container(
-            decoration: const BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0xFFFFF7EA),
-                  Color(0xFFCD9738),
-                  Color(0xFFFFF7EA),
-                ],
-                stops: [0.0, 0.5, 1.0],
+        Padding(
+          padding: const EdgeInsets.only(right: 20),
+          child: imageWidget,
+        ),
+        if (isShowLine)
+          Positioned(
+            top: 0,
+            right: 0,
+
+            bottom: 0,
+            width: 1.0,
+            // Thickness of the border
+            child: Container(
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color(0xFFFFF7EA),
+                    Color(0xFFCD9738),
+                    Color(0xFFFFF7EA),
+                  ],
+                  stops: [0.0, 0.5, 1.0],
+                ),
               ),
             ),
           ),
-        ),
       ],
     );
 

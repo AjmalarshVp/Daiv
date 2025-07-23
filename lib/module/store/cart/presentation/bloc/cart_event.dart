@@ -21,8 +21,13 @@ class IncrementCartQuantity extends CartEvent {}
 
 class DecrementCartQuantity extends CartEvent {}
 
-// class UpdateProductPrice extends CartEvent {
-//   final int totalPrice;
-//
-//   UpdateProductPrice({required this.totalPrice});
-// }
+class InitiatePayment extends CartEvent {
+  final int cartId;
+  final int addressId;
+
+  InitiatePayment({required this.cartId, required this.addressId});
+}
+class VerifyPaymentEvent extends CartEvent {
+  final String id;
+  VerifyPaymentEvent({required this.id});
+}

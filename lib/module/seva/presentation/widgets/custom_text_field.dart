@@ -59,7 +59,7 @@ class CustomTextField extends StatelessWidget {
           keyboardType: keyboardType,
           maxLength: maxLength,
           decoration: InputDecoration(
-            labelText: "Enter Pincode",
+            labelText: "",
             labelStyle:
                 const TextStyle(fontWeight: FontWeight.w600, fontSize: 12),
             border: OutlineInputBorder(
@@ -70,7 +70,7 @@ class CustomTextField extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
             ),
             focusedBorder: OutlineInputBorder(
-              borderSide: BorderSide(color: Colors.grey),
+              borderSide: const BorderSide(color: Colors.grey),
               borderRadius: BorderRadius.circular(8),
             ),
             contentPadding: EdgeInsets.symmetric(

@@ -24,7 +24,7 @@ final class ProceedButtonState extends SevaState {
 }
 
 final class SevaDataFetchedState extends SevaState {
-  final seva.SevaModel sevaRes;
+  final GetTempleById sevaRes;
 
   SevaDataFetchedState(this.sevaRes);
 }
@@ -65,10 +65,10 @@ final class TempleSevaDataErrorFetchingState extends SevaState {
   TempleSevaDataErrorFetchingState(this.error);
 }
 
-final class AllPrasadhamFetchedState extends SevaState {
-  final seva.SevaModel prasadhamModel;
+final class AllDeityFetchedState extends SevaState {
+  final GetDietyByid diety;
 
-  AllPrasadhamFetchedState(this.prasadhamModel);
+  AllDeityFetchedState(this.diety);
 }
 
 final class ErrorLoadingPrasadhamState extends SevaState {
@@ -77,11 +77,11 @@ final class ErrorLoadingPrasadhamState extends SevaState {
   ErrorLoadingPrasadhamState(this.error);
 }
 
-final class AllDonationsFetchedState extends SevaState {
-  final seva.SevaModel sevaRes;
-
-  AllDonationsFetchedState(this.sevaRes);
-}
+// final class AllDonationsFetchedState extends SevaState {
+//   final seva.SevaModel sevaRes;
+//
+//   AllDonationsFetchedState(this.sevaRes);
+// }
 
 final class ErrorLoadingDonationState extends SevaState {
   final String error;
@@ -159,7 +159,33 @@ final class TempleAddedFavState extends SevaState {
   final bool isAdded;
   final int id;
 
-  TempleAddedFavState(this.isAdded,this.id);
+  TempleAddedFavState(this.isAdded, this.id);
 }
 
 final class FavLoading extends SevaState {}
+
+final class TimeSlotState extends SevaState {
+  final TimeSlotModel timeSlotModel;
+
+  TimeSlotState({required this.timeSlotModel});
+}
+
+class BookingSeveState extends SevaState {
+  final bool booked;
+
+  BookingSeveState({required this.booked});
+}
+
+class SevaBookingLoadingState extends SevaState {}
+
+class SevaBo0kingSuccessState extends SevaState {}
+
+class SevaBo0kingFailureState extends SevaState {}
+
+class SevaRemovedState extends SevaState {}
+
+class GetSevaCartState extends SevaState {
+  final SevaCart sevaCart;
+
+  GetSevaCartState({required this.sevaCart});
+}

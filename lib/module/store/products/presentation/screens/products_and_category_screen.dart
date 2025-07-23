@@ -397,7 +397,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                               ),
                               title: Text(
                                 sortingValue[index],
-                                style: TextStyle(fontSize: 13),
+                                style: const TextStyle(fontSize: 13),
                               ),
                               onTap: () {
                                 productsBloc.add(GetProductsByCategory(

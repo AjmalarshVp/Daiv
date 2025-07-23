@@ -14,6 +14,8 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../args/ecplore_temple_by_id.dart';
+
 class TempleExploreWidget extends StatefulWidget {
   TempleExploreWidget({
     super.key,
@@ -21,7 +23,7 @@ class TempleExploreWidget extends StatefulWidget {
     required this.exploreTemples,
   });
 
-  final List<Content> temples;
+  final List<SevaContent> temples;
   TempleExploreModel? exploreTemples;
 
   @override
@@ -357,7 +359,7 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                           context
                               .push(
                                 Routes.allExploreTempleScreen,
-                                extra: widget.exploreTemples,
+                                extra: ExploreTempleById(id: null, type: null),
                               )
                               .then(
                                 (value) =>

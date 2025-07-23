@@ -97,7 +97,7 @@ class _ExploreTempleDietyStateScreenState
                               onTap: () {
                                 context.push(
                                   Routes.singleExploreTempleScreen,
-                                  extra: model.Content.fromJson(
+                                  extra: model.SevaContent.fromJson(
                                     temple!.toJson(),
                                   ),
                                 );

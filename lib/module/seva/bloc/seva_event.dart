@@ -41,10 +41,8 @@ final class GetSevaByTempleEvent extends SevaEvent {
   GetSevaByTempleEvent({required this.templeId, required this.item});
 }
 
-final class GetAllPrasadhamEvent extends SevaEvent {
-  final String itemType;
-
-  GetAllPrasadhamEvent(this.itemType);
+final class GetAllDietyEvent extends SevaEvent {
+  GetAllDietyEvent();
 }
 
 final class GetPrasadhamByTempleEvent extends SevaEvent {
@@ -125,7 +123,13 @@ final class GetDonationByTempleEvent extends SevaEvent {
   GetDonationByTempleEvent({required this.templeId, required this.item});
 }
 
-final class GetAllExploreTempleEvent extends SevaEvent {}
+final class GetAllExploreTempleEvent extends SevaEvent {
+  final int? id;
+  final String? type;
+  final String? diety;
+
+  GetAllExploreTempleEvent({this.type, this.id, this.diety});
+}
 
 final class GetAllTempleItemsByTempleIdEvent extends SevaEvent {
   final String templeId;
@@ -152,3 +156,31 @@ final class AddTempleToFavEvent extends SevaEvent {
 
   AddTempleToFavEvent(this.templeId);
 }
+
+class FetchTimeSlotEvent extends SevaEvent {
+  final int templeId;
+
+  FetchTimeSlotEvent({required this.templeId});
+}
+
+class BookSevaEvent extends SevaEvent {
+  final SevaBookingRequest sevaBookingRequest;
+
+  BookSevaEvent({required this.sevaBookingRequest});
+}
+
+class BookDonation extends SevaEvent {
+  final int donationId;
+  final double amount;
+
+  BookDonation({required this.amount, required this.donationId});
+}
+
+class RemoveSevaBooking extends SevaEvent {
+  final int orderId;
+  final int itemId;
+
+  RemoveSevaBooking({required this.orderId, required this.itemId});
+}
+
+class GetSevaCart extends SevaEvent {}

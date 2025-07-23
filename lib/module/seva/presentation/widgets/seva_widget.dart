@@ -4,8 +4,11 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
 
+import '../../data/get_deiti_id.dart';
+import '../../data/get_temple_by_id.dart';
+
 class SevaModuleWidget extends StatelessWidget {
-  final Content item;
+  final GetTempleByIdContent item;
   final String selectedItemId;
   final ValueChanged<String> onSelectionChange;
 
@@ -33,7 +36,7 @@ class SevaModuleWidget extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
               child: Image.network(
-                item.thumbnailUrl ?? '',
+                item.imageUrl ?? '',
                 width: 40,
                 height: 40,
                 fit: BoxFit.cover,
@@ -49,7 +52,7 @@ class SevaModuleWidget extends StatelessWidget {
             const SizedBox(width: 15),
             Expanded(
               child: Text(
-                item.itemName ?? '',
+                item.name ?? '',
                 style: const TextStyle(
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
@@ -58,7 +61,80 @@ class SevaModuleWidget extends StatelessWidget {
               ),
             ),
             Radio<String>(
-              value: item.itemId.toString(),
+              value: item.id.toString(),
+              groupValue: selectedItemId,
+              fillColor: WidgetStateProperty.all(const Color(0xffCD9738)),
+              onChanged: (value) {
+                if (value != null) {
+                  onSelectionChange(value);
+                }
+              },
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+
+
+
+class SevaDeityWidget extends StatelessWidget {
+  final DietyByidContent item;
+  final String selectedItemId;
+  final ValueChanged<String> onSelectionChange;
+
+  const SevaDeityWidget({
+    super.key,
+    required this.item,
+    required this.selectedItemId,
+    required this.onSelectionChange,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      height: 55,
+      margin: EdgeInsets.symmetric(vertical: 5.w, horizontal: 16),
+      // padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        color: const Color(0xffFFF5EF).withOpacity(0.5),
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(8.w),
+        child: Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: Image.network(
+                item.dietyUrl ?? '',
+                width: 40,
+                height: 40,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) {
+                  return const Center(
+                      child: SizedBox(
+                          height: 20,
+                          width: 20,
+                          child: CircularProgressIndicator()));
+                },
+              ),
+            ),
+            const SizedBox(width: 15),
+            Expanded(
+              child: Text(
+                item.dietyName ?? '',
+                style: const TextStyle(
+                  fontSize: 14,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF363B4B),
+                ),
+              ),
+            ),
+            Radio<String>(
+              value: item.dietyName.toString(),
               groupValue: selectedItemId,
               fillColor: WidgetStateProperty.all(const Color(0xffCD9738)),
               onChanged: (value) {

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
+import 'package:daiv/module/seva/data/book_seva_model.dart';
 import 'package:daiv/module/seva/data/donation_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
@@ -10,11 +11,15 @@ import 'package:daiv/module/seva/data/temple_data_by_diety_model.dart';
 import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
 import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
+import 'package:daiv/module/seva/data/time_slot_model.dart';
 import 'package:daiv/module/seva/domain/i_seva_repository.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../data/get_deiti_id.dart';
+import '../data/get_temple_by_id.dart';
+import '../data/seva_cart.dart';
 import '../data/single_temple_community_info_model.dart';
 
 part 'seva_event.dart';
@@ -31,9 +36,9 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     on<GetDataBasedOnType>(_getDataBasedOnType);
     on<GetTempleByItem>(_getTempleByItem);
     on<GetSevaByTempleEvent>(_getSevaByTempleEvent);
-    on<GetAllPrasadhamEvent>(_getAllPrasadhamEvent);
+    on<GetAllDietyEvent>(_getAllPrasadhamEvent);
     on<GetPrasadhamByTempleEvent>(_getPrasadhamByTempleEvent);
-    on<GetAllDonationsEvent>(_getAllDonationsEvent);
+    // on<GetAllDonationsEvent>(_getAllDonationsEvent);
     on<OrderSevaEvent>(_orderSevaEvent);
     on<OrderPrasadhamEvent>(_orderPrasadhamEvent);
     on<GetDonationByTempleEvent>(_getDonationByTempleEvent);
@@ -46,13 +51,14 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     on<GetAllDeitiesEvent>(_getAllDeitiesEvent);
     on<GetTempleByDietyNameEvent>(_getTempleByDietyNameEvent);
     on<AddTempleToFavEvent>(_addTempleToFavEvent);
+    on<FetchTimeSlotEvent>(_fetchTimeSlot);
+    on<BookSevaEvent>(_bookSeva);
+    on<BookDonation>(_bookDonation);
+    on<RemoveSevaBooking>(_removeSevaBooking);
+    on<GetSevaCart>(_getSevaCart);
   }
 
   List<Map<String, int>> donationList = [];
-
-  // factory SevaBloc(this.repository) {
-  //   // return _instance;
-  // }
 
   _onChangeButton(ChangeButtonValue event, emit) {
     emit(ChangeButtonState(isChange: event.isChange));
@@ -94,6 +100,8 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     emit(SevaLoadingState());
     try {
       final res = await repository.getItemsByType(itemType: event.itemType);
+
+      print(".........ajmal......$res");
       return emit(SevaDataFetchedState(res));
     } catch (e) {
       return emit(ErrorLoadingSevaState(e.toString()));
@@ -133,12 +141,12 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
   }
 
   void _getAllPrasadhamEvent(
-    GetAllPrasadhamEvent event,
+    GetAllDietyEvent event,
     Emitter<SevaState> emit,
   ) async {
     try {
-      final res = await repository.getItemsByType(itemType: event.itemType);
-      return emit(AllPrasadhamFetchedState(res));
+      final res = await repository.getDeityById();
+      return emit(AllDeityFetchedState(res));
     } catch (e) {
       return emit(ErrorLoadingPrasadhamState(e.toString()));
     }
@@ -160,17 +168,17 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     }
   }
 
-  void _getAllDonationsEvent(
-    GetAllDonationsEvent event,
-    Emitter<SevaState> emit,
-  ) async {
-    try {
-      final res = await repository.getItemsByType(itemType: event.itemType);
-      return emit(AllDonationsFetchedState(res));
-    } catch (e) {
-      return emit(ErrorLoadingDonationState(e.toString()));
-    }
-  }
+  // void _getAllDonationsEvent(
+  //   GetAllDonationsEvent event,
+  //   Emitter<SevaState> emit,
+  // ) async {
+  //   try {
+  //     final res = await repository.getItemsByType(itemType: event.itemType);
+  //     return emit(AllDonationsFetchedState(res));
+  //   } catch (e) {
+  //     return emit(ErrorLoadingDonationState(e.toString()));
+  //   }
+  // }
 
   void _orderSevaEvent(
     OrderSevaEvent event,
@@ -264,7 +272,8 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     Emitter<SevaState> emit,
   ) async {
     try {
-      final res = await repository.getExploreTemples();
+      print("....deity.....bloc....${event.diety}");
+      final res = await repository.getExploreTemples(event.id, event.type,event.diety);
       return emit(ExploreTempleDataFetchedState(res));
     } catch (e) {
       return;
@@ -335,14 +344,78 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
       return emit(TempleAddedFavState(false, int.parse(event.templeId)));
     }
   }
-}
 
+  void _fetchTimeSlot(
+    FetchTimeSlotEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(FavLoading());
+    try {
+      final res = await repository.fetchTimeSlot(event.templeId);
+      return emit(TimeSlotState(timeSlotModel: res));
+    } catch (e) {
+      // return emit();
+    }
+  }
+
+  void _bookSeva(
+    BookSevaEvent event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(SevaBookingLoadingState());
+    try {
+      final res = await repository.bookSeva(event.sevaBookingRequest);
+      return emit(BookingSeveState(booked: res));
+    } catch (e) {
+      emit(SevaBo0kingFailureState());
+    }
+  }
+
+  void _bookDonation(
+    BookDonation event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(SevaBookingLoadingState());
+    try {
+      final res = await repository.bookDonation(event.donationId, event.amount);
+      return emit(BookingSeveState(booked: res));
+    } catch (e) {
+      emit(SevaBo0kingFailureState());
+    }
+  }
+
+  void _removeSevaBooking(
+    RemoveSevaBooking event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(SevaBookingLoadingState());
+    try {
+      final res =
+          await repository.removeSevaBooking(event.orderId, event.itemId);
+      return emit(BookingSeveState(booked: res));
+    } catch (e) {
+      emit(SevaBo0kingFailureState());
+    }
+  }
+
+  void _getSevaCart(
+    GetSevaCart event,
+    Emitter<SevaState> emit,
+  ) async {
+    emit(SevaBookingLoadingState());
+    try {
+      final res = await repository.getSevaCart();
+      return emit(GetSevaCartState(sevaCart: res));
+    } catch (e) {
+      emit(SevaBo0kingFailureState());
+    }
+  }
+}
 
 class SevaBlocSingleton {
   SevaBloc value = SevaBloc(SevaRepositoryImpl());
 
-  static final SevaBlocSingleton _instance =
-  SevaBlocSingleton._internal();
+  static final SevaBlocSingleton _instance = SevaBlocSingleton._internal();
 
   static SevaBlocSingleton get instance => _instance;
 

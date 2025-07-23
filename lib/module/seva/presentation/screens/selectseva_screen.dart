@@ -4,6 +4,8 @@ import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/seva_model.dart';
 import 'package:daiv/module/seva/data/temple_explore_args.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
+import 'package:daiv/module/seva/presentation/args/ecplore_temple_by_id.dart'
+    show ExploreTempleById;
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -16,16 +18,20 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../../data/get_temple_by_id.dart';
+
 class SevaListScreen extends StatefulWidget {
-  const SevaListScreen({super.key});
+  final String itemType;
+
+  const SevaListScreen({super.key, required this.itemType});
 
   @override
   SevaListScreenState createState() => SevaListScreenState();
 }
 
 class SevaListScreenState extends State<SevaListScreen> {
-  List<Content> filteredSevaList = [];
-  Set<Content> selectedSevas = {};
+  List<GetTempleByIdContent> filteredSevaList = [];
+  Set<GetTempleByIdContent> selectedSevas = {};
   TextEditingController searchController = TextEditingController();
   late final SevaBloc _bloc;
   bool isLoading = false;
@@ -34,7 +40,8 @@ class SevaListScreenState extends State<SevaListScreen> {
   @override
   void initState() {
     super.initState();
-    _bloc = SevaBloc(SevaRepositoryImpl())..add(GetDataBasedOnType('SEVA'));
+    _bloc = SevaBloc(SevaRepositoryImpl())
+      ..add(GetDataBasedOnType(widget.itemType));
   }
 
   @override
@@ -52,7 +59,7 @@ class SevaListScreenState extends State<SevaListScreen> {
       child: BlocConsumer<SevaBloc, SevaState>(
         listener: (context, state) {
           if (state is SevaDataFetchedState) {
-            filteredSevaList.addAll(state.sevaRes.content);
+            filteredSevaList.addAll(state.sevaRes.content ?? []);
           }
         },
         builder: (context, state) {
@@ -70,11 +77,17 @@ class SevaListScreenState extends State<SevaListScreen> {
                       if (state is SevaDataFetchedState) {
                         setState(() {
                           filteredSevaList =
-                              state.sevaRes.content.where((seva) {
-                            return seva.itemName!
+                              state.sevaRes.content!.where((seva) {
+                            return seva.name!
                                 .toLowerCase()
                                 .contains(query.toLowerCase());
                           }).toList();
+                          // filteredSevaList =
+                          //     state.sevaRes.content.where((seva) {
+                          //   return seva.itemName!
+                          //       .toLowerCase()
+                          //       .contains(query.toLowerCase());
+                          // }).toList();
                         });
                       }
                     },
@@ -100,14 +113,13 @@ class SevaListScreenState extends State<SevaListScreen> {
                   else
                     const Center(child: CircularProgressIndicator()),
 
-
-                   // 110.hGap,
+                  // 110.hGap,
                 ],
               ),
             ),
 
             floatingActionButtonLocation:
-            FloatingActionButtonLocation.centerFloat,
+                FloatingActionButtonLocation.centerFloat,
             bottomNavigationBar: Container(
               color: Colors.transparent,
               child: Container(
@@ -121,8 +133,39 @@ class SevaListScreenState extends State<SevaListScreen> {
                   padding: const EdgeInsets.all(8.0),
                   child: Center(
                     child: CommonElevatedButton(
+                      isDisable: selectedItemId.isEmpty,
                       width: MediaQuery.of(context).size.width,
-                      onPressed: () {},
+                      onPressed: () {
+                        String endpoint = "";
+                        switch (widget.itemType.toUpperCase()) {
+                          case "SEVA":
+                            endpoint = "sevaTemplateId";
+                            break;
+
+                          case "DONATION":
+                            endpoint = "donationTemplateId";
+                            break;
+
+                          case "STATE":
+                            endpoint = "stateId";
+                            break;
+
+                          default:
+                            throw ArgumentError('❌ Unknown itemId: ');
+                        }
+                        context.push(
+                          Routes.allExploreTempleScreen,
+                          extra: ExploreTempleById(
+                              id: int.parse(selectedItemId), type: endpoint),
+                        );
+                        // context.push(
+                        //   Routes.templeExploreLandingScreen,
+                        //   extra: TempleExploreArgs(
+                        //     itemId: selectedItemId,
+                        //     item: 'SEVA',
+                        //   ),
+                        // );
+                      },
                       label: appLocalization.apply,
                     ),
                   ),

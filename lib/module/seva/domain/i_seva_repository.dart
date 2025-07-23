@@ -1,6 +1,7 @@
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
+import 'package:daiv/module/seva/data/book_seva_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/data/seva_model.dart' as seva;
@@ -8,12 +9,17 @@ import 'package:daiv/module/seva/data/temple_data_by_diety_model.dart';
 import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
 import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
+import 'package:daiv/module/seva/data/time_slot_model.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 
+import '../data/get_deiti_id.dart';
+import '../data/get_temple_by_id.dart';
+import '../data/seva_cart.dart';
 import '../data/single_temple_community_info_model.dart';
 
 abstract interface class ISevaRepository {
-  Future<seva.SevaModel> getItemsByType({required String itemType});
+  Future<GetTempleById> getItemsByType({required String itemType});
+
   Future<AvailableTypeTempleModel> getTemplesByItemId({
     required String itemId,
     required String itemType,
@@ -62,13 +68,25 @@ abstract interface class ISevaRepository {
     required double amount,
     required String campaignId,
   });
-  Future<TempleExploreModel> getExploreTemples();
+
+  Future<TempleExploreModel> getExploreTemples(int? id, String? type,String? deity);
+
   Future<ExploreTempleDataWithAllItems> getAllItemsByTempleId(String templeId);
+
   Future<SingleTempleCommunityInfoModel> getSingleTempleCommunityInfo(
       String templeId);
 
   Future<AllDeityModel> getAllDeities();
+
   Future<TempleDataByDeityModel> getAllTemplesByDeity(String deityName);
+
   Future<bool> addTempleToFav(String templeId);
 
+  Future<TimeSlotModel> fetchTimeSlot(int templeId);
+
+  Future<bool> bookSeva(SevaBookingRequest requestBody);
+  Future<bool> bookDonation(int id,double amount);
+  Future<bool> removeSevaBooking(int id,int itemId);
+  Future<SevaCart> getSevaCart();
+  Future<GetDietyByid> getDeityById();
 }

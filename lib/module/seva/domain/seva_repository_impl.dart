@@ -3,31 +3,58 @@ import 'package:daiv/core/network/network_service.dart';
 import 'package:daiv/module/language/domain/use_case.dart';
 import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
+import 'package:daiv/module/seva/data/book_seva_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
-import 'package:daiv/module/seva/data/seva_model.dart' as seva;
+import 'package:daiv/module/seva/data/get_deiti_id.dart';
+import 'package:daiv/module/seva/data/seva_cart.dart';
 import 'package:daiv/module/seva/data/temple_data_by_diety_model.dart';
 import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
 import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
+import 'package:daiv/module/seva/data/time_slot_model.dart';
 import 'package:daiv/module/seva/domain/i_seva_repository.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 
+import '../data/get_temple_by_id.dart';
 import '../data/single_temple_community_info_model.dart';
 
 final class SevaRepositoryImpl implements ISevaRepository {
   final _networkService = NetworkService();
 
   @override
-  Future<seva.SevaModel> getItemsByType({required String itemType}) async {
+  Future<GetTempleById> getItemsByType({required String itemType}) async {
+    late String endpoint;
+    switch (itemType) {
+      case "SEVA":
+        endpoint = ApiEndPoints.getSevaByItem;
+        break;
+
+      case "DONATION":
+        endpoint = ApiEndPoints.getDonationByItem;
+        break;
+
+      case "STATE":
+        endpoint = ApiEndPoints.getStateByItem;
+        break;
+
+      default:
+        throw ArgumentError('❌ Unknown itemId: $itemType');
+    }
+
     final res = await _networkService.get(
-      endpoint: ApiEndPoints.getSevaByItem,
-      queryParameters: {
-        'itemType': itemType,
-      },
+      endpoint: endpoint,
     );
-    return seva.SevaModel.fromJson(res.body);
+
+    // final res = await _networkService.get(
+    //   endpoint: ApiEndPoints.getSevaByItem,
+    //   queryParameters: {
+    //     'itemType': itemType,
+    //   },
+    // );
+
+    return GetTempleById.fromJson(res.body);
   }
 
   @override
@@ -182,12 +209,15 @@ final class SevaRepositoryImpl implements ISevaRepository {
   }
 
   @override
-  Future<TempleExploreModel> getExploreTemples() async {
-    print('lang ${await LanguageUseCase().checkIfThereAnyLocale()}');
+  Future<TempleExploreModel> getExploreTemples(int? id, String? type,
+      String? deity) async {
+    print("............deity...${deity}");
     final res = await _networkService
         .get(endpoint: ApiEndPoints.getExploreTemple, queryParameters: {
       'page': 0,
       'size': 1000,
+      if(deity != null)"mainDeityName": deity,
+      if (id != null && type != null) type: id,
       'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
     });
     return TempleExploreModel.fromJson(res.body);
@@ -195,8 +225,7 @@ final class SevaRepositoryImpl implements ISevaRepository {
 
   @override
   Future<ExploreTempleDataWithAllItems> getAllItemsByTempleId(
-    String templeId,
-  ) async {
+      String templeId,) async {
     final res = await _networkService.get(
       endpoint: ApiEndPoints.getSevaByTemple,
       queryParameters: {
@@ -246,5 +275,55 @@ final class SevaRepositoryImpl implements ISevaRepository {
       },
     );
     return res.code == 200 || res.code == 201;
+  }
+
+  @override
+  Future<TimeSlotModel> fetchTimeSlot(int templeId) async {
+    final res = await _networkService.get(
+      endpoint: "${ApiEndPoints.fetchTimeSLot}/$templeId",
+    );
+    return TimeSlotModel.fromJson(res.body);
+  }
+
+  @override
+  Future<bool> bookSeva(SevaBookingRequest requestBody) async {
+    final res = await _networkService.post(
+        endpoint: ApiEndPoints.bookSeva, data: requestBody.toJson());
+
+    return true;
+  }
+
+  @override
+  Future<bool> bookDonation(int id, double amount) async {
+    final res = await _networkService.post(
+        endpoint: ApiEndPoints.bookDonation(id),
+        queryParameters: {"amount": amount.toInt()});
+
+    return true;
+  }
+
+  @override
+  Future<bool> removeSevaBooking(int id, int itemId) async {
+    final res = await _networkService.delete(
+        endpoint: ApiEndPoints.removeSeva(itemId),
+        data: {"itemType": "SEVA", "itemId": id});
+    return true;
+  }
+
+  @override
+  Future<SevaCart> getSevaCart() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getSevaCart,
+    );
+
+    return SevaCart.fromJson(res.body);
+  }
+
+  @override
+  Future<GetDietyByid> getDeityById() async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.detDeityById,
+    );
+    return GetDietyByid.fromJson(res.body);
   }
 }

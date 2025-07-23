@@ -88,6 +88,7 @@ dependencies:
   cached_network_image: ^3.4.1
   touch_ripple_effect: ^2.5.3
   geolocator: ^12.0.0
+  flutter_cashfree_pg_sdk: ^2.2.8+46
 
 #  expandable: ^5.0.1
 

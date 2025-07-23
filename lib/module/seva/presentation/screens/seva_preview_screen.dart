@@ -1,5 +1,8 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/pujari/presentation/screens/booked_pujari_screen.dart';
+import 'package:daiv/module/seva/data/book_seva_model.dart';
 import 'package:daiv/module/seva/data/details_args_screen.dart';
+import 'package:daiv/module/seva/presentation/args/add_seva_details_args.dart';
 import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/widgets/dottedline_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
@@ -10,71 +13,113 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+
+import '../../bloc/seva_bloc.dart';
+import '../../domain/seva_repository_impl.dart';
+
 class SevaPreviewScreen extends StatefulWidget {
-  const SevaPreviewScreen({super.key,required this.args});
-  final DetailsScreenArgs args;
+  const SevaPreviewScreen({super.key, required this.args});
+
+  final SevaAddDetailsArgsAddress args;
 
   @override
   State<SevaPreviewScreen> createState() => _SevaPreviewScreenState();
 }
 
 class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
+  late SevaBloc _sevaBloc;
+
+  @override
+  void initState() {
+    _sevaBloc = SevaBloc(SevaRepositoryImpl());
+
+    super.initState();
+  }
+
   Widget buildAddressCard(CheckOutAddressModel address) {
-    return Column(
-      children: [
-        Container(
-          margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-          padding: const EdgeInsets.all(16),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(12),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withOpacity(0.05),
-                blurRadius: 8,
-                spreadRadius: 2,
-                offset: const Offset(0, 3),
+    return BlocProvider.value(
+      value: _sevaBloc,
+      child: BlocListener<SevaBloc, SevaState>(
+        listener: (context, state) {
+          print("........sevaPreview....$state");
+          if (state is BookingSeveState) {
+            print("........booked");
+            context.pop();
+            context.pop();
+            context.pop();
+            context.pop();
+            context
+                .push(
+              Routes.singleExploreTempleScreen,
+              extra: widget.args.sevaContent,
+            )
+                .then((_) {
+              _sevaBloc = SevaBloc(SevaRepositoryImpl())
+                ..add(
+                  GetAllTempleItemsByTempleIdEvent(
+                      widget.args.sevaContent.templeId.toString() ?? ""),
+                );
+            });
+          }
+        },
+        child: Column(
+          children: [
+            Container(
+              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withOpacity(0.05),
+                    blurRadius: 8,
+                    spreadRadius: 2,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
               ),
-            ],
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              buildLabelWithValue("Name", address.name),
-              12.hGap,
-              buildLabelWithValue("Gotra", address.gotra),
-              12.hGap,
-              buildLabelWithValue("Rashi", address.rashi),
-              12.hGap,
-              buildLabelWithValue("Nakshatra", address.nakshatra),
-              12.hGap,
-            ],
-          ),
-        ),
-        8.hGap,
-        Padding(
-          padding: const EdgeInsets.only(right: 16.0),
-          child: Align(
-            alignment: Alignment.bottomRight,
-            child: GestureDetector(
-              onTap: (){
-                context.pop();
-              },
-              child: const Text(
-                "Edit Details",
-                style: TextStyle(
-                  color: Color(0xFFA06329),
-                  fontWeight: FontWeight.w600,
-                  decoration: TextDecoration.underline,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  buildLabelWithValue("Name", address.name),
+                  12.hGap,
+                  buildLabelWithValue("Gotra", address.gotra),
+                  12.hGap,
+                  buildLabelWithValue("Rashi", address.rashi),
+                  12.hGap,
+                  buildLabelWithValue("Nakshatra", address.nakshatra),
+                  12.hGap,
+                ],
+              ),
+            ),
+            8.hGap,
+            Padding(
+              padding: const EdgeInsets.only(right: 16.0),
+              child: Align(
+                alignment: Alignment.bottomRight,
+                child: GestureDetector(
+                  onTap: () {
+                    context.pop();
+                  },
+                  child: const Text(
+                    "Edit Details",
+                    style: TextStyle(
+                      color: Color(0xFFA06329),
+                      fontWeight: FontWeight.w600,
+                      decoration: TextDecoration.underline,
+                    ),
+                  ),
                 ),
               ),
             ),
-          ),
+          ],
         ),
-      ],
+      ),
     );
   }
 
@@ -110,6 +155,7 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
       ],
     );
   }
+
   @override
   @override
   Widget build(BuildContext context) {
@@ -140,8 +186,9 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                           Text(
-                            widget.args.temple.templeName!,
+                          Text(
+                            "",
+                            // widget.args.temple.templeName!,
                             style: const TextStyle(
                               fontWeight: FontWeight.w700,
                               fontSize: 20,
@@ -162,16 +209,16 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                     // Seva Card
                     SizedBox(
                       child: ListView.builder(
-                        itemCount:widget.args.sevas.length,
+                        itemCount: 1,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         itemBuilder: (context, index) {
-                          final seva =widget.args.sevas[index];
+                          final seva = widget.args.seva;
                           return Padding(
                             padding: const EdgeInsets.only(bottom: 16.0),
                             child: Container(
                               width: 343.w,
-                              height: 170.h,
+                              height: 200.h,
                               decoration: BoxDecoration(
                                 color: Colors.white,
                                 borderRadius: BorderRadius.circular(12),
@@ -182,7 +229,7 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      widget.args.itemType,
+                                      "itemType",
                                       style: style.bold16?.copyWith(
                                         fontFamily: "CabinetGrotesk",
                                         fontWeight: FontWeight.w700,
@@ -191,18 +238,21 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                                     ),
                                     const SizedBox(height: 8),
                                     Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          '${DateFormat('d MMMM yyyy').format(widget.args.selectedDate!)},${widget.args.selectedDay}',
+                                          "Time"
+                                          // '${DateFormat('d MMMM yyyy').format(widget.args.selectedDate!)},${widget.args.selectedDay}',
+                                          ,
                                           style: const TextStyle(
                                             color: Color(0xFF67687C),
                                             fontSize: 14,
                                             fontWeight: FontWeight.w500,
                                           ),
                                         ),
-                                         Text(
-                                          widget.args.selectedSlot,
+                                        Text(
+                                          widget.args.timeSlot,
                                           style: const TextStyle(
                                             color: Color(0xFF9893B1),
                                             fontSize: 14,
@@ -214,7 +264,7 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                                     12.hGap,
                                     const DottedLine(),
                                     12.hGap,
-                                     Text(
+                                    Text(
                                       seva.itemName!,
                                       style: const TextStyle(
                                         fontSize: 16,
@@ -226,7 +276,7 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                                     Text(
                                       '₹ ${seva.price}',
                                       style: const TextStyle(
-                                        fontSize: 20,
+                                        fontSize: 18,
                                         fontWeight: FontWeight.bold,
                                         color: Colors.black,
                                       ),
@@ -239,28 +289,28 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                         },
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8.0),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          GestureDetector(
-                            onTap: () {
-                              context.pop();
-                              context.pop();
-                            },
-                            child: const Text(
-                              'Edit date & time',
-                              style: TextStyle(
-                                color: Color(0xFF8C5E26),
-                                decoration: TextDecoration.underline,
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
+                    // Padding(
+                    //   padding: const EdgeInsets.only(right: 8.0),
+                    //   child: Row(
+                    //     mainAxisAlignment: MainAxisAlignment.end,
+                    //     children: [
+                    //       GestureDetector(
+                    //         onTap: () {
+                    //           context.pop();
+                    //           context.pop();
+                    //         },
+                    //         child: const Text(
+                    //           'Edit date & time',
+                    //           style: TextStyle(
+                    //             color: Color(0xFF8C5E26),
+                    //             decoration: TextDecoration.underline,
+                    //             fontWeight: FontWeight.w500,
+                    //           ),
+                    //         ),
+                    //       ),
+                    //     ],
+                    //   ),
+                    // ),
                   ],
                 ),
               ),
@@ -285,14 +335,35 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
           width: MediaQuery.of(context).size.width,
           height: 50,
           onPressed: () {
-            context.pop();
-            context.pop();
-            context.pop();
+            final rawDate = widget.args.date;
+            final date = DateTime.parse(rawDate);
+            final formattedDate = DateFormat('yyyy-MM-dd').format(date);
+            String raw = widget.args.timeSlot;
+            String first = raw.split('-').first.trim();
+            DateTime t = DateFormat('HH:mm').parse(first);
+            DateTime rounded = DateTime(0, 1, 1, t.hour);
+            String apiTime = DateFormat('HH:mm:ss').format(rounded);
+            List<Participant> participants =
+                widget.args.addresses.map((address) {
+              return Participant(
+                name: address.name ?? '',
+                gotra: address.gotra ?? '',
+                rashi: address.rashi ?? '',
+                nakshatra: address.nakshatra ?? '',
+              );
+            }).toList();
+
+            _sevaBloc.add(BookSevaEvent(
+                sevaBookingRequest: SevaBookingRequest(
+                    sevaId: widget.args.id,
+                    participants: participants,
+                    sevaDate: formattedDate,
+                    startTime: apiTime,
+                    countryCode: "+91",
+                    phoneNumber: widget.args.phoneNumber)));
           },
         ),
       ),
     );
   }
-
 }
-

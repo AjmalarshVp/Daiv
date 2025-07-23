@@ -137,5 +137,6 @@ class Routes {
 
   static const panchangWidget = '/panchangWidget';
   static const SevaPreviewScreen = '/SevaPreviewScreen';
+  static const deitiesListScreen = '/deitiesListScreen';
 
 }

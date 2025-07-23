@@ -20,6 +20,7 @@ class _TempleImageState extends State<TempleImage> {
   int _currentIndex = 0;
   final PageController _pageController = PageController(initialPage: 0);
   late final Timer _timer;
+
   //
   // @override
   // void initState() {
@@ -41,7 +42,6 @@ class _TempleImageState extends State<TempleImage> {
   //     );
   //   });
   // }
-
 
   @override
   void initState() {
@@ -75,7 +75,7 @@ class _TempleImageState extends State<TempleImage> {
           padding: const EdgeInsets.all(16.0),
           child: SizedBox(
             width: double.infinity,
-            height: 258,
+            height: 208,
             child: PageView.builder(
               controller: _pageController,
               itemCount: widget.templeImages.length,
@@ -87,13 +87,13 @@ class _TempleImageState extends State<TempleImage> {
               itemBuilder: (context, index) {
                 return Container(
                   width: double.infinity,
-                  height: 258,
+                  height: 2088,
                   decoration: BoxDecoration(
                     image: DecorationImage(
                       image: NetworkImage(widget.templeImages[index]),
                       fit: BoxFit.cover,
                     ),
-                    borderRadius: BorderRadius.circular(16),
+                    borderRadius: BorderRadius.circular(10),
                   ),
                 );
               },
@@ -105,7 +105,7 @@ class _TempleImageState extends State<TempleImage> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(
             widget.templeImages.length,
-                (index) => Container(
+            (index) => Container(
               margin: const EdgeInsets.symmetric(horizontal: 8.0),
               child: CustomSvgIcons(
                 icon: index == _currentIndex
