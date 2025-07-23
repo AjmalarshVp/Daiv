@@ -50,6 +50,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
   late TabController _tabController;
   final DateTime _selectedDate = DateTime.now();
   String selectedSlot = '4pm - 6pm';
+  num donationAmount = 0.0;
+  int donationId = 0;
 
   void toggleSeva(Seva seva) {
     setState(() {
@@ -71,6 +73,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
       allTotalAmount += i.price?.toInt() ?? 0;
     }
     for (var i in AllData.donations) {
+      donationAmount = i.price ?? 0;
+      donationId = i.itemId?.toInt() ?? 0;
       allTotalAmount += i.price?.toInt() ?? 0;
     }
     for (var i in AllData.prasadhams) {
@@ -456,6 +460,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                         allTotalAmount: allTotalAmount,
                         selectedSlot: selectedSlot,
                         templeData: widget.temple,
+                        sevaBloc: _sevaBloc,
+                        cartId: templeData?.cartId ?? 0,
                       ),
 
                     if (_tabController.index == 1)
@@ -463,19 +469,20 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                         donations: templeData?.donations ?? [],
                         onDonationAdd: (seva) {
                           setState(() {
-                            final existingIndex = AllData.sevas
+                            final existingIndex = AllData.donations
                                 .indexWhere((s) => s.itemId == seva.itemId);
 
                             if (existingIndex != -1) {
-                              final existingSeva = AllData.sevas[existingIndex];
+                              final existingSeva =
+                                  AllData.donations[existingIndex];
 
                               if (existingSeva.price == seva.price) {
                                 return;
                               } else {
-                                AllData.sevas[existingIndex] = seva;
+                                AllData.donations[existingIndex] = seva;
                               }
                             } else {
-                              AllData.sevas.add(seva);
+                              AllData.donations.add(seva);
                             }
 
                             allTotalAmount = 0;
@@ -553,7 +560,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                   ),
                                 ),
                                 Text(
-                                  '${AllData.sevas.length} Item',
+                                  '${AllData.sevas.length + AllData.donations.length} Item',
                                   style: const TextStyle(
                                     fontSize: 16,
                                     fontWeight: FontWeight.w400,
@@ -657,7 +664,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                                           ),
                                                         ),
                                                         Text(
-                                                          '${AllData.sevas.length} Item',
+                                                          '${AllData.sevas.length} Ite',
                                                           style:
                                                               const TextStyle(
                                                             fontSize: 16,
@@ -694,27 +701,30 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                                         isDisable: false,
                                                         bgColor: null,
                                                         onPressed: () {
-                                                          context.push(
-                                                            Routes.sevaCheckout,
-                                                            extra:
-                                                                DetailsScreenArgs(
-                                                              itemType: 'Seva',
-                                                              itemId: '101',
-                                                              totalAmount:
-                                                                  allTotalAmount,
-                                                              selectedDay:
-                                                                  'monday',
-                                                              selectedSlot:
-                                                                  selectedSlot,
-                                                              sevas:
-                                                                  AllData.sevas,
-                                                              addresses: [],
-                                                              temple:
-                                                                  widget.temple,
-                                                              selectedDate:
-                                                                  _selectedDate,
-                                                            ),
-                                                          );
+                                                          print(
+                                                              ".....DonationAmounts.....$donationAmount");
+
+                                                          // context.push(
+                                                          //   Routes.sevaCheckout,
+                                                          //   extra:
+                                                          //       DetailsScreenArgs(
+                                                          //     itemType: 'Seva',
+                                                          //     itemId: '101',
+                                                          //     totalAmount:
+                                                          //         allTotalAmount,
+                                                          //     selectedDay:
+                                                          //         'monday',
+                                                          //     selectedSlot:
+                                                          //         selectedSlot,
+                                                          //     sevas:
+                                                          //         AllData.sevas,
+                                                          //     addresses: [],
+                                                          //     temple:
+                                                          //         widget.temple,
+                                                          //     selectedDate:
+                                                          //         _selectedDate,
+                                                          //   ),
+                                                          // );
                                                         },
                                                       ),
                                                     ),
@@ -846,10 +856,15 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                               ),
                               child: CommonElevatedButton(
                                 label: AppLocalizations.of(context)!.proceed,
-                                isDisable:
-                                    AllData.sevas.isNotEmpty ? false : true,
+                                isDisable: AllData.sevas.isNotEmpty ||
+                                        AllData.donations.isNotEmpty
+                                    ? false
+                                    : true,
                                 bgColor: null,
                                 onPressed: () {
+                                  _sevaBloc.add(BookDonation(
+                                      amount: donationAmount.toDouble(),
+                                      donationId: donationId));
                                   context.push(Routes.sevaCheckout,
                                       extra: DetailsScreenArgs(
                                         itemType: 'Seva',
@@ -1053,7 +1068,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
 }
 
 class AllData {
-  static final List<Donation> donations = [];
+  static final List<Seva> donations = [];
   static final List<PrasadhamTempModel> prasadhams = [];
   static late List<Seva> sevas = [];
 }
@@ -1074,12 +1089,15 @@ class DonationWidget extends StatefulWidget {
     required this.donations,
     required this.sevaBloc,
     required this.onDonationRemove,
+    // required this.allData,
   });
 
   final void Function(Seva) onDonationAdd;
   final List<temple.Donation> donations;
   final SevaBloc sevaBloc;
   final void Function(int) onDonationRemove;
+
+  // final AllData allData;
 
   @override
   State<DonationWidget> createState() => _DonationWidgetState();
@@ -1090,6 +1108,32 @@ class _DonationWidgetState extends State<DonationWidget> {
   int? selectedAmount;
   int? lastTapTime;
   int? doubleTapCandidate;
+
+  @override
+  void initState() {
+    super.initState();
+
+    for (int i = 0; i < widget.donations.length; i++) {
+      final donation = widget.donations[i];
+
+      try {
+        final match = AllData.donations.firstWhere(
+          (seva) => seva.itemId == donation.itemId,
+        );
+
+        selectedIndex = i;
+        final donationAmounts =
+            (donation.amounts ?? []).map((e) => e.toInt()).toList();
+        if (donationAmounts.contains(match.price?.toInt())) {
+          selectedAmount = match.price?.toInt();
+        } else {
+          selectedAmount = null;
+        }
+
+        break;
+      } catch (e) {}
+    }
+  }
 
   void onDonateTap(int index, int tappedAmount) {
     final now = DateTime.now().millisecondsSinceEpoch;
@@ -1156,7 +1200,7 @@ class _DonationWidgetState extends State<DonationWidget> {
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(12),
                     side: isSelected
-                        ? BorderSide(color: Colors.orange, width: 1.5)
+                        ? const BorderSide(color: Colors.orange, width: 1.5)
                         : BorderSide.none,
                   ),
                   child: Padding(
@@ -1910,6 +1954,8 @@ class SevaWidget extends StatelessWidget {
     required this.allTotalAmount,
     required this.selectedSlot,
     required this.templeData,
+    required this.sevaBloc,
+    required this.cartId,
   });
 
   final void Function(Seva) toggleSeva;
@@ -1917,6 +1963,8 @@ class SevaWidget extends StatelessWidget {
   final int allTotalAmount;
   final String selectedSlot;
   final temp.SevaContent templeData;
+  final SevaBloc sevaBloc;
+  final int cartId;
 
   @override
   Widget build(BuildContext context) {
@@ -1940,6 +1988,7 @@ class SevaWidget extends StatelessWidget {
                 child: Padding(
                     padding: const EdgeInsets.all(7),
                     child: SevaItem(
+                      cartId: cartId,
                       imageUrl: seva[index].thumbnailUrl ?? '',
                       title: seva[index].itemName ?? '',
                       description: seva[index].description ?? '',
@@ -1964,6 +2013,7 @@ class SevaWidget extends StatelessWidget {
                       seva: seva[index],
                       sevaContent: templeData,
                       isAddedDateData: seva[index].bookingDate != null,
+                      sevaBloc: sevaBloc,
                     )),
               ),
             );
@@ -1988,6 +2038,8 @@ class SevaItem extends StatefulWidget {
   final Donation seva;
   final SevaContent sevaContent;
   final bool isAddedDateData;
+  final SevaBloc sevaBloc;
+  final int? cartId;
 
   const SevaItem(
       {super.key,
@@ -2003,7 +2055,9 @@ class SevaItem extends StatefulWidget {
       required this.id,
       required this.seva,
       required this.sevaContent,
-      required this.isAddedDateData});
+      required this.isAddedDateData,
+      required this.sevaBloc,
+      this.cartId});
 
   @override
   State<SevaItem> createState() => _SevaItemState();
@@ -2101,13 +2155,15 @@ class _SevaItemState extends State<SevaItem> {
                                 isAdded = true;
                               });
                             } else {
+                              widget.sevaBloc.add(RemoveSevaBooking(
+                                  orderId: widget.seva.orderId ?? 0,
+                                  itemId: widget.cartId ?? 0));
                               widget.onAddItem(widget.price);
                               setState(() {
                                 isAddedDate = false;
                                 isAdded = false;
                               });
                             }
-                            print("SevaItem tapped: $isAdded");
                           },
                           child: GradientBorderContainer(
                             height: 32.h,

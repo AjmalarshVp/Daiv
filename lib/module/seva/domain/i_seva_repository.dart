@@ -12,11 +12,13 @@ import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/data/time_slot_model.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 
+import '../data/get_deiti_id.dart';
+import '../data/get_temple_by_id.dart';
 import '../data/seva_cart.dart';
 import '../data/single_temple_community_info_model.dart';
 
 abstract interface class ISevaRepository {
-  Future<seva.SevaModel> getItemsByType({required String itemType});
+  Future<GetTempleById> getItemsByType({required String itemType});
 
   Future<AvailableTypeTempleModel> getTemplesByItemId({
     required String itemId,
@@ -67,7 +69,7 @@ abstract interface class ISevaRepository {
     required String campaignId,
   });
 
-  Future<TempleExploreModel> getExploreTemples();
+  Future<TempleExploreModel> getExploreTemples(int? id, String? type,String? deity);
 
   Future<ExploreTempleDataWithAllItems> getAllItemsByTempleId(String templeId);
 
@@ -84,6 +86,7 @@ abstract interface class ISevaRepository {
 
   Future<bool> bookSeva(SevaBookingRequest requestBody);
   Future<bool> bookDonation(int id,double amount);
-  Future<bool> removeSevaBooking(int id);
+  Future<bool> removeSevaBooking(int id,int itemId);
   Future<SevaCart> getSevaCart();
+  Future<GetDietyByid> getDeityById();
 }

@@ -113,7 +113,6 @@ import 'package:daiv/module/seva/data/all_deity_model.dart' as all_deity;
 import 'package:daiv/module/seva/data/details_args_screen.dart';
 import 'package:daiv/module/seva/data/donation_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart' as temp;
-import 'package:daiv/module/seva/data/new_details_screen_args.dart';
 import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
 import 'package:daiv/module/seva/data/temple_explore_args.dart';
@@ -126,10 +125,8 @@ import 'package:daiv/module/seva/presentation/screens/new_details_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/prasadham_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/see_more_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdiety_screen.dart';
-import 'package:daiv/module/seva/presentation/screens/selectdonation_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
-import 'package:daiv/module/seva/presentation/screens/selectstate_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_preview_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
@@ -177,6 +174,7 @@ import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
 import '../../module/seva/presentation/args/add_seva_details_args.dart';
+import '../../module/seva/presentation/args/ecplore_temple_by_id.dart';
 import '../../module/seva/presentation/screens/single_seemore_temple_community.dart';
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
@@ -188,8 +186,7 @@ import '../../module/terms_conditions/test_mandir/mandir.dart';
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
-    GoRoute(
-        path: Routes.root, builder: (context, state) => const MainTab()),
+    GoRoute(path: Routes.root, builder: (context, state) => const MainTab()),
     GoRoute(
       path: Routes.walkThroughScreen,
       builder: (context, state) => const OnboardingScreen(),
@@ -438,20 +435,22 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.sevaListScreen,
-      builder: (context, state) => const SevaListScreen(),
+      builder: (context, state) => SevaListScreen(
+        itemType: state.extra as String,
+      ),
     ),
-    GoRoute(
-      path: Routes.prasadListScreen,
-      builder: (context, state) => const PrasadaListScreen(),
-    ),
-    GoRoute(
-      path: Routes.donationListScreen,
-      builder: (context, state) => const DonationListScreen(),
-    ),
-    GoRoute(
-      path: Routes.stateListScreen,
-      builder: (context, state) => const StateListScreen(),
-    ),
+    // GoRoute(
+    //   path: Routes.prasadListScreen,
+    //   builder: (context, state) => const PrasadaListScreen(),
+    // ),
+    // GoRoute(
+    //   path: Routes.donationListScreen,
+    //   builder: (context, state) => const DonationListScreen(),
+    // ),
+    // GoRoute(
+    //   path: Routes.stateListScreen,
+    //   builder: (context, state) => const StateListScreen(),
+    // ),
     GoRoute(
       path: Routes.termsAndCondition,
       builder: (context, state) => TermsAndConditions(),
@@ -798,7 +797,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.allExploreTempleScreen,
       builder: (context, state) => AllExploreTempleScreen(
-        templeExploreData: state.extra as temp.TempleExploreModel,
+        templeExploreData: state.extra as ExploreTempleById,
       ),
     ),
     GoRoute(
@@ -872,6 +871,12 @@ final router = GoRouter(
         return SevaPreviewScreen(
           args: state.extra as SevaAddDetailsArgsAddress,
         );
+      },
+    ),
+    GoRoute(
+      path: Routes.deitiesListScreen,
+      builder: (context, state) {
+        return DeitiesListScreen();
       },
     ),
   ],

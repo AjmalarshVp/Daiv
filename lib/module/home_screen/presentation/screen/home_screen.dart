@@ -31,6 +31,7 @@ import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../../authentication/presentation/bloc/auth_bloc.dart';
+import '../../../seva/presentation/args/ecplore_temple_by_id.dart';
 import '../../../seva/presentation/widgets/temple_explore_widget.dart';
 import '../../../store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
 import '../../domain/home_repository.dart';
@@ -315,10 +316,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                               ? showLoginPromptDialog(context)
                                               : context
                                                   .push(
-                                                    Routes
-                                                        .allExploreTempleScreen,
-                                                    extra: widget.exploreTemple,
-                                                  )
+                                                      Routes
+                                                          .allExploreTempleScreen,
+                                                      extra: ExploreTempleById(
+                                                          id: null, type: null))
                                                   .then(
                                                     (value) => sevaBloc.add(
                                                         GetAllExploreTempleEvent()),
@@ -399,8 +400,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                             isShowLine: false,
                                             onTap: () => !AuthService.isLoggedIn
                                                 ? showLoginPromptDialog(context)
-                                                : context.push(Routes
-                                                    .gameLandingPage)),
+                                                : context.push(
+                                                    Routes.gameLandingPage)),
                                         Padding(
                                           padding:
                                               const EdgeInsets.only(right: 20),

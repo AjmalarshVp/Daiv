@@ -124,7 +124,9 @@ class ApiEndPoints {
   static const getTryBhagya = "bhagya/chakra/all";
   static const postBhagya = "bhagya/chakra/spin/award";
   static const getJumbleWordsLevels = "game/levels/page";
-  static const getSevaByItem = 'temple/user/order/booking-items';
+  static const getSevaByItem = 'temple/get/seva/templates';
+  static const getDonationByItem = 'temple/get/donation/templates';
+  static const getStateByItem = 'temple/get/states';
 
   static const eCommerceBanner = 'e-commerce/banner';
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
@@ -184,4 +186,6 @@ class ApiEndPoints {
 
   static String removeSeva(int id) => 'temple/user/order/cart/$id';
   static String getSevaCart='temple/user/order/cart';
+  static String detDeityById='temple/main-deity/list';
+
 }

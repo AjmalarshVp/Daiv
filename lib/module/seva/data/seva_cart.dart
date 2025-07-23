@@ -12,7 +12,7 @@ class SevaCart {
   final int? cartId;
   final List<dynamic>? prasadhamCartItems;
   final List<SevaCartItem>? sevaCartItems;
-  final List<dynamic>? donationCartItems;
+  final List<DonationCartItem>? donationCartItems;
   final CoinsRedeemResponse? coinsRedeemResponse;
   final double? totalPrasadhamAmount;
   final double? totalDonationAmount;
@@ -34,30 +34,46 @@ class SevaCart {
   });
 
   factory SevaCart.fromJson(Map<String, dynamic> json) => SevaCart(
-    cartId: json["cartId"],
-    prasadhamCartItems: json["prasadhamCartItems"] == null ? [] : List<dynamic>.from(json["prasadhamCartItems"]!.map((x) => x)),
-    sevaCartItems: json["sevaCartItems"] == null ? [] : List<SevaCartItem>.from(json["sevaCartItems"]!.map((x) => SevaCartItem.fromJson(x))),
-    donationCartItems: json["donationCartItems"] == null ? [] : List<dynamic>.from(json["donationCartItems"]!.map((x) => x)),
-    coinsRedeemResponse: json["coinsRedeemResponse"] == null ? null : CoinsRedeemResponse.fromJson(json["coinsRedeemResponse"]),
-    totalPrasadhamAmount: json["totalPrasadhamAmount"],
-    totalDonationAmount: json["totalDonationAmount"],
-    totalSevaAmount: json["totalSevaAmount"],
-    totalAmount: json["totalAmount"],
-    grandTotalAmount: json["grandTotalAmount"],
-  );
+        cartId: json["cartId"],
+        prasadhamCartItems: json["prasadhamCartItems"] == null
+            ? []
+            : List<dynamic>.from(json["prasadhamCartItems"]!.map((x) => x)),
+        sevaCartItems: json["sevaCartItems"] == null
+            ? []
+            : List<SevaCartItem>.from(
+                json["sevaCartItems"]!.map((x) => SevaCartItem.fromJson(x))),
+        donationCartItems: json["donationCartItems"] == null
+            ? []
+            : List<DonationCartItem>.from(json["donationCartItems"]!
+                .map((x) => DonationCartItem.fromJson(x))),
+        coinsRedeemResponse: json["coinsRedeemResponse"] == null
+            ? null
+            : CoinsRedeemResponse.fromJson(json["coinsRedeemResponse"]),
+        totalPrasadhamAmount: json["totalPrasadhamAmount"],
+        totalDonationAmount: json["totalDonationAmount"],
+        totalSevaAmount: json["totalSevaAmount"],
+        totalAmount: json["totalAmount"],
+        grandTotalAmount: json["grandTotalAmount"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "cartId": cartId,
-    "prasadhamCartItems": prasadhamCartItems == null ? [] : List<dynamic>.from(prasadhamCartItems!.map((x) => x)),
-    "sevaCartItems": sevaCartItems == null ? [] : List<dynamic>.from(sevaCartItems!.map((x) => x.toJson())),
-    "donationCartItems": donationCartItems == null ? [] : List<dynamic>.from(donationCartItems!.map((x) => x)),
-    "coinsRedeemResponse": coinsRedeemResponse?.toJson(),
-    "totalPrasadhamAmount": totalPrasadhamAmount,
-    "totalDonationAmount": totalDonationAmount,
-    "totalSevaAmount": totalSevaAmount,
-    "totalAmount": totalAmount,
-    "grandTotalAmount": grandTotalAmount,
-  };
+        "cartId": cartId,
+        "prasadhamCartItems": prasadhamCartItems == null
+            ? []
+            : List<dynamic>.from(prasadhamCartItems!.map((x) => x)),
+        "sevaCartItems": sevaCartItems == null
+            ? []
+            : List<dynamic>.from(sevaCartItems!.map((x) => x.toJson())),
+        "donationCartItems": donationCartItems == null
+            ? []
+            : List<dynamic>.from(donationCartItems!.map((x) => x.toJson())),
+        "coinsRedeemResponse": coinsRedeemResponse?.toJson(),
+        "totalPrasadhamAmount": totalPrasadhamAmount,
+        "totalDonationAmount": totalDonationAmount,
+        "totalSevaAmount": totalSevaAmount,
+        "totalAmount": totalAmount,
+        "grandTotalAmount": grandTotalAmount,
+      };
 }
 
 class CoinsRedeemResponse {
@@ -73,19 +89,20 @@ class CoinsRedeemResponse {
     this.userCoins,
   });
 
-  factory CoinsRedeemResponse.fromJson(Map<String, dynamic> json) => CoinsRedeemResponse(
-    redeemableCoins: json["redeemableCoins"],
-    oneCoinValue: json["oneCoinValue"]?.toDouble(),
-    deductedAmount: json["deductedAmount"],
-    userCoins: json["userCoins"],
-  );
+  factory CoinsRedeemResponse.fromJson(Map<String, dynamic> json) =>
+      CoinsRedeemResponse(
+        redeemableCoins: json["redeemableCoins"],
+        oneCoinValue: json["oneCoinValue"]?.toDouble(),
+        deductedAmount: json["deductedAmount"],
+        userCoins: json["userCoins"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "redeemableCoins": redeemableCoins,
-    "oneCoinValue": oneCoinValue,
-    "deductedAmount": deductedAmount,
-    "userCoins": userCoins,
-  };
+        "redeemableCoins": redeemableCoins,
+        "oneCoinValue": oneCoinValue,
+        "deductedAmount": deductedAmount,
+        "userCoins": userCoins,
+      };
 }
 
 class SevaCartItem {
@@ -102,16 +119,43 @@ class SevaCartItem {
   });
 
   factory SevaCartItem.fromJson(Map<String, dynamic> json) => SevaCartItem(
-    id: json["id"],
-    name: json["name"],
-    price: json["price"],
-    sevaDate: json["sevaDate"] == null ? null : DateTime.parse(json["sevaDate"]),
-  );
+        id: json["id"],
+        name: json["name"],
+        price: json["price"],
+        sevaDate:
+            json["sevaDate"] == null ? null : DateTime.parse(json["sevaDate"]),
+      );
 
   Map<String, dynamic> toJson() => {
-    "id": id,
-    "name": name,
-    "price": price,
-    "sevaDate": "${sevaDate!.year.toString().padLeft(4, '0')}-${sevaDate!.month.toString().padLeft(2, '0')}-${sevaDate!.day.toString().padLeft(2, '0')}",
-  };
+        "id": id,
+        "name": name,
+        "price": price,
+        "sevaDate":
+            "${sevaDate!.year.toString().padLeft(4, '0')}-${sevaDate!.month.toString().padLeft(2, '0')}-${sevaDate!.day.toString().padLeft(2, '0')}",
+      };
+}
+
+class DonationCartItem {
+  final int? id;
+  final String? name;
+  final double? amount;
+
+  DonationCartItem({
+    this.id,
+    this.name,
+    this.amount,
+  });
+
+  factory DonationCartItem.fromJson(Map<String, dynamic> json) =>
+      DonationCartItem(
+        id: json["id"],
+        name: json["name"],
+        amount: json["amount"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "name": name,
+        "amount": amount,
+      };
 }

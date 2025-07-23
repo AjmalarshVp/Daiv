@@ -103,15 +103,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       create: (context) => _sevaBloc,
       child: BlocListener<SevaBloc, SevaState>(
         listener: (context, state) {
-          print("..state......$state");
           if (state is GetSevaCartState) {
             isCartLoading = false;
             sevaCart = state.sevaCart;
             if (sevaCart != null) {
               totalPrice = sevaCart?.totalAmount ?? 0.0;
             }
-
-            print("....sevaCard......${state.sevaCart.cartId}");
           }
         },
         child: CustomScaffold(
@@ -122,7 +119,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               child: BlocBuilder<SevaBloc, SevaState>(
                 builder: (context, state) {
                   return isCartLoading
-                      ? Center(child: const CircularProgressIndicator())
+                      ? const Center(child: CircularProgressIndicator())
                       : Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -145,6 +142,25 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 itemCount: sevaCart!.sevaCartItems!.length,
                                 itemBuilder: (context, index) {
                                   final item = sevaCart!.sevaCartItems![index];
+                                  return CustomSevaWidget(
+                                    selectedDate:
+                                        widget.detailScreenArgs.selectedDate!,
+                                    seva: item,
+                                    addresses:
+                                        widget.detailScreenArgs.addresses,
+                                  );
+                                },
+                              ),
+                            if (sevaCart != null &&
+                                sevaCart!.donationCartItems != null &&
+                                sevaCart!.donationCartItems!.isNotEmpty)
+                              ListView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: sevaCart!.donationCartItems!.length,
+                                itemBuilder: (context, index) {
+                                  final item =
+                                      sevaCart!.donationCartItems![index];
                                   return CustomDonationWidget(
                                     selectedDate:
                                         widget.detailScreenArgs.selectedDate!,
@@ -162,9 +178,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                   hundiAmount =
                                       double.parse(_hundiController.text);
 
-                                  setState(() {
-
-                                  });
+                                  setState(() {});
                                   // print(_hundiController.text);
                                   // if (_hundiController.text.isNotEmpty &&
                                   //     hundiPayDetails.isEmpty) {
@@ -394,7 +408,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                           ),
                                         ),
                                         Text(
-                                          '₹${totalAmount}',
+                                          '₹${(isChecked ? totalAmount - (sevaCart?.coinsRedeemResponse?.redeemableCoins ?? 0) + (double.tryParse(_hundiController.text) ?? 0) : totalAmount + (double.tryParse(_hundiController.text) ?? 0)).toStringAsFixed(2)}',
                                           style: style.bold18?.copyWith(
                                             fontFamily: "CabinetGrotesk",
                                             fontWeight: FontWeight.w700,
@@ -407,291 +421,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 ],
                               ),
                             ),
+                            20.hGap,
                           ],
                         );
                 },
               ),
             ),
           ),
-          bottomNavigationBar: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Divider(
-              //   color: Theme.of(context).disabledColor,
-              // ),
-              Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Column(
-                      children: [
-                        Text(
-                          '₹${widget.detailScreenArgs.totalAmount}',
-                          style: style.bold16?.copyWith(
-                            fontFamily: "CabinetGrotesk",
-                            fontWeight: FontWeight.w700,
-                            fontSize: 18,
-                          ),
-                        ),
-                        const Text(
-                          '3 Item',
-                          style: TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w400,
-                          ),
-                        ),
-                      ],
-                    ),
-                    CustomSvgIcons(
-                        icon: SvgIcons.dropdowncollapse,
-                        width: 9.w,
-                        height: 16.h,
-                        onTap: () {
-                          showModalBottomSheet(
-                            context: context,
-                            isScrollControlled: true,
-                            builder: (BuildContext sheetContext) {
-                              return Container(
-                                height:
-                                    MediaQuery.of(context).size.height * 0.65,
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(24.0),
-                                  child: Column(
-                                    children: [
-                                      Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          TextWidget(
-                                            textContent: appLocalization.review,
-                                            tStyle: style.bold16!.copyWith(
-                                              color: Colors.black,
-                                            ),
-                                          ),
-                                          CustomSvgIcons(
-                                            onTap: () {
-                                              Navigator.of(sheetContext).pop();
-                                            },
-                                            icon: SvgIcons.closeIcon,
-                                          ),
-                                        ],
-                                      ),
-                                      20.hGap,
-                                      Expanded(
-                                        child: ListView.builder(
-                                          itemCount: AllData.sevas.length,
-                                          itemBuilder: (context, index) {
-                                            final seva = AllData.sevas[index];
-                                            return DonationItemCard(
-                                              title: appLocalization.seva,
-                                              itemName: seva.itemName ?? 'Seva',
-                                              amount:
-                                                  '₹ ${seva.price?.toString() ?? '0'}',
-                                              onAddMorePressed: () {
-                                                Navigator.of(context).pop();
-                                                // _tabController.animateTo(0); // Seva tab
-                                              },
-                                            );
-                                          },
-                                        ),
-                                      ),
-                                      10.hGap,
-                                      Padding(
-                                        padding: const EdgeInsets.all(8.0),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
-                                          children: [
-                                            Column(
-                                              children: [
-                                                Text(
-                                                  '₹${widget.detailScreenArgs.totalAmount}',
-                                                  style: style.bold16?.copyWith(
-                                                    fontFamily:
-                                                        "CabinetGrotesk",
-                                                    fontWeight: FontWeight.w700,
-                                                    fontSize: 18,
-                                                  ),
-                                                ),
-                                                Text(
-                                                  '${AllData.sevas.length} Item',
-                                                  style: const TextStyle(
-                                                    fontSize: 16,
-                                                    fontWeight: FontWeight.w400,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            CustomSvgIcons(
-                                              icon: SvgIcons.dropdowncollapse,
-                                              width: 9.w,
-                                              height: 16.h,
-                                              onTap: () {},
-                                            ),
-                                            Container(
-                                              width: 224.w,
-                                              height: 70.h,
-                                              padding:
-                                                  const EdgeInsets.symmetric(
-                                                      vertical: 10,
-                                                      horizontal: 5),
-                                              decoration: BoxDecoration(
-                                                borderRadius:
-                                                    BorderRadius.circular(12),
-                                              ),
-                                              child: CommonElevatedButton(
-                                                label: AppLocalizations.of(
-                                                        context)!
-                                                    .proceed,
-                                                isDisable: false,
-                                                bgColor: null,
-                                                onPressed: () {},
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              );
-                            },
-                          );
-                        }),
-                    // CustomSvgIcons(
-                    //   icon: SvgIcons.dropdowncollapse,
-                    //   width: 9.w,
-                    //   height: 16.h,
-                    //   onTap: () {
-                    //     showModalBottomSheet(
-                    //       context: context,
-                    //       isScrollControlled: true,
-                    //       shape: const RoundedRectangleBorder(
-                    //         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-                    //       ),
-                    //       builder: (BuildContext sheetContext) {
-                    //         return Container(
-                    //           height: MediaQuery.of(sheetContext).size.height * 0.6,
-                    //           decoration: BoxDecoration(
-                    //             color: Colors.white,
-                    //             borderRadius: BorderRadius.circular(20),
-                    //           ),
-                    //           child: Padding(
-                    //             padding: const EdgeInsets.all(24.0),
-                    //             child: ListView(
-                    //               children: [
-                    //                 Row(
-                    //                   crossAxisAlignment: CrossAxisAlignment.center,
-                    //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    //                   children: [
-                    //                     TextWidget(
-                    //                       textContent: appLocalizations.review,
-                    //                       tStyle: style.bold16!.copyWith(color: Colors.black),
-                    //                     ),
-                    //                     CustomSvgIcons(
-                    //                       onTap: () {
-                    //                         Navigator.of(sheetContext).pop(); // ✅ Correct context
-                    //                       },
-                    //                       icon: SvgIcons.closeIcon,
-                    //                     ),
-                    //                   ],
-                    //                 ),
-                    //                 20.hGap,
-                    //                 DonationItemCard(
-                    //                   title: appLocalizations.donation,
-                    //                   itemName: 'Anna Danam',
-                    //                   amount: '₹ 2000',
-                    //                   onAddMorePressed: () {},
-                    //                 ),
-                    //                 DonationItemCard(
-                    //                   title: appLocalizations.seva,
-                    //                   itemName: 'Archana Seva',
-                    //                   amount: '₹ 800',
-                    //                   onAddMorePressed: () {},
-                    //                 ),
-                    //                 10.hGap,
-                    //                 Row(
-                    //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    //                   children: [
-                    //                     Column(
-                    //                       children: [
-                    //                         Text(
-                    //                           '₹$allTotalAmount',
-                    //                           style: style.bold16?.copyWith(
-                    //                             fontFamily: "CabinetGrotesk",
-                    //                             fontWeight: FontWeight.w700,
-                    //                             fontSize: 18,
-                    //                           ),
-                    //                         ),
-                    //                         const Text(
-                    //                           '3 Item',
-                    //                           style: TextStyle(
-                    //                             fontSize: 16,
-                    //                             fontWeight: FontWeight.w400,
-                    //                           ),
-                    //                         ),
-                    //                       ],
-                    //                     ),
-                    //                     CustomSvgIcons(
-                    //                       icon: SvgIcons.dropdowncollapse,
-                    //                       width: 9.w,
-                    //                       height: 16.h,
-                    //                       onTap: () {},
-                    //                     ),
-                    //                     Container(
-                    //                       width: 224.w,
-                    //                       height: 70.h,
-                    //                       padding: const EdgeInsets.symmetric(
-                    //                           vertical: 10, horizontal: 5),
-                    //                       decoration: BoxDecoration(
-                    //                         borderRadius: BorderRadius.circular(12),
-                    //                       ),
-                    //                       child: CommonElevatedButton(
-                    //                         label: AppLocalizations.of(context)!.proceed,
-                    //                         isDisable: false,
-                    //                         bgColor: null,
-                    //                         onPressed: () {
-                    //
-                    //                         },
-                    //                       ),
-                    //                     ),
-                    //                   ],
-                    //                 ),
-                    //               ],
-                    //             ),
-                    //           ),
-                    //         );
-                    //       },
-                    //     );
-                    //   },
-                    // ),
-                    Container(
-                      width: 190.w,
-                      height: 65.h,
-                      padding: const EdgeInsets.symmetric(
-                          vertical: 10, horizontal: 5),
-                      decoration: BoxDecoration(
-                        // color: Colors.transparent,
-                        borderRadius: BorderRadius.circular(12),
-                      ),
-                      child: CommonElevatedButton(
-                        label: AppLocalizations.of(context)!.proceed,
-                        isDisable: false,
-                        bgColor: null,
-                        onPressed: () {},
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+          bottomNavigationBar: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: CommonElevatedButton(
+              label: AppLocalizations.of(context)!.proceed,
+              isDisable: false,
+              bgColor: null,
+              onPressed: () {},
+            ),
           ),
         ),
       ),

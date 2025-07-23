@@ -14,16 +14,18 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../../data/get_deiti_id.dart';
+import '../args/ecplore_temple_by_id.dart';
 
-class PrasadaListScreen extends StatefulWidget {
-  const PrasadaListScreen({super.key});
+class DeitiesListScreen extends StatefulWidget {
+  const DeitiesListScreen({super.key});
 
   @override
-  PrasadaListScreenState createState() => PrasadaListScreenState();
+  DeitiesListScreenState createState() => DeitiesListScreenState();
 }
 
-class PrasadaListScreenState extends State<PrasadaListScreen> {
-  List<Content> filteredPrasadaList = [];
+class DeitiesListScreenState extends State<DeitiesListScreen> {
+  List<DietyByidContent> filteredPrasadaList = [];
   TextEditingController searchController = TextEditingController();
   late final SevaBloc _bloc;
   String selectedItemId = '';
@@ -31,8 +33,7 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
   @override
   void initState() {
     super.initState();
-    _bloc = SevaBloc(SevaRepositoryImpl())
-      ..add(GetAllPrasadhamEvent('PRASADHAM'));
+    _bloc = SevaBloc(SevaRepositoryImpl())..add(GetAllDietyEvent());
   }
 
   @override
@@ -41,18 +42,18 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
     super.dispose();
   }
 
-  Set<Content> selectedPrasadhams = {};
+  Set<DietyByidContent> selectedPrasadhams = {};
 
-  void handleSelection(Content seva, bool isSelected) {
-    setState(() {
-      if (isSelected && selectedPrasadhams.isEmpty) {
-        selectedPrasadhams.add(seva);
-      } else {
-        selectedPrasadhams.remove(seva);
-      }
-      print('curr prasadh in $selectedPrasadhams');
-    });
-  }
+  // void handleSelection(Content seva, bool isSelected) {
+  //   setState(() {
+  //     if (isSelected && selectedPrasadhams.isEmpty) {
+  //       selectedPrasadhams.add(seva);
+  //     } else {
+  //       selectedPrasadhams.remove(seva);
+  //     }
+  //     print('curr prasadh in $selectedPrasadhams');
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -62,8 +63,8 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
       create: (context) => _bloc,
       child: BlocConsumer<SevaBloc, SevaState>(
         listener: (context, state) {
-          if (state is AllPrasadhamFetchedState) {
-            filteredPrasadaList.addAll(state.prasadhamModel.content);
+          if (state is AllDeityFetchedState) {
+            filteredPrasadaList.addAll(state.diety.content ?? []);
           }
         },
         builder: (context, state) {
@@ -78,11 +79,11 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
                   SearchWidget(
                     searchController: searchController,
                     onSearch: (query) {
-                      if (state is AllPrasadhamFetchedState) {
+                      if (state is AllDeityFetchedState) {
                         setState(() {
                           filteredPrasadaList =
-                              state.prasadhamModel.content.where((seva) {
-                            return seva.itemName!
+                              state.diety.content!.where((seva) {
+                            return seva.dietyName!
                                 .toLowerCase()
                                 .contains(query.toLowerCase());
                           }).toList();
@@ -95,7 +96,7 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
                       itemCount: filteredPrasadaList.length,
                       itemBuilder: (context, index) {
                         final prasadham = filteredPrasadaList[index];
-                        return SevaModuleWidget(
+                        return SevaDeityWidget(
                           item: prasadham,
                           selectedItemId: selectedItemId,
                           onSelectionChange: (selectedId) {
@@ -110,15 +111,13 @@ class PrasadaListScreenState extends State<PrasadaListScreen> {
                   Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: CommonElevatedButton(
-                      label:appLocalization.apply,
+                      label: appLocalization.apply,
                       isDisable: selectedItemId.isEmpty,
                       onPressed: () {
                         context.push(
-                          Routes.templeExploreLandingScreen,
-                          extra: TempleExploreArgs(
-                            itemId: selectedItemId,
-                            item: 'PRASADHAM',
-                          ),
+                          Routes.allExploreTempleScreen,
+                          extra: ExploreTempleById(
+                              id: null, type: null, diety: selectedItemId),
                         );
                       },
                     ),

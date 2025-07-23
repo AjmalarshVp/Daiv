@@ -58,7 +58,8 @@ class SevaCategoryWidget extends StatelessWidget {
               data[0]["image"]!,
               data[0]["name"]!,
               () {
-                context.push(Routes.sevaListScreen);
+                context.push(Routes.sevaListScreen,
+                    extra: data[0]["name"]!.toUpperCase());
               },
             ),
             _buildCategoryItem(
@@ -67,7 +68,10 @@ class SevaCategoryWidget extends StatelessWidget {
               data[1]["image"]!,
               data[1]["name"]!,
               () {
-                context.push(Routes.prasadListScreen);
+                context.push(
+                  Routes.deitiesListScreen,
+                );
+                // context.push(Routes.prasadListScreen);
               },
             ),
             _buildCategoryItem(
@@ -76,7 +80,9 @@ class SevaCategoryWidget extends StatelessWidget {
               data[2]["image"]!,
               data[2]["name"]!,
               () {
-                context.push(Routes.donationListScreen);
+                context.push(Routes.sevaListScreen,
+                    extra: data[2]["name"]!.toUpperCase());
+                // context.push(Routes.donationListScreen);
               },
             ),
             _buildCategoryItem(
@@ -85,7 +91,9 @@ class SevaCategoryWidget extends StatelessWidget {
               data[3]["image"]!,
               data[3]["name"]!,
               () {
-                context.push(Routes.stateListScreen);
+                context.push(Routes.sevaListScreen,
+                    extra: data[3]["name"]!.toUpperCase());
+                // context.push(Routes.stateListScreen);
               },
             ),
           ],

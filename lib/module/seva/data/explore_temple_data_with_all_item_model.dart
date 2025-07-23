@@ -400,10 +400,12 @@
 
 import 'dart:convert';
 
-ExploreTempleDataWithAllItems exploreTempleDataWithAllItemsFromJson(String str) =>
+ExploreTempleDataWithAllItems exploreTempleDataWithAllItemsFromJson(
+        String str) =>
     ExploreTempleDataWithAllItems.fromJson(json.decode(str));
 
-String exploreTempleDataWithAllItemsToJson(ExploreTempleDataWithAllItems data) =>
+String exploreTempleDataWithAllItemsToJson(
+        ExploreTempleDataWithAllItems data) =>
     json.encode(data.toJson());
 
 class ExploreTempleDataWithAllItems {
@@ -428,30 +430,31 @@ class ExploreTempleDataWithAllItems {
   final num? totalAmount;
   final bool? favourite;
   final bool? joined;
+  final int? cartId;
 
-  ExploreTempleDataWithAllItems({
-    this.templeId,
-    this.templeName,
-    this.templeHistory,
-    this.mainDeityName,
-    this.address,
-    this.country,
-    this.state,
-    this.city,
-    this.sevas,
-    this.prasadhams,
-    this.donations,
-    this.rating,
-    this.templeThumbnailUrl,
-    this.deityPhotoUrls,
-    this.templeInteriorImagesUrls,
-    this.templeExteriorImagesUrls,
-    this.templeVideoUrls,
-    this.noOfItemsInCart,
-    this.totalAmount,
-    this.favourite,
-    this.joined,
-  });
+  ExploreTempleDataWithAllItems(
+      {this.templeId,
+      this.templeName,
+      this.templeHistory,
+      this.mainDeityName,
+      this.address,
+      this.country,
+      this.state,
+      this.city,
+      this.sevas,
+      this.prasadhams,
+      this.donations,
+      this.rating,
+      this.templeThumbnailUrl,
+      this.deityPhotoUrls,
+      this.templeInteriorImagesUrls,
+      this.templeExteriorImagesUrls,
+      this.templeVideoUrls,
+      this.noOfItemsInCart,
+      this.totalAmount,
+      this.favourite,
+      this.joined,
+      this.cartId});
 
   factory ExploreTempleDataWithAllItems.fromJson(Map<String, dynamic> json) =>
       ExploreTempleDataWithAllItems(
@@ -464,64 +467,68 @@ class ExploreTempleDataWithAllItems {
         state: json["state"],
         city: json["city"],
         sevas: (json["sevas"] as List<dynamic>?)
-            ?.map((x) => Donation.fromJson(x))
-            .toList() ??
+                ?.map((x) => Donation.fromJson(x))
+                .toList() ??
             [],
         prasadhams: (json["prasadhams"] as List<dynamic>?)
-            ?.map((x) => Donation.fromJson(x))
-            .toList() ??
+                ?.map((x) => Donation.fromJson(x))
+                .toList() ??
             [],
         donations: (json["donations"] as List<dynamic>?)
-            ?.map((x) => Donation.fromJson(x))
-            .toList() ??
+                ?.map((x) => Donation.fromJson(x))
+                .toList() ??
             [],
         rating: json["rating"],
         templeThumbnailUrl: json["templeThumbnailUrl"],
         deityPhotoUrls: (json["deityPhotoUrls"] as List<dynamic>?)
-            ?.map((x) => x.toString())
-            .toList() ??
+                ?.map((x) => x.toString())
+                .toList() ??
             [],
-        templeInteriorImagesUrls: (json["templeInteriorImagesUrls"] as List<dynamic>?)
-            ?.map((x) => x.toString())
-            .toList() ??
-            [],
-        templeExteriorImagesUrls: (json["templeExteriorImagesUrls"] as List<dynamic>?)
-            ?.map((x) => x.toString())
-            .toList() ??
-            [],
+        templeInteriorImagesUrls:
+            (json["templeInteriorImagesUrls"] as List<dynamic>?)
+                    ?.map((x) => x.toString())
+                    .toList() ??
+                [],
+        templeExteriorImagesUrls:
+            (json["templeExteriorImagesUrls"] as List<dynamic>?)
+                    ?.map((x) => x.toString())
+                    .toList() ??
+                [],
         templeVideoUrls: (json["templeVideoUrls"] as List<dynamic>?)
-            ?.map((x) => x.toString())
-            .toList() ??
+                ?.map((x) => x.toString())
+                .toList() ??
             [],
         noOfItemsInCart: json["noOfItemsInCart"],
         totalAmount: json["totalAmount"],
         favourite: json["favourite"],
         joined: json["joined"],
+        cartId: json["cartId"],
       );
 
   Map<String, dynamic> toJson() => {
-    "templeId": templeId,
-    "templeName": templeName,
-    "templeHistory": templeHistory,
-    "mainDeityName": mainDeityName,
-    "address": address,
-    "country": country,
-    "state": state,
-    "city": city,
-    "sevas": sevas?.map((x) => x.toJson()).toList() ?? [],
-    "prasadhams": prasadhams?.map((x) => x.toJson()).toList() ?? [],
-    "donations": donations?.map((x) => x.toJson()).toList() ?? [],
-    "rating": rating,
-    "templeThumbnailUrl": templeThumbnailUrl,
-    "deityPhotoUrls": deityPhotoUrls ?? [],
-    "templeInteriorImagesUrls": templeInteriorImagesUrls ?? [],
-    "templeExteriorImagesUrls": templeExteriorImagesUrls ?? [],
-    "templeVideoUrls": templeVideoUrls ?? [],
-    "noOfItemsInCart": noOfItemsInCart,
-    "totalAmount": totalAmount,
-    "favourite": favourite,
-    "joined": joined,
-  };
+        "templeId": templeId,
+        "templeName": templeName,
+        "templeHistory": templeHistory,
+        "mainDeityName": mainDeityName,
+        "address": address,
+        "country": country,
+        "state": state,
+        "city": city,
+        "sevas": sevas?.map((x) => x.toJson()).toList() ?? [],
+        "prasadhams": prasadhams?.map((x) => x.toJson()).toList() ?? [],
+        "donations": donations?.map((x) => x.toJson()).toList() ?? [],
+        "rating": rating,
+        "templeThumbnailUrl": templeThumbnailUrl,
+        "deityPhotoUrls": deityPhotoUrls ?? [],
+        "templeInteriorImagesUrls": templeInteriorImagesUrls ?? [],
+        "templeExteriorImagesUrls": templeExteriorImagesUrls ?? [],
+        "templeVideoUrls": templeVideoUrls ?? [],
+        "noOfItemsInCart": noOfItemsInCart,
+        "totalAmount": totalAmount,
+        "favourite": favourite,
+        "joined": joined,
+        "cartId": cartId
+      };
 }
 
 class Donation {
@@ -535,46 +542,49 @@ class Donation {
   final List<num>? amounts;
   final String? benefits;
   final String? bookingDate;
+  final int? orderId;
 
-  Donation({
-    this.itemId,
-    this.itemName,
-    this.description,
-    this.price,
-    this.thumbnailUrl,
-    this.itemType,
-    this.quantity,
-    this.amounts,
-    this.benefits,
-    this.bookingDate,
-  });
+  Donation(
+      {this.itemId,
+      this.itemName,
+      this.description,
+      this.price,
+      this.thumbnailUrl,
+      this.itemType,
+      this.quantity,
+      this.amounts,
+      this.benefits,
+      this.bookingDate,
+      this.orderId});
 
   factory Donation.fromJson(Map<String, dynamic> json) => Donation(
-    itemId: json["itemId"],
-    itemName: json["itemName"],
-    description: json["description"],
-    price: json["price"],
-    thumbnailUrl: json["thumbnailUrl"],
-    itemType: json["itemType"],
-    quantity: json["quantity"],
-    amounts: (json["amounts"] as List<dynamic>?)
-        ?.map((x) => num.tryParse(x.toString()) ?? 0)
-        .toList() ??
-        [],
-    benefits: json["benefits"],
-    bookingDate: json["bookingDate"],
-  );
+        itemId: json["itemId"],
+        itemName: json["itemName"],
+        description: json["description"],
+        price: json["price"],
+        thumbnailUrl: json["thumbnailUrl"],
+        itemType: json["itemType"],
+        quantity: json["quantity"],
+        amounts: (json["amounts"] as List<dynamic>?)
+                ?.map((x) => num.tryParse(x.toString()) ?? 0)
+                .toList() ??
+            [],
+        benefits: json["benefits"],
+        bookingDate: json["bookingDate"],
+        orderId: json["orderId"],
+      );
 
   Map<String, dynamic> toJson() => {
-    "itemId": itemId,
-    "itemName": itemName,
-    "description": description,
-    "price": price,
-    "thumbnailUrl": thumbnailUrl,
-    "itemType": itemType,
-    "quantity": quantity,
-    "amounts": amounts ?? [],
-    "benefits": benefits,
-    "bookingDate": bookingDate,
-  };
+        "itemId": itemId,
+        "itemName": itemName,
+        "description": description,
+        "price": price,
+        "thumbnailUrl": thumbnailUrl,
+        "itemType": itemType,
+        "quantity": quantity,
+        "amounts": amounts ?? [],
+        "benefits": benefits,
+        "bookingDate": bookingDate,
+        "orderId": orderId
+      };
 }

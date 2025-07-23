@@ -32,6 +32,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../args/ecplore_temple_by_id.dart';
 import 'all_explore_temple_screen.dart';
 import 'dummy_temple/d_screen.dart';
 import 'dummy_temple/dummy_json.dart';
@@ -394,7 +395,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                           24.hGap,
 
                           Padding(
-                            padding: EdgeInsets.only(left: 17.w,right: 5.w),
+                            padding: EdgeInsets.only(left: 17.w, right: 5.w),
                             child: CommonSeeMoreListTile(
                               txt: "Discover & Book Sevas",
                               // appLocalization.exploreTemple,
@@ -403,7 +404,8 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                               onTap: () {
                                 context.push(
                                   Routes.allExploreTempleScreen,
-                                  extra: exploreTemples,
+                                  extra:
+                                      ExploreTempleById(id: null, type: null),
                                 );
                               },
                             ),
@@ -419,13 +421,13 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                               : SizedBox(
                                   height: size.height * 0.315,
                                   child: widget.exploreTemple != null &&
-                                          widget.exploreTemple!.content
-                                              .isNotEmpty
+                                          widget
+                                              .exploreTemple!.content.isNotEmpty
                                       ? Padding(
                                           padding: EdgeInsets.only(
                                               left: 18.w, top: 10.h),
-                                          child: BlocBuilder<SevaBloc,
-                                              SevaState>(
+                                          child:
+                                              BlocBuilder<SevaBloc, SevaState>(
                                             builder: (context, state) {
                                               return TempleExploreWidget(
                                                 temples: widget
