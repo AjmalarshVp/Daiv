@@ -409,7 +409,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                           ),
                                         ),
                                         Text(
-                                          '₹${(isChecked ? totalAmount - (sevaCart?.coinsRedeemResponse?.redeemableCoins ?? 0) + (double.tryParse(_hundiController.text) ?? 0) : totalAmount + (double.tryParse(_hundiController.text) ?? 0)).toStringAsFixed(2)}',
+                                          '₹${(isChecked ? totalPrice - (sevaCart?.coinsRedeemResponse?.redeemableCoins ?? 0) + (double.tryParse(_hundiController.text) ?? 0) : totalPrice + (double.tryParse(_hundiController.text) ?? 0)).toStringAsFixed(2)}',
                                           style: style.bold18?.copyWith(
                                             fontFamily: "CabinetGrotesk",
                                             fontWeight: FontWeight.w700,

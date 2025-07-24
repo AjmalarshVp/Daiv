@@ -145,7 +145,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
           titleStyle: style.bold16?.copyWith(
             fontFamily: "CabinetGrotesk",
             fontWeight: FontWeight.w500,
-            fontSize: 18,
+            fontSize: 19,
           ),
           searchIcon: false,
           notificationIcon: false,
@@ -203,8 +203,8 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                   widget.temple.templeName ?? '',
                                   style: style.bold16?.copyWith(
                                     fontFamily: "CabinetGrotesk",
-                                    fontWeight: FontWeight.w500,
-                                    fontSize: 24,
+                                    fontWeight: FontWeight.w600,
+                                    fontSize: 22,
                                   ),
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
@@ -212,7 +212,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                               ),
                             ],
                           ),
-                          16.hGap,
+                          10.hGap,
                           BlocProvider(
                             create: (context) =>
                                 CommunityBloc(CommunityRepositoryImpl()),
@@ -2266,8 +2266,8 @@ class _SevaItemState extends State<SevaItem> {
                                   builder: (context) {
                                     return SizedBox(
                                       height:
-                                          MediaQuery.of(context).size.height *
-                                              0.68.h,
+                                          MediaQuery.of(context).size.height -
+                                              150.h,
                                       child: SevaCalenderWidget(
                                           args: TimeSlotArgs(
                                         sevaId: widget.id,

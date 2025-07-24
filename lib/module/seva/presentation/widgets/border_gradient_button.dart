@@ -1,5 +1,6 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 
 class BorderGradientButton extends StatelessWidget {
   final String txt;
@@ -32,7 +33,7 @@ class BorderGradientButton extends StatelessWidget {
         ],
       ),
       child: SizedBox(
-        height: 40,
+        height: 50.h,
         child: UnicornOutlineButton(
           strokeWidth: 2,
           radius: 10,

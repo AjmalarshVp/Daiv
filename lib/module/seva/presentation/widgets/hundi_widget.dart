@@ -59,23 +59,27 @@ class _HundiWidgetState extends State<HundiWidget> {
             Row(
               children: [
                 Expanded(
-                  child: TextField(
-                    controller: widget.amountController,
-                    decoration: InputDecoration(
-                      hintText: appLocalization.amount,
-                      hintStyle: const TextStyle(color: Color(0xFF8D8E9F)),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(
-                            color: Color(0xFF1E1E1E00), width: 1.0),
+                  child: SizedBox(
+                    height: 50.h,
+                    child: TextField(
+
+                      controller: widget.amountController,
+                      decoration: InputDecoration(
+                        hintText: appLocalization.amount,
+                        hintStyle: const TextStyle(color: Color(0xFF8D8E9F)),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                              color: Color(0xFF1E1E1E00), width: 1.0),
+                        ),
+                        focusedBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(12),
+                          borderSide: const BorderSide(
+                              color: Color(0xFF1E1E1E00), width: 1.0),
+                        ),
                       ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(12),
-                        borderSide: const BorderSide(
-                            color: Color(0xFF1E1E1E00), width: 1.0),
-                      ),
+                      keyboardType: TextInputType.number,
                     ),
-                    keyboardType: TextInputType.number,
                   ),
                 ),
                 10.wGap,

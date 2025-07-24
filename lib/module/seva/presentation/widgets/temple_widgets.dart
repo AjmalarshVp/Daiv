@@ -100,19 +100,19 @@ class _TempleImageState extends State<TempleImage> {
             ),
           ),
         ),
-        const SizedBox(height: 10),
+        // const SizedBox(height: 7),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: List.generate(
             widget.templeImages.length,
             (index) => Container(
-              margin: const EdgeInsets.symmetric(horizontal: 8.0),
+              margin: const EdgeInsets.symmetric(horizontal: 4.0),
               child: CustomSvgIcons(
                 icon: index == _currentIndex
                     ? SvgIcons.selectedImage
                     : SvgIcons.unselectedImage,
-                width: 8,
-                height: 8,
+                width: 5,
+                height: 7,
               ),
             ),
           ),
