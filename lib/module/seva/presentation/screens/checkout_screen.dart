@@ -381,14 +381,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                             color: const Color(0xFF67687C),
                                           ),
                                         ),
-                                        Text(
-                                          '₹$subTotalInclTax',
-                                          style: style.bold16?.copyWith(
-                                            fontFamily: "CabinetGrotesk",
-                                            fontWeight: FontWeight.w700,
-                                            color: const Color(0xFF67687C),
-                                          ),
-                                        ),
+                                        // Text(
+                                        //   '₹$subTotalInclTax',
+                                        //   style: style.bold16?.copyWith(
+                                        //     fontFamily: "CabinetGrotesk",
+                                        //     fontWeight: FontWeight.w700,
+                                        //     color: const Color(0xFF67687C),
+                                        //   ),
+                                        // ),
                                       ],
                                     ),
                                   ),
