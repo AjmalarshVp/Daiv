@@ -110,13 +110,10 @@ class SevaCartItem {
   final String? name;
   final double? price;
   final DateTime? sevaDate;
+  final List<SevaParticipant>? sevaParticipant;
 
-  SevaCartItem({
-    this.id,
-    this.name,
-    this.price,
-    this.sevaDate,
-  });
+  SevaCartItem(
+      {this.id, this.name, this.price, this.sevaDate, this.sevaParticipant});
 
   factory SevaCartItem.fromJson(Map<String, dynamic> json) => SevaCartItem(
         id: json["id"],
@@ -124,6 +121,10 @@ class SevaCartItem {
         price: json["price"],
         sevaDate:
             json["sevaDate"] == null ? null : DateTime.parse(json["sevaDate"]),
+        sevaParticipant: json["sevaParticipant"] == null
+            ? []
+            : List<SevaParticipant>.from(json["sevaParticipant"]!
+                .map((x) => SevaParticipant.fromJson(x))),
       );
 
   Map<String, dynamic> toJson() => {
@@ -132,6 +133,9 @@ class SevaCartItem {
         "price": price,
         "sevaDate":
             "${sevaDate!.year.toString().padLeft(4, '0')}-${sevaDate!.month.toString().padLeft(2, '0')}-${sevaDate!.day.toString().padLeft(2, '0')}",
+        "sevaParticipant": sevaParticipant == null
+            ? []
+            : List<dynamic>.from(sevaParticipant!.map((x) => x.toJson())),
       };
 }
 
@@ -157,5 +161,54 @@ class DonationCartItem {
         "id": id,
         "name": name,
         "amount": amount,
+      };
+}
+
+class SevaParticipant {
+  final int? participantId;
+  final int? orderId;
+  final String? name;
+  final String? gotra;
+  final String? rashi;
+  final String? nakshatra;
+  final DateTime? createdAt;
+  final DateTime? updatedAt;
+
+  SevaParticipant({
+    this.participantId,
+    this.orderId,
+    this.name,
+    this.gotra,
+    this.rashi,
+    this.nakshatra,
+    this.createdAt,
+    this.updatedAt,
+  });
+
+  factory SevaParticipant.fromJson(Map<String, dynamic> json) =>
+      SevaParticipant(
+        participantId: json["participantId"],
+        orderId: json["orderId"],
+        name: json["name"],
+        gotra: json["gotra"],
+        rashi: json["rashi"],
+        nakshatra: json["nakshatra"],
+        createdAt: json["createdAt"] == null
+            ? null
+            : DateTime.parse(json["createdAt"]),
+        updatedAt: json["updatedAt"] == null
+            ? null
+            : DateTime.parse(json["updatedAt"]),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "participantId": participantId,
+        "orderId": orderId,
+        "name": name,
+        "gotra": gotra,
+        "rashi": rashi,
+        "nakshatra": nakshatra,
+        "createdAt": createdAt?.toIso8601String(),
+        "updatedAt": updatedAt?.toIso8601String(),
       };
 }

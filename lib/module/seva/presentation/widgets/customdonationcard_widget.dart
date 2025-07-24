@@ -196,7 +196,7 @@ class CustomSevaWidget extends StatelessWidget {
                 color: Color(0xFF8D8E9F)),
           ),
           ...List.generate(
-            addresses.length,
+            seva.sevaParticipant?.length ?? 0,
             (index) => Padding(
               padding: const EdgeInsets.symmetric(vertical: 4.0),
               child: Row(
@@ -206,8 +206,8 @@ class CustomSevaWidget extends StatelessWidget {
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   Text(
-                    'Name: ${addresses[index].name}',
-                    style: const TextStyle(fontSize: 16),
+                    'Name: ${seva.sevaParticipant?[index].name ?? ""}',
+                    style: const TextStyle(fontSize: 15),
                   ),
                 ],
               ),

@@ -1,3 +1,4 @@
+import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
 import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/details_args_screen.dart';
@@ -30,6 +31,8 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart'
     as temple;
 import 'package:daiv/module/seva/data/explore_temple_model.dart' as temp;
+
+import '../../../community_screen/presentation/bloc/community_bloc.dart';
 
 class SingleExploreTempleScreen extends StatefulWidget {
   const SingleExploreTempleScreen({super.key, required this.temple});
@@ -210,39 +213,81 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                             ],
                           ),
                           16.hGap,
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              ClipRRect(
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: GradientButton(
-                                      buttonText: 'join community',
-                                      onPressed: () => {})),
-                              GestureDetector(
-                                onTap: () async {
-                                  ShareResult result;
-                                  if (canShare) {
-                                    canShare = false;
+                          BlocProvider(
+                            create: (context) =>
+                                CommunityBloc(CommunityRepositoryImpl()),
+                            child: BlocBuilder<CommunityBloc, CommunityState>(
+                              builder: (context, state) {
+                                return Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
+                                  children: [
+                                    ClipRRect(
+                                        borderRadius: BorderRadius.circular(8),
+                                        child: GradientButton(
+                                            buttonText: isJoined
+                                                ? appLocalizations.leave
+                                                : appLocalizations.join,
+                                            // 'join community',
+                                            onPressed: () => {
+                                                  if (isJoined)
+                                                    {
+                                                      context
+                                                          .read<CommunityBloc>()
+                                                          .add(
+                                                            JoinCommunityEvent(
+                                                                templeData!
+                                                                    .templeId
+                                                                    .toString()),
+                                                          ),
+                                                      setState(() {
+                                                        isJoined = false;
+                                                      })
+                                                    }
+                                                  else
+                                                    {
+                                                      context
+                                                          .read<CommunityBloc>()
+                                                          .add(
+                                                            JoinCommunityEvent(
+                                                                templeData!
+                                                                    .templeId
+                                                                    .toString()),
+                                                          ),
+                                                      setState(() {
+                                                        isJoined = true;
+                                                      })
+                                                    }
+                                                })),
+                                    GestureDetector(
+                                      onTap: () async {
+                                        ShareResult result;
+                                        if (canShare) {
+                                          canShare = false;
 
-                                    result = await Share.share(
-                                        appLocalizations.templeShare(
-                                            widget.temple.templeName ?? ''));
+                                          result = await Share.share(
+                                              appLocalizations.templeShare(
+                                                  widget.temple.templeName ??
+                                                      ''));
 
-                                    if (result.status ==
-                                            ShareResultStatus.dismissed ||
-                                        result.status ==
-                                            ShareResultStatus.success) {
-                                      canShare = true;
-                                    }
-                                  }
-                                },
-                                child: CustomSvgIcons(
-                                  icon: SvgIcons.shareIcon,
-                                  height: 20.h,
-                                  width: 20.w,
-                                ),
-                              ),
-                            ],
+                                          if (result.status ==
+                                                  ShareResultStatus.dismissed ||
+                                              result.status ==
+                                                  ShareResultStatus.success) {
+                                            canShare = true;
+                                          }
+                                        }
+                                      },
+                                      child: CustomSvgIcons(
+                                        icon: SvgIcons.shareIcon,
+                                        height: 20.h,
+                                        width: 20.w,
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
+                            ),
                           ),
                           16.hGap,
                           Row(
