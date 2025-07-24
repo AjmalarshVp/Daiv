@@ -87,6 +87,6 @@ abstract interface class ISevaRepository {
   Future<bool> bookSeva(SevaBookingRequest requestBody);
   Future<bool> bookDonation(int id,double amount);
   Future<bool> removeSevaBooking(int id,int itemId);
-  Future<SevaCart> getSevaCart();
+  Future<SevaCart> getSevaCart(int templeId);
   Future<GetDietyByid> getDeityById();
 }

@@ -183,4 +183,7 @@ class RemoveSevaBooking extends SevaEvent {
   RemoveSevaBooking({required this.orderId, required this.itemId});
 }
 
-class GetSevaCart extends SevaEvent {}
+class GetSevaCart extends SevaEvent {
+  final int templeId;
+  GetSevaCart({required this.templeId});
+}

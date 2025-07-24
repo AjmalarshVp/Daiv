@@ -404,7 +404,7 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
   ) async {
     emit(SevaBookingLoadingState());
     try {
-      final res = await repository.getSevaCart();
+      final res = await repository.getSevaCart(event.templeId);
       return emit(GetSevaCartState(sevaCart: res));
     } catch (e) {
       emit(SevaBo0kingFailureState());

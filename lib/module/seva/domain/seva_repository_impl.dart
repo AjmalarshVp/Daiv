@@ -209,14 +209,14 @@ final class SevaRepositoryImpl implements ISevaRepository {
   }
 
   @override
-  Future<TempleExploreModel> getExploreTemples(int? id, String? type,
-      String? deity) async {
+  Future<TempleExploreModel> getExploreTemples(
+      int? id, String? type, String? deity) async {
     print("............deity...${deity}");
     final res = await _networkService
         .get(endpoint: ApiEndPoints.getExploreTemple, queryParameters: {
       'page': 0,
       'size': 1000,
-      if(deity != null)"mainDeityName": deity,
+      if (deity != null) "mainDeityName": deity,
       if (id != null && type != null) type: id,
       'languageCode': await LanguageUseCase().checkIfThereAnyLocale(),
     });
@@ -225,7 +225,8 @@ final class SevaRepositoryImpl implements ISevaRepository {
 
   @override
   Future<ExploreTempleDataWithAllItems> getAllItemsByTempleId(
-      String templeId,) async {
+    String templeId,
+  ) async {
     final res = await _networkService.get(
       endpoint: ApiEndPoints.getSevaByTemple,
       queryParameters: {
@@ -311,10 +312,10 @@ final class SevaRepositoryImpl implements ISevaRepository {
   }
 
   @override
-  Future<SevaCart> getSevaCart() async {
+  Future<SevaCart> getSevaCart(int templeId) async {
     final res = await _networkService.get(
-      endpoint: ApiEndPoints.getSevaCart,
-    );
+        endpoint: ApiEndPoints.getSevaCart,
+        queryParameters: {"templeId": templeId});
 
     return SevaCart.fromJson(res.body);
   }

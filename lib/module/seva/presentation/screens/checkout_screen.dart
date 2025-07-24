@@ -63,7 +63,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     }
     _sevaBloc = SevaBloc(SevaRepositoryImpl())
       ..add(
-        GetSevaCart(),
+        GetSevaCart(
+            templeId: widget.detailScreenArgs.temple.templeId?.toInt() ?? 0),
       );
   }
 
