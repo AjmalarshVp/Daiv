@@ -189,3 +189,24 @@ class GetSevaCartState extends SevaState {
 
   GetSevaCartState({required this.sevaCart});
 }
+
+class PaymentSessionSeva extends SevaState {
+  final PymnetOrderDetailsModel data;
+
+  PaymentSessionSeva({required this.data});
+}
+
+class PaymentErrorStateSeva extends SevaState {
+  final String data;
+
+  PaymentErrorStateSeva({required this.data});
+}
+
+class PaymentVerificationSevaState extends SevaState {
+  final PaymenttVerifyModel data;
+
+  PaymentVerificationSevaState({required this.data});
+
+  @override
+  List<Object> get props => [Random().nextDouble()];
+}

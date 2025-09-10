@@ -22,6 +22,7 @@ import 'package:intl/intl.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../common_import.dart';
+import '../../../../core/cash_free_pg/cash_free_pg_service.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
 import '../../data/donationcard_model.dart';
 import '../widgets/customdonationcard_widget.dart';
@@ -104,6 +105,37 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       create: (context) => _sevaBloc,
       child: BlocListener<SevaBloc, SevaState>(
         listener: (context, state) {
+          print("....statacart........$state");
+          if (state is PaymentSessionSeva) {
+            CashFreePaymentService service = CashFreePaymentService();
+            service.startPayment(
+                orderId: state.data.cashFreeOrderId ?? "",
+                sessionId: state.data.paymentSessionId ?? "",
+                onSuccess: (String text) {
+                  print("....payment Failed...su.....");
+                  if (mounted) {
+                    CustomSnackBar(message: text, context: context)
+                        .showSuccess();
+                  }
+
+                  _sevaBloc.add(VerifyPaymentEventSeva(
+                      id: state.data.cashFreeOrderId ?? ""));
+                },
+                onError: (_, text) {
+                  if (mounted) {
+                    CustomSnackBar(message: text, context: context)
+                        .showError();
+                  }
+                  print("....payment Failed....Error....");
+                });
+          }
+          if (state is PaymentVerificationSevaState) {
+            context.pop();
+            CustomSnackBar(
+                message: 'Payment Done ${state.data.orderId}',
+                context: context)
+                .showSuccess();
+          }
           if (state is GetSevaCartState) {
             isCartLoading = false;
             sevaCart = state.sevaCart;
@@ -409,7 +441,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                           ),
                                         ),
                                         Text(
-                                          '₹${(isChecked ? totalAmount - (sevaCart?.coinsRedeemResponse?.redeemableCoins ?? 0) + (double.tryParse(_hundiController.text) ?? 0) : totalAmount + (double.tryParse(_hundiController.text) ?? 0)).toStringAsFixed(2)}',
+                                          '₹${(isChecked ? totalPrice - (sevaCart?.coinsRedeemResponse?.redeemableCoins ?? 0) + (double.tryParse(_hundiController.text) ?? 0) : totalPrice + (double.tryParse(_hundiController.text) ?? 0)).toStringAsFixed(2)}',
                                           style: style.bold18?.copyWith(
                                             fontFamily: "CabinetGrotesk",
                                             fontWeight: FontWeight.w700,
@@ -435,7 +467,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               label: AppLocalizations.of(context)!.proceed,
               isDisable: false,
               bgColor: null,
-              onPressed: () {},
+              onPressed: () {
+                print(".........ajmallll");
+                _sevaBloc.add(InitiatePaymentSeva(
+                    id: sevaCart?.cartId ?? 0,
+                    mudraUsed: isChecked,
+                    hundiAmount: int.parse(_hundiController.text)));
+              },
             ),
           ),
         ),

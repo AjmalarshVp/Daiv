@@ -12,6 +12,8 @@ import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/data/time_slot_model.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 
+import '../../store/cart/data/model/order_model.dart';
+import '../../store/cart/data/model/payment_verify_model.dart';
 import '../data/get_deiti_id.dart';
 import '../data/get_temple_by_id.dart';
 import '../data/seva_cart.dart';
@@ -69,7 +71,8 @@ abstract interface class ISevaRepository {
     required String campaignId,
   });
 
-  Future<TempleExploreModel> getExploreTemples(int? id, String? type,String? deity);
+  Future<TempleExploreModel> getExploreTemples(
+      int? id, String? type, String? deity);
 
   Future<ExploreTempleDataWithAllItems> getAllItemsByTempleId(String templeId);
 
@@ -85,8 +88,16 @@ abstract interface class ISevaRepository {
   Future<TimeSlotModel> fetchTimeSlot(int templeId);
 
   Future<bool> bookSeva(SevaBookingRequest requestBody);
-  Future<bool> bookDonation(int id,double amount);
-  Future<bool> removeSevaBooking(int id,int itemId);
+
+  Future<bool> bookDonation(int id, double amount);
+
+  Future<bool> removeSevaBooking(int id, int itemId);
+
   Future<SevaCart> getSevaCart(int templeId);
+
   Future<GetDietyByid> getDeityById();
+
+  Future<PymnetOrderDetailsModel> initiatePayment(int cartId, int hundiAmound,bool isRedeemed);
+
+  Future<PaymenttVerifyModel> verifyPayment(String orderId);
 }

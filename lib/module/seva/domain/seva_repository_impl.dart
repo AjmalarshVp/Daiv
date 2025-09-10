@@ -15,6 +15,9 @@ import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/data/time_slot_model.dart';
 import 'package:daiv/module/seva/domain/i_seva_repository.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
+import 'package:daiv/module/store/cart/data/model/order_model.dart'
+    show PymnetOrderDetailsModel;
+import 'package:daiv/module/store/cart/data/model/payment_verify_model.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 
 import '../data/get_temple_by_id.dart';
@@ -326,5 +329,26 @@ final class SevaRepositoryImpl implements ISevaRepository {
       endpoint: ApiEndPoints.detDeityById,
     );
     return GetDietyByid.fromJson(res.body);
+  }
+
+  @override
+  Future<PaymenttVerifyModel> verifyPayment(String orderId) {
+    // TODO: implement verifyPayment
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<PymnetOrderDetailsModel> initiatePayment(
+      int cartId, int hundiAmound, bool isRedeemed) async {
+    NetworkResponseModel response = await _networkService
+        .post(endpoint: ApiEndPoints.sevaCheckout(cartId), queryParameters: {
+      // "cartId": cartId,
+      "isMudraRedeemed": isRedeemed,
+      "hundiContribution": hundiAmound
+    });
+    if (response.error) {
+      throw response;
+    }
+    return PymnetOrderDetailsModel.fromJson(response.body);
   }
 }

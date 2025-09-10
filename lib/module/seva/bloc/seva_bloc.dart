@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math';
 
 import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/available_temple_item_model.dart';
@@ -17,6 +18,8 @@ import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../store/cart/data/model/order_model.dart';
+import '../../store/cart/data/model/payment_verify_model.dart';
 import '../data/get_deiti_id.dart';
 import '../data/get_temple_by_id.dart';
 import '../data/seva_cart.dart';
@@ -56,6 +59,8 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     on<BookDonation>(_bookDonation);
     on<RemoveSevaBooking>(_removeSevaBooking);
     on<GetSevaCart>(_getSevaCart);
+    on<InitiatePaymentSeva>(_initiatePayment);
+    on<VerifyPaymentEventSeva>(_verifyPaymentEvent);
   }
 
   List<Map<String, int>> donationList = [];
@@ -273,7 +278,8 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
   ) async {
     try {
       print("....deity.....bloc....${event.diety}");
-      final res = await repository.getExploreTemples(event.id, event.type,event.diety);
+      final res =
+          await repository.getExploreTemples(event.id, event.type, event.diety);
       return emit(ExploreTempleDataFetchedState(res));
     } catch (e) {
       return;
@@ -408,6 +414,25 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
       return emit(GetSevaCartState(sevaCart: res));
     } catch (e) {
       emit(SevaBo0kingFailureState());
+    }
+  }
+
+  _initiatePayment(InitiatePaymentSeva event, emit) async {
+    try {
+      PymnetOrderDetailsModel res = await repository.initiatePayment(
+          event.id, event.hundiAmount??0, event.mudraUsed);
+      emit(PaymentSessionSeva(data: res));
+    } catch (e) {
+      emit(PaymentErrorStateSeva(data: e.toString()));
+    }
+  }
+
+  _verifyPaymentEvent(VerifyPaymentEventSeva event, emit) async {
+    try {
+      PaymenttVerifyModel res = await repository.verifyPayment(event.id);
+      emit(PaymentVerificationSevaState(data: res));
+    } catch (e) {
+      emit(PaymentErrorStateSeva(data: e.toString()));
     }
   }
 }
