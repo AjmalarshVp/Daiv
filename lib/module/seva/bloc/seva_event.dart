@@ -185,5 +185,22 @@ class RemoveSevaBooking extends SevaEvent {
 
 class GetSevaCart extends SevaEvent {
   final int templeId;
+
   GetSevaCart({required this.templeId});
 }
+
+class InitiatePaymentSeva extends SevaEvent {
+  final int id;
+  final int? hundiAmount;
+  final bool mudraUsed;
+
+  InitiatePaymentSeva(
+      {required this.id, this.hundiAmount, required this.mudraUsed});
+}
+
+class VerifyPaymentEventSeva extends SevaEvent {
+  final String id;
+
+  VerifyPaymentEventSeva({required this.id});
+}
+

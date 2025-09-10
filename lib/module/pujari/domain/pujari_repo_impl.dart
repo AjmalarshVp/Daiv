@@ -11,6 +11,8 @@ import 'package:daiv/module/pujari/data/model/get_pujari_cart.dart';
 import 'package:daiv/module/pujari/data/model/option_model.dart';
 import 'package:daiv/module/pujari/data/model/sub_category_model.dart';
 import 'package:daiv/module/pujari/domain/pujari_repo.dart';
+import 'package:daiv/module/store/cart/data/model/order_model.dart';
+import 'package:daiv/module/store/cart/data/model/payment_verify_model.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 
 import '../../../common_import.dart';
@@ -173,5 +175,18 @@ class PujariRepoImpl extends PujariRepo {
     } catch (e) {
       throw e.toString();
     }
+  }
+
+  @override
+  Future<PymnetOrderDetailsModel> initiatePayment(
+      int cartId, int hundiAmound, bool isRedeemed) {
+    // TODO: implement initiatePayment
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<PaymenttVerifyModel> verifyPayment(String orderId) {
+    // TODO: implement verifyPayment
+    throw UnimplementedError();
   }
 }

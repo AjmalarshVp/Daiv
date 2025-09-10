@@ -684,23 +684,21 @@ class _CartScreenState extends State<CartScreen> {
                       orderId: state.data.cashFreeOrderId ?? "",
                       sessionId: state.data.paymentSessionId ?? "",
                       onSuccess: (String text) {
-                        CustomSnackBar(message: text, context: context)
-                            .showSuccess();
+                        print("....payment Failed...su.....");
+                        if (mounted) {
+                          CustomSnackBar(message: text, context: context)
+                              .showSuccess();
+                        }
 
                         cartBloc.add(VerifyPaymentEvent(
                             id: state.data.cashFreeOrderId ?? ""));
                       },
                       onError: (_, text) {
-                        // trackTap(
-                        //     buttonName: 'On Event book Failed',
-                        //     buttonTapCount: onBuy++,
-                        //     additionalProperties: {
-                        //       'userEmail': model.totalPaid,
-                        //       'eventId': model.id,
-                        //       'reason': text,
-                        //     });
-                        CustomSnackBar(message: text, context: context)
-                            .showError();
+                        if (mounted) {
+                          CustomSnackBar(message: text, context: context)
+                              .showError();
+                        }
+                        print("....payment Failed....Error....");
                       });
                 }
                 if (state is PaymentVerificationState) {

@@ -61,4 +61,17 @@ class PujaFavOnTap extends PujariEvent {
   });
 }
 
+class InitiatePaymentPuja extends PujariEvent {
+  final int id;
+  final int? hundiAmount;
+  final bool mudraUsed;
 
+  InitiatePaymentPuja(
+      {required this.id, this.hundiAmount, required this.mudraUsed});
+}
+
+class VerifyPaymentEventPuja extends PujariEvent {
+  final String id;
+
+  VerifyPaymentEventPuja({required this.id});
+}

@@ -53,5 +53,25 @@ class PujaFavAddedState extends PujariState {
 
 class PujaFavLoading extends PujariState {}
 
-
 class BookingLoading extends PujariState {}
+
+class PaymentSessionPuja extends PujariState {
+  final PymnetOrderDetailsModel data;
+
+  PaymentSessionPuja({required this.data});
+}
+
+class PaymentErrorPujaState extends PujariState {
+  final String data;
+
+  PaymentErrorPujaState({required this.data});
+}
+
+class PaymentVerificationPujaState extends PujariState {
+  final PaymenttVerifyModel data;
+
+  PaymentVerificationPujaState({required this.data});
+
+  @override
+  List<Object> get props => [Random().nextDouble()];
+}

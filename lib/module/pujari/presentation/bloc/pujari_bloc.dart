@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:daiv/core/network/network_response_model.dart';
 import 'package:daiv/module/pujari/data/model/booking_model.dart'
     show BookingRequest;
@@ -13,6 +15,8 @@ import 'package:daiv/module/pujari/domain/pujari_repo.dart';
 import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '../../../store/cart/data/model/order_model.dart';
+import '../../../store/cart/data/model/payment_verify_model.dart';
 import '../../data/model/booking_pooja.dart';
 
 part 'pujari_event.dart';
@@ -93,5 +97,24 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
       emit(PujaFavAddedState(isAdded: data));
       print("ys");
     } on NetworkResponseModel catch (e) {}
+  }
+
+  _initiatePayment(InitiatePaymentPuja event, emit) async {
+    try {
+      PymnetOrderDetailsModel res = await repository.initiatePayment(
+          event.id, event.hundiAmount ?? 0, event.mudraUsed);
+      emit(PaymentSessionPuja(data: res));
+    } catch (e) {
+      emit(PaymentErrorPujaState(data: e.toString()));
+    }
+  }
+
+  _verifyPaymentEvent(VerifyPaymentEventPuja event, emit) async {
+    try {
+      PaymenttVerifyModel res = await repository.verifyPayment(event.id);
+      emit(PaymentVerificationPujaState(data: res));
+    } catch (e) {
+      emit(PaymentErrorPujaState(data: e.toString()));
+    }
   }
 }
