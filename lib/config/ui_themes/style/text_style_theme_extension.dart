@@ -3,6 +3,7 @@ import 'package:daiv/common_import.dart';
 class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
   final TextStyle? bold16lightGreen;
   final TextStyle? semiBold20;
+  final TextStyle? semiBold26;
   final TextStyle? regular8Gray;
   final TextStyle? semiBold18PrimaryColor;
   final TextStyle? medium30;
@@ -31,6 +32,8 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
   final TextStyle? medium17;
   final TextStyle? medium18;
   final TextStyle? medium18Black;
+  final TextStyle? medium18Green;
+  final TextStyle? medium18Red;
   final TextStyle? medium20;
   final TextStyle? light12;
 
@@ -150,6 +153,7 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
   TextStyleThemeExtension({
     this.regular8Gray,
     this.semiBold20,
+    this.semiBold26,
     this.semiBold9,
     this.semiBold30Red,
     this.regular16GraySecondary,
@@ -180,6 +184,8 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
     this.medium17,
     this.medium18,
     this.medium18Black,
+    this.medium18Green,
+    this.medium18Red,
     this.medium20,
     this.light12,
     this.light17,
@@ -298,6 +304,7 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
   ThemeExtension<TextStyleThemeExtension> copyWith({
     TextStyle? regular8,
     TextStyle? semiBold20,
+    TextStyle? semiBold26,
     TextStyle? regular8Gray,
     TextStyle? semiBold9,
     TextStyle? semiBold30Red,
@@ -329,6 +336,8 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
     TextStyle? medium17,
     TextStyle? medium18,
     TextStyle? medium18Black,
+    TextStyle? medium18Green,
+    TextStyle? medium18Red,
     TextStyle? medium20,
     TextStyle? light12,
     TextStyle? light17,
@@ -444,6 +453,7 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
     return TextStyleThemeExtension(
       semiBold9: semiBold9 ?? this.semiBold9,
       semiBold20: semiBold20 ?? this.semiBold20,
+      semiBold26: semiBold20 ?? this.semiBold26,
       regular8Gray: regular8Gray ?? this.regular8Gray,
       semiBold30Red: semiBold30Red ?? this.semiBold30Red,
       regular16GraySecondary:
@@ -477,6 +487,8 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
       medium17: medium17 ?? this.medium17,
       medium18: medium18 ?? this.medium18,
       medium18Black: medium18Black ?? this.medium18Black,
+      medium18Green: medium18Green ?? this.medium18Green,
+      medium18Red: medium18Green ?? this.medium18Red,
       medium20: medium20 ?? this.medium20,
       light12: light12 ?? this.light12,
       light17: light17 ?? this.light17,
@@ -611,6 +623,7 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
     return TextStyleThemeExtension(
       semiBold9: TextStyle.lerp(semiBold9, other.semiBold9, t),
       semiBold20: TextStyle.lerp(semiBold20, other.semiBold20, t),
+      semiBold26: TextStyle.lerp(semiBold26, other.semiBold26, t),
       regular8Gray: TextStyle.lerp(regular8Gray, other.regular8Gray, t),
       semiBold30Red: TextStyle.lerp(semiBold30Red, other.semiBold30Red, t),
       medium5: TextStyle.lerp(medium5, other.medium5, t),
@@ -650,6 +663,8 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
       medium17: TextStyle.lerp(medium17, other.medium17, t),
       medium18: TextStyle.lerp(medium18, other.medium18, t),
       medium18Black: TextStyle.lerp(medium18Black, other.medium18Black, t),
+      medium18Green: TextStyle.lerp(medium18Green, other.medium18Green, t),
+      medium18Red: TextStyle.lerp(medium18Red, other.medium18Red, t),
       medium20: TextStyle.lerp(medium20, other.medium20, t),
       light12: TextStyle.lerp(light12, other.light12, t),
       light17: TextStyle.lerp(light17, other.light17, t),

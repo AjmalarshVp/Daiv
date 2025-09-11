@@ -11,8 +11,8 @@ ThemeData themeData = ThemeData(
     color: Colors.transparent,
   ),
   fontFamily:
-   // 'CabinetGrotesk',
-    GoogleFonts.manrope().fontFamily,
+      // 'CabinetGrotesk',
+      GoogleFonts.manrope().fontFamily,
   colorScheme: const ColorScheme.light(
     primary: Color(0xffC796AB),
     onPrimary: Colors.black,
@@ -195,6 +195,16 @@ ThemeData themeData = ThemeData(
         fontSize: 18,
         fontWeight: FontWeight.w500,
         color: Color(0xFF000000),
+      ),
+      medium18Green: const TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.w500,
+        color: Color(0xFF47B881),
+      ),
+      medium18Red: const TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.w500,
+        color: Color(0xFFC23030),
       ),
       lightGrey10: const TextStyle(
         fontWeight: FontWeight.w200,
@@ -816,6 +826,11 @@ ThemeData themeData = ThemeData(
         fontSize: 9,
         fontWeight: FontWeight.w600,
         color: Color(0xFF000000),
+      ),
+      semiBold26: const TextStyle(
+        fontWeight: FontWeight.w600,
+        fontSize: 26,
+        color: Color(0xFF020101),
       ),
       semiBold6: const TextStyle(
         fontSize: 6,
