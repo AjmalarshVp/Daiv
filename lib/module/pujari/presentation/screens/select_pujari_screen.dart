@@ -2,15 +2,10 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/pujari/domain/pujari_repo_impl.dart';
 import 'package:daiv/module/pujari/presentation/arguments/pujari_screen_args.dart';
 import 'package:daiv/module/pujari/presentation/bloc/pujari_bloc.dart';
-import 'package:daiv/module/pujari/presentation/widgets/pujari_sort_filter_widget.dart';
-import 'package:daiv/module/pujari/presentation/widgets/pujari_sort_widget.dart'
-    show PujariSortWidget;
 import 'package:daiv/module/pujari/presentation/widgets/select_pujari_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
-import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -18,7 +13,7 @@ import 'package:go_router/go_router.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart'
     show CustomSvgIcons, SvgIcons;
 import '../../data/model/filtered_pujari_model.dart';
-import '../widgets/pujari_filter_widget.dart';
+import '../widgets/custom_success_dialog_widget.dart';
 
 class SelectPujariScreen extends StatefulWidget {
   const SelectPujariScreen({super.key, required this.args});
@@ -223,8 +218,26 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
             color: Colors.grey.shade300,
           ),
           _buildActionButton("Filter", SvgIcons.filterIcon, () {
-            _showCustomBottomSheet(context, MediaQuery.of(context).size.height,
-                const PujariFilterWidget(), false);
+            // _showCustomBottomSheet(context, MediaQuery.of(context).size.height,
+            //     const PujariFilterWidget(), false);
+            showDialog(
+              context: context,
+              builder: (context) {
+                Future.delayed(const Duration(seconds: 3), () {
+                  if (Navigator.of(context).canPop()) {
+                    Navigator.of(context).pop();
+                  }
+                });
+
+                return const CustomSuccessDialog(
+                  // width: 343,
+                  // height: 202,
+                  amount: "5000",
+
+                  isSuccess: true,
+                );
+              },
+            );
           }),
         ],
       ),

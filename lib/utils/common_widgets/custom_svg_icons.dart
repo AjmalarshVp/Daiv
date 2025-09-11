@@ -20,24 +20,23 @@ class CustomSvgIcons extends StatefulWidget {
   final double? touchableHeight;
   final MainAxisAlignment? mainAxisAlignment;
 
-  const CustomSvgIcons(
-      {super.key,
-      this.onTap,
-      this.size,
-      required this.icon,
-      this.color,
-      this.padding,
-      this.height = 20,
-      this.width = 18,
-      this.containerHeight = 30,
-      this.containerWidth = 70,
-      this.count = 0,
-      this.countKey,
-      this.semanticsLabel,
-      this.expandTouchable = false,
-      this.touchableWidth,
-      this.mainAxisAlignment,
-      this.touchableHeight});
+  const CustomSvgIcons({super.key,
+    this.onTap,
+    this.size,
+    required this.icon,
+    this.color,
+    this.padding,
+    this.height = 20,
+    this.width = 18,
+    this.containerHeight = 30,
+    this.containerWidth = 70,
+    this.count = 0,
+    this.countKey,
+    this.semanticsLabel,
+    this.expandTouchable = false,
+    this.touchableWidth,
+    this.mainAxisAlignment,
+    this.touchableHeight});
 
   @override
   State<CustomSvgIcons> createState() => _CustomSvgIconsState();
@@ -79,10 +78,12 @@ class _CustomSvgIconsState extends State<CustomSvgIcons> {
             width: widget.width,
             colorFilter: widget.color != null
                 ? ColorFilter.mode(
-                    widget.color != null
-                        ? widget.color!
-                        : Theme.of(context).primaryColor,
-                    BlendMode.srcIn)
+                widget.color != null
+                    ? widget.color!
+                    : Theme
+                    .of(context)
+                    .primaryColor,
+                BlendMode.srcIn)
                 : null,
           ),
         ),
@@ -251,6 +252,8 @@ class SvgIcons {
   static String whiteHeart = "assets/svg/white_heart.svg";
   static String redHeart = "assets/svg/red_heart.svg";
   static String checkicon = "assets/svg/checkicon.svg";
+  static String checkmarkCircle = "assets/svg/checkmarkCircle.svg";
+  static String cancelCircle = "assets/svg/cancelCircle.svg";
   static String radioButton = "assets/svg/radio_icon.svg";
   static String filledRadioButton = "assets/svg/filled_radio.svg";
   static String tumbs_up = "assets/svg/tumbs_up.svg";
