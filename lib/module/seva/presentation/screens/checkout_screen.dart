@@ -123,18 +123,19 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 },
                 onError: (_, text) {
                   if (mounted) {
-                    CustomSnackBar(message: text, context: context)
-                        .showError();
+                    CustomSnackBar(message: text, context: context).showError();
                   }
                   print("....payment Failed....Error....");
                 });
           }
           if (state is PaymentVerificationSevaState) {
             context.pop();
-            CustomSnackBar(
-                message: 'Payment Done ${state.data.orderId}',
-                context: context)
-                .showSuccess();
+            if (mounted) {
+              CustomSnackBar(
+                      message: 'Payment Done ${state.data.orderId}',
+                      context: context)
+                  .showSuccess();
+            }
           }
           if (state is GetSevaCartState) {
             isCartLoading = false;
@@ -468,7 +469,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               isDisable: false,
               bgColor: null,
               onPressed: () {
-                print(".........ajmallll");
                 _sevaBloc.add(InitiatePaymentSeva(
                     id: sevaCart?.cartId ?? 0,
                     mudraUsed: isChecked,
