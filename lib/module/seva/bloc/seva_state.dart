@@ -203,7 +203,7 @@ class PaymentErrorStateSeva extends SevaState {
 }
 
 class PaymentVerificationSevaState extends SevaState {
-  final PaymenttVerifyModel data;
+  final VerifyPaymentModel data;
 
   PaymentVerificationSevaState({required this.data});
 

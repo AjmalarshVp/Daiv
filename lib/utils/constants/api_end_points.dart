@@ -187,6 +187,8 @@ class ApiEndPoints {
   static String removeSeva(int id) => 'temple/user/order/cart/$id';
   static String getSevaCart = 'temple/user/order/cart';
   static String detDeityById = 'temple/main-deity/list';
-
   static String sevaCheckout(int id) => '/temple/user/order/check-out/$id';
+  static String verifySevaPayment = 'temple/user/order/order/payment/status';
+  static String verifyMerchandisePayment = 'e-commerce/order/payment-status';
+
 }

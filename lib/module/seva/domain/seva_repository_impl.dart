@@ -22,6 +22,7 @@ import 'package:daiv/utils/constants/api_end_points.dart';
 
 import '../data/get_temple_by_id.dart';
 import '../data/single_temple_community_info_model.dart';
+import '../data/verify_payment_model.dart';
 
 final class SevaRepositoryImpl implements ISevaRepository {
   final _networkService = NetworkService();
@@ -332,9 +333,18 @@ final class SevaRepositoryImpl implements ISevaRepository {
   }
 
   @override
-  Future<PaymenttVerifyModel> verifyPayment(String orderId) {
-    // TODO: implement verifyPayment
-    throw UnimplementedError();
+  Future<VerifyPaymentModel> verifyPayment(String orderId) async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.verifySevaPayment,
+      queryParameters: {
+        'cashFreeOrderId': orderId,
+      },
+    );
+    if (res.error) {
+      throw res;
+    }
+    final data = VerifyPaymentModel.fromJson(res.body);
+    return data;
   }
 
   @override

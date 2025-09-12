@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:daiv/core/network/network_response_model.dart';
+import 'package:daiv/module/seva/data/verify_payment_model.dart';
 import 'package:daiv/module/store/cart/data/model/add_to_cart_model.dart';
 import 'package:daiv/module/store/cart/data/model/cart_model.dart';
 import 'package:daiv/module/store/cart/data/model/order_model.dart';
@@ -63,7 +64,7 @@ class CartBloc extends Bloc<CartEvent, CartState> {
 
   _verifyPaymentEvent(VerifyPaymentEvent event, Emitter<CartState> emit) async {
     try {
-      PaymenttVerifyModel res = await cartApi.verifyPayment(event.id);
+      VerifyPaymentModel res = await cartApi.verifyPayment(event.id);
       emit(PaymentVerificationState(data: res));
     } catch (e) {
       emit(PaymentErrorState(data: e.toString()));

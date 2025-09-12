@@ -10,6 +10,7 @@ import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
 import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/data/time_slot_model.dart';
+import 'package:daiv/module/seva/data/verify_payment_model.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 
 import '../../store/cart/data/model/order_model.dart';
@@ -97,7 +98,8 @@ abstract interface class ISevaRepository {
 
   Future<GetDietyByid> getDeityById();
 
-  Future<PymnetOrderDetailsModel> initiatePayment(int cartId, int hundiAmound,bool isRedeemed);
+  Future<PymnetOrderDetailsModel> initiatePayment(
+      int cartId, int hundiAmound, bool isRedeemed);
 
-  Future<PaymenttVerifyModel> verifyPayment(String orderId);
+  Future<VerifyPaymentModel> verifyPayment(String orderId);
 }
