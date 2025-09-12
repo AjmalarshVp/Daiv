@@ -112,7 +112,7 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
 
   _verifyPaymentEvent(VerifyPaymentEventPuja event, emit) async {
     try {
-      PaymenttVerifyModel res = await repository.verifyPayment(event.id);
+      PaymentVerifyModel res = await repository.verifyPayment(event.id);
       emit(PaymentVerificationPujaState(data: res));
     } catch (e) {
       emit(PaymentErrorPujaState(data: e.toString()));

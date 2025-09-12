@@ -185,8 +185,22 @@ class PujariRepoImpl extends PujariRepo {
   }
 
   @override
-  Future<PaymenttVerifyModel> verifyPayment(String orderId) {
-    // TODO: implement verifyPayment
-    throw UnimplementedError();
+  Future<PaymentVerifyModel> verifyPayment(String orderId) async {
+    try {
+      NetworkResponseModel responseModel = await service.get(
+          endpoint: ApiEndPoints.pujariPaymentVerification,
+      queryParameters: {
+            'cashFreeOrderId':orderId,
+      },
+      );
+
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      PaymentVerifyModel model = PaymentVerifyModel.fromJson(responseModel.body);
+      return model;
+    } catch (e) {
+      throw e.toString();
+    }
   }
 }

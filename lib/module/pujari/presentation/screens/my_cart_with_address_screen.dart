@@ -71,25 +71,29 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
               child: BlocListener<PujariBloc, PujariState>(
   listener: (context, state) {
     if(state is PaymentVerificationPujaState){
-      print('object----${state.data.orderStatus}');
-      showDialog(
-        context: context,
-        builder: (context) {
-          Future.delayed(const Duration(seconds: 3), () {
-            if ( context.canPop()) {
-              context.pop();
-            }
-          });
+print('---------------------------------PO');
+if(mounted) {
+                      showDialog(
+                        context: context,
+                        builder: (context) {
+                          Future.delayed(const Duration(seconds: 3), () {
+                            if (context.canPop()) {
+                              context.pop();
+                            }
+                          });
 
-          return const CustomSuccessDialog(
-
-            amount: "5000",
-
-            isSuccess: true,
-          );
-        },
-      );
-    }
+                          return CustomSuccessDialog(
+                            amount: state.data.orderAmount ?? '',
+                            isSuccess: state.data.orderStatus == 'PAID',
+                          );
+                        },
+                      ).then((val) {
+                        if (state.data.orderStatus == 'PAID') {
+                          context.pop();
+                        }
+                      });
+                    }
+                  }
    if( state is BookingPujaSuccessState){
      CashFreePaymentService service = CashFreePaymentService();
      service.startPayment(

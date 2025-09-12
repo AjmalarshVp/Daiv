@@ -158,6 +158,7 @@ class ApiEndPoints {
 
   static String getCategoryDetail(int categoryId) =>
       'purohit/subcategory/$categoryId';
+  static const pujariPaymentVerification = 'purohit/booking/payment/status';
   static const orderPrasadham = 'temple/user/order/prasad';
   static const orderDonation = 'temple/user/order/donate/';
   static const getTotalCoins = 'game/user/totalPoints';

@@ -30,5 +30,5 @@ abstract class PujariRepo {
   Future<bool> addToFavPuja(int  pujariId);
   Future<PymnetOrderDetailsModel> initiatePayment(int cartId, int hundiAmound,bool isRedeemed);
 
-  Future<PaymenttVerifyModel> verifyPayment(String orderId);
+  Future<PaymentVerifyModel> verifyPayment(String orderId);
 }

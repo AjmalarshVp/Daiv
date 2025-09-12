@@ -73,7 +73,7 @@ class PaymentErrorPujaState extends PujariState {
 }
 
 class PaymentVerificationPujaState extends PujariState {
-  final PaymenttVerifyModel data;
+  final PaymentVerifyModel data;
 
   PaymentVerificationPujaState({required this.data});
 
