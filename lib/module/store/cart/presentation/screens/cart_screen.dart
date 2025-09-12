@@ -19,6 +19,7 @@ import 'package:daiv/module/store/cart/presentation/bloc/price_update/priceupdat
 import 'package:go_router/go_router.dart';
 import '../../../../../utils/common_widgets/common_border.dart';
 import '../../../../../utils/constants/routes_name.dart';
+import '../../../../pujari/presentation/widgets/custom_success_dialog_widget.dart';
 import '../../../product_details/presentation/screens/arguments/product_details_screen_args.dart';
 import 'arguments/cart_screen_args.dart';
 
@@ -702,11 +703,27 @@ class _CartScreenState extends State<CartScreen> {
                       });
                 }
                 if (state is PaymentVerificationState) {
-                  context.pop();
-                  CustomSnackBar(
-                          message: 'Payment Done ${state.data.orderId}',
-                          context: context)
-                      .showSuccess();
+                  if(mounted) {
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        Future.delayed(const Duration(seconds: 3), () {
+                          if (context.canPop()) {
+                            context.pop();
+                          }
+                        });
+
+                        return CustomSuccessDialog(
+                          amount: state.data.orderAmount ?? '',
+                          isSuccess: state.data.orderStatus == 'PAID',
+                        );
+                      },
+                    ).then((val) {
+                      if (state.data.orderStatus == 'PAID') {
+                        context.pop();
+                      }
+                    });
+                  }
                 }
                 if (state is Cart) {
                   if (isCartLoading) {

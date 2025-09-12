@@ -71,7 +71,6 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
               child: BlocListener<PujariBloc, PujariState>(
   listener: (context, state) {
     if(state is PaymentVerificationPujaState){
-print('---------------------------------PO');
 if(mounted) {
                       showDialog(
                         context: context,
