@@ -25,10 +25,10 @@ abstract class PujariRepo {
 
   Future<GetPujariCart> addToPujariCart(BookingRequest request);
 
-  Future<bool> bookingPooja(BookingPooja request);
+  Future<GetPujariCart> bookingPooja(BookingPooja request);
   Future<bool> addToFav(int  pujariId);
   Future<bool> addToFavPuja(int  pujariId);
   Future<PymnetOrderDetailsModel> initiatePayment(int cartId, int hundiAmound,bool isRedeemed);
 
-  Future<PaymenttVerifyModel> verifyPayment(String orderId);
+  Future<PaymentVerifyModel> verifyPayment(String orderId);
 }

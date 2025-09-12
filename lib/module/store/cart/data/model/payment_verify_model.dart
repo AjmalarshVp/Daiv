@@ -4,24 +4,24 @@
 
 import 'dart:convert';
 
-PaymenttVerifyModel paymenttVerifyModelFromJson(String str) => PaymenttVerifyModel.fromJson(json.decode(str));
+PaymentVerifyModel paymenttVerifyModelFromJson(String str) => PaymentVerifyModel.fromJson(json.decode(str));
 
-String paymenttVerifyModelToJson(PaymenttVerifyModel data) => json.encode(data.toJson());
+String paymenttVerifyModelToJson(PaymentVerifyModel data) => json.encode(data.toJson());
 
-class PaymenttVerifyModel {
+class PaymentVerifyModel {
   final String? orderId;
   final String? orderStatus;
   final String? orderAmount;
   final String? orderCurrency;
 
-  PaymenttVerifyModel({
+  PaymentVerifyModel({
     this.orderId,
     this.orderStatus,
     this.orderAmount,
     this.orderCurrency,
   });
 
-  factory PaymenttVerifyModel.fromJson(Map<String, dynamic> json) => PaymenttVerifyModel(
+  factory PaymentVerifyModel.fromJson(Map<String, dynamic> json) => PaymentVerifyModel(
     orderId: json["order_id"],
     orderStatus: json["order_status"],
     orderAmount: json["order_amount"],
