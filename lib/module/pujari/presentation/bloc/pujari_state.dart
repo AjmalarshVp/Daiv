@@ -43,7 +43,12 @@ class GetCartItemsCart extends PujariState {
   GetCartItemsCart({required this.data});
 }
 
-class BookingPujaSuccessState extends PujariState {}
+class BookingPujaSuccessState extends PujariState {
+  final GetPujariCart data;
+  BookingPujaSuccessState({required this.data});
+  @override
+  List<Object> get props => [Random().nextDouble()];
+}
 
 class PujaFavAddedState extends PujariState {
   final bool isAdded;

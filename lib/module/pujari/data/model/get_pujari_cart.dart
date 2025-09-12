@@ -17,6 +17,8 @@ class GetPujariCart {
   final DateTime? date;
   final String? time;
   final String? availabilityMode;
+  final String? orderId;
+  final String? sessionId;
   final int? selectedPujaId;
   final String? pujaName;
   final DefaultAddress? defaultAddress;
@@ -39,13 +41,17 @@ class GetPujariCart {
     this.savingsUsingMudras,
     this.platformFee,
     this.totalAmount,
+    this.orderId,
+    this.sessionId,
   });
 
   factory GetPujariCart.fromJson(Map<String, dynamic> json) => GetPujariCart(
     purohitId: json["purohitId"],
     purohitName: json["purohitName"],
     profileImage: json["profileImage"],
-    price: json["price"],
+    orderId: json["orderId"],
+    sessionId: json["sessionId"],
+    price: json["price"].toDouble(),
     samagriStatus: json["samagriStatus"],
     date: json["date"] == null ? null : DateTime.parse(json["date"]),
     time: json["time"],

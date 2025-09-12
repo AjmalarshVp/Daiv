@@ -14,6 +14,7 @@ import '../../../../utils/common_widgets/custom_svg_icons.dart'
     show CustomSvgIcons, SvgIcons;
 import '../../data/model/filtered_pujari_model.dart';
 import '../widgets/custom_success_dialog_widget.dart';
+import '../widgets/pujari_filter_widget.dart';
 
 class SelectPujariScreen extends StatefulWidget {
   const SelectPujariScreen({super.key, required this.args});
@@ -218,26 +219,9 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
             color: Colors.grey.shade300,
           ),
           _buildActionButton("Filter", SvgIcons.filterIcon, () {
-            // _showCustomBottomSheet(context, MediaQuery.of(context).size.height,
-            //     const PujariFilterWidget(), false);
-            showDialog(
-              context: context,
-              builder: (context) {
-                Future.delayed(const Duration(seconds: 3), () {
-                  if (Navigator.of(context).canPop()) {
-                    Navigator.of(context).pop();
-                  }
-                });
+            _showCustomBottomSheet(context, MediaQuery.of(context).size.height,
+                const PujariFilterWidget(), false);
 
-                return const CustomSuccessDialog(
-                  // width: 343,
-                  // height: 202,
-                  amount: "5000",
-
-                  isSuccess: true,
-                );
-              },
-            );
           }),
         ],
       ),

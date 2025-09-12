@@ -91,7 +91,7 @@ import 'package:daiv/module/pujari/presentation/arguments/puja_list_args.dart';
 import 'package:daiv/module/pujari/presentation/arguments/pujari_screen_args.dart';
 import 'package:daiv/module/pujari/presentation/arguments/select_pujari_args.dart';
 import 'package:daiv/module/pujari/presentation/screens/cart_without_address_screen.dart';
-import 'package:daiv/module/pujari/presentation/screens/my_cartwith_address_screen.dart';
+import 'package:daiv/module/pujari/presentation/screens/my_cart_with_address_screen.dart';
 import 'package:daiv/module/pujari/presentation/screens/pujari_add_address_screen.dart';
 import 'package:daiv/module/pujari/presentation/screens/pujari_details_screen.dart';
 import 'package:daiv/module/pujari/presentation/screens/pujari_landing_screen.dart';

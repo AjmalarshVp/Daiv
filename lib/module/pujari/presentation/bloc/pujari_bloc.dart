@@ -36,6 +36,7 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
     on<BookingPujaEvent>(_bookingPuja);
     on<PujariFavOnTap>(_favOnTap);
     on<PujaFavOnTap>(_pujaOnTap);
+    on<VerifyPaymentEventPuja>(_verifyPaymentEvent);
   }
 
   _getAllPujariCategory(
@@ -81,8 +82,8 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
   }
 
   _bookingPuja(BookingPujaEvent event, Emitter<PujariState> emit) async {
-    final data = await repository.bookingPooja(event.bookingPuja);
-    emit(BookingPujaSuccessState());
+    final GetPujariCart data = await repository.bookingPooja(event.bookingPuja);
+    emit(BookingPujaSuccessState(data: data));
   }
 
   _favOnTap(PujariFavOnTap event, Emitter<PujariState> emit) async {

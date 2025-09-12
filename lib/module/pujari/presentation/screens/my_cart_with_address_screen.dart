@@ -2,8 +2,7 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/pujari/data/model/booking_pooja.dart'
     show BookingPooja;
 import 'package:daiv/module/pujari/presentation/arguments/my_cart_pujari_args.dart';
-import 'package:daiv/module/pujari/presentation/bloc/pujari_bloc.dart'
-    show BookingPujaEvent, PujariBloc;
+import 'package:daiv/module/pujari/presentation/bloc/pujari_bloc.dart';
 import 'package:daiv/module/pujari/presentation/widgets/my_cart_widget.dart';
 import 'package:daiv/module/pujari/presentation/widgets/pujari_bill_summary_widget.dart';
 import 'package:daiv/module/pujari/presentation/widgets/pujari_shipping_address_widget.dart';
@@ -20,8 +19,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/cash_free_pg/cash_free_pg_service.dart';
+import '../../../../utils/common_widgets/custom_snack_bar.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../domain/pujari_repo_impl.dart';
+import '../widgets/custom_success_dialog_widget.dart';
 import 'cart_without_address_screen.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/shipping_address_widget.dart';
 
@@ -29,9 +31,9 @@ class MyCartPujariScreen extends StatefulWidget {
   final MyCartPujariArgs args;
 
   const MyCartPujariScreen({
-    Key? key,
+    super.key,
     required this.args,
-  }) : super(key: key);
+  });
 
   @override
   _MyCartPujariScreenState createState() => _MyCartPujariScreenState();
@@ -66,7 +68,48 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
           child: SafeArea(
             child: Padding(
               padding: EdgeInsets.only(right: 6.w, left: 6.w),
-              child: Column(
+              child: BlocListener<PujariBloc, PujariState>(
+  listener: (context, state) {
+    if(state is PaymentVerificationPujaState){
+      print('object----${state.data.orderStatus}');
+      showDialog(
+        context: context,
+        builder: (context) {
+          Future.delayed(const Duration(seconds: 3), () {
+            if ( context.canPop()) {
+              context.pop();
+            }
+          });
+
+          return const CustomSuccessDialog(
+
+            amount: "5000",
+
+            isSuccess: true,
+          );
+        },
+      );
+    }
+   if( state is BookingPujaSuccessState){
+     CashFreePaymentService service = CashFreePaymentService();
+     service.startPayment(
+         orderId: state.data.orderId??'',
+         sessionId: state.data.sessionId??'',
+         onSuccess: (String text) {
+           print('object------------------------------------------------------02');
+
+           _bloc.add(VerifyPaymentEventPuja(id: state.data.orderId??''));
+
+         },
+         onError: (_, text) {
+print('object------------------------------------------------------09');
+           CustomSnackBar(
+               message: "Payment Cancelled", context: context)
+               .showError();
+         });
+   }
+  },
+  child: Column(
                 children: [
                   ListView.builder(
                     shrinkWrap: true,
@@ -335,6 +378,7 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                   125.hGap,
                 ],
               ),
+),
             ),
           ),
         ),

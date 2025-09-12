@@ -129,7 +129,7 @@ class PujariRepoImpl extends PujariRepo {
   }
 
   @override
-  Future<bool> bookingPooja(BookingPooja request) async {
+  Future<GetPujariCart> bookingPooja(BookingPooja request) async {
     try {
       NetworkResponseModel responseModel = await service.post(
           endpoint: ApiEndPoints.bookingPooja, data: request.toJson());
@@ -137,8 +137,8 @@ class PujariRepoImpl extends PujariRepo {
       if (responseModel.error) {
         throw responseModel;
       }
-      // GetPujariCart model = GetPujariCart.fromJson(responseModel.body);
-      return true;
+      GetPujariCart model = GetPujariCart.fromJson(responseModel.body);
+      return model;
     } catch (e) {
       throw e.toString();
     }
