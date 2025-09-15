@@ -686,10 +686,10 @@ class _CartScreenState extends State<CartScreen> {
                       sessionId: state.data.paymentSessionId ?? "",
                       onSuccess: (String text) {
                         print("....payment Failed...su.....");
-                        if (mounted) {
-                          CustomSnackBar(message: text, context: context)
-                              .showSuccess();
-                        }
+                        // if (mounted) {
+                        //   CustomSnackBar(message: text, context: context)
+                        //       .showSuccess();
+                        // }
 
                         cartBloc.add(VerifyPaymentEvent(
                             id: state.data.cashFreeOrderId ?? ""));
@@ -702,28 +702,60 @@ class _CartScreenState extends State<CartScreen> {
                         print("....payment Failed....Error....");
                       });
                 }
-                if (state is PaymentVerificationState) {
-                  if(mounted) {
-                    showDialog(
-                      context: context,
-                      builder: (context) {
-                        Future.delayed(const Duration(seconds: 3), () {
-                          if (context.canPop()) {
-                            context.pop();
-                          }
-                        });
-
-                        return CustomSuccessDialog(
-                          amount: state.data.orderAmount ?? '',
-                          isSuccess: state.data.orderStatus == 'PAID',
-                        );
-                      },
-                    ).then((val) {
-                      if (state.data.orderStatus == 'PAID') {
-                        context.pop();
-                      }
-                    });
+                if (state is PaymentErrorState) {
+                  if (mounted) {
+                    CustomSnackBar(message: state.data, context: context)
+                        .showError();
                   }
+
+                  print(".......aaaa${state.data}");
+                }
+                if (state is PaymentVerificationState) {
+                  if (!mounted) return;
+
+                  showDialog(
+                    context: context,
+                    builder: (dialogContext) {
+                      Future.delayed(const Duration(seconds: 3), () {
+                        if (mounted && Navigator.of(dialogContext).canPop()) {
+                          Navigator.of(dialogContext).pop();
+                        }
+                      });
+
+                      return CustomSuccessDialog(
+                        amount: state.data.orderAmount ?? '',
+                        isSuccess: state.data.orderStatus == 'PAID',
+                      );
+                    },
+                  ).then((val) {
+                    if (mounted && state.data.orderStatus == 'PAID') {
+                      if (Navigator.of(context).canPop()) {
+                        Navigator.of(context).pop();
+                      }
+                    }
+                  });
+
+                  // if(mounted) {
+                  //   showDialog(
+                  //     context: context,
+                  //     builder: (context) {
+                  //       Future.delayed(const Duration(seconds: 3), () {
+                  //         if (context.canPop()) {
+                  //           context.pop();
+                  //         }
+                  //       });
+                  //
+                  //       return CustomSuccessDialog(
+                  //         amount: state.data.orderAmount ?? '',
+                  //         isSuccess: state.data.orderStatus == 'PAID',
+                  //       );
+                  //     },
+                  //   ).then((val) {
+                  //     if (state.data.orderStatus == 'PAID') {
+                  //       context.pop();
+                  //     }
+                  //   });
+                  // }
                 }
                 if (state is Cart) {
                   if (isCartLoading) {
