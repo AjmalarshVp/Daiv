@@ -29,6 +29,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:daiv/widget/shimmer_grid_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -345,7 +346,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                           );
                         }
 
-                        return const Center(child: CircularProgressIndicator());
+                        return const ShimmerGridWidget();
                       },
                     ),
                   )
