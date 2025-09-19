@@ -35,7 +35,7 @@ class PaymentErrorState extends CartState {
 }
 
 class PaymentVerificationState extends CartState {
-  final PaymenttVerifyModel data;
+  final VerifyPaymentModel data;
 
   PaymentVerificationState({required this.data});
 

@@ -24,6 +24,7 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import '../../../../common_import.dart';
 import '../../../../core/cash_free_pg/cash_free_pg_service.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
+import '../../../pujari/presentation/widgets/custom_success_dialog_widget.dart';
 import '../../data/donationcard_model.dart';
 import '../widgets/customdonationcard_widget.dart';
 import '../widgets/hundi_widget.dart';
@@ -123,18 +124,33 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 },
                 onError: (_, text) {
                   if (mounted) {
-                    CustomSnackBar(message: text, context: context)
-                        .showError();
+                    CustomSnackBar(message: text, context: context).showError();
                   }
                   print("....payment Failed....Error....");
                 });
           }
           if (state is PaymentVerificationSevaState) {
-            context.pop();
-            CustomSnackBar(
-                message: 'Payment Done ${state.data.orderId}',
-                context: context)
-                .showSuccess();
+            if(mounted) {
+              showDialog(
+                context: context,
+                builder: (context) {
+                  Future.delayed(const Duration(seconds: 3), () {
+                    if (context.canPop()) {
+                      context.pop();
+                    }
+                  });
+
+                  return CustomSuccessDialog(
+                    amount: state.data.orderAmount ?? '',
+                    isSuccess: state.data.orderStatus == 'PAID',
+                  );
+                },
+              ).then((val) {
+                if (state.data.orderStatus == 'PAID') {
+                  context.pop();
+                }
+              });
+            }
           }
           if (state is GetSevaCartState) {
             isCartLoading = false;
@@ -468,7 +484,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               isDisable: false,
               bgColor: null,
               onPressed: () {
-                print(".........ajmallll");
                 _sevaBloc.add(InitiatePaymentSeva(
                     id: sevaCart?.cartId ?? 0,
                     mudraUsed: isChecked,

@@ -7,6 +7,8 @@ import 'package:daiv/module/store/cart/data/model/payment_verify_model.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 
+import '../../../../seva/data/verify_payment_model.dart';
+
 class CartApiImpl extends CartApi {
   final NetworkService networkService = NetworkService();
 
@@ -37,19 +39,19 @@ class CartApiImpl extends CartApi {
         endpoint: ApiEndPoints.getOrderDetails,
         queryParameters: {"cartId": cartId, "addressId": addressId});
     if (response.error) {
-      throw response;
+      throw response.message;
     }
     return PymnetOrderDetailsModel.fromJson(response.body);
   }
 
   @override
-  Future<PaymenttVerifyModel> verifyPayment(String orderId) async {
-    NetworkResponseModel response = await networkService.post(
-        endpoint: ApiEndPoints.getOrderDetails,
+  Future<VerifyPaymentModel> verifyPayment(String orderId) async {
+    NetworkResponseModel response = await networkService.get(
+        endpoint: ApiEndPoints.verifyMerchandisePayment,
         queryParameters: {"cashFreeOrderId": orderId});
     if (response.error) {
-      throw response;
+      throw response.message;
     }
-    return PaymenttVerifyModel.fromJson(response.body);
+    return VerifyPaymentModel.fromJson(response.body);
   }
 }

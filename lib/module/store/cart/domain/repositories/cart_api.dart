@@ -4,11 +4,13 @@ import 'package:daiv/module/store/cart/data/model/order_model.dart'
     show PymnetOrderDetailsModel;
 import 'package:daiv/module/store/cart/data/model/payment_verify_model.dart';
 
+import '../../../../seva/data/verify_payment_model.dart';
+
 abstract class CartApi {
   Future<bool> addToCart(AddToCartModel data);
 
   Future<CartModel> getCart();
 
   Future<PymnetOrderDetailsModel> initiatePayment(int cartId,int addressId);
-  Future<PaymenttVerifyModel> verifyPayment(String orderId);
+  Future<VerifyPaymentModel> verifyPayment(String orderId);
 }

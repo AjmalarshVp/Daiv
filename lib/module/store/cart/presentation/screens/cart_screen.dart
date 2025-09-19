@@ -19,6 +19,7 @@ import 'package:daiv/module/store/cart/presentation/bloc/price_update/priceupdat
 import 'package:go_router/go_router.dart';
 import '../../../../../utils/common_widgets/common_border.dart';
 import '../../../../../utils/constants/routes_name.dart';
+import '../../../../pujari/presentation/widgets/custom_success_dialog_widget.dart';
 import '../../../product_details/presentation/screens/arguments/product_details_screen_args.dart';
 import 'arguments/cart_screen_args.dart';
 
@@ -685,10 +686,10 @@ class _CartScreenState extends State<CartScreen> {
                       sessionId: state.data.paymentSessionId ?? "",
                       onSuccess: (String text) {
                         print("....payment Failed...su.....");
-                        if (mounted) {
-                          CustomSnackBar(message: text, context: context)
-                              .showSuccess();
-                        }
+                        // if (mounted) {
+                        //   CustomSnackBar(message: text, context: context)
+                        //       .showSuccess();
+                        // }
 
                         cartBloc.add(VerifyPaymentEvent(
                             id: state.data.cashFreeOrderId ?? ""));
@@ -701,12 +702,60 @@ class _CartScreenState extends State<CartScreen> {
                         print("....payment Failed....Error....");
                       });
                 }
+                if (state is PaymentErrorState) {
+                  if (mounted) {
+                    CustomSnackBar(message: state.data, context: context)
+                        .showError();
+                  }
+
+                  print(".......aaaa${state.data}");
+                }
                 if (state is PaymentVerificationState) {
-                  context.pop();
-                  CustomSnackBar(
-                          message: 'Payment Done ${state.data.orderId}',
-                          context: context)
-                      .showSuccess();
+                  if (!mounted) return;
+
+                  showDialog(
+                    context: context,
+                    builder: (dialogContext) {
+                      Future.delayed(const Duration(seconds: 3), () {
+                        if (mounted && Navigator.of(dialogContext).canPop()) {
+                          Navigator.of(dialogContext).pop();
+                        }
+                      });
+
+                      return CustomSuccessDialog(
+                        amount: state.data.orderAmount ?? '',
+                        isSuccess: state.data.orderStatus == 'PAID',
+                      );
+                    },
+                  ).then((val) {
+                    if (mounted && state.data.orderStatus == 'PAID') {
+                      if (Navigator.of(context).canPop()) {
+                        Navigator.of(context).pop();
+                      }
+                    }
+                  });
+
+                  // if(mounted) {
+                  //   showDialog(
+                  //     context: context,
+                  //     builder: (context) {
+                  //       Future.delayed(const Duration(seconds: 3), () {
+                  //         if (context.canPop()) {
+                  //           context.pop();
+                  //         }
+                  //       });
+                  //
+                  //       return CustomSuccessDialog(
+                  //         amount: state.data.orderAmount ?? '',
+                  //         isSuccess: state.data.orderStatus == 'PAID',
+                  //       );
+                  //     },
+                  //   ).then((val) {
+                  //     if (state.data.orderStatus == 'PAID') {
+                  //       context.pop();
+                  //     }
+                  //   });
+                  // }
                 }
                 if (state is Cart) {
                   if (isCartLoading) {

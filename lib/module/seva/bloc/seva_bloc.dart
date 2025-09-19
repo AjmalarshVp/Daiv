@@ -24,6 +24,7 @@ import '../data/get_deiti_id.dart';
 import '../data/get_temple_by_id.dart';
 import '../data/seva_cart.dart';
 import '../data/single_temple_community_info_model.dart';
+import '../data/verify_payment_model.dart';
 
 part 'seva_event.dart';
 
@@ -420,7 +421,7 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
   _initiatePayment(InitiatePaymentSeva event, emit) async {
     try {
       PymnetOrderDetailsModel res = await repository.initiatePayment(
-          event.id, event.hundiAmount??0, event.mudraUsed);
+          event.id, event.hundiAmount ?? 0, event.mudraUsed);
       emit(PaymentSessionSeva(data: res));
     } catch (e) {
       emit(PaymentErrorStateSeva(data: e.toString()));
@@ -429,7 +430,7 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
 
   _verifyPaymentEvent(VerifyPaymentEventSeva event, emit) async {
     try {
-      PaymenttVerifyModel res = await repository.verifyPayment(event.id);
+      VerifyPaymentModel res = await repository.verifyPayment(event.id);
       emit(PaymentVerificationSevaState(data: res));
     } catch (e) {
       emit(PaymentErrorStateSeva(data: e.toString()));
