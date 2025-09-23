@@ -532,8 +532,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                       }
                                     : () => context.push(
                                         Routes.otherProfileLandingScreen,
-                                        extra: widget.reelContent
-                                            .reels.createdBy),
+                                        extra:
+                                            widget.reelContent.reels.createdBy),
                                 child: CircleAvatar(
                                   backgroundImage: NetworkImage(
                                     widget.reelContent.reels.profilePicturePath,

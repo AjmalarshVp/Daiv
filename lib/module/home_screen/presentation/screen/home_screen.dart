@@ -25,12 +25,17 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/size_util.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_carousel_widget/flutter_carousel_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:video_player/video_player.dart';
+import 'package:video_thumbnail/video_thumbnail.dart';
+import 'package:visibility_detector/visibility_detector.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../../authentication/presentation/bloc/auth_bloc.dart';
+import '../../../home_clip_screen/home_clip_screen.dart';
 import '../../../seva/presentation/args/ecplore_temple_by_id.dart';
 import '../../../seva/presentation/widgets/temple_explore_widget.dart';
 import '../../../store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
@@ -294,187 +299,218 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                         20.hGap,
+                        const Text("Discover Clips",
+                            style: TextStyle(
+                                fontSize: 20, fontWeight: FontWeight.bold)),
+                        const SizedBox(height: 12),
+                        const ClipsRailWidget(),
 
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: EdgeInsets.only(
-                                right: 1.w,
-                                left: 15.w,
-                              ),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Column(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      _buildGradientBorderImage(context,
-                                          imagePath: AssetsPath.category1,
-                                          onTap: () => !AuthService.isLoggedIn
-                                              ? showLoginPromptDialog(context)
-                                              : context
-                                                  .push(
-                                                      Routes
-                                                          .allExploreTempleScreen,
-                                                      extra: ExploreTempleById(
-                                                          id: null, type: null))
-                                                  .then(
-                                                    (value) => sevaBloc.add(
-                                                        GetAllExploreTempleEvent()),
-                                                  )),
-                                      Padding(
-                                        padding:
-                                            const EdgeInsets.only(right: 20),
-                                        child: TextWidget(
-                                          textContent: appLocalization.seva,
-                                          tStyle: const TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            fontFamily: 'Cabinet Grotesk',
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Column(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      _buildGradientBorderImage(context,
-                                          imagePath: AssetsPath.category2,
-                                          onTap: () => !AuthService.isLoggedIn
-                                              ? showLoginPromptDialog(context)
-                                              : context.push(
-                                                  Routes
-                                                      .productsAndCategoryScreen,
-                                                  extra:
-                                                      ProductsCategoryScreenArgs(
-                                                          context: context))),
-                                      Padding(
-                                        padding:
-                                            const EdgeInsets.only(right: 20),
-                                        child: TextWidget(
-                                          textContent: appLocalization.samagri,
-                                          tStyle: const TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            fontFamily: 'Cabinet Grotesk',
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Column(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      _buildGradientBorderImage(context,
-                                          imagePath: AssetsPath.category3,
-                                          onTap: () => !AuthService.isLoggedIn
-                                              ? showLoginPromptDialog(context)
-                                              : context.push(
-                                                  Routes.pujariLandingScreen)),
-                                      Padding(
-                                        padding:
-                                            const EdgeInsets.only(right: 20),
-                                        child: TextWidget(
-                                          textContent: appLocalization.purohith,
-                                          tStyle: const TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            fontFamily: 'Cabinet Grotesk',
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  GestureDetector(
-                                    onTap: () => !AuthService.isLoggedIn
-                                        ? showLoginPromptDialog(context)
-                                        : context.push(Routes.gameLandingPage),
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.end,
-                                      children: [
-                                        _buildGradientBorderImage(context,
-                                            imagePath: AssetsPath.category4,
-                                            isShowLine: false,
-                                            onTap: () => !AuthService.isLoggedIn
-                                                ? showLoginPromptDialog(context)
-                                                : context.push(
-                                                    Routes.gameLandingPage)),
-                                        Padding(
-                                          padding:
-                                              const EdgeInsets.only(right: 20),
-                                          child: TextWidget(
-                                            textContent: appLocalization.games,
-                                            tStyle: const TextStyle(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w500,
-                                              fontFamily: 'Cabinet Grotesk',
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            25.hGap,
-                            Padding(
-                              padding: EdgeInsets.symmetric(horizontal: 17.w),
-                              child: CommonSeeMoreListTile(
-                                txt: "Discover & Book Sevas",
-                                // appLocalization.exploreTemple,
-                                seeMoreText: appLocalization.showMore,
-                                isSeeMore: false,
-                                onTap: () {
-                                  // context.push(
-                                  //   Routes.allExploreTempleScreen,
-                                  //   extra: exploreTemples,
-                                  // );
-                                },
-                              ),
-                            ),
-                            10.hGap,
-                            widget.sevaLoading
-                                ? SizedBox(
-                                    height: size.height * 0.32,
-                                    child: Center(
-                                        child: CircularProgressIndicator(
-                                      color: Theme.of(context).primaryColor,
-                                    )))
-                                : SizedBox(
-                                    height: size.height * 0.315,
-                                    child: widget.exploreTemple != null &&
-                                            widget.exploreTemple!.content
-                                                .isNotEmpty
-                                        ? Padding(
-                                            padding: EdgeInsets.only(
-                                                left: 18.w, top: 10.h),
-                                            child: BlocBuilder<SevaBloc,
-                                                SevaState>(
-                                              builder: (context, state) {
-                                                return TempleExploreWidget(
-                                                  temples: widget
-                                                      .exploreTemple!.content,
-                                                  exploreTemples:
-                                                      widget.exploreTemple!,
-                                                  // onFavTap: () {},
-                                                );
-                                              },
-                                            ),
-                                          )
-                                        : const Center(
-                                            child: Text("No Data Found")),
-                                  )
-                          ],
-                        ),
+                        // Column(
+                        //   crossAxisAlignment: CrossAxisAlignment.start,
+                        //   children: [
+                        //     Padding(
+                        //       padding: EdgeInsets.only(
+                        //         right: 1.w,
+                        //         left: 15.w,
+                        //       ),
+                        //       child: Row(
+                        //         mainAxisAlignment:
+                        //             MainAxisAlignment.spaceBetween,
+                        //         children: [
+                        //           Column(
+                        //             mainAxisAlignment: MainAxisAlignment.end,
+                        //             children: [
+                        //               _buildGradientBorderImage(context,
+                        //                   imagePath: AssetsPath.category1,
+                        //                   onTap: () => !AuthService.isLoggedIn
+                        //                       ? showLoginPromptDialog(context)
+                        //                       : context
+                        //                           .push(
+                        //                               Routes
+                        //                                   .allExploreTempleScreen,
+                        //                               extra: ExploreTempleById(
+                        //                                   id: null, type: null))
+                        //                           .then(
+                        //                             (value) => sevaBloc.add(
+                        //                                 GetAllExploreTempleEvent()),
+                        //                           )),
+                        //               Padding(
+                        //                 padding:
+                        //                     const EdgeInsets.only(right: 20),
+                        //                 child: TextWidget(
+                        //                   textContent: appLocalization.seva,
+                        //                   tStyle: const TextStyle(
+                        //                     fontSize: 12,
+                        //                     fontWeight: FontWeight.w500,
+                        //                     fontFamily: 'Cabinet Grotesk',
+                        //                   ),
+                        //                 ),
+                        //               ),
+                        //             ],
+                        //           ),
+                        //           Column(
+                        //             mainAxisAlignment: MainAxisAlignment.end,
+                        //             children: [
+                        //               _buildGradientBorderImage(context,
+                        //                   imagePath: AssetsPath.category2,
+                        //                   onTap: () => !AuthService.isLoggedIn
+                        //                       ? showLoginPromptDialog(context)
+                        //                       : context.push(
+                        //                           Routes
+                        //                               .productsAndCategoryScreen,
+                        //                           extra:
+                        //                               ProductsCategoryScreenArgs(
+                        //                                   context: context))),
+                        //               Padding(
+                        //                 padding:
+                        //                     const EdgeInsets.only(right: 20),
+                        //                 child: TextWidget(
+                        //                   textContent: appLocalization.samagri,
+                        //                   tStyle: const TextStyle(
+                        //                     fontSize: 12,
+                        //                     fontWeight: FontWeight.w500,
+                        //                     fontFamily: 'Cabinet Grotesk',
+                        //                   ),
+                        //                 ),
+                        //               ),
+                        //             ],
+                        //           ),
+                        //           Column(
+                        //             mainAxisAlignment: MainAxisAlignment.end,
+                        //             children: [
+                        //               _buildGradientBorderImage(context,
+                        //                   imagePath: AssetsPath.category3,
+                        //                   onTap: () => !AuthService.isLoggedIn
+                        //                       ? showLoginPromptDialog(context)
+                        //                       : context.push(
+                        //                           Routes.pujariLandingScreen)),
+                        //               Padding(
+                        //                 padding:
+                        //                     const EdgeInsets.only(right: 20),
+                        //                 child: TextWidget(
+                        //                   textContent: appLocalization.purohith,
+                        //                   tStyle: const TextStyle(
+                        //                     fontSize: 12,
+                        //                     fontWeight: FontWeight.w500,
+                        //                     fontFamily: 'Cabinet Grotesk',
+                        //                   ),
+                        //                 ),
+                        //               ),
+                        //             ],
+                        //           ),
+                        //           GestureDetector(
+                        //             onTap: () => !AuthService.isLoggedIn
+                        //                 ? showLoginPromptDialog(context)
+                        //                 : context.push(Routes.gameLandingPage),
+                        //             child: Column(
+                        //               mainAxisAlignment: MainAxisAlignment.end,
+                        //               children: [
+                        //                 _buildGradientBorderImage(context,
+                        //                     imagePath: AssetsPath.category4,
+                        //                     isShowLine: false,
+                        //                     onTap: () => !AuthService.isLoggedIn
+                        //                         ? showLoginPromptDialog(context)
+                        //                         : context.push(
+                        //                             Routes.gameLandingPage)),
+                        //                 Padding(
+                        //                   padding:
+                        //                       const EdgeInsets.only(right: 20),
+                        //                   child: TextWidget(
+                        //                     textContent: appLocalization.games,
+                        //                     tStyle: const TextStyle(
+                        //                       fontSize: 12,
+                        //                       fontWeight: FontWeight.w500,
+                        //                       fontFamily: 'Cabinet Grotesk',
+                        //                     ),
+                        //                   ),
+                        //                 ),
+                        //               ],
+                        //             ),
+                        //           ),
+                        //         ],
+                        //       ),
+                        //     ),
+                        //     // 25.hGap,
+                        //     // Padding(
+                        //     //   padding: EdgeInsets.symmetric(horizontal: 17.w),
+                        //     //   child: CommonSeeMoreListTile(
+                        //     //     txt: "Discover & Book Sevas",
+                        //     //     // appLocalization.exploreTemple,
+                        //     //     seeMoreText: appLocalization.showMore,
+                        //     //     isSeeMore: false,
+                        //     //     onTap: () {
+                        //     //       // context.push(
+                        //     //       //   Routes.allExploreTempleScreen,
+                        //     //       //   extra: exploreTemples,
+                        //     //       // );
+                        //     //     },
+                        //     //   ),
+                        //     // ),
+                        //     // 10.hGap,
+                        //     // widget.sevaLoading
+                        //     //     ? SizedBox(
+                        //     //         height: size.height * 0.32,
+                        //     //         child: Center(
+                        //     //             child: CircularProgressIndicator(
+                        //     //           color: Theme.of(context).primaryColor,
+                        //     //         )))
+                        //     //     : SizedBox(
+                        //     //         height: size.height * 0.315,
+                        //     //         child: widget.exploreTemple != null &&
+                        //     //                 widget.exploreTemple!.content
+                        //     //                     .isNotEmpty
+                        //     //             ? Padding(
+                        //     //                 padding: EdgeInsets.only(
+                        //     //                     left: 18.w, top: 10.h),
+                        //     //                 child: BlocBuilder<SevaBloc,
+                        //     //                     SevaState>(
+                        //     //                   builder: (context, state) {
+                        //     //                     return TempleExploreWidget(
+                        //     //                       temples: widget
+                        //     //                           .exploreTemple!.content,
+                        //     //                       exploreTemples:
+                        //     //                           widget.exploreTemple!,
+                        //     //                       // onFavTap: () {},
+                        //     //                     );
+                        //     //                   },
+                        //     //                 ),
+                        //     //               )
+                        //     //             : const Center(
+                        //     //                 child: Text("No Data Found")),
+                        //     //       )
+                        //   ],
+                        // ),
                         // else
                         // const Center(child: CircularProgressIndicator()),
                         // const SpinnerWidget(),
                         // HomeCategoryWidgets(),
                         // const DivineWidget(),
+
+                        // const SizedBox(
+                        //   height: 200,
+                        //   child:
+                        //
+                        //
+                        //
+                        //   HorizontalVideoFeed(
+                        //     videoUrls: [
+                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                        //     ],
+                        //   ),
+                        // ),
+
                         25.hGap,
                         Padding(
                           padding: const EdgeInsets.only(
@@ -805,6 +841,934 @@ class CreateMandirBottomSheet extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class VerticalVideoFeed extends StatefulWidget {
+  final List<String> videoUrls;
+
+  const VerticalVideoFeed({super.key, required this.videoUrls});
+
+  @override
+  State<VerticalVideoFeed> createState() => _VerticalVideoFeedState();
+}
+
+class _VerticalVideoFeedState extends State<VerticalVideoFeed> {
+  late PageController _pageController;
+  final Map<int, VideoPlayerController> _controllers = {};
+  final Map<int, bool> _favMap = {};
+  int _currentIndex = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _pageController = PageController();
+
+    // Initialize all controllers
+    for (int i = 0; i < widget.videoUrls.length; i++) {
+      _favMap[i] = false;
+      _controllers[i] =
+          VideoPlayerController.networkUrl(Uri.parse(widget.videoUrls[i]))
+            ..initialize().then((_) {
+              setState(() {});
+            })
+            ..setVolume(0.0)
+            ..setLooping(true); // loop video
+    }
+
+    // Play first video
+    _controllers[0]?.play();
+  }
+
+  void _onPageChanged(int index) {
+    // Pause previous video
+    _controllers[_currentIndex]?.pause();
+
+    // Play new video
+    _controllers[index]?.play();
+
+    // Preload next video
+    if (index + 1 < widget.videoUrls.length) {
+      _controllers[index + 1]?.initialize();
+    }
+
+    _currentIndex = index;
+  }
+
+  @override
+  void dispose() {
+    for (var controller in _controllers.values) {
+      controller.dispose();
+    }
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PageView.builder(
+      controller: _pageController,
+      scrollDirection: Axis.horizontal,
+      itemCount: widget.videoUrls.length,
+      onPageChanged: _onPageChanged,
+      itemBuilder: (context, index) {
+        final controller = _controllers[index];
+        return Stack(
+          alignment: Alignment.topRight,
+          children: [
+            controller != null && controller.value.isInitialized
+                ? SizedBox(
+                    width: 200,
+                    child: FittedBox(
+                      fit: BoxFit.cover,
+                      child: SizedBox(
+                        width: controller.value.size.width,
+                        height: controller.value.size.height,
+                        child: VideoPlayer(controller),
+                      ),
+                    ),
+                  )
+                : Container(color: Colors.black12),
+            Positioned(
+              top: 40,
+              right: 16,
+              child: IconButton(
+                icon: Icon(
+                  _favMap[index]! ? Icons.favorite : Icons.favorite_border,
+                  color: Colors.red,
+                  size: 30,
+                ),
+                onPressed: () {
+                  setState(() {
+                    _favMap[index] = !_favMap[index]!;
+                  });
+                },
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+// class YouTubeFeed extends StatefulWidget {
+//   final List<String> videoUrls;
+//
+//   const YouTubeFeed({super.key, required this.videoUrls});
+//
+//   @override
+//   State<YouTubeFeed> createState() => _YouTubeFeedState();
+// }
+//
+// class _YouTubeFeedState extends State<YouTubeFeed> {
+//   final Map<int, VideoPlayerController> _controllers = {};
+//   final Map<int, bool> _favMap = {};
+//   int _currentPlayingIndex = -1;
+//
+//   final double videoHeight = 250; // height of each video
+//
+//   @override
+//   void initState() {
+//     super.initState();
+//     for (int i = 0; i < widget.videoUrls.length; i++) {
+//       _favMap[i] = false;
+//       _controllers[i] =
+//           VideoPlayerController.networkUrl(Uri.parse(widget.videoUrls[i]))
+//             ..initialize().then((_) {
+//               setState(() {});
+//             })
+//             ..setVolume(0.0)
+//             ..setLooping(false);
+//     }
+//   }
+//
+//   void _playVideo(int index) {
+//     if (_currentPlayingIndex != index) {
+//       if (_currentPlayingIndex != -1) {
+//         _controllers[_currentPlayingIndex]?.pause();
+//       }
+//       _controllers[index]?.play();
+//       _currentPlayingIndex = index;
+//
+//       // Preload next video
+//       if (index + 1 < widget.videoUrls.length) {
+//         _controllers[index + 1]?.initialize();
+//       }
+//     }
+//   }
+//
+//   @override
+//   void dispose() {
+//     for (var controller in _controllers.values) {
+//       controller.dispose();
+//     }
+//     super.dispose();
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return ListView.builder(
+//       itemCount: widget.videoUrls.length,
+//       itemBuilder: (context, index) {
+//         final controller = _controllers[index];
+//         return VisibilityDetector(
+//           key: Key('video-$index'),
+//           onVisibilityChanged: (info) {
+//             if (info.visibleFraction > 0.5) {
+//               _playVideo(index);
+//             } else {
+//               controller?.pause();
+//             }
+//           },
+//           child: Stack(
+//             alignment: Alignment.topRight,
+//             children: [
+//               Padding(
+//                 padding: const EdgeInsets.symmetric(vertical: 8.0),
+//                 child: ClipRRect(
+//                   borderRadius: BorderRadius.circular(12),
+//                   child: SizedBox(
+//                     height: videoHeight,
+//                     child: controller != null && controller.value.isInitialized
+//                         ? FittedBox(
+//                             fit: BoxFit.cover,
+//                             child: SizedBox(
+//                               width: controller.value.size.width,
+//                               height: controller.value.size.height,
+//                               child: VideoPlayer(controller),
+//                             ),
+//                           )
+//                         : Container(
+//                             color: Colors.black12,
+//                           ),
+//                   ),
+//                 ),
+//               ),
+//               Positioned(
+//                 top: 8,
+//                 right: 8,
+//                 child: IconButton(
+//                   icon: Icon(
+//                     _favMap[index]! ? Icons.favorite : Icons.favorite_border,
+//                     color: Colors.red,
+//                   ),
+//                   onPressed: () {
+//                     setState(() {
+//                       _favMap[index] = !_favMap[index]!;
+//                     });
+//                   },
+//                 ),
+//               ),
+//             ],
+//           ),
+//         );
+//       },
+//     );
+//   }
+// }
+
+// class LazyLoadHorizontalVideos extends StatefulWidget {
+//   final List<String> videoUrls;
+//
+//   const LazyLoadHorizontalVideos({super.key, required this.videoUrls});
+//
+//   @override
+//   State<LazyLoadHorizontalVideos> createState() =>
+//       _LazyLoadHorizontalVideosState();
+// }
+//
+// class _LazyLoadHorizontalVideosState extends State<LazyLoadHorizontalVideos> {
+//   late PageController _pageController;
+//   VideoPlayerController? _currentController;
+//   VideoPlayerController? _nextController;
+//   int _currentIndex = 0;
+//   List<bool> favList = [];
+//   final double videoHeight = 200; // fixed video height
+//
+//   @override
+//   void initState() {
+//     super.initState();
+//     _pageController = PageController(viewportFraction: 0.33, initialPage: 0);
+//     favList = List.generate(widget.videoUrls.length, (_) => false);
+//     _loadAndPlayVideo(_currentIndex);
+//     _preloadNextVideo(_currentIndex + 1);
+//   }
+//
+//   Future<void> _loadAndPlayVideo(int index) async {
+//     _currentController?.pause();
+//     _currentController?.dispose();
+//     _currentController = _nextController;
+//
+//     if (_currentController == null) {
+//       _currentController =
+//           VideoPlayerController.networkUrl(Uri.parse(widget.videoUrls[index]));
+//       await _currentController!.initialize();
+//       _currentController!.setVolume(0.0);
+//       _currentController!.setLooping(false);
+//     }
+//
+//     setState(() {});
+//     _currentController!.play();
+//
+//     // preload next video
+//     _preloadNextVideo(index + 1);
+//
+//     _currentController!.addListener(() {
+//       if (_currentController!.value.isInitialized &&
+//           _currentController!.value.position >=
+//               _currentController!.value.duration) {
+//         _playNextVideo();
+//       }
+//     });
+//   }
+//
+//   Future<void> _preloadNextVideo(int index) async {
+//     if (index >= widget.videoUrls.length) return;
+//
+//     _nextController?.dispose();
+//     _nextController =
+//         VideoPlayerController.networkUrl(Uri.parse(widget.videoUrls[index]));
+//     await _nextController!.initialize();
+//     _nextController!.setVolume(0.0);
+//     _nextController!.setLooping(false);
+//   }
+//
+//   void _playNextVideo() {
+//     if (_currentIndex < widget.videoUrls.length - 1) {
+//       _currentIndex++;
+//       _pageController.animateToPage(
+//         _currentIndex,
+//         duration: const Duration(milliseconds: 500),
+//         curve: Curves.easeInOut,
+//       );
+//       _loadAndPlayVideo(_currentIndex);
+//     } else {
+//       _currentIndex = 0;
+//       _pageController.jumpToPage(0);
+//       _loadAndPlayVideo(_currentIndex);
+//     }
+//   }
+//
+//   @override
+//   void dispose() {
+//     _currentController?.dispose();
+//     _nextController?.dispose();
+//     _pageController.dispose();
+//     super.dispose();
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return SizedBox(
+//       height: videoHeight,
+//       child: PageView.builder(
+//         controller: _pageController,
+//         scrollDirection: Axis.horizontal,
+//         itemCount: widget.videoUrls.length,
+//         itemBuilder: (context, index) {
+//           if (index == _currentIndex && _currentController != null) {
+//             return Stack(
+//               alignment: Alignment.topRight,
+//               children: [
+//                 Positioned(
+//                   left: 0,
+//                   child: Padding(
+//                     padding: const EdgeInsets.symmetric(horizontal: 4.0),
+//                     child: ClipRRect(
+//                       borderRadius: BorderRadius.circular(8),
+//                       child: SizedBox(
+//                         height: videoHeight,
+//                         child: FittedBox(
+//                           fit: BoxFit.cover,
+//                           child: SizedBox(
+//                             width: _currentController!.value.size.width,
+//                             height: _currentController!.value.size.height,
+//                             child: VideoPlayer(_currentController!),
+//                           ),
+//                         ),
+//                       ),
+//                     ),
+//                   ),
+//                 ),
+//                 Positioned(
+//                   top: 8,
+//                   right: 8,
+//                   child: IconButton(
+//                     icon: Icon(
+//                       favList[index] ? Icons.favorite : Icons.favorite_border,
+//                       color: Colors.red,
+//                     ),
+//                     onPressed: () {
+//                       setState(() {
+//                         favList[index] = !favList[index];
+//                       });
+//                     },
+//                   ),
+//                 ),
+//               ],
+//             );
+//           } else {
+//             return Padding(
+//               padding: const EdgeInsets.symmetric(horizontal: 4.0),
+//               child: Container(
+//                 height: videoHeight,
+//                 decoration: BoxDecoration(
+//                   color: Colors.black12,
+//                   borderRadius: BorderRadius.circular(8),
+//                 ),
+//               ),
+//             );
+//           }
+//         },
+//       ),
+//     );
+//   }
+// }
+
+// class LazyLoadHorizontalVideos extends StatefulWidget {
+//   final List<String> videoUrls;
+//
+//   const LazyLoadHorizontalVideos({super.key, required this.videoUrls});
+//
+//   @override
+//   State<LazyLoadHorizontalVideos> createState() =>
+//       _LazyLoadHorizontalVideosState();
+// }
+//
+// class _LazyLoadHorizontalVideosState extends State<LazyLoadHorizontalVideos> {
+//   late PageController _pageController;
+//   VideoPlayerController? _currentController;
+//   int _currentIndex = 0;
+//   bool isFav = false;
+//
+//   @override
+//   void initState() {
+//     super.initState();
+//     _pageController = PageController(viewportFraction: 0.33, initialPage: 0);
+//     _loadAndPlayVideo(_currentIndex);
+//   }
+//
+//   Future<void> _loadAndPlayVideo(int index) async {
+//     // Dispose previous controller
+//     _currentController?.pause();
+//     _currentController?.dispose();
+//
+//     // Load new controller
+//     _currentController =
+//         VideoPlayerController.networkUrl(Uri.parse(widget.videoUrls[index]));
+//     await _currentController!.initialize();
+//
+//     _currentController!.setLooping(false);
+//     _currentController!.setVolume(0.0); // 🔇 Always muted
+//     setState(() {});
+//     _currentController!.play();
+//
+//     // Listen for completion
+//     _currentController!.addListener(() {
+//       if (_currentController!.value.isInitialized &&
+//           _currentController!.value.position >=
+//               _currentController!.value.duration) {
+//         _playNextVideo();
+//       }
+//     });
+//   }
+//
+//   void _playNextVideo() {
+//     if (_currentIndex < widget.videoUrls.length - 1) {
+//       _currentIndex++;
+//       _pageController.animateToPage(
+//         _currentIndex,
+//         duration: const Duration(milliseconds: 500),
+//         curve: Curves.easeInOut,
+//       );
+//       _loadAndPlayVideo(_currentIndex);
+//     } else {
+//       _currentIndex = 0;
+//       _pageController.jumpToPage(0);
+//       _loadAndPlayVideo(_currentIndex);
+//     }
+//   }
+//
+//   @override
+//   void dispose() {
+//     _currentController?.dispose();
+//     _pageController.dispose();
+//     super.dispose();
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return Align(
+//       alignment: Alignment.center, // 📌 Keep to right side
+//       child: SizedBox(
+//         width: MediaQuery.of(context).size.width * 0.35, // adjust width
+//         child: PageView.builder(
+//           controller: _pageController,
+//           scrollDirection: Axis.horizontal,
+//           itemCount: widget.videoUrls.length,
+//           itemBuilder: (context, index) {
+//             if (index == _currentIndex && _currentController != null) {
+//               return Stack(
+//                 alignment: Alignment.topRight,
+//                 children: [
+//                   Padding(
+//                     padding: const EdgeInsets.symmetric(horizontal: 4.0),
+//                     child: ClipRRect(
+//                       borderRadius: BorderRadius.circular(8),
+//                       child: FittedBox(
+//                         fit: BoxFit.cover,
+//                         child: SizedBox(
+//                           width: _currentController!.value.size.width,
+//                           height: _currentController!.value.size.height,
+//                           child: VideoPlayer(_currentController!),
+//                         ),
+//                       ),
+//                     ),
+//                   ),
+//                   // ❤️ Fav button on top-right
+//                   Positioned(
+//                     top: 8,
+//                     right: 8,
+//                     child: IconButton(
+//                       icon: Icon(
+//                         isFav ? Icons.favorite : Icons.favorite_border,
+//                         color: Colors.red,
+//                       ),
+//                       onPressed: () {
+//                         setState(() {
+//                           isFav = !isFav;
+//                         });
+//                       },
+//                     ),
+//                   ),
+//                 ],
+//               );
+//             } else {
+//               return Padding(
+//                 padding: const EdgeInsets.symmetric(horizontal: 4.0),
+//                 child: Container(
+//                   decoration: BoxDecoration(
+//                     color: Colors.black12,
+//                     borderRadius: BorderRadius.circular(8),
+//                   ),
+//                 ),
+//               );
+//             }
+//           },
+//         ),
+//       ),
+//     );
+//   }
+// }
+
+class AutoScrollHorizontalVideoFeed extends StatefulWidget {
+  final List<String> videoUrls;
+
+  const AutoScrollHorizontalVideoFeed({super.key, required this.videoUrls});
+
+  @override
+  State<AutoScrollHorizontalVideoFeed> createState() =>
+      _AutoScrollHorizontalVideoFeedState();
+}
+
+class _AutoScrollHorizontalVideoFeedState
+    extends State<AutoScrollHorizontalVideoFeed> {
+  final ScrollController _scrollController = ScrollController();
+  final Map<int, VideoPlayerController> _controllers = {};
+  final Map<int, bool> _favMap = {};
+  int _currentIndex = 0;
+
+  final double videoWidth = 150;
+  final double videoHeight = 200;
+  final double spacing = 16;
+
+  @override
+  void initState() {
+    super.initState();
+
+    for (int i = 0; i < widget.videoUrls.length; i++) {
+      _favMap[i] = false;
+      _controllers[i] = VideoPlayerController.networkUrl(
+        Uri.parse(widget.videoUrls[i]),
+      )
+        ..initialize().then((_) {
+          setState(() {});
+        })
+        ..setVolume(0.0)
+        ..setLooping(false)
+        ..addListener(() {
+          if (_controllers[i]!.value.isInitialized &&
+              _controllers[i]!.value.position >=
+                  _controllers[i]!.value.duration) {
+            _scrollToNextVideo();
+          }
+        });
+    }
+
+    // Play first video
+    _controllers[0]?.play();
+
+    // Preload next video
+    _preloadVideo(1);
+  }
+
+  void _preloadVideo(int index) {
+    if (index < widget.videoUrls.length) {
+      _controllers[index]?.initialize();
+    }
+  }
+
+  void _scrollToNextVideo() {
+    if (_currentIndex < widget.videoUrls.length - 1) {
+      _currentIndex++;
+      _scrollController.animateTo(
+        _currentIndex * (videoWidth + spacing),
+        duration: const Duration(milliseconds: 500),
+        curve: Curves.easeInOut,
+      );
+
+      // Pause all other videos
+      _controllers.forEach((key, controller) {
+        controller.pause();
+      });
+
+      // Play current
+      _controllers[_currentIndex]?.play();
+
+      // Preload next
+      _preloadVideo(_currentIndex + 1);
+    } else {
+      // Optional: loop to first video
+      _currentIndex = 0;
+      _scrollController.animateTo(
+        0,
+        duration: const Duration(milliseconds: 500),
+        curve: Curves.easeInOut,
+      );
+      _controllers.forEach((key, controller) {
+        controller.pause();
+      });
+      _controllers[_currentIndex]?.play();
+      _preloadVideo(_currentIndex + 1);
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    for (var c in _controllers.values) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: videoHeight,
+      child: ListView.builder(
+        controller: _scrollController,
+        scrollDirection: Axis.horizontal,
+        itemCount: widget.videoUrls.length,
+        itemBuilder: (context, index) {
+          final controller = _controllers[index];
+          return Padding(
+            padding: EdgeInsets.symmetric(horizontal: spacing / 2),
+            child: Stack(
+              alignment: Alignment.topRight,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: SizedBox(
+                    width: videoWidth,
+                    height: videoHeight,
+                    child: controller != null && controller.value.isInitialized
+                        ? FittedBox(
+                            fit: BoxFit.cover,
+                            child: SizedBox(
+                              width: controller.value.size.width,
+                              height: controller.value.size.height,
+                              child: VideoPlayer(controller),
+                            ),
+                          )
+                        : Container(color: Colors.black12),
+                  ),
+                ),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: IconButton(
+                    icon: Icon(
+                      _favMap[index]! ? Icons.favorite : Icons.favorite_border,
+                      color: Colors.red,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _favMap[index] = !_favMap[index]!;
+                      });
+                    },
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+// class HorizontalVideoFeed extends StatefulWidget {
+//   final List<String> videoUrls;
+//
+//   const HorizontalVideoFeed({super.key, required this.videoUrls});
+//
+//   @override
+//   State<HorizontalVideoFeed> createState() => _HorizontalVideoFeedState();
+// }
+//
+// class _HorizontalVideoFeedState extends State<HorizontalVideoFeed> {
+//   final Map<int, VideoPlayerController> _controllers = {};
+//   final Map<int, bool> _favMap = {};
+//   int _currentIndex = 0;
+//   final double videoWidth = 150; // width of each small video box
+//   final double videoHeight = 200; // height of each small video box
+//
+//   @override
+//   void initState() {
+//     super.initState();
+//     for (int i = 0; i < widget.videoUrls.length; i++) {
+//       _favMap[i] = false;
+//       _controllers[i] = VideoPlayerController.networkUrl(
+//         Uri.parse(widget.videoUrls[i]),
+//       )
+//         ..initialize().then((_) {
+//           setState(() {});
+//         })
+//         ..setVolume(0.0)
+//         ..setLooping(true);
+//     }
+//     _controllers[0]?.play(); // play first video
+//     _preloadNextVideo(1);
+//   }
+//
+//   void _preloadNextVideo(int index) {
+//     if (index < widget.videoUrls.length) {
+//       _controllers[index]?.initialize();
+//     }
+//   }
+//
+//   @override
+//   void dispose() {
+//     for (var c in _controllers.values) {
+//       c.dispose();
+//     }
+//     super.dispose();
+//   }
+//
+//   @override
+//   Widget build(BuildContext context) {
+//     return SizedBox(
+//       height: videoHeight,
+//       child: ListView.builder(
+//         scrollDirection: Axis.horizontal,
+//         itemCount: widget.videoUrls.length,
+//         itemBuilder: (context, index) {
+//           final controller = _controllers[index];
+//           return Padding(
+//             padding: const EdgeInsets.symmetric(horizontal: 8.0),
+//             child: Stack(
+//               alignment: Alignment.topRight,
+//               children: [
+//                 ClipRRect(
+//                   borderRadius: BorderRadius.circular(8),
+//                   child: SizedBox(
+//                     width: videoWidth,
+//                     height: videoHeight,
+//                     child: controller != null && controller.value.isInitialized
+//                         ? FittedBox(
+//                       fit: BoxFit.cover,
+//                       child: SizedBox(
+//                         width: controller.value.size.width,
+//                         height: controller.value.size.height,
+//                         child: VideoPlayer(controller),
+//                       ),
+//                     )
+//                         : Container(color: Colors.black12),
+//                   ),
+//                 ),
+//                 Positioned(
+//                   top: 8,
+//                   right: 8,
+//                   child: IconButton(
+//                     icon: Icon(
+//                       _favMap[index]! ? Icons.favorite : Icons.favorite_border,
+//                       color: Colors.red,
+//                     ),
+//                     onPressed: () {
+//                       setState(() {
+//                         _favMap[index] = !_favMap[index]!;
+//                       });
+//                     },
+//                   ),
+//                 ),
+//               ],
+//             ),
+//           );
+//         },
+//       ),
+//     );
+//   }
+// }
+
+class HorizontalVideoFeed extends StatefulWidget {
+  final List<String> videoUrls;
+
+  const HorizontalVideoFeed({super.key, required this.videoUrls});
+
+  @override
+  State<HorizontalVideoFeed> createState() => _HorizontalVideoFeedState();
+}
+
+class _HorizontalVideoFeedState extends State<HorizontalVideoFeed> {
+  late PageController _pageController;
+  final Map<int, VideoPlayerController> _controllers = {};
+  final Map<int, bool> _favMap = {};
+  int _currentPage = 0;
+
+  final double videoWidth = 150;
+  final double videoHeight = 200;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _pageController = PageController(viewportFraction: 0.35);
+
+    // Initialize video controllers
+    for (int i = 0; i < widget.videoUrls.length; i++) {
+      _favMap[i] = false;
+
+      final VideoPlayerController controller = VideoPlayerController.networkUrl(
+        Uri.parse(widget.videoUrls[i]),
+      );
+
+      _controllers[i] = controller;
+
+      controller.initialize().then((_) {
+        setState(() {}); // refresh UI
+        if (i == 0) controller.play(); // play first video
+      });
+
+      controller.setVolume(0.0);
+      controller.setLooping(false);
+
+      // Add listener AFTER controller is declared
+      controller.addListener(() {
+        if (controller.value.isInitialized &&
+            controller.value.position >= controller.value.duration) {
+          _scrollToNextPage();
+        }
+      });
+    }
+  }
+
+  void _scrollToNextPage() {
+    if (_currentPage < widget.videoUrls.length - 1) {
+      _currentPage++;
+      _pageController.animateToPage(
+        _currentPage,
+        duration: const Duration(milliseconds: 500),
+        curve: Curves.easeInOut,
+      );
+      _playCurrentVideo();
+    } else {
+      _currentPage = 0;
+      _pageController.jumpToPage(0);
+      _playCurrentVideo();
+    }
+  }
+
+  void _playCurrentVideo() {
+    _controllers.forEach((index, controller) {
+      if (controller.value.isInitialized) {
+        if (index == _currentPage) {
+          controller.play();
+        } else {
+          controller.pause();
+        }
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _pageController.dispose();
+    for (var controller in _controllers.values) {
+      controller.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: videoHeight,
+      child: PageView.builder(
+        controller: _pageController,
+        scrollDirection: Axis.horizontal,
+        onPageChanged: (index) {
+          _currentPage = index;
+          _playCurrentVideo();
+        },
+        itemCount: widget.videoUrls.length,
+        itemBuilder: (context, index) {
+          final controller = _controllers[index];
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: Stack(
+              alignment: Alignment.topRight,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: SizedBox(
+                    width: videoWidth,
+                    height: videoHeight,
+                    child:
+                        (controller != null && controller.value.isInitialized)
+                            ? FittedBox(
+                                fit: BoxFit.cover,
+                                child: SizedBox(
+                                  width: controller.value.size.width,
+                                  height: controller.value.size.height,
+                                  child: VideoPlayer(controller),
+                                ),
+                              )
+                            : Container(color: Colors.black12),
+                  ),
+                ),
+                Positioned(
+                  top: 8,
+                  right: 8,
+                  child: IconButton(
+                    icon: Icon(
+                      _favMap[index]! ? Icons.favorite : Icons.favorite_border,
+                      color: Colors.red,
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _favMap[index] = !_favMap[index]!;
+                      });
+                    },
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

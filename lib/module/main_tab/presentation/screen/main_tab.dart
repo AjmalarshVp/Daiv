@@ -17,6 +17,7 @@ import 'package:daiv/module/home_screen/domain/home_repository.dart';
 import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
+import 'package:daiv/module/main_tab/presentation/argument/main_tab_argument.dart';
 import 'package:daiv/module/main_tab/presentation/bloc/main_tab_bloc.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.dart';
@@ -55,9 +56,9 @@ import '../../../store/landing_page/presentation/bloc/banner/banner_bloc.dart';
 import '../../../temple/presentation/screens/create_temple/presentation/bloc/create_temple_bloc.dart';
 
 class MainTab extends StatefulWidget {
-  const MainTab({super.key, this.index = 0});
+  const MainTab({super.key, this.args});
 
-  final int index;
+  final MainTabArgument? args;
 
   @override
   MainTabState createState() => MainTabState();
@@ -90,6 +91,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   void initState() {
     super.initState();
     authCheck();
+    videoUrl = widget.args?.url ?? "";
     if (HiveHelper.getSelectedFiles().length < 5) {
       _createTempleBloc = CreateTempleBloc(repository: TempleRepoImpl())
         ..add(GetAllDeity(isFirst: true));
@@ -104,7 +106,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
         .listen((uri) => _bloc.add(InitiateDeepLink(data: uri)));
 
     _motionTabBarController = MotionTabBarController(
-      initialIndex: widget.index,
+      initialIndex: widget.args!.index,
       length: 6,
       vsync: this,
     );
@@ -132,6 +134,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
   List<PurohitCategoryData>? purohitCategories = [];
   bool isSamaGriLoading = true;
   bool isPujariLoading = true;
+  String? videoUrl;
 
   @override
   void dispose() {
@@ -141,6 +144,9 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    print("..............videoUrl.......${widget.args?.url}");
+    print("..............videoUrl.......${widget.args?.index}");
+    print("..............videoUrl...3....${videoUrl}");
     final appLocalization = AppLocalizations.of(context)!;
     return Scaffold(
       bottomNavigationBar: BlocBuilder<ChangeLanguageBloc, ChangeLanguageState>(
@@ -150,6 +156,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
             homeIconText = appLocalization.astro;
           }
           return MotionTabBar(
+            index: widget.args!.index,
             controller: _motionTabBarController,
             initialSelectedTab: "Home",
             // appLocalization.home,
@@ -187,6 +194,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                 _motionTabBarController.index == 0 ? null : Colors.black,
             tabBarColor: Colors.white,
             onTabItemSelected: (int value) {
+              videoUrl = "";
               setState(() {
                 _motionTabBarController.index = value;
               });
@@ -355,7 +363,9 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
               AstroLandingScreen(
                 panchangData: panchangData,
               ),
-              const ReelsLandingPage(),
+              ReelsLandingPage(
+                initialReelUrl: videoUrl ?? "",
+              ),
               MediaLandingPage(
                 panchangData: panchangData,
               ),

@@ -59,6 +59,7 @@ import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/language_selection_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
+import 'package:daiv/module/main_tab/presentation/argument/main_tab_argument.dart';
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
@@ -186,43 +187,38 @@ import '../../module/terms_conditions/test_mandir/mandir.dart';
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
-    GoRoute(path: Routes.root, builder: (context, state) => const MainTab()),
+    GoRoute(
+        path: Routes.root, builder: (context, state) => const SplashScreen()),
     GoRoute(
       path: Routes.walkThroughScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const OnboardingScreen()),
+          key: state.pageKey, child: const OnboardingScreen()),
     ),
     GoRoute(
       path: Routes.quizScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const QuizScreen()),
+          key: state.pageKey, child: const QuizScreen()),
     ),
 
     GoRoute(
       path: Routes.mandirTest,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const MandirTest()),
+          key: state.pageKey, child: const MandirTest()),
     ),
     GoRoute(
       path: Routes.gameLandingPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const GameLandingPage()),
+          key: state.pageKey, child: const GameLandingPage()),
     ),
     GoRoute(
       path: Routes.jumbleLandingScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const JumbleLandingScreen()),
+          key: state.pageKey, child: const JumbleLandingScreen()),
     ),
     GoRoute(
       path: Routes.authenticationScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const AuthenticationScreen()),
+          key: state.pageKey, child: const AuthenticationScreen()),
     ),
     GoRoute(
       path: Routes.loginSuccessScreen,
@@ -245,14 +241,12 @@ final router = GoRouter(
     GoRoute(
       path: Routes.splashLanguageScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const SplashLanguageScreen()),
+          key: state.pageKey, child: const SplashLanguageScreen()),
     ),
     GoRoute(
       path: Routes.languageSelectionScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const LanguageSelectionScreen()),
+          key: state.pageKey, child: const LanguageSelectionScreen()),
     ),
     GoRoute(
       path: Routes.homeScreen,
@@ -274,7 +268,9 @@ final router = GoRouter(
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
         key: state.pageKey,
         child: MainTab(
-          index: state.extra as int? ?? 0,
+          args: state.extra is MainTabArgument
+              ? state.extra as MainTabArgument
+              : MainTabArgument(index: 0, url: ""), // safe fallback
         ),
       ),
     ),
@@ -337,26 +333,22 @@ final router = GoRouter(
     GoRoute(
       path: Routes.sacredSolutionsScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const SacredSolutionsScreen()),
+          key: state.pageKey, child: const SacredSolutionsScreen()),
     ),
     GoRoute(
       path: Routes.talkToAstroleger,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const TalkToAstrologerScreen()),
+          key: state.pageKey, child: const TalkToAstrologerScreen()),
     ),
     GoRoute(
       path: Routes.memoryGameLandingPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const MemoryGameLandingPage()),
+          key: state.pageKey, child: const MemoryGameLandingPage()),
     ),
     GoRoute(
       path: Routes.memoryGameLevelsPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const MemoryGameLevelsScreen()),
+          key: state.pageKey, child: const MemoryGameLevelsScreen()),
     ),
     GoRoute(
       path: Routes.memoryGameScreen,
@@ -371,26 +363,22 @@ final router = GoRouter(
     GoRoute(
       path: Routes.quizLandingPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const QuizLp()),
+          key: state.pageKey, child: const QuizLp()),
     ),
     GoRoute(
       path: Routes.jumbleLevelScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const JumbleLevelScreen()),
+          key: state.pageKey, child: const JumbleLevelScreen()),
     ),
     GoRoute(
       path: Routes.jumbleGameScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const JumbleGameScreen()),
+          key: state.pageKey, child: const JumbleGameScreen()),
     ),
     GoRoute(
       path: Routes.bhagyaChakraLandingPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const BhagyaChakraSpinner()),
+          key: state.pageKey, child: const BhagyaChakraSpinner()),
     ),
     // GoRoute(
     //   path: Routes.mudraHistoryScreen,
@@ -399,17 +387,16 @@ final router = GoRouter(
     GoRoute(
       path: Routes.videoLandingPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const VideoLandingPage()),
+          key: state.pageKey, child: const VideoLandingPage()),
     ),
     GoRoute(
         path: Routes.songPlayerScreen,
         pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: SongPlayer(
+              key: state.pageKey,
+              child: SongPlayer(
                 songs: state.extra as SongPLayerArguments,
               ),
-        )),
+            )),
     GoRoute(
       path: Routes.videoPlayerScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
@@ -440,8 +427,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.mediaLandingPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const MediaLandingPage()),
+          key: state.pageKey, child: const MediaLandingPage()),
     ),
     GoRoute(
       path: Routes.addReelScreen,
@@ -473,7 +459,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.musicListPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-       key: state.pageKey,
+        key: state.pageKey,
         child: MusicListScreen(
           args: state.extra as MusicListArgs,
         ),
@@ -482,7 +468,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.createPlayList,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-       key: state.pageKey,
+        key: state.pageKey,
         child: ListOfPlaylistScreen(
           args: state.extra as PlayListArgs,
         ),
@@ -491,8 +477,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.booksScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const Books()),
+          key: state.pageKey, child: const Books()),
     ),
     GoRoute(
       path: Routes.aboutBookScreen,
@@ -506,7 +491,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.bookReadScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
+          key: state.pageKey,
           child: BookReadScreen(args: state.extra as BookReadScreenArgs)),
     ),
     GoRoute(
@@ -527,7 +512,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.sevaListScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-       key: state.pageKey,
+        key: state.pageKey,
         child: SevaListScreen(
           itemType: state.extra as String,
         ),
@@ -548,19 +533,17 @@ final router = GoRouter(
     GoRoute(
       path: Routes.termsAndCondition,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: TermsAndConditions()),
+          key: state.pageKey, child: TermsAndConditions()),
     ),
     GoRoute(
       path: Routes.privacyPolicy,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: PrivacyPolicy()),
+          key: state.pageKey, child: PrivacyPolicy()),
     ),
     GoRoute(
       path: Routes.templeExploreLandingScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-       key: state.pageKey,
+        key: state.pageKey,
         child: TempleExploreScreen(
           args: state.extra as TempleExploreArgs,
         ),
@@ -569,122 +552,106 @@ final router = GoRouter(
     GoRoute(
       path: Routes.profileLandingPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const ProfileLandingPage()),
+          key: state.pageKey, child: const ProfileLandingPage()),
     ),
     GoRoute(
       path: Routes.notificationAllPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-          child: const NotificationAll()),
+          key: state.pageKey, child: const NotificationAll()),
     ),
     GoRoute(
       path: Routes.musicLandingPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const MusicLandingScreen()),
+          key: state.pageKey, child: const MusicLandingScreen()),
     ),
     GoRoute(
       path: Routes.tarotCardScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const TarotCardScreen()),
+          key: state.pageKey, child: const TarotCardScreen()),
     ),
     GoRoute(
       path: Routes.sacredCardsScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const SacredCardsScreen()),
+          key: state.pageKey, child: const SacredCardsScreen()),
     ),
     GoRoute(
       path: Routes.sacredNumbersScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const SacredNumbersScreen()),
+          key: state.pageKey, child: const SacredNumbersScreen()),
     ),
     GoRoute(
       path: Routes.reelsLandingScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const ReelsLandingPage()),
+          key: state.pageKey, child: const ReelsLandingPage()),
     ),
     GoRoute(
       path: Routes.helpCenterScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const HelpCenterScreen()),
+          key: state.pageKey, child: const HelpCenterScreen()),
     ),
     GoRoute(
       path: Routes.raisedIssueScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const RaisedIssueScreen()),
+          key: state.pageKey, child: const RaisedIssueScreen()),
     ),
     GoRoute(
       path: Routes.orderRelatedIssues,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const OrderRelatedIssues()),
+          key: state.pageKey, child: const OrderRelatedIssues()),
     ),
     GoRoute(
       path: Routes.reportIssueScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const ReportAnIssueScreen()),
+          key: state.pageKey, child: const ReportAnIssueScreen()),
     ),
     GoRoute(
         path: Routes.communityLandingPage,
         pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-            key: state.pageKey,
-            child: const CommunityScreen())),
+            key: state.pageKey, child: const CommunityScreen())),
     GoRoute(
         path: Routes.communityDetailsScreen,
         pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: CommunityDetailsScreen(
+              key: state.pageKey,
+              child: CommunityDetailsScreen(
                 community: state.extra as Content,
               ),
-        )),
+            )),
     GoRoute(
         path: Routes.communityInfo,
         pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: CommunityInfoScreen(
+              key: state.pageKey,
+              child: CommunityInfoScreen(
                 community: state.extra as Content,
               ),
-        )),
+            )),
 
     GoRoute(
         path: Routes.sevaTemple,
         pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: SevaTempleScreen(
+              key: state.pageKey,
+              child: SevaTempleScreen(
                 sevaArgs: state.extra as SevaTempleScreenArgs,
               ),
-        )),
+            )),
     GoRoute(
       path: Routes.accountSettingsScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const AccountSettingsScreen()),
+          key: state.pageKey, child: const AccountSettingsScreen()),
     ),
     GoRoute(
       path: Routes.notificationSettingsScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const NotificationSettingsScreen()),
+          key: state.pageKey, child: const NotificationSettingsScreen()),
     ),
     GoRoute(
       path: Routes.addressSettingsScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const AddressSettingsScreen()),
+          key: state.pageKey, child: const AddressSettingsScreen()),
     ),
     GoRoute(
       path: Routes.mudrasReportScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const MudrasReport()),
+          key: state.pageKey, child: const MudrasReport()),
     ),
 
     GoRoute(
@@ -701,15 +668,13 @@ final router = GoRouter(
     GoRoute(
       path: Routes.myOrdersScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const MyOrders()),
+          key: state.pageKey, child: const MyOrders()),
     ),
 
     GoRoute(
       path: Routes.followReport,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: FollowReport(type: state.extra as String)),
+          key: state.pageKey, child: FollowReport(type: state.extra as String)),
     ),
     GoRoute(
       path: Routes.addAddressScreen,
@@ -726,20 +691,17 @@ final router = GoRouter(
     GoRoute(
       path: Routes.deleteAccLandingScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const DeleteAccountScreen()),
+          key: state.pageKey, child: const DeleteAccountScreen()),
     ),
     GoRoute(
       path: Routes.donationCertificateScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const DonationsCertificateScreen()),
+          key: state.pageKey, child: const DonationsCertificateScreen()),
     ),
     GoRoute(
       path: Routes.sevaSeeMoreScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const SevaSeeMoreScreen()),
+          key: state.pageKey, child: const SevaSeeMoreScreen()),
     ),
     GoRoute(
       path: Routes.newDetailsScreen,
@@ -771,8 +733,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.globalSearchScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const GlobalSearchScreen()),
+          key: state.pageKey, child: const GlobalSearchScreen()),
     ),
     GoRoute(
       path: Routes.mainCategoriesScreen,
@@ -805,25 +766,25 @@ final router = GoRouter(
       path: Routes.albumsArtistsListScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
           key: state.pageKey,
-          child: AlbumsArtistsListScreen(args: state.extra as AlbumsArtistListArgs)),
+          child: AlbumsArtistsListScreen(
+              args: state.extra as AlbumsArtistListArgs)),
     ),
     GoRoute(
       path: Routes.viewTempleImageScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
           key: state.pageKey,
-          child: TempleImageViewScreen(args: state.extra as TempleImageViewScreenArgs)),
+          child: TempleImageViewScreen(
+              args: state.extra as TempleImageViewScreenArgs)),
     ),
     GoRoute(
       path: Routes.meditationLandingScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const MeditationLandingScreen()),
+          key: state.pageKey, child: const MeditationLandingScreen()),
     ),
     GoRoute(
       path: Routes.meditationLevelScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const MeditationLevelScreen()),
+          key: state.pageKey, child: const MeditationLevelScreen()),
     ),
     GoRoute(
       path: Routes.showCaseMeditationScreen,
@@ -837,19 +798,19 @@ final router = GoRouter(
     GoRoute(
         path: Routes.pujaDetailScreen,
         pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: PujaDetailScreen(
+              key: state.pageKey,
+              child: PujaDetailScreen(
                 args: state.extra as PoojaDetailArgs,
               ),
-        )),
+            )),
     GoRoute(
         path: Routes.pujariListLandingScreen,
         pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: PujariListLandingScreen(
+              key: state.pageKey,
+              child: PujariListLandingScreen(
                 args: state.extra as PujaListArgs,
               ),
-        )),
+            )),
     GoRoute(
       path: Routes.selectPujariScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
@@ -880,8 +841,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.pujariAddAddressScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const PujariAddAddressScreen()),
+          key: state.pageKey, child: const PujariAddAddressScreen()),
     ),
     GoRoute(
       path: Routes.cartWithoutAddressScreen,
@@ -904,26 +864,22 @@ final router = GoRouter(
     GoRoute(
       path: Routes.bookShowMore,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const BookSeeMoreScreen()),
+          key: state.pageKey, child: const BookSeeMoreScreen()),
     ),
     GoRoute(
       path: Routes.savedItemsScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const SavedItemsScreen()),
+          key: state.pageKey, child: const SavedItemsScreen()),
     ),
     GoRoute(
       path: Routes.musicShowMore,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const MusicSeeMoreScreen()),
+          key: state.pageKey, child: const MusicSeeMoreScreen()),
     ),
     GoRoute(
       path: Routes.videoShowMore,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const VideoSeeMoreScreen()),
+          key: state.pageKey, child: const VideoSeeMoreScreen()),
     ),
     GoRoute(
       path: Routes.templeShowMore,
@@ -937,28 +893,25 @@ final router = GoRouter(
     GoRoute(
       path: Routes.productShowmore,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const ProductSeemoreScreen()),
+          key: state.pageKey, child: const ProductSeemoreScreen()),
     ),
     GoRoute(
       path: Routes.pujariShowmore,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const PujariSeemoreScreen()),
+          key: state.pageKey, child: const PujariSeemoreScreen()),
     ),
     GoRoute(
         path: Routes.ecommAddressLandingScreen,
         pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-            key: state.pageKey,
-            child: const ShippingAddressScreen())),
+            key: state.pageKey, child: const ShippingAddressScreen())),
     GoRoute(
         path: Routes.productsAndCategoryScreen,
         pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: ProductsAndCategoryScreen(
+              key: state.pageKey,
+              child: ProductsAndCategoryScreen(
                 args: state.extra as ProductsCategoryScreenArgs,
               ),
-        )),
+            )),
     GoRoute(
       path: Routes.productsScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
@@ -1019,14 +972,12 @@ final router = GoRouter(
     GoRoute(
       path: Routes.pujariLandingScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const PujariLandingScreen()),
+          key: state.pageKey, child: const PujariLandingScreen()),
     ),
     GoRoute(
       path: Routes.generalUsersScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey,
-          child: const GeneralUsersScreen()),
+          key: state.pageKey, child: const GeneralUsersScreen()),
     ),
     GoRoute(
       path: Routes.prasadhamTempleScreen,
@@ -1058,7 +1009,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.singleExploreTempleScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-       key: state.pageKey,
+        key: state.pageKey,
         child: SingleExploreTempleScreen(
           temple: state.extra as temp.SevaContent,
         ),
@@ -1157,6 +1108,7 @@ final router = GoRouter(
     ),
   ],
 );
+
 CustomTransitionPage _buildPageWithDefaultTransition({
   required Widget child,
   LocalKey? key,
