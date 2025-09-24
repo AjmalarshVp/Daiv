@@ -3,7 +3,10 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
+import 'package:daiv/module/home_clip_screen/domain/home_clip_repository.dart';
+import 'package:daiv/module/home_clip_screen/presentation/bloc/home_clip_bloc.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
+import 'package:daiv/module/home_screen/data/home_screen_reel.dart';
 import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/bottom_banner.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
@@ -35,7 +38,7 @@ import 'package:video_thumbnail/video_thumbnail.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 import '../../../../utils/constants/routes_name.dart';
 import '../../../authentication/presentation/bloc/auth_bloc.dart';
-import '../../../home_clip_screen/home_clip_screen.dart';
+import '../../../home_clip_screen/presentation/screen/home_clip_screen.dart';
 import '../../../seva/presentation/args/ecplore_temple_by_id.dart';
 import '../../../seva/presentation/widgets/temple_explore_widget.dart';
 import '../../../store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
@@ -73,6 +76,8 @@ class _HomeScreenState extends State<HomeScreen> {
   bool isSearchBarPinned = false;
   TempleExploreModel? exploreTemples;
   late SevaBloc sevaBloc;
+  List<HomeScreeReelData> reelsData = [];
+  bool isReelsLoading = true;
 
   @override
   void initState() {
@@ -123,9 +128,11 @@ class _HomeScreenState extends State<HomeScreen> {
           value: sevaBloc,
         ),
         BlocProvider(
-          create: (context) =>
-              HomeBloc(HomeRepository())..add(GetCreateDaivMandirBannerEvent()),
-        ),
+            create: (context) => HomeBloc(HomeRepository())
+              ..add(GetCreateDaivMandirBannerEvent())),
+        BlocProvider(
+            create: (context) =>
+                HomeClipBloc(HomeClipRepository())..add(GetHomeScreenClip())),
       ],
       child: BlocListener<HomeBloc, HomeState>(
         listener: (context, state) {
@@ -139,9 +146,6 @@ class _HomeScreenState extends State<HomeScreen> {
                 builder: (_) => const CreateMandirBottomSheet(),
               );
             }
-            // else {
-            //   storeIsTempleOnboard();
-            // }
           }
         },
         child: BlocListener<SevaBloc, SevaState>(
@@ -160,441 +164,467 @@ class _HomeScreenState extends State<HomeScreen> {
 
             // findLanguage();
           },
-          child: CustomScaffold(
-            body: SafeArea(
-              child: CustomScrollView(
-                controller: _scrollController,
-                slivers: [
-                  SliverToBoxAdapter(
-                      child: GreetingHeader(
-                    userName: "....",
-                    panchangData: widget.panchangData,
-                    isLoading: widget.isPanchnagDataLoading,
-                    isGreeting: true,
-                  )
-                      // BlocBuilder<ProfileBloc, ProfileState>(
-                      //   builder: (context, state) {
-                      //     final name = state is UserProfileLoadedState
-                      //         ? state.userProfile.fullName
-                      //         : "User";
-                      //     return GreetingHeader(userName: name);
-                      //   },
-                      // ),
-                      ),
-                  SliverPersistentHeader(
-                    pinned: true,
-                    delegate: SearchBarDelegate(isPinned: isSearchBarPinned),
-                  ),
-                  SliverToBoxAdapter(
-                    child: Column(
-                      children: [
-                        10.hGap,
-                        widget.isLoadingBanner
-                            ? SizedBox(
-                                height:
-                                    MediaQuery.of(context).size.height * 0.2,
-                                child: Center(
-                                    child: CircularProgressIndicator(
-                                  color: Theme.of(context).primaryColor,
-                                )),
-                              )
-                            : widget.banner.isNotEmpty
-                                ? Padding(
-                                    padding: EdgeInsets.only(
-                                        right: 10.w, left: 10.w, bottom: 5.h),
-                                    child: FlutterCarousel.builder(
-                                      itemCount: widget.banner.length,
-                                      itemBuilder: (BuildContext context,
-                                          int itemIndex, int pageViewIndex) {
-                                        return GestureDetector(
-                                          onTap: widget.banner[itemIndex]
-                                                          .redirectUrl !=
-                                                      null &&
-                                                  widget.banner[itemIndex]
-                                                      .redirectUrl!.isNotEmpty
-                                              ? () {
-                                                  final Uri _url = Uri.parse(
-                                                      widget.banner[itemIndex]
-                                                              .redirectUrl ??
-                                                          "");
-                                                  _launchUrl(_url);
-                                                }
-                                              : () {},
-                                          child: Padding(
-                                            padding: EdgeInsets.all(4.0.w),
-                                            child: Container(
-                                              height: MediaQuery.of(context)
-                                                      .size
-                                                      .height *
-                                                  0.2,
-                                              decoration: BoxDecoration(
-                                                  // color: Colors.red,
-                                                  borderRadius:
-                                                      BorderRadius.circular(15),
-                                                  image: DecorationImage(
-                                                      image: NetworkImage(
+          child: BlocListener<HomeClipBloc, HomeClipState>(
+            listener: (context, state) {
+              if (state is GetHomeScreenReelsState) {
+                isReelsLoading = false;
+                reelsData = state.data;
+              }
+            },
+            child: CustomScaffold(
+              body: SafeArea(
+                child: CustomScrollView(
+                  controller: _scrollController,
+                  slivers: [
+                    SliverToBoxAdapter(
+                        child: GreetingHeader(
+                      userName: "....",
+                      panchangData: widget.panchangData,
+                      isLoading: widget.isPanchnagDataLoading,
+                      isGreeting: true,
+                    )
+                        // BlocBuilder<ProfileBloc, ProfileState>(
+                        //   builder: (context, state) {
+                        //     final name = state is UserProfileLoadedState
+                        //         ? state.userProfile.fullName
+                        //         : "User";
+                        //     return GreetingHeader(userName: name);
+                        //   },
+                        // ),
+                        ),
+                    SliverPersistentHeader(
+                      pinned: true,
+                      delegate: SearchBarDelegate(isPinned: isSearchBarPinned),
+                    ),
+                    SliverToBoxAdapter(
+                      child: Column(
+                        children: [
+                          10.hGap,
+                          widget.isLoadingBanner
+                              ? SizedBox(
+                                  height:
+                                      MediaQuery.of(context).size.height * 0.2,
+                                  child: Center(
+                                      child: CircularProgressIndicator(
+                                    color: Theme.of(context).primaryColor,
+                                  )),
+                                )
+                              : widget.banner.isNotEmpty
+                                  ? Padding(
+                                      padding: EdgeInsets.only(
+                                          right: 10.w, left: 10.w, bottom: 5.h),
+                                      child: FlutterCarousel.builder(
+                                        itemCount: widget.banner.length,
+                                        itemBuilder: (BuildContext context,
+                                            int itemIndex, int pageViewIndex) {
+                                          return GestureDetector(
+                                            onTap: widget.banner[itemIndex]
+                                                            .redirectUrl !=
+                                                        null &&
+                                                    widget.banner[itemIndex]
+                                                        .redirectUrl!.isNotEmpty
+                                                ? () {
+                                                    final Uri _url = Uri.parse(
                                                         widget.banner[itemIndex]
-                                                                .bannerUrl ??
-                                                            "",
-                                                      ),
-                                                      fit: BoxFit.fill)),
+                                                                .redirectUrl ??
+                                                            "");
+                                                    _launchUrl(_url);
+                                                  }
+                                                : () {},
+                                            child: Padding(
+                                              padding: EdgeInsets.all(4.0.w),
+                                              child: Container(
+                                                height: MediaQuery.of(context)
+                                                        .size
+                                                        .height *
+                                                    0.2,
+                                                decoration: BoxDecoration(
+                                                    // color: Colors.red,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            15),
+                                                    image: DecorationImage(
+                                                        image: NetworkImage(
+                                                          widget
+                                                                  .banner[
+                                                                      itemIndex]
+                                                                  .bannerUrl ??
+                                                              "",
+                                                        ),
+                                                        fit: BoxFit.fill)),
+                                              ),
                                             ),
-                                          ),
-                                        );
-                                      },
-                                      options: FlutterCarouselOptions(
-                                        onPageChanged: (index, reason) {
-                                          setState(() {
-                                            _currentBannerIndex = index;
-                                          });
+                                          );
                                         },
-                                        showIndicator: false,
-                                        autoPlay: true,
-                                        viewportFraction: 1,
-                                        floatingIndicator: false,
-                                        // showIndicator: false,
-                                        indicatorMargin: 10,
-                                        height:
-                                            MediaQuery.of(context).size.height *
-                                                0.178,
-                                        slideIndicator: CircularSlideIndicator(
-                                          slideIndicatorOptions:
-                                              SlideIndicatorOptions(
-                                            indicatorRadius: 4,
-                                            itemSpacing: 13,
-                                            currentIndicatorColor:
-                                                Theme.of(context).primaryColor,
-                                            indicatorBackgroundColor:
-                                                Theme.of(context)
-                                                    .primaryColor
-                                                    .withOpacity(0.5),
-                                            enableAnimation: true,
+                                        options: FlutterCarouselOptions(
+                                          onPageChanged: (index, reason) {
+                                            setState(() {
+                                              _currentBannerIndex = index;
+                                            });
+                                          },
+                                          showIndicator: false,
+                                          autoPlay: true,
+                                          viewportFraction: 1,
+                                          floatingIndicator: false,
+                                          // showIndicator: false,
+                                          indicatorMargin: 10,
+                                          height: MediaQuery.of(context)
+                                                  .size
+                                                  .height *
+                                              0.178,
+                                          slideIndicator:
+                                              CircularSlideIndicator(
+                                            slideIndicatorOptions:
+                                                SlideIndicatorOptions(
+                                              indicatorRadius: 4,
+                                              itemSpacing: 13,
+                                              currentIndicatorColor:
+                                                  Theme.of(context)
+                                                      .primaryColor,
+                                              indicatorBackgroundColor:
+                                                  Theme.of(context)
+                                                      .primaryColor
+                                                      .withOpacity(0.5),
+                                              enableAnimation: true,
+                                            ),
                                           ),
                                         ),
                                       ),
-                                    ),
-                                  )
-                                : const SizedBox(),
-                        SizedBox(
-                          height: 15.h,
-                          child: Center(
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: List.generate(
-                                widget.banner.length,
-                                (index) => AnimatedContainer(
-                                  duration: const Duration(milliseconds: 300),
-                                  margin:
-                                      const EdgeInsets.symmetric(horizontal: 4),
-                                  width: _currentBannerIndex == index ? 9 : 6,
-                                  height: _currentBannerIndex == index ? 9 : 6,
-                                  decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      color: _currentBannerIndex == index
-                                          ? Color(0xffAE6F29)
-                                          : Colors.grey.shade500),
+                                    )
+                                  : const SizedBox(),
+                          SizedBox(
+                            height: 15.h,
+                            child: Center(
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: List.generate(
+                                  widget.banner.length,
+                                  (index) => AnimatedContainer(
+                                    duration: const Duration(milliseconds: 300),
+                                    margin: const EdgeInsets.symmetric(
+                                        horizontal: 4),
+                                    width: _currentBannerIndex == index ? 9 : 6,
+                                    height:
+                                        _currentBannerIndex == index ? 9 : 6,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: _currentBannerIndex == index
+                                            ? const Color(0xffAE6F29)
+                                            : Colors.grey.shade500),
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                        20.hGap,
-                        const Text("Discover Clips",
-                            style: TextStyle(
-                                fontSize: 20, fontWeight: FontWeight.bold)),
-                        const SizedBox(height: 12),
-                        const ClipsRailWidget(),
-
-                        // Column(
-                        //   crossAxisAlignment: CrossAxisAlignment.start,
-                        //   children: [
-                        //     Padding(
-                        //       padding: EdgeInsets.only(
-                        //         right: 1.w,
-                        //         left: 15.w,
-                        //       ),
-                        //       child: Row(
-                        //         mainAxisAlignment:
-                        //             MainAxisAlignment.spaceBetween,
-                        //         children: [
-                        //           Column(
-                        //             mainAxisAlignment: MainAxisAlignment.end,
-                        //             children: [
-                        //               _buildGradientBorderImage(context,
-                        //                   imagePath: AssetsPath.category1,
-                        //                   onTap: () => !AuthService.isLoggedIn
-                        //                       ? showLoginPromptDialog(context)
-                        //                       : context
-                        //                           .push(
-                        //                               Routes
-                        //                                   .allExploreTempleScreen,
-                        //                               extra: ExploreTempleById(
-                        //                                   id: null, type: null))
-                        //                           .then(
-                        //                             (value) => sevaBloc.add(
-                        //                                 GetAllExploreTempleEvent()),
-                        //                           )),
-                        //               Padding(
-                        //                 padding:
-                        //                     const EdgeInsets.only(right: 20),
-                        //                 child: TextWidget(
-                        //                   textContent: appLocalization.seva,
-                        //                   tStyle: const TextStyle(
-                        //                     fontSize: 12,
-                        //                     fontWeight: FontWeight.w500,
-                        //                     fontFamily: 'Cabinet Grotesk',
-                        //                   ),
-                        //                 ),
-                        //               ),
-                        //             ],
-                        //           ),
-                        //           Column(
-                        //             mainAxisAlignment: MainAxisAlignment.end,
-                        //             children: [
-                        //               _buildGradientBorderImage(context,
-                        //                   imagePath: AssetsPath.category2,
-                        //                   onTap: () => !AuthService.isLoggedIn
-                        //                       ? showLoginPromptDialog(context)
-                        //                       : context.push(
-                        //                           Routes
-                        //                               .productsAndCategoryScreen,
-                        //                           extra:
-                        //                               ProductsCategoryScreenArgs(
-                        //                                   context: context))),
-                        //               Padding(
-                        //                 padding:
-                        //                     const EdgeInsets.only(right: 20),
-                        //                 child: TextWidget(
-                        //                   textContent: appLocalization.samagri,
-                        //                   tStyle: const TextStyle(
-                        //                     fontSize: 12,
-                        //                     fontWeight: FontWeight.w500,
-                        //                     fontFamily: 'Cabinet Grotesk',
-                        //                   ),
-                        //                 ),
-                        //               ),
-                        //             ],
-                        //           ),
-                        //           Column(
-                        //             mainAxisAlignment: MainAxisAlignment.end,
-                        //             children: [
-                        //               _buildGradientBorderImage(context,
-                        //                   imagePath: AssetsPath.category3,
-                        //                   onTap: () => !AuthService.isLoggedIn
-                        //                       ? showLoginPromptDialog(context)
-                        //                       : context.push(
-                        //                           Routes.pujariLandingScreen)),
-                        //               Padding(
-                        //                 padding:
-                        //                     const EdgeInsets.only(right: 20),
-                        //                 child: TextWidget(
-                        //                   textContent: appLocalization.purohith,
-                        //                   tStyle: const TextStyle(
-                        //                     fontSize: 12,
-                        //                     fontWeight: FontWeight.w500,
-                        //                     fontFamily: 'Cabinet Grotesk',
-                        //                   ),
-                        //                 ),
-                        //               ),
-                        //             ],
-                        //           ),
-                        //           GestureDetector(
-                        //             onTap: () => !AuthService.isLoggedIn
-                        //                 ? showLoginPromptDialog(context)
-                        //                 : context.push(Routes.gameLandingPage),
-                        //             child: Column(
-                        //               mainAxisAlignment: MainAxisAlignment.end,
-                        //               children: [
-                        //                 _buildGradientBorderImage(context,
-                        //                     imagePath: AssetsPath.category4,
-                        //                     isShowLine: false,
-                        //                     onTap: () => !AuthService.isLoggedIn
-                        //                         ? showLoginPromptDialog(context)
-                        //                         : context.push(
-                        //                             Routes.gameLandingPage)),
-                        //                 Padding(
-                        //                   padding:
-                        //                       const EdgeInsets.only(right: 20),
-                        //                   child: TextWidget(
-                        //                     textContent: appLocalization.games,
-                        //                     tStyle: const TextStyle(
-                        //                       fontSize: 12,
-                        //                       fontWeight: FontWeight.w500,
-                        //                       fontFamily: 'Cabinet Grotesk',
-                        //                     ),
-                        //                   ),
-                        //                 ),
-                        //               ],
-                        //             ),
-                        //           ),
-                        //         ],
-                        //       ),
-                        //     ),
-                        //     // 25.hGap,
-                        //     // Padding(
-                        //     //   padding: EdgeInsets.symmetric(horizontal: 17.w),
-                        //     //   child: CommonSeeMoreListTile(
-                        //     //     txt: "Discover & Book Sevas",
-                        //     //     // appLocalization.exploreTemple,
-                        //     //     seeMoreText: appLocalization.showMore,
-                        //     //     isSeeMore: false,
-                        //     //     onTap: () {
-                        //     //       // context.push(
-                        //     //       //   Routes.allExploreTempleScreen,
-                        //     //       //   extra: exploreTemples,
-                        //     //       // );
-                        //     //     },
-                        //     //   ),
-                        //     // ),
-                        //     // 10.hGap,
-                        //     // widget.sevaLoading
-                        //     //     ? SizedBox(
-                        //     //         height: size.height * 0.32,
-                        //     //         child: Center(
-                        //     //             child: CircularProgressIndicator(
-                        //     //           color: Theme.of(context).primaryColor,
-                        //     //         )))
-                        //     //     : SizedBox(
-                        //     //         height: size.height * 0.315,
-                        //     //         child: widget.exploreTemple != null &&
-                        //     //                 widget.exploreTemple!.content
-                        //     //                     .isNotEmpty
-                        //     //             ? Padding(
-                        //     //                 padding: EdgeInsets.only(
-                        //     //                     left: 18.w, top: 10.h),
-                        //     //                 child: BlocBuilder<SevaBloc,
-                        //     //                     SevaState>(
-                        //     //                   builder: (context, state) {
-                        //     //                     return TempleExploreWidget(
-                        //     //                       temples: widget
-                        //     //                           .exploreTemple!.content,
-                        //     //                       exploreTemples:
-                        //     //                           widget.exploreTemple!,
-                        //     //                       // onFavTap: () {},
-                        //     //                     );
-                        //     //                   },
-                        //     //                 ),
-                        //     //               )
-                        //     //             : const Center(
-                        //     //                 child: Text("No Data Found")),
-                        //     //       )
-                        //   ],
-                        // ),
-                        // else
-                        // const Center(child: CircularProgressIndicator()),
-                        // const SpinnerWidget(),
-                        // HomeCategoryWidgets(),
-                        // const DivineWidget(),
-
-                        // const SizedBox(
-                        //   height: 200,
-                        //   child:
-                        //
-                        //
-                        //
-                        //   HorizontalVideoFeed(
-                        //     videoUrls: [
-                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
-                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
-                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
-                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
-                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
-                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
-                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
-                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
-                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
-                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
-                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
-                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
-                        //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
-                        //     ],
-                        //   ),
-                        // ),
-
-                        25.hGap,
-                        Padding(
-                          padding: const EdgeInsets.only(
-                            left: 15,
-                            right: 10,
+                          Padding(
+                            padding: const EdgeInsets.only(
+                              left: 15,
+                              right: 10,
+                            ),
+                            child: CommonSeeMoreListTile(
+                              txt: "Discover Sevas",
+                              // appLocalization.exploreTemple,
+                              seeMoreText: appLocalization.showMore,
+                              isSeeMore: false,
+                              onTap: () {},
+                            ),
                           ),
-                          child: CommonSeeMoreListTile(
-                            txt: "Daily Divine Guidance",
-                            // appLocalization.exploreTemple,
-                            seeMoreText: appLocalization.showMore,
-                            isSeeMore: false,
-                            onTap: () {},
+                          isReelsLoading
+                              ? const CircularProgressIndicator()
+                              : ClipsRailWidget(
+                                  data: reelsData,
+                                ),
+
+                          // Column(
+                          //   crossAxisAlignment: CrossAxisAlignment.start,
+                          //   children: [
+                          //     Padding(
+                          //       padding: EdgeInsets.only(
+                          //         right: 1.w,
+                          //         left: 15.w,
+                          //       ),
+                          //       child: Row(
+                          //         mainAxisAlignment:
+                          //             MainAxisAlignment.spaceBetween,
+                          //         children: [
+                          //           Column(
+                          //             mainAxisAlignment: MainAxisAlignment.end,
+                          //             children: [
+                          //               _buildGradientBorderImage(context,
+                          //                   imagePath: AssetsPath.category1,
+                          //                   onTap: () => !AuthService.isLoggedIn
+                          //                       ? showLoginPromptDialog(context)
+                          //                       : context
+                          //                           .push(
+                          //                               Routes
+                          //                                   .allExploreTempleScreen,
+                          //                               extra: ExploreTempleById(
+                          //                                   id: null, type: null))
+                          //                           .then(
+                          //                             (value) => sevaBloc.add(
+                          //                                 GetAllExploreTempleEvent()),
+                          //                           )),
+                          //               Padding(
+                          //                 padding:
+                          //                     const EdgeInsets.only(right: 20),
+                          //                 child: TextWidget(
+                          //                   textContent: appLocalization.seva,
+                          //                   tStyle: const TextStyle(
+                          //                     fontSize: 12,
+                          //                     fontWeight: FontWeight.w500,
+                          //                     fontFamily: 'Cabinet Grotesk',
+                          //                   ),
+                          //                 ),
+                          //               ),
+                          //             ],
+                          //           ),
+                          //           Column(
+                          //             mainAxisAlignment: MainAxisAlignment.end,
+                          //             children: [
+                          //               _buildGradientBorderImage(context,
+                          //                   imagePath: AssetsPath.category2,
+                          //                   onTap: () => !AuthService.isLoggedIn
+                          //                       ? showLoginPromptDialog(context)
+                          //                       : context.push(
+                          //                           Routes
+                          //                               .productsAndCategoryScreen,
+                          //                           extra:
+                          //                               ProductsCategoryScreenArgs(
+                          //                                   context: context))),
+                          //               Padding(
+                          //                 padding:
+                          //                     const EdgeInsets.only(right: 20),
+                          //                 child: TextWidget(
+                          //                   textContent: appLocalization.samagri,
+                          //                   tStyle: const TextStyle(
+                          //                     fontSize: 12,
+                          //                     fontWeight: FontWeight.w500,
+                          //                     fontFamily: 'Cabinet Grotesk',
+                          //                   ),
+                          //                 ),
+                          //               ),
+                          //             ],
+                          //           ),
+                          //           Column(
+                          //             mainAxisAlignment: MainAxisAlignment.end,
+                          //             children: [
+                          //               _buildGradientBorderImage(context,
+                          //                   imagePath: AssetsPath.category3,
+                          //                   onTap: () => !AuthService.isLoggedIn
+                          //                       ? showLoginPromptDialog(context)
+                          //                       : context.push(
+                          //                           Routes.pujariLandingScreen)),
+                          //               Padding(
+                          //                 padding:
+                          //                     const EdgeInsets.only(right: 20),
+                          //                 child: TextWidget(
+                          //                   textContent: appLocalization.purohith,
+                          //                   tStyle: const TextStyle(
+                          //                     fontSize: 12,
+                          //                     fontWeight: FontWeight.w500,
+                          //                     fontFamily: 'Cabinet Grotesk',
+                          //                   ),
+                          //                 ),
+                          //               ),
+                          //             ],
+                          //           ),
+                          //           GestureDetector(
+                          //             onTap: () => !AuthService.isLoggedIn
+                          //                 ? showLoginPromptDialog(context)
+                          //                 : context.push(Routes.gameLandingPage),
+                          //             child: Column(
+                          //               mainAxisAlignment: MainAxisAlignment.end,
+                          //               children: [
+                          //                 _buildGradientBorderImage(context,
+                          //                     imagePath: AssetsPath.category4,
+                          //                     isShowLine: false,
+                          //                     onTap: () => !AuthService.isLoggedIn
+                          //                         ? showLoginPromptDialog(context)
+                          //                         : context.push(
+                          //                             Routes.gameLandingPage)),
+                          //                 Padding(
+                          //                   padding:
+                          //                       const EdgeInsets.only(right: 20),
+                          //                   child: TextWidget(
+                          //                     textContent: appLocalization.games,
+                          //                     tStyle: const TextStyle(
+                          //                       fontSize: 12,
+                          //                       fontWeight: FontWeight.w500,
+                          //                       fontFamily: 'Cabinet Grotesk',
+                          //                     ),
+                          //                   ),
+                          //                 ),
+                          //               ],
+                          //             ),
+                          //           ),
+                          //         ],
+                          //       ),
+                          //     ),
+                          //     // 25.hGap,
+                          //     // Padding(
+                          //     //   padding: EdgeInsets.symmetric(horizontal: 17.w),
+                          //     //   child: CommonSeeMoreListTile(
+                          //     //     txt: "Discover & Book Sevas",
+                          //     //     // appLocalization.exploreTemple,
+                          //     //     seeMoreText: appLocalization.showMore,
+                          //     //     isSeeMore: false,
+                          //     //     onTap: () {
+                          //     //       // context.push(
+                          //     //       //   Routes.allExploreTempleScreen,
+                          //     //       //   extra: exploreTemples,
+                          //     //       // );
+                          //     //     },
+                          //     //   ),
+                          //     // ),
+                          //     // 10.hGap,
+                          //     // widget.sevaLoading
+                          //     //     ? SizedBox(
+                          //     //         height: size.height * 0.32,
+                          //     //         child: Center(
+                          //     //             child: CircularProgressIndicator(
+                          //     //           color: Theme.of(context).primaryColor,
+                          //     //         )))
+                          //     //     : SizedBox(
+                          //     //         height: size.height * 0.315,
+                          //     //         child: widget.exploreTemple != null &&
+                          //     //                 widget.exploreTemple!.content
+                          //     //                     .isNotEmpty
+                          //     //             ? Padding(
+                          //     //                 padding: EdgeInsets.only(
+                          //     //                     left: 18.w, top: 10.h),
+                          //     //                 child: BlocBuilder<SevaBloc,
+                          //     //                     SevaState>(
+                          //     //                   builder: (context, state) {
+                          //     //                     return TempleExploreWidget(
+                          //     //                       temples: widget
+                          //     //                           .exploreTemple!.content,
+                          //     //                       exploreTemples:
+                          //     //                           widget.exploreTemple!,
+                          //     //                       // onFavTap: () {},
+                          //     //                     );
+                          //     //                   },
+                          //     //                 ),
+                          //     //               )
+                          //     //             : const Center(
+                          //     //                 child: Text("No Data Found")),
+                          //     //       )
+                          //   ],
+                          // ),
+                          // else
+                          // const Center(child: CircularProgressIndicator()),
+                          // const SpinnerWidget(),
+                          // HomeCategoryWidgets(),
+                          // const DivineWidget(),
+
+                          // const SizedBox(
+                          //   height: 200,
+                          //   child:
+                          //
+                          //
+                          //
+                          //   HorizontalVideoFeed(
+                          //     videoUrls: [
+                          //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                          //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                          //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                          //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                          //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                          //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                          //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                          //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                          //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                          //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                          //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                          //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                          //       "https://media.geeksforgeeks.org/wp-content/uploads/20210314115545/sample-video.mp4",
+                          //     ],
+                          //   ),
+                          // ),
+
+                          Padding(
+                            padding: const EdgeInsets.only(
+                              left: 15,
+                              right: 10,
+                            ),
+                            child: CommonSeeMoreListTile(
+                              txt: "Daily Divine Guidance",
+                              // appLocalization.exploreTemple,
+                              seeMoreText: appLocalization.showMore,
+                              isSeeMore: false,
+                              onTap: () {},
+                            ),
                           ),
-                        ),
-                        15.hGap,
-                        Padding(
-                          padding: EdgeInsets.only(right: 17.w, left: 17.w),
-                          child: AstroDashboard(
-                            items: [
-                              DashboardItem(
-                                  title: "Panchanga",
+                          15.hGap,
+                          Padding(
+                            padding: EdgeInsets.only(right: 17.w, left: 17.w),
+                            child: AstroDashboard(
+                              items: [
+                                DashboardItem(
+                                    title: "Panchanga",
+                                    description:
+                                        "Your daily guide to cosmic timings and rituals!",
+                                    iconPath: AssetsPath.calender_icon,
+                                    bg: AssetsPath.daily_left_top,
+                                    isTopIcon: false,
+                                    isRightSide: false,
+                                    onTap: () => context.push(
+                                        Routes.panchangWidget,
+                                        extra: widget.panchangData)),
+                                DashboardItem(
+                                  title: "Daiv Patra",
                                   description:
-                                      "Your daily guide to cosmic timings and rituals!",
-                                  iconPath: AssetsPath.calender_icon,
-                                  bg: AssetsPath.daily_left_top,
+                                      "Reveal your destiny through ancient wisdom!",
+                                  iconPath: AssetsPath.pathra_icon,
+                                  bg: AssetsPath.daily_right_top,
                                   isTopIcon: false,
+                                  isRightSide: true,
+                                  onTap: () => !AuthService.isLoggedIn
+                                      ? showLoginPromptDialog(context)
+                                      : context.push(Routes.tarotCardScreen),
+                                ),
+                                DashboardItem(
+                                  title: "Bhagya Chakra",
+                                  description:
+                                      "Spin the sacred wheel and uncover your future!",
+                                  iconPath: AssetsPath.bhagya_Chakra_Icon,
+                                  bg: AssetsPath.daily_left_bottom,
+                                  isTopIcon: true,
                                   isRightSide: false,
-                                  onTap: () => context.push(
-                                      Routes.panchangWidget,
-                                      extra: widget.panchangData)),
-                              DashboardItem(
-                                title: "Daiv Patra",
-                                description:
-                                    "Reveal your destiny through ancient wisdom!",
-                                iconPath: AssetsPath.pathra_icon,
-                                bg: AssetsPath.daily_right_top,
-                                isTopIcon: false,
-                                isRightSide: true,
-                                onTap: () => !AuthService.isLoggedIn
-                                    ? showLoginPromptDialog(context)
-                                    : context.push(Routes.tarotCardScreen),
-                              ),
-                              DashboardItem(
-                                title: "Bhagya Chakra",
-                                description:
-                                    "Spin the sacred wheel and uncover your future!",
-                                iconPath: AssetsPath.bhagya_Chakra_Icon,
-                                bg: AssetsPath.daily_left_bottom,
-                                isTopIcon: true,
-                                isRightSide: false,
-                                onTap: () => !AuthService.isLoggedIn
-                                    ? showLoginPromptDialog(context)
-                                    : context
-                                        .push(Routes.bhagyaChakraLandingPage),
-                              ),
-                              DashboardItem(
-                                title: "Ask a Question",
-                                description:
-                                    "Divine answers to life's biggest questions!",
-                                iconPath: AssetsPath.qustion_icon,
-                                bg: AssetsPath.daily_right_bottom,
-                                isTopIcon: true,
-                                isRightSide: true,
-                                onTap: () async {
-                                  final Uri url = Uri.parse(
-                                      'https://api.whatsapp.com/send?phone=918951264763');
+                                  onTap: () => !AuthService.isLoggedIn
+                                      ? showLoginPromptDialog(context)
+                                      : context
+                                          .push(Routes.bhagyaChakraLandingPage),
+                                ),
+                                DashboardItem(
+                                  title: "Ask a Question",
+                                  description:
+                                      "Divine answers to life's biggest questions!",
+                                  iconPath: AssetsPath.qustion_icon,
+                                  bg: AssetsPath.daily_right_bottom,
+                                  isTopIcon: true,
+                                  isRightSide: true,
+                                  onTap: () async {
+                                    final Uri url = Uri.parse(
+                                        'https://api.whatsapp.com/send?phone=918951264763');
 
-                                  if (!await launchUrl(url)) {
-                                    throw Exception('Could not launch $url');
-                                  }
-                                },
-                              ),
-                            ],
+                                    if (!await launchUrl(url)) {
+                                      throw Exception('Could not launch $url');
+                                    }
+                                  },
+                                ),
+                              ],
+                            ),
                           ),
-                        ),
-                        const CreateTempleWidget(),
-                        32.hGap,
-                        const BottomBanner(),
-                        // 50.hGap,
-                        // const SpiritualServiceWidget()
-                      ],
-                    ),
-                  )
-                ],
+                          const CreateTempleWidget(),
+                          32.hGap,
+                          const BottomBanner(),
+                          // 50.hGap,
+                          // const SpiritualServiceWidget()
+                        ],
+                      ),
+                    )
+                  ],
+                ),
               ),
             ),
           ),

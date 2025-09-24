@@ -267,8 +267,10 @@
 // }
 
 import 'dart:async';
+import 'package:daiv/module/home_screen/data/home_screen_reel.dart';
 import 'package:daiv/module/main_tab/presentation/argument/main_tab_argument.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
@@ -531,10 +533,6 @@ import 'package:visibility_detector/visibility_detector.dart';
 //   }
 // }
 
-import 'dart:async';
-import 'package:flutter/material.dart';
-import 'package:video_player/video_player.dart';
-import 'package:visibility_detector/visibility_detector.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 
 class ClipModel {
@@ -552,7 +550,9 @@ class ClipModel {
 }
 
 class ClipsRailWidget extends StatefulWidget {
-  const ClipsRailWidget({super.key});
+  final List<HomeScreeReelData> data;
+
+  const ClipsRailWidget({super.key, required this.data});
 
   @override
   State<ClipsRailWidget> createState() => _ClipsRailWidgetState();
@@ -564,16 +564,16 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
   bool _userInteracting = false;
   bool _isRailVisible = false;
 
-  final List<ClipModel> clips = List.generate(
-    10,
-    (i) => ClipModel(
-      id: "$i",
-      title: "Clip #$i",
-      thumbnailUrl: "https://picsum.photos/id/${i + 10}/300/500",
-      previewUrl:
-          "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
-    ),
-  );
+  // final List<ClipModel> clips = List.generate(
+  //   10,
+  //   (i) => ClipModel(
+  //     id: "$i",
+  //     title: "Clip #$i",
+  //     thumbnailUrl: "https://picsum.photos/id/${i + 10}/300/500",
+  //     previewUrl:
+  //         "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4",
+  //   ),
+  // );
 
   int currentIndex = 0;
   final Map<int, bool> _cardVisible = {}; // track per-card visibility
@@ -653,7 +653,7 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
     if (_scrollController.hasClients) {
       final pos = _scrollController.offset / 220.0;
       setState(() {
-        currentIndex = pos.round().clamp(0, clips.length - 1);
+        currentIndex = pos.round().clamp(0, widget.data.length - 1);
       });
     }
 
@@ -687,8 +687,10 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
           }
         }
       },
-      child: SizedBox(
-        height: 320,
+      child: Container(
+        margin: EdgeInsets.zero,
+        padding: EdgeInsets.zero,
+        height: 250,
         child: NotificationListener<ScrollNotification>(
           onNotification: (notification) {
             if (notification is ScrollStartNotification) _onUserScrollStart();
@@ -698,13 +700,13 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
           child: ListView.builder(
             controller: _scrollController,
             scrollDirection: Axis.horizontal,
-            itemCount: clips.length + 1,
+            itemCount: widget.data.length + 1,
             padding: const EdgeInsets.symmetric(horizontal: 12),
             itemBuilder: (context, index) {
-              if (index == clips.length) return _buildCTA();
+              if (index == widget.data.length) return _buildCTA();
 
               return VisibilityDetector(
-                key: Key('clip-${clips[index].id}'),
+                key: Key('clip-${widget.data[index].id}'),
 
                 onVisibilityChanged: (info) {
                   final visible = info.visibleFraction > 0.5;
@@ -722,9 +724,11 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
                 //   });
                 // },
                 child: ClipCard(
-                  clip: clips[index],
+                  clip: widget.data[index],
                   isActive: index == currentIndex,
                   isVisible: _cardVisible[index] ?? false,
+                  onTap: () {},
+                  isLiked: widget.data[index].isLiked ?? false,
                 ),
               );
             },
@@ -736,8 +740,8 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
 
   Widget _buildCTA() {
     return Container(
-      width: 200,
-      margin: const EdgeInsets.only(right: 12, top: 16, bottom: 16),
+      width: 165.w,
+      margin: const EdgeInsets.only(right: 12, bottom: 16),
       child: ElevatedButton(
         onPressed: () => context.push(Routes.mainTab, extra: 2),
         style: ElevatedButton.styleFrom(
@@ -752,16 +756,19 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
 }
 
 class ClipCard extends StatefulWidget {
-  final ClipModel clip;
+  final HomeScreeReelData clip;
   final bool isActive;
   final bool isVisible;
+  final VoidCallback onTap;
+  final bool isLiked;
 
-  const ClipCard({
-    super.key,
-    required this.clip,
-    required this.isActive,
-    required this.isVisible,
-  });
+  const ClipCard(
+      {super.key,
+      required this.clip,
+      required this.isActive,
+      required this.isVisible,
+      required this.onTap,
+      required this.isLiked});
 
   @override
   State<ClipCard> createState() => _ClipCardState();
@@ -771,6 +778,13 @@ class _ClipCardState extends State<ClipCard> {
   VideoPlayerController? _controller;
   bool _loadFailed = false;
   bool _initialized = false;
+  bool isLiked = false;
+
+  @override
+  void initState() {
+    isLiked = widget.isLiked;
+    super.initState();
+  }
 
   @override
   void didUpdateWidget(covariant ClipCard oldWidget) {
@@ -778,22 +792,22 @@ class _ClipCardState extends State<ClipCard> {
 
     if (_controller == null && widget.isVisible) {
       // Initialize only once
-      _controller =
-          VideoPlayerController.networkUrl(Uri.parse(widget.clip.previewUrl))
-            ..setLooping(true)
-            ..setVolume(0)
-            ..initialize().then((_) {
-              if (mounted) {
-                setState(() {
-                  _initialized = true;
-                });
-                if (widget.isActive && widget.isVisible) {
-                  _controller?.play();
-                }
-              }
-            }).catchError((_) {
-              setState(() => _loadFailed = true);
+      _controller = VideoPlayerController.networkUrl(
+          Uri.parse(widget.clip.videoUrl ?? ""))
+        ..setLooping(true)
+        ..setVolume(0)
+        ..initialize().then((_) {
+          if (mounted) {
+            setState(() {
+              _initialized = true;
             });
+            if (widget.isActive && widget.isVisible) {
+              _controller?.play();
+            }
+          }
+        }).catchError((_) {
+          setState(() => _loadFailed = true);
+        });
     }
 
     // Play/pause safely after initialization
@@ -817,20 +831,17 @@ class _ClipCardState extends State<ClipCard> {
     return GestureDetector(
       onTap: () => context.push(
         Routes.mainTab,
-        extra: MainTabArgument(
-            index: 2,
-            url:
-                "https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4"),
+        extra: MainTabArgument(index: 2, url: widget.clip.videoUrl ?? ""),
       ),
       child: Container(
-        width: 200,
-        margin: const EdgeInsets.only(right: 1, top: 16, bottom: 16),
+        width: 170.w,
+        margin: const EdgeInsets.only(right: 1, top: 0, bottom: 16),
         child: Card(
           shape:
               RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           clipBehavior: Clip.antiAlias,
           child: Padding(
-            padding: const EdgeInsets.all(12.0),
+            padding: const EdgeInsets.all(8.0),
             child: Stack(
               children: [
                 if (_loadFailed)
@@ -838,54 +849,75 @@ class _ClipCardState extends State<ClipCard> {
                       child: Icon(Icons.error, color: Colors.red, size: 50))
                 else if (!_initialized)
                   Image.network(
-                    widget.clip.thumbnailUrl,
+                    widget.clip.thumbnatilUrl ?? "",
                     fit: BoxFit.cover,
                     width: double.infinity,
                     height: double.infinity,
                   )
                 else
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(12),
                     child: VideoPlayer(_controller!),
                   ),
                 Positioned(
-                  top: 8,
+                  top: 6,
                   right: 0,
-                  child: SizedBox(
-                    height: 45,
-                    width: 45,
-                    child: Image.asset(AssetsPath.clipLikeIcon
-                        // AssetsPath.clipUnLikeIcon,
+                  child: GestureDetector(
+                    onTap: () {
+                      widget.onTap();
+                      setState(() {
+                        isLiked = !isLiked;
+                      });
+                    },
+                    child: SizedBox(
+                        height: 35,
+                        width: 35,
+                        child: isLiked
+                            ? Image.asset(AssetsPath.clipLikeIcon
+                                // AssetsPath.clipUnLikeIcon,
+                                )
+                            : Image.asset(
+                                AssetsPath.clipUnLikeIcon,
+                              )
+                        // : Lottie.asset(
+                        //     GifPath.clipFavAnimation,
+                        //     repeat: false,
+                        //     onLoaded: (composition) {
+                        //       Future.delayed(composition.duration, () {
+                        //         if (mounted) {
+                        //           setState(() {
+                        //             // isAnimationCompleted = true;
+                        //           });
+                        //         }
+                        //       });
+                        //     },
+                        //   ),
                         ),
-
-                    // Lottie.asset(
-                    //   GifPath.clipFavAnimation,
-                    //   repeat: false,
-                    //   onLoaded: (composition) {
-                    //     Future.delayed(composition.duration, () {
-                    //       if (mounted) {
-                    //         setState(() {
-                    //           // isAnimationCompleted = true;
-                    //         });
-                    //       }
-                    //     });
-                    //   },
-                    // ),
                   ),
                 ),
                 Positioned(
                   bottom: 8,
                   left: 8,
                   right: 8,
-                  child: Text(
-                    widget.clip.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                      shadows: [Shadow(blurRadius: 4, color: Colors.black)],
-                    ),
+                  child: Row(
+                    children: [
+                      const CircleAvatar(
+                        backgroundImage: AssetImage(AssetsPath.daivLogo),
+                        radius: 10,
+                      ),
+                      5.wGap,
+                      Text(
+                        widget.clip.title ?? "",
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                          fontSize: 10,
+                          shadows: [Shadow(blurRadius: 4, color: Colors.black)],
+                        ),
+                      ),
+                    ],
                   ),
                 ),
               ],
