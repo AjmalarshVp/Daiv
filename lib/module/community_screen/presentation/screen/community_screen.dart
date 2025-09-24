@@ -11,8 +11,8 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 class CommunityChannel {
   final String title;
@@ -115,7 +115,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
                             10.wGap,
                             Text(
                               appLocalization.communityChannels,
-                              style:style.bold18?.copyWith(
+                              style: style.bold18?.copyWith(
                                 fontFamily: "CabinetGrotesk",
                                 fontWeight: FontWeight.w700,
                               ),
@@ -169,7 +169,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
                             10.wGap,
                             Text(
                               appLocalization.exploreChannels,
-                              style:style.bold18?.copyWith(
+                              style: style.bold18?.copyWith(
                                 fontFamily: "CabinetGrotesk",
                                 fontWeight: FontWeight.w700,
                               ),
@@ -198,8 +198,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
                                     .copyWith(
                                       color: const Color(0xff8C5E26),
                                       decoration: TextDecoration.underline,
-                                      decorationColor:
-                                          const Color(0xff8C5E26),
+                                      decorationColor: const Color(0xff8C5E26),
                                     ),
                               ),
                             ),
@@ -288,11 +287,12 @@ class CommunityChannelWidget extends StatelessWidget {
         backgroundImage:
             NetworkImage(community.templeThumbnail?.filePath ?? ''),
       ),
-      title: Text(community.templeName ?? '',
-          style: style.bold16?.copyWith(
-            fontFamily: "CabinetGrotesk",
-            fontWeight: FontWeight.w700,
-          ),
+      title: Text(
+        community.templeName ?? '',
+        style: style.bold16?.copyWith(
+          fontFamily: "CabinetGrotesk",
+          fontWeight: FontWeight.w700,
+        ),
       ),
       subtitle: Text(
         community.mythology ?? '',
@@ -327,11 +327,13 @@ class ExploreChannelWidget extends StatelessWidget {
       leading: CircleAvatar(
         backgroundImage: NetworkImage(channel.templeThumbnail?.filePath ?? ''),
       ),
-      title: Text(channel.templeName ?? '',
+      title: Text(
+        channel.templeName ?? '',
         style: style.bold16?.copyWith(
           fontFamily: "CabinetGrotesk",
           fontWeight: FontWeight.w700,
-        ),),
+        ),
+      ),
       subtitle: Text(
         '${channel.followerCount?.toInt()} ${localization.followers}',
         style: themeData

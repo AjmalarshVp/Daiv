@@ -43,7 +43,6 @@ class PujariCardWidget extends StatelessWidget {
                 height: 200.h,
                 margin: const EdgeInsets.all(0),
                 decoration: BoxDecoration(
-
                   borderRadius: BorderRadius.circular(13),
                   image: DecorationImage(
                     image: NetworkImage(assets),
