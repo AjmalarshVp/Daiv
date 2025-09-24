@@ -309,7 +309,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                     decoration: BoxDecoration(
                                         shape: BoxShape.circle,
                                         color: _currentBannerIndex == index
-                                            ? const Color(0xffAE6F29)
+                                            ? Color(0xffAE6F29)
                                             : Colors.grey.shade500),
                                   ),
                                 ),
@@ -540,6 +540,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           //     ],
                           //   ),
                           // ),
+
 
                           Padding(
                             padding: const EdgeInsets.only(
