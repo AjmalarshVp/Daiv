@@ -139,4 +139,6 @@ class Routes {
   static const SevaPreviewScreen = '/SevaPreviewScreen';
   static const deitiesListScreen = '/deitiesListScreen';
 
+  static const pujaListingScreen = '/pujaListingScreen';
+
 }

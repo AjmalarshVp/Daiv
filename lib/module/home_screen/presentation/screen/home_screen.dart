@@ -30,7 +30,10 @@ import 'package:flutter_carousel_widget/flutter_carousel_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../utils/constants/routes_name.dart';
+import '../../../../widget/screen_card_shimmer.dart';
+import '../../../../widget/video_card_shimmer.dart';
 import '../../../authentication/presentation/bloc/auth_bloc.dart';
+import '../../../media/presentation/widgets/daily_devotion_card.dart';
 import '../../../seva/presentation/args/ecplore_temple_by_id.dart';
 import '../../../seva/presentation/widgets/temple_explore_widget.dart';
 import '../../../store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
@@ -39,6 +42,8 @@ import '../widgets/daily_dive.dart';
 import '../widgets/greeting_header.dart';
 import '../widgets/home_category_widgets.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:daiv/module/home_screen/presentation/widgets/ganesh_puja_card.dart';
+
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -303,128 +308,128 @@ class _HomeScreenState extends State<HomeScreen> {
                                 right: 1.w,
                                 left: 15.w,
                               ),
-                              child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Column(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      _buildGradientBorderImage(context,
-                                          imagePath: AssetsPath.category1,
-                                          onTap: () => !AuthService.isLoggedIn
-                                              ? showLoginPromptDialog(context)
-                                              : context
-                                                  .push(
-                                                      Routes
-                                                          .allExploreTempleScreen,
-                                                      extra: ExploreTempleById(
-                                                          id: null, type: null))
-                                                  .then(
-                                                    (value) => sevaBloc.add(
-                                                        GetAllExploreTempleEvent()),
-                                                  )),
-                                      Padding(
-                                        padding:
-                                            const EdgeInsets.only(right: 20),
-                                        child: TextWidget(
-                                          textContent: appLocalization.seva,
-                                          tStyle: const TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            fontFamily: 'Cabinet Grotesk',
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Column(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      _buildGradientBorderImage(context,
-                                          imagePath: AssetsPath.category2,
-                                          onTap: () => !AuthService.isLoggedIn
-                                              ? showLoginPromptDialog(context)
-                                              : context.push(
-                                                  Routes
-                                                      .productsAndCategoryScreen,
-                                                  extra:
-                                                      ProductsCategoryScreenArgs(
-                                                          context: context))),
-                                      Padding(
-                                        padding:
-                                            const EdgeInsets.only(right: 20),
-                                        child: TextWidget(
-                                          textContent: appLocalization.samagri,
-                                          tStyle: const TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            fontFamily: 'Cabinet Grotesk',
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  Column(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      _buildGradientBorderImage(context,
-                                          imagePath: AssetsPath.category3,
-                                          onTap: () => !AuthService.isLoggedIn
-                                              ? showLoginPromptDialog(context)
-                                              : context.push(
-                                                  Routes.pujariLandingScreen)),
-                                      Padding(
-                                        padding:
-                                            const EdgeInsets.only(right: 20),
-                                        child: TextWidget(
-                                          textContent: appLocalization.purohith,
-                                          tStyle: const TextStyle(
-                                            fontSize: 12,
-                                            fontWeight: FontWeight.w500,
-                                            fontFamily: 'Cabinet Grotesk',
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  GestureDetector(
-                                    onTap: () => !AuthService.isLoggedIn
-                                        ? showLoginPromptDialog(context)
-                                        : context.push(Routes.gameLandingPage),
-                                    child: Column(
-                                      mainAxisAlignment: MainAxisAlignment.end,
-                                      children: [
-                                        _buildGradientBorderImage(context,
-                                            imagePath: AssetsPath.category4,
-                                            isShowLine: false,
-                                            onTap: () => !AuthService.isLoggedIn
-                                                ? showLoginPromptDialog(context)
-                                                : context.push(
-                                                    Routes.gameLandingPage)),
-                                        Padding(
-                                          padding:
-                                              const EdgeInsets.only(right: 20),
-                                          child: TextWidget(
-                                            textContent: appLocalization.games,
-                                            tStyle: const TextStyle(
-                                              fontSize: 12,
-                                              fontWeight: FontWeight.w500,
-                                              fontFamily: 'Cabinet Grotesk',
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                ],
-                              ),
+                              // child: Row(
+                              //   mainAxisAlignment:
+                              //       MainAxisAlignment.spaceBetween,
+                              //   children: [
+                              //     Column(
+                              //       mainAxisAlignment: MainAxisAlignment.end,
+                              //       children: [
+                              //         _buildGradientBorderImage(context,
+                              //             imagePath: AssetsPath.category1,
+                              //             onTap: () => !AuthService.isLoggedIn
+                              //                 ? showLoginPromptDialog(context)
+                              //                 : context
+                              //                     .push(
+                              //                         Routes
+                              //                             .allExploreTempleScreen,
+                              //                         extra: ExploreTempleById(
+                              //                             id: null, type: null))
+                              //                     .then(
+                              //                       (value) => sevaBloc.add(
+                              //                           GetAllExploreTempleEvent()),
+                              //                     )),
+                              //         Padding(
+                              //           padding:
+                              //               const EdgeInsets.only(right: 20),
+                              //           child: TextWidget(
+                              //             textContent: appLocalization.seva,
+                              //             tStyle: const TextStyle(
+                              //               fontSize: 12,
+                              //               fontWeight: FontWeight.w500,
+                              //               fontFamily: 'Cabinet Grotesk',
+                              //             ),
+                              //           ),
+                              //         ),
+                              //       ],
+                              //     ),
+                              //     Column(
+                              //       mainAxisAlignment: MainAxisAlignment.end,
+                              //       children: [
+                              //         _buildGradientBorderImage(context,
+                              //             imagePath: AssetsPath.category2,
+                              //             onTap: () => !AuthService.isLoggedIn
+                              //                 ? showLoginPromptDialog(context)
+                              //                 : context.push(
+                              //                     Routes
+                              //                         .productsAndCategoryScreen,
+                              //                     extra:
+                              //                         ProductsCategoryScreenArgs(
+                              //                             context: context))),
+                              //         Padding(
+                              //           padding:
+                              //               const EdgeInsets.only(right: 20),
+                              //           child: TextWidget(
+                              //             textContent: appLocalization.samagri,
+                              //             tStyle: const TextStyle(
+                              //               fontSize: 12,
+                              //               fontWeight: FontWeight.w500,
+                              //               fontFamily: 'Cabinet Grotesk',
+                              //             ),
+                              //           ),
+                              //         ),
+                              //       ],
+                              //     ),
+                              //     Column(
+                              //       mainAxisAlignment: MainAxisAlignment.end,
+                              //       children: [
+                              //         _buildGradientBorderImage(context,
+                              //             imagePath: AssetsPath.category3,
+                              //             onTap: () => !AuthService.isLoggedIn
+                              //                 ? showLoginPromptDialog(context)
+                              //                 : context.push(
+                              //                     Routes.pujariLandingScreen)),
+                              //         Padding(
+                              //           padding:
+                              //               const EdgeInsets.only(right: 20),
+                              //           child: TextWidget(
+                              //             textContent: appLocalization.purohith,
+                              //             tStyle: const TextStyle(
+                              //               fontSize: 12,
+                              //               fontWeight: FontWeight.w500,
+                              //               fontFamily: 'Cabinet Grotesk',
+                              //             ),
+                              //           ),
+                              //         ),
+                              //       ],
+                              //     ),
+                              //     GestureDetector(
+                              //       onTap: () => !AuthService.isLoggedIn
+                              //           ? showLoginPromptDialog(context)
+                              //           : context.push(Routes.gameLandingPage),
+                              //       child: Column(
+                              //         mainAxisAlignment: MainAxisAlignment.end,
+                              //         children: [
+                              //           _buildGradientBorderImage(context,
+                              //               imagePath: AssetsPath.category4,
+                              //               isShowLine: false,
+                              //               onTap: () => !AuthService.isLoggedIn
+                              //                   ? showLoginPromptDialog(context)
+                              //                   : context.push(
+                              //                       Routes.gameLandingPage)),
+                              //           Padding(
+                              //             padding:
+                              //                 const EdgeInsets.only(right: 20),
+                              //             child: TextWidget(
+                              //               textContent: appLocalization.games,
+                              //               tStyle: const TextStyle(
+                              //                 fontSize: 12,
+                              //                 fontWeight: FontWeight.w500,
+                              //                 fontFamily: 'Cabinet Grotesk',
+                              //               ),
+                              //             ),
+                              //           ),
+                              //         ],
+                              //       ),
+                              //     ),
+                              //   ],
+                              // ),
                             ),
                             25.hGap,
                             Padding(
                               padding: EdgeInsets.symmetric(horizontal: 17.w),
                               child: CommonSeeMoreListTile(
-                                txt: "Discover & Book Sevas",
+                                txt: "Discover Sevas",
                                 // appLocalization.exploreTemple,
                                 seeMoreText: appLocalization.showMore,
                                 isSeeMore: false,
@@ -438,12 +443,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                             10.hGap,
                             widget.sevaLoading
-                                ? SizedBox(
-                                    height: size.height * 0.32,
-                                    child: Center(
-                                        child: CircularProgressIndicator(
-                                      color: Theme.of(context).primaryColor,
-                                    )))
+                                ? const DailyDevotionCardShimmer(itemCount: 4,)
                                 : SizedBox(
                                     height: size.height * 0.315,
                                     child: widget.exploreTemple != null &&
@@ -467,7 +467,39 @@ class _HomeScreenState extends State<HomeScreen> {
                                           )
                                         : const Center(
                                             child: Text("No Data Found")),
-                                  )
+                                  ),
+                            // 25.hGap,
+                            // Padding(
+                            //   padding: EdgeInsets.symmetric(horizontal: 17.w),
+                            //   child: CommonSeeMoreListTile(
+                            //     txt: "Special Pujas for You",
+                            //     seeMoreText: "See All",
+                            //     isSeeMore: true,
+                            //     onTap: () {
+                            //       context.push(Routes.pujaListingScreen);
+                            //     },
+                            //   ),
+                            // ),
+                            // 10.hGap,
+                            // SizedBox(
+                            //   height: 240,
+                            //   child: ListView(
+                            //     scrollDirection: Axis.horizontal,
+                            //     children: [
+                            //       GaneshPujaCard(
+                            //         title: "ganesh Puja",
+                            //         imageUrl: "https://yourcdn.com/satyanarayan.jpg",
+                            //         onBookTap: () {
+                            //           context.push(Routes.pujaDetailScreen, extra: "ganesh Puja");
+                            //         },
+                            //         onCardTap: () {
+                            //           context.push(Routes.pujaDetailScreen, extra: "ganesh Puja");
+                            //         },
+                            //       ),
+                            //     ],
+                            //   ),
+                            // ),
+
                           ],
                         ),
                         // else
@@ -551,7 +583,45 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
                         const CreateTempleWidget(),
-                        32.hGap,
+
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 17.w),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              CommonSeeMoreListTile(
+                                txt: "Book Puja",
+                                isSeeMore: true,
+                                onTap: () {
+                                  context.push(Routes.pujaListingScreen);
+                                },
+                              ),
+                            ],
+                          ),
+                        ),
+                        10.hGap,
+                        Padding(
+                          padding: const EdgeInsets.all(12.0),
+                          child: SizedBox(
+                            height: 200,
+                            child: ListView.separated(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: 4,
+                              itemBuilder: (BuildContext context, int index) {
+                                return GaneshPujaCard(
+                                  title: "Ganesh Puja ${index + 1}",
+                                  imageUrl:
+                                  "https://tse1.mm.bing.net/th/id/OIP.nsWXDB_ItjIZSrCRzXxQTAHaEu?pid=Api&P=0&h=180",
+                                );
+                              },
+                              separatorBuilder: (BuildContext context, int index) {
+                                return const SizedBox(width: 10);
+                              },
+                            ),
+                          ),
+                        ),
+
+                        30.hGap,
                         const BottomBanner(),
                         // 50.hGap,
                         // const SpiritualServiceWidget()

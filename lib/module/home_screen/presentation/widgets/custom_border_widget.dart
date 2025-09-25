@@ -23,16 +23,16 @@ class GradientBorderImage extends StatelessWidget {
           top: 0,
           bottom: 0,
           right: 0,
-          width: 4, // Thickness of the right border
+          width: 4,
           child: Container(
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Color(0xFFCD9738), // Light golden
-                  Color(0xFFB56B25), // Mid-tone
-                  Color(0xFF8C4B12), // Darker shade
+                  Color(0xFFCD9738),
+                  Color(0xFFB56B25),
+                  Color(0xFF8C4B12),
                 ],
                 stops: [0.0, 0.5, 0.0],
               ),
