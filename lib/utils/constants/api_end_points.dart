@@ -194,4 +194,6 @@ class ApiEndPoints {
   static String verifyMerchandisePayment = 'e-commerce/order/payment-status';
   static String howeScreenReel = 'reels/clips/mobile/all';
   static String howeScreenPujaList = 'specialPuja/user/discover';
+
+  static String howeScreenPujaDetails(int id) => 'specialPuja/user/puja/$id';
 }

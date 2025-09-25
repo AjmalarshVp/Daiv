@@ -56,6 +56,7 @@ import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
 import 'package:daiv/module/help_center/presentation/screens/report_an_issue.dart';
 import 'package:daiv/module/help_center/presentation/screens/seva_raised_issue.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
+import 'package:daiv/module/home_screen/presentation/args/puja_details_args.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/language_selection_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
@@ -819,10 +820,12 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
-      path: Routes.ganapatiPujaScreen,
+      path: Routes.homePujaDetailsScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
         key: state.pageKey,
-        child: const GanapatiPujaScreen(),
+        child: GanapatiPujaScreen(
+          args: state.extra as PujaDetailsArgs,
+        ),
       ),
     ),
     GoRoute(

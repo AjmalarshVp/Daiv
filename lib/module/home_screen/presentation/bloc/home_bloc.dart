@@ -8,6 +8,8 @@ import 'package:daiv/module/home_screen/data/home_screen_reel.dart';
 import 'package:daiv/module/home_screen/domain/ihome_repository.dart';
 import 'package:meta/meta.dart';
 
+import '../../data/home_puja_details_model.dart';
+
 part 'home_event.dart';
 
 part 'home_state.dart';
@@ -18,7 +20,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc(this.repository) : super(HomeInitial()) {
     on<GetHomeBanner>(_getBanner);
     on<GetCreateDaivMandirBannerEvent>(_getCreateDaivMandirBannerEvent);
-    on<GetPujaList>(_getHomeScreenClip);
+    on<GetPujaList>(_getHomeScreenPuja);
+    on<GetPujaDetailsById>(_getPujaDetailsById);
   }
 
   _getBanner(GetHomeBanner event, emit) async {
@@ -41,11 +44,28 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
     }
   }
 
-  Future<void> _getHomeScreenClip(
+  Future<void> _getHomeScreenPuja(
       GetPujaList event, Emitter<HomeState> emit) async {
     try {
       List<HomeScreenPujaList> content = await repository.getPujaList();
       return emit(GetHomePujaList(data: content));
+    } catch (e) {
+      return emit(GetHomePujaListError());
+    }
+  }
+
+  Future<void> _getPujaDetailsById(
+      GetPujaDetailsById event, Emitter<HomeState> emit) async {
+    try {
+      HomePujaDetailsModel content =
+          await repository.getPujaDetailsById(event.id);
+
+      print("..........detiala............${content.pujaTitle}");
+      print("..........detiala............${content.pujaTitle}");
+      print("..........detiala............${content.pujaTitle}");
+      print("..........detiala............${content.pujaTitle}");
+      print("..........detiala............${content.pujaTitle}");
+      return emit(GetHomePujaDetails(data: content));
     } catch (e) {
       return emit(GetHomePujaListError());
     }

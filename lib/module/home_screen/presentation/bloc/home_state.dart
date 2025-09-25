@@ -27,5 +27,12 @@ final class GetHomePujaList extends HomeState {
   GetHomePujaList({required this.data});
 }
 
+  final class GetHomePujaDetails extends HomeState {
+  final HomePujaDetailsModel data;
+
+  GetHomePujaDetails({required this.data});
+}
+
 final class CreateDaivMandirErrorState extends HomeState {}
+
 final class GetHomePujaListError extends HomeState {}

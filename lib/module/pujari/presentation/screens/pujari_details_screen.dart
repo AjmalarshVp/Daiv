@@ -350,7 +350,7 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                         onPressed: isEnabled
                             ? () {
                                 context.push(
-                                  Routes.ganapatiPujaScreen,
+                                  Routes.selectPujariScreen,
                                   extra: PujariScreenArgs(
                                     date: dateTime.value,
                                     state: selectedState.value,

@@ -1,10 +1,13 @@
 import 'package:daiv/core/network/network_service.dart';
 import 'package:daiv/module/home_screen/data/CreateYourMandirModel.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
+import 'package:daiv/module/home_screen/data/home_puja_details_model.dart';
 import 'package:daiv/module/home_screen/data/home_puja_list.dart';
 import 'package:daiv/module/home_screen/data/home_screen_reel.dart';
 import 'package:daiv/module/home_screen/domain/ihome_repository.dart';
 import 'package:daiv/module/language/domain/use_case.dart';
+import 'package:daiv/module/store/cart/data/model/order_model.dart';
+import 'package:daiv/module/store/cart/data/model/payment_verify_model.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 
 final class HomeRepository implements IHomeRepository {
@@ -38,15 +41,37 @@ final class HomeRepository implements IHomeRepository {
     return CreateYourMandirModel.fromJson(res.body);
   }
 
-
   @override
   Future<List<HomeScreenPujaList>> getPujaList() async {
     final res =
-    await _networkService.get(endpoint: ApiEndPoints.howeScreenPujaList);
+        await _networkService.get(endpoint: ApiEndPoints.howeScreenPujaList);
     if (res.error) {
       throw res;
     }
     final data = HomeScreenPuja.fromJson(res.body);
     return data.content ?? [];
+  }
+
+  @override
+  Future<HomePujaDetailsModel> getPujaDetailsById(int id) async {
+    final res = await _networkService.get(
+        endpoint: ApiEndPoints.howeScreenPujaDetails(id));
+    if (res.error) {
+      throw res;
+    }
+    HomePujaDetailsModel data = HomePujaDetailsModel.fromJson(res.body);
+    return data;
+  }
+
+  @override
+  Future<PymnetOrderDetailsModel> initiatePayment(int cartId) {
+    // TODO: implement initiatePayment
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<PaymentVerifyModel> verifyPayment(String orderId) {
+    // TODO: implement verifyPayment
+    throw UnimplementedError();
   }
 }

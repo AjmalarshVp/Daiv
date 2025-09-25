@@ -646,6 +646,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                           imageUrl:
                                               pujaList[index].thumbnailImage ??
                                                   "",
+                                          id: pujaList[index].id ?? 0,
                                         );
                                       },
                                       separatorBuilder:
