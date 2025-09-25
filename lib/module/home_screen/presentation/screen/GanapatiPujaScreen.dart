@@ -2,9 +2,7 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 
@@ -16,9 +14,9 @@ class GanapatiPujaScreen extends StatefulWidget {
 }
 
 class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
-  // CHANGED: Two separate ValueNotifiers for start and end dates
-  final ValueNotifier<String> startDate = ValueNotifier<String>('DD/MM/YYYY');
-  final ValueNotifier<String> endDate = ValueNotifier<String>('DD/MM/YYYY');
+  // CHANGED: Simple variables instead of ValueNotifiers since no user interaction
+  String startDate = 'DD/MM/YYYY'; // Will be set from API
+  String endDate = 'DD/MM/YYYY'; // Will be set from API
   final ValueNotifier<int?> selectedShulk = ValueNotifier<int?>(null);
   late PageController _pageController;
   int _currentPage = 0;
@@ -27,6 +25,9 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
   void initState() {
     super.initState();
     _pageController = PageController();
+
+    // CHANGED: Remove date picker functionality
+    // Dates will be set from API instead
   }
 
   @override
@@ -37,44 +38,7 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
 
   bool showFullDescription = false;
 
-  // CHANGED: Simplified to pick only date (no time) but KEPT THE CUSTOM THEME
-  Future<void> _pickDate(BuildContext context, bool isStartDate) async {
-    DateTime? pickedDate = await showDatePicker(
-      context: context,
-      helpText: isStartDate ? "Choose Start Date" : "Choose End Date",
-      initialDate: DateTime.now(),
-      firstDate: DateTime(2000),
-      lastDate: DateTime(2100),
-      builder: (context, child) {
-        return Theme(
-          data: Theme.of(context).copyWith(
-            colorScheme: const ColorScheme.light(
-              primary: Color(0xffD0CBBD), // KEPT: Main color
-              onPrimary: Colors.white, // KEPT: Text color on primary
-              onSurface: Colors.black, // KEPT: Unselected text color
-            ),
-            textButtonTheme: TextButtonThemeData(
-              style: TextButton.styleFrom(
-                foregroundColor: const Color(0xffAE6F29), // KEPT: Button color
-              ),
-            ),
-          ),
-          child: child!,
-        );
-      },
-    );
-
-    if (pickedDate != null) {
-      // CHANGED: Format only as date without time
-      final formattedDate = DateFormat("dd/MM/yyyy").format(pickedDate);
-
-      if (isStartDate) {
-        startDate.value = formattedDate;
-      } else {
-        endDate.value = formattedDate;
-      }
-    }
-  }
+  // CHANGED: REMOVED the _pickDate method completely since no date selection needed
 
   @override
   Widget build(BuildContext context) {
@@ -102,7 +66,7 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 🪔 Ganapati Image
+              // 🪔 Ganapati Image (unchanged)
               SizedBox(
                 height: 220,
                 child: PageView(
@@ -168,7 +132,7 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
               ),
               const SizedBox(height: 8),
 
-              // 🪔 Description with show more
+              // 🪔 Description with show more (unchanged)
               Text(
                 showFullDescription
                     ? "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam..."
@@ -203,57 +167,44 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
 
               const SizedBox(height: 24),
 
-              // 🪔 Puja Date Section - CHANGED: Now has two date pickers
+              // 🪔 Puja Date Section - CHANGED: Static display boxes only
               const Text(
                 "Puja Date",
                 style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 8),
 
-              // CHANGED: Start Date Picker
+              // CHANGED: Static date display boxes (no interaction)
               Row(
                 children: [
+                  // Start Date Box (Static)
                   Expanded(
-                    child: ValueListenableBuilder(
-                      valueListenable: startDate,
-                      builder: (context, val, _) {
-                        return GestureDetector(
-                          onTap: () => _pickDate(context, true),
-                          child: Container(
-                            height: 52,
-                            width: MediaQuery.of(context).size.width,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: const Color(0xFFB0B0B0),
-                                width: 1.0,
-                              ),
-                            ),
-                            padding: const EdgeInsets.all(16.0),
-                            child: Center(
-                              child: Text(
-                                startDate.value,
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    fontSize: 16.0,
-                                    fontWeight: FontWeight.bold,
-                                    color: startDate.value != 'DD/MM/YYYY'
-                                        ? Colors.black
-                                        : const Color(0xFF4C4C4C),
-                                    fontFamily: "CabinetGrotesk"),
-                              ),
-                              // const Icon(
-                              //   Icons.calendar_today,
-                              //   size: 24.0,
-                              //   color: Colors.grey,
-                              // ),
-                            ),
-                          ),
-                        );
-                      },
+                    child: Container(
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: const Color(0xFFB0B0B0),
+                          width: 1.0,
+                        ),
+                      ),
+                      child: Center(
+                        child: Text(
+                          startDate, // Will be set from API
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                              fontSize: 16.0,
+                              fontWeight: FontWeight.bold,
+                              color: startDate != 'DD/MM/YYYY'
+                                  ? Colors.black
+                                  : const Color(0xFF4C4C4C),
+                              fontFamily: "CabinetGrotesk"),
+                        ),
+                      ),
                     ),
                   ),
+
                   const Padding(
                     padding: EdgeInsets.symmetric(horizontal: 8.0),
                     child: Text(
@@ -266,53 +217,42 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
                     ),
                   ),
 
-                  // CHANGED: End Date Picker
+                  // End Date Box (Static)
                   Expanded(
-                    child: ValueListenableBuilder(
-                      valueListenable: endDate,
-                      builder: (context, val, _) {
-                        return GestureDetector(
-                          onTap: () => _pickDate(context, false),
-                          child: Container(
-                            height: 52,
-                            width: MediaQuery.of(context).size.width,
-                            decoration: BoxDecoration(
-                              color: Colors.white,
-                              borderRadius: BorderRadius.circular(12),
-                              border: Border.all(
-                                color: const Color(0xFFB0B0B0),
-                                width: 1.0,
-                              ),
-                            ),
-                            padding: const EdgeInsets.all(16.0),
-                            child: Center(
-                              child: Text(
-                                endDate.value,
-                                style: TextStyle(
-                                    fontSize: 16.0,
-                                    fontWeight: FontWeight.bold,
-                                    color: endDate.value != 'DD/MM/YYYY'
-                                        ? Colors.black
-                                        : const Color(0xFF4C4C4C),
-                                    fontFamily: "CabinetGrotesk"),
-                              ),
-                            ),
-                          ),
-                        );
-                      },
+                    child: Container(
+                      height: 52,
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: const Color(0xFFB0B0B0),
+                          width: 1.0,
+                        ),
+                      ),
+                      child: Center(
+                        child: Text(
+                          endDate, // Will be set from API
+                          style: TextStyle(
+                              fontSize: 16.0,
+                              fontWeight: FontWeight.bold,
+                              color: endDate != 'DD/MM/YYYY'
+                                  ? Colors.black
+                                  : const Color(0xFF4C4C4C),
+                              fontFamily: "CabinetGrotesk"),
+                        ),
+                      ),
                     ),
                   ),
                 ],
               ),
 
-              // CHANGED: Added the descriptive text from new UI
+              // Descriptive text
               const SizedBox(height: 12),
               const Text(
                 "After booking, a WhatsApp community link will be shared-join to get complete puja updates.",
                 style: TextStyle(
                   fontSize: 10,
                   color: Colors.black87,
-                  // fontStyle: FontStyle.italic,
                 ),
               ),
 
@@ -498,21 +438,18 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
               const SizedBox(height: 34),
 
               // 🪔 Book Button - CHANGED: Updated validation logic
-              ValueListenableBuilder3<String, String, int?>(
-                first: startDate,
-                second: endDate,
-                third: selectedShulk,
-                builder: (context, start, end, shulk, _) {
-                  final isEnabled = start != "DD/MM/YYYY" &&
-                      end != "DD/MM/YYYY" &&
-                      shulk != null;
+              ValueListenableBuilder<int?>(
+                valueListenable: selectedShulk,
+                builder: (context, shulk, _) {
+                  // CHANGED: Only check shulk selection since dates come from API
+                  final isEnabled = shulk != null;
 
                   return CommonElevatedButton(
                     isDisable: !isEnabled,
                     onPressed: isEnabled
                         ? () {
                             debugPrint(
-                                "Booked for Start: $start, End: $end, Shulk: $shulk");
+                                "Booked for Dates: $startDate to $endDate, Shulk: $shulk");
                           }
                         : null,
                     label: "Book",
@@ -523,67 +460,6 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
           ),
         ),
       ),
-    );
-  }
-}
-
-/// Helper class to listen to 2 ValueNotifiers at once
-class ValueListenableBuilder2<A, B> extends StatelessWidget {
-  final ValueListenable<A> first;
-  final ValueListenable<B> second;
-  final Widget Function(BuildContext, A, B, Widget?) builder;
-
-  const ValueListenableBuilder2({
-    super.key,
-    required this.first,
-    required this.second,
-    required this.builder,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder<A>(
-      valueListenable: first,
-      builder: (context, a, _) {
-        return ValueListenableBuilder<B>(
-          valueListenable: second,
-          builder: (context, b, child) => builder(context, a, b, child),
-        );
-      },
-    );
-  }
-}
-
-/// NEW: Helper class to listen to 3 ValueNotifiers at once
-class ValueListenableBuilder3<A, B, C> extends StatelessWidget {
-  final ValueListenable<A> first;
-  final ValueListenable<B> second;
-  final ValueListenable<C> third;
-  final Widget Function(BuildContext, A, B, C, Widget?) builder;
-
-  const ValueListenableBuilder3({
-    super.key,
-    required this.first,
-    required this.second,
-    required this.third,
-    required this.builder,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder<A>(
-      valueListenable: first,
-      builder: (context, a, _) {
-        return ValueListenableBuilder<B>(
-          valueListenable: second,
-          builder: (context, b, __) {
-            return ValueListenableBuilder<C>(
-              valueListenable: third,
-              builder: (context, c, child) => builder(context, a, b, c, child),
-            );
-          },
-        );
-      },
     );
   }
 }
