@@ -6,6 +6,7 @@ import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
 import 'package:daiv/module/home_clip_screen/domain/home_clip_repository.dart';
 import 'package:daiv/module/home_clip_screen/presentation/bloc/home_clip_bloc.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
+import 'package:daiv/module/home_screen/data/home_puja_list.dart';
 import 'package:daiv/module/home_screen/data/home_screen_reel.dart';
 import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/bottom_banner.dart';
@@ -81,7 +82,9 @@ class _HomeScreenState extends State<HomeScreen> {
   late SevaBloc sevaBloc;
   late HomeClipBloc homeClipBloc;
   List<HomeScreeReelData> reelsData = [];
+  List<HomeScreenPujaList> pujaList = [];
   bool isReelsLoading = true;
+  bool isPujaList = true;
 
   @override
   void initState() {
@@ -134,7 +137,8 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         BlocProvider(
             create: (context) => HomeBloc(HomeRepository())
-              ..add(GetCreateDaivMandirBannerEvent())),
+              ..add(GetCreateDaivMandirBannerEvent())
+              ..add(GetPujaList())),
         BlocProvider(create: (context) => homeClipBloc),
       ],
       child: BlocListener<HomeBloc, HomeState>(
@@ -149,6 +153,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 builder: (_) => const CreateMandirBottomSheet(),
               );
             }
+          }
+          if (state is GetHomePujaList) {
+            isPujaList = false;
+            pujaList = state.data;
           }
         },
         child: BlocListener<SevaBloc, SevaState>(
@@ -604,7 +612,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           const CreateTempleWidget(),
 
                           Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 17.w),
+                            padding: EdgeInsets.symmetric(horizontal: 12.w),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -619,28 +627,35 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
 
-                          Padding(
-                            padding: const EdgeInsets.all(12.0),
-                            child: SizedBox(
-                              height: 200,
-                              child: ListView.separated(
-                                scrollDirection: Axis.horizontal,
-                                itemCount: 4,
-                                itemBuilder: (BuildContext context, int index) {
-                                  return GaneshPujaCard(
-                                    title: "Ganesh Puja ${index + 1}",
-                                    imageUrl:
-                                        "https://tse1.mm.bing.net/th/id/OIP.nsWXDB_ItjIZSrCRzXxQTAHaEu?pid=Api&P=0&h=180",
-                                  );
-                                },
-                                separatorBuilder:
-                                    (BuildContext context, int index) {
-                                  return const SizedBox(width: 10);
-                                },
-                              ),
-                            ),
-                          ),
-                          10.hGap,
+                          isPujaList
+                              ? const DailyDevotionCardShimmer(
+                                  itemCount: 5,
+                                )
+                              : Padding(
+                                  padding: EdgeInsets.only(left: 16.w, top: 10),
+                                  child: SizedBox(
+                                    height: 210,
+                                    child: ListView.separated(
+                                      scrollDirection: Axis.horizontal,
+                                      itemCount: pujaList.length,
+                                      itemBuilder:
+                                          (BuildContext context, int index) {
+                                        return GaneshPujaCard(
+                                          title:
+                                              pujaList[index].pujaTitle ?? "",
+                                          imageUrl:
+                                              pujaList[index].thumbnailImage ??
+                                                  "",
+                                        );
+                                      },
+                                      separatorBuilder:
+                                          (BuildContext context, int index) {
+                                        return const SizedBox(width: 10);
+                                      },
+                                    ),
+                                  ),
+                                ),
+                          20.hGap,
                           const BottomBanner(),
                           // 50.hGap,
                           // const SpiritualServiceWidget()

@@ -179,7 +179,7 @@ class CommonSeeMoreListTile extends StatelessWidget {
               style:
                   theme.extension<TextStyleThemeExtension>()?.bold18!.copyWith(
                         color: Colors.black,
-                        fontSize: 16,
+                        fontSize: 18,
                         fontFamily: "CabinetGrotesk",
                       ),
             ),

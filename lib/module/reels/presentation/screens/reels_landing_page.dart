@@ -1029,6 +1029,7 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
   }
 
   void _toggleMute() {
+    print("clicked");
     final controller = _controllers[currentIndex];
     if (controller == null) return;
 
@@ -1070,6 +1071,7 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
         extendBody: false,
         appBar: AppBar(
           backgroundColor: Colors.transparent,
+          leading: SizedBox(),
           title: Row(
             children: [
               10.wGap,

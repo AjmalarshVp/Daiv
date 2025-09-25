@@ -21,10 +21,11 @@ final class CreateYourDaivMandirState extends HomeState {
   CreateYourDaivMandirState(this.madir);
 }
 
-// final class GetHomeScreenReelsState extends HomeState {
-//   final List<HomeScreeReelData> data;
-//
-//   GetHomeScreenReelsState({required this.data});
-// }
+final class GetHomePujaList extends HomeState {
+  final List<HomeScreenPujaList> data;
+
+  GetHomePujaList({required this.data});
+}
 
 final class CreateDaivMandirErrorState extends HomeState {}
+final class GetHomePujaListError extends HomeState {}
