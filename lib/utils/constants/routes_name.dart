@@ -91,7 +91,7 @@ class Routes {
   static const sevaCheckout = '/sevaCheckout';
   static const pujaDetailScreen = '/pujaDetailScreen';
   static const selectPujariScreen = '/selectPujariScreen';
-  static const String ganapatiPujaScreen = '/ganapatiPuja';
+  static const ganapatiPujaScreen = '/ganapatiPuja';
   static const pujariProfileScreen = '/sujariProfileScreen';
   static const myCartPujariScreen = '/myCartPujariScreen';
   static const pujariAddAddressScreen = '/pujariAddAddressScreen';
