@@ -20,23 +20,24 @@ class CustomSvgIcons extends StatefulWidget {
   final double? touchableHeight;
   final MainAxisAlignment? mainAxisAlignment;
 
-  const CustomSvgIcons({super.key,
-    this.onTap,
-    this.size,
-    required this.icon,
-    this.color,
-    this.padding,
-    this.height = 20,
-    this.width = 18,
-    this.containerHeight = 30,
-    this.containerWidth = 70,
-    this.count = 0,
-    this.countKey,
-    this.semanticsLabel,
-    this.expandTouchable = false,
-    this.touchableWidth,
-    this.mainAxisAlignment,
-    this.touchableHeight});
+  const CustomSvgIcons(
+      {super.key,
+      this.onTap,
+      this.size,
+      required this.icon,
+      this.color,
+      this.padding,
+      this.height = 20,
+      this.width = 18,
+      this.containerHeight = 30,
+      this.containerWidth = 70,
+      this.count = 0,
+      this.countKey,
+      this.semanticsLabel,
+      this.expandTouchable = false,
+      this.touchableWidth,
+      this.mainAxisAlignment,
+      this.touchableHeight});
 
   @override
   State<CustomSvgIcons> createState() => _CustomSvgIconsState();
@@ -78,12 +79,10 @@ class _CustomSvgIconsState extends State<CustomSvgIcons> {
             width: widget.width,
             colorFilter: widget.color != null
                 ? ColorFilter.mode(
-                widget.color != null
-                    ? widget.color!
-                    : Theme
-                    .of(context)
-                    .primaryColor,
-                BlendMode.srcIn)
+                    widget.color != null
+                        ? widget.color!
+                        : Theme.of(context).primaryColor,
+                    BlendMode.srcIn)
                 : null,
           ),
         ),
@@ -134,6 +133,7 @@ class SvgIcons {
   static String pauseVideoIcon = "assets/svg/pause_icon.svg";
   static String happyEmojiIcon = "assets/svg/emoji-happy.svg";
   static String shareIcon = "assets/svg/share_icon.svg";
+  static String shareIcon1 = "assets/svg/share_icon1.svg";
   static String wideIcon = "assets/svg/wide_icon.svg";
   static String astroIcon = "assets/svg/astro.svg";
   static String homeIcon = "assets/svg/home_icon.svg";

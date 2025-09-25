@@ -13,6 +13,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../args/ecplore_temple_by_id.dart';
 
@@ -366,36 +367,32 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                     sevaBloc.add(GetAllExploreTempleEvent()),
                               );
                         },
-                        child: Card(
-                          child: Stack(
-                            children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withOpacity(0.5),
-                                  borderRadius: BorderRadius.circular(12),
-                                ),
-                                width: size.width / 2.6,
-                                child: Padding(
-                                  padding: EdgeInsets.all(8.w),
-                                  child: Center(
-                                    child: Text(
-                                      "See More All Temples Offering Seva's",
-                                      textAlign: TextAlign.center,
-                                      style: Theme.of(context)
-                                          .extension<TextStyleThemeExtension>()
-                                          ?.bold16!
-                                          .copyWith(
-                                            color:
-                                                Theme.of(context).primaryColor,
-                                          ),
+                    child: Card(
+                      child: Stack(
+                        children: [
+                            Container(
+                              width: size.width / 2.6,
+                              child: Padding(
+                                padding: EdgeInsets.all(8.w),
+                                child: Center(
+                                  child: Text(
+                                    "See More All Temples Offering Seva's",
+                                    textAlign: TextAlign.center,
+                                    style: Theme.of(context)
+                                        .extension<TextStyleThemeExtension>()
+                                        ?.bold16!
+                                        .copyWith(
+                                      color: Theme.of(context).primaryColor,
                                     ),
                                   ),
                                 ),
                               ),
-                            ],
-                          ),
-                        ),
-                      )
+                            ),
+                        ],
+                      ),
+                    )
+
+                )
                     : Stack(
                         children: [
                           Card(
@@ -416,20 +413,29 @@ class _TempleExploreWidgetState extends State<TempleExploreWidget> {
                                           padding: EdgeInsets.symmetric(
                                               horizontal: 1.w, vertical: 8.h),
                                           child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(8),
+                                            borderRadius: BorderRadius.circular(8),
                                             child: Image.network(
                                               temple.templeThumbnailUrl ?? '',
-                                              errorBuilder: (_, __, ___) =>
-                                                  SizedBox(
-                                                height: 150.h,
-                                                width: double.maxFinite,
-                                              ),
                                               fit: BoxFit.cover,
                                               height: 150.h,
                                               width: double.maxFinite,
+                                              // loadingBuilder: (context, child, loadingProgress) {
+                                              //   if (loadingProgress == null) return child;
+                                              //   return Container(
+                                              //     height: 150.h,
+                                              //     width: double.maxFinite,
+                                              //     color: Colors.grey.shade300,
+                                              //   );
+                                              // },
+
+                                              errorBuilder: (_, __, ___) => Container(
+                                                height: 150.h,
+                                                width: double.maxFinite,
+                                                color: Colors.grey.shade300,
+                                              ),
                                             ),
                                           ),
+
                                         ),
                                       ],
                                     ),

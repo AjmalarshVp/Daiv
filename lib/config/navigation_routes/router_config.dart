@@ -133,9 +133,7 @@ import 'package:daiv/module/seva/presentation/screens/seva_preview_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
 import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
-import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
-import 'package:daiv/module/splash_screen/presentation/screen/splash_screen.dart';
 import 'package:daiv/module/store/address/presentation/screens/shipping_address_screen.dart';
 import 'package:daiv/module/store/cart/presentation/screens/arguments/cart_screen_args.dart';
 import 'package:daiv/module/store/cart/presentation/screens/cart_screen.dart';
@@ -155,21 +153,19 @@ import 'package:daiv/module/store/products/presentation/screens/products_screen.
 import 'package:daiv/module/store/review/presentation/screens/arguments/review_screen_args.dart';
 import 'package:daiv/module/store/review/presentation/screens/review_screen.dart';
 import 'package:daiv/module/store/sort_and_filter/presentation/screens/store_filter_screen.dart';
-import 'package:daiv/module/store_module/presentation/screen/Product_detail_screen.dart';
 import 'package:daiv/module/store_module/presentation/screen/arguments/category_list_args.dart';
-import 'package:daiv/module/store_module/presentation/screen/arguments/product_details_args.dart';
 import 'package:daiv/module/store_module/presentation/screen/category_list_screen.dart';
-import 'package:daiv/module/store_module/presentation/screen/my_cart_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
-import 'package:daiv/module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../module/home_screen/presentation/screen/GanapatiPujaScreen.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/trending_vedio.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
@@ -819,6 +815,13 @@ final router = GoRouter(
         child: SelectPujariScreen(
           args: state.extra as PujariScreenArgs,
         ),
+      ),
+    ),
+    GoRoute(
+      path: Routes.ganapatiPujaScreen,
+      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+        key: state.pageKey,
+        child: const GanapatiPujaScreen(),
       ),
     ),
     GoRoute(

@@ -2,21 +2,22 @@ import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
 class ShimmerGridWidget extends StatelessWidget {
-  const ShimmerGridWidget({super.key});
+  const ShimmerGridWidget({super.key, required int itemCount});
 
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 2, // same as your ProductGridsWidget
+        crossAxisCount: 2,
         crossAxisSpacing: 12,
         mainAxisSpacing: 12,
         childAspectRatio: 0.75,
       ),
-      itemCount: 6, // number of shimmer items
+      itemCount: 6,
+      // number of shimmer items
       itemBuilder: (_, __) {
         return Shimmer.fromColors(
           baseColor: Colors.grey.shade300,
@@ -29,7 +30,6 @@ class ShimmerGridWidget extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Image placeholder
                 Container(
                   height: 120,
                   decoration: BoxDecoration(
