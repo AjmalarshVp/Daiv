@@ -39,7 +39,7 @@ class CartApiImpl extends CartApi {
         endpoint: ApiEndPoints.getOrderDetails,
         queryParameters: {"cartId": cartId, "addressId": addressId});
     if (response.error) {
-      throw response;
+      throw response.message;
     }
     return PymnetOrderDetailsModel.fromJson(response.body);
   }
@@ -50,7 +50,7 @@ class CartApiImpl extends CartApi {
         endpoint: ApiEndPoints.verifyMerchandisePayment,
         queryParameters: {"cashFreeOrderId": orderId});
     if (response.error) {
-      throw response;
+      throw response.message;
     }
     return VerifyPaymentModel.fromJson(response.body);
   }

@@ -7,7 +7,7 @@ class ShimmerGridWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
-      padding: EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -16,7 +16,8 @@ class ShimmerGridWidget extends StatelessWidget {
         mainAxisSpacing: 12,
         childAspectRatio: 0.75,
       ),
-      itemCount: 6, // number of shimmer items
+      itemCount: 6,
+      // number of shimmer items
       itemBuilder: (_, __) {
         return Shimmer.fromColors(
           baseColor: Colors.grey.shade300,

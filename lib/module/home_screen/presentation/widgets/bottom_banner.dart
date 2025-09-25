@@ -56,7 +56,7 @@ class _BottomBannerState extends State<BottomBanner> {
           Image.asset(
             AssetsPath.battomBannerBackground,
             width: MediaQuery.of(context).size.width,
-            height: 200.h,
+            height: 220.h,
             fit: BoxFit.cover,
           ),
           // Content on top of image
@@ -67,64 +67,80 @@ class _BottomBannerState extends State<BottomBanner> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 const Text(
-                  'Join the Divine Mission',
+                  'Have More Questions on',
                   style: TextStyle(
                       color: Colors.white,
                       fontSize: 20,
                       fontWeight: FontWeight.w700,
                       fontFamily: 'Red Hat Display'),
                 ),
-                const SizedBox(height: 8),
                 const Text(
-                  'Register yourself in 2 mins ',
+                  'Poojas?',
                   style: TextStyle(
                       color: Colors.white,
+                      fontSize: 20,
+                      fontWeight: FontWeight.w700,
+                      fontFamily: 'Red Hat Display'),
+                ),
+                4.hGap,
+                const Text(
+                  'Join Daiv Community Channel ',
+                  style: TextStyle(
+                      color: Colors.yellow,
                       fontSize: 14,
                       fontWeight: FontWeight.w500,
                       fontFamily: 'Red Hat Display'),
                 ),
-                Row(
-                  children: [
-                    const Text(
-                      'as',
-                      style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w500,
-                          fontFamily: 'Red Hat Display'),
-                    ),
-                    const SizedBox(width: 4),
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 500),
-                      transitionBuilder: (child, animation) {
-                        return FadeTransition(opacity: animation, child: child);
-                      },
-                      child: Text(
-                        texts[currentIndex],
-                        key: ValueKey<String>(
-                            texts[currentIndex]), // important for animation
-                        style: const TextStyle(
-                            color: Colors.yellow,
-                            fontSize: 14,
-                            fontWeight: FontWeight.w500,
-                            fontFamily: 'Red Hat Display'),
-                      ),
-                    ),
-                    // Text(
-                    //   'Seva Karyakarta',
-                    //   style: TextStyle(
-                    //       color: Colors.yellow,
-                    //       fontSize: 14,
-                    //       fontWeight: FontWeight.w500,
-                    //       fontFamily: 'Red Hat Display'
-                    //   ),
-                    // ),
-                  ],
+                const Text(
+                  'and get blessed! ',
+                  style: TextStyle(
+                      color: Colors.yellow,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w500,
+                      fontFamily: 'Red Hat Display'),
                 ),
+                // Row(
+                //   children: [
+                //     const Text(
+                //       'as',
+                //       style: TextStyle(
+                //           color: Colors.white,
+                //           fontSize: 14,
+                //           fontWeight: FontWeight.w500,
+                //           fontFamily: 'Red Hat Display'),
+                //     ),
+                //     const SizedBox(width: 4),
+                //     AnimatedSwitcher(
+                //       duration: const Duration(milliseconds: 500),
+                //       transitionBuilder: (child, animation) {
+                //         return FadeTransition(opacity: animation, child: child);
+                //       },
+                //       child: Text(
+                //         texts[currentIndex],
+                //         key: ValueKey<String>(
+                //             texts[currentIndex]), // important for animation
+                //         style: const TextStyle(
+                //             color: Colors.yellow,
+                //             fontSize: 14,
+                //             fontWeight: FontWeight.w500,
+                //             fontFamily: 'Red Hat Display'),
+                //       ),
+                //     ),
+                //     // Text(
+                //     //   'Seva Karyakarta',
+                //     //   style: TextStyle(
+                //     //       color: Colors.yellow,
+                //     //       fontSize: 14,
+                //     //       fontWeight: FontWeight.w500,
+                //     //       fontFamily: 'Red Hat Display'
+                //     //   ),
+                //     // ),
+                //   ],
+                // ),
                 12.hGap,
                 CommonElevatedButton(
                   shadow: true,
-                  label: 'Quick Registration',
+                  label: 'Join',
                   height: 45.h,
                   width: 160.w,
                   onPressed: () async {

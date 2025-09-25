@@ -1,8 +1,12 @@
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
 import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/details_args_screen.dart';
+import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart'
+    as temple;
 import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
+import 'package:daiv/module/seva/data/explore_temple_model.dart' as temp;
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
@@ -15,7 +19,8 @@ import 'package:daiv/utils/common_widgets/custom_border_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -25,14 +30,8 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
-import 'package:daiv/utils/constants/routes_name.dart';
-import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart'
-    as temple;
-import 'package:daiv/module/seva/data/explore_temple_model.dart' as temp;
-
 import '../../../community_screen/presentation/bloc/community_bloc.dart';
+import '../widgets/single_explore_temple_screen_shimmer.dart';
 
 class SingleExploreTempleScreen extends StatefulWidget {
   const SingleExploreTempleScreen({super.key, required this.temple});
@@ -181,6 +180,9 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
               }
             },
             builder: (context, state) {
+              if (isLoading || state is SevaLoadingState) {
+                return const SingleTempleShimmer();
+              }
               final appLocalization = AppLocalizations.of(context)!;
               return SingleChildScrollView(
                 child: Column(
@@ -188,7 +190,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                     TempleImage(
                       templeImages: templeImages,
                     ),
-                    const SizedBox(height: 5),
+                    const SizedBox(height: 8),
                     Padding(
                       padding: const EdgeInsets.all(16.0),
                       child: Column(
