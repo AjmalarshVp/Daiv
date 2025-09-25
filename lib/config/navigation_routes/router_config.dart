@@ -1096,7 +1096,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.panchangWidget,
       builder: (context, state) {
-        final panchangData = state.extra as AstroPanchang;
+        final panchangData = state.extra;
+        if (panchangData == null || panchangData is! AstroPanchang) {
+          return PanchangWidget(panchangData: null);
+        }
         return PanchangWidget(panchangData: panchangData);
       },
     ),
