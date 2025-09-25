@@ -28,6 +28,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../widget/shimmer_grid_widget.dart';
+import '../widgets/daily_devotion_card.dart';
+
 class MediaLandingPage extends StatefulWidget {
   const MediaLandingPage({super.key,this.panchangData, });
   final AstroPanchang? panchangData;
@@ -303,12 +306,10 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                         ],
                                       );
                                     }
-                                    return SizedBox(
-                                      height: 130.h,
-                                      child: const Center(
-                                        child: CircularProgressIndicator(),
-                                      ),
-                                    );
+                                    return Container(
+                                        height: 130.h,
+                                      );
+
                                   },
                                 ),
                               ),
@@ -374,12 +375,11 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                         ],
                                       );
                                     }
-                                    return SizedBox(
+                                    return Container(
                                       height: 130.h,
-                                      child: const Center(
-                                        child: CircularProgressIndicator(),
-                                      ),
                                     );
+
+
                                   },
                                 ),
                               ),
@@ -492,3 +492,5 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
     );
   }
 }
+
+

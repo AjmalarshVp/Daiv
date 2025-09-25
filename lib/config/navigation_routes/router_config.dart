@@ -56,9 +56,11 @@ import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
 import 'package:daiv/module/help_center/presentation/screens/report_an_issue.dart';
 import 'package:daiv/module/help_center/presentation/screens/seva_raised_issue.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
+import 'package:daiv/module/home_screen/presentation/args/puja_details_args.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/language_selection_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
+import 'package:daiv/module/main_tab/presentation/argument/main_tab_argument.dart';
 import 'package:daiv/module/main_tab/presentation/screen/main_tab.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/arguments/music_list_args.dart';
@@ -172,6 +174,7 @@ import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
 import '../../module/seva/presentation/args/add_seva_details_args.dart';
 import '../../module/seva/presentation/args/ecplore_temple_by_id.dart';
 import '../../module/seva/presentation/screens/single_seemore_temple_community.dart';
+import '../../module/splash_screen/presentation/screen/splash_screen.dart';
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
 import '../../module/store/landing_page/data/model/samagiri_model.dart';
@@ -182,7 +185,8 @@ import '../../module/terms_conditions/test_mandir/mandir.dart';
 final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
-    GoRoute(path: Routes.root, builder: (context, state) => const MainTab()),
+    GoRoute(
+        path: Routes.root, builder: (context, state) => const SplashScreen()),
     GoRoute(
       path: Routes.walkThroughScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
@@ -262,7 +266,10 @@ final router = GoRouter(
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
         key: state.pageKey,
         child: MainTab(
-          index: state.extra as int? ?? 0,
+          args: state.extra is MainTabArgument
+              ? state.extra as MainTabArgument
+              : MainTabArgument(
+                  index: 0, url: "", isLiked: false, id: 0), // safe fallback
         ),
       ),
     ),
@@ -813,10 +820,12 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
-      path: Routes.ganapatiPujaScreen,
+      path: Routes.homePujaDetailsScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
         key: state.pageKey,
-        child: const GanapatiPujaScreen(),
+        child: GanapatiPujaScreen(
+          args: state.extra as PujaDetailsArgs,
+        ),
       ),
     ),
     GoRoute(

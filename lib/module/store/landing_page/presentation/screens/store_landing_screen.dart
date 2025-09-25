@@ -40,6 +40,7 @@ import '../../../../../utils/common_widgets/custom_border_widget.dart';
 
 // import '../../../../../utils/common_widgets/common_border.dart';
 import '../../../../astro/data/models/astro_panchang_model.dart';
+import '../../../../media/presentation/widgets/daily_devotion_card.dart';
 import '../../data/model/purohit_category_model.dart' show PurohitCategoryData;
 
 class StoreLandingScreen extends StatefulWidget {
@@ -354,8 +355,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                               return SizedBox(
                                 height: 250.h,
                                 child: widget.isPujariLoading
-                                    ? const Center(
-                                        child: CircularProgressIndicator())
+                                    ? DailyDevotionCardShimmer(itemCount: 9,)
                                     : widget.purohitCategories != null &&
                                             widget.purohitCategories!.isNotEmpty
                                         ? Padding(
@@ -451,8 +451,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                               return SizedBox(
                                 height: 250.h,
                                 child: widget.isStoreLoading
-                                    ? const Center(
-                                        child: CircularProgressIndicator())
+                                    ? DailyDevotionCardShimmer(itemCount: 9,)
                                     : widget.productCategories != null &&
                                             widget.productCategories!.isNotEmpty
                                         ? Padding(
