@@ -1,6 +1,7 @@
 import 'package:daiv/core/network/network_service.dart';
 import 'package:daiv/module/home_screen/data/CreateYourMandirModel.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
+import 'package:daiv/module/home_screen/data/book_puja_model.dart';
 import 'package:daiv/module/home_screen/data/home_puja_details_model.dart';
 import 'package:daiv/module/home_screen/data/home_puja_list.dart';
 import 'package:daiv/module/home_screen/data/home_screen_reel.dart';
@@ -64,14 +65,35 @@ final class HomeRepository implements IHomeRepository {
   }
 
   @override
-  Future<PymnetOrderDetailsModel> initiatePayment(int cartId) {
-    // TODO: implement initiatePayment
-    throw UnimplementedError();
+  Future<PaymentVerifyModel> verifyPayment(String orderId) async {
+    try {
+      final responseModel = await _networkService.get(
+        endpoint: ApiEndPoints.pujariPaymentVerification,
+        queryParameters: {
+          'cashFreeOrderId': orderId,
+        },
+      );
+
+      if (responseModel.error) {
+        throw responseModel;
+      }
+      PaymentVerifyModel model =
+          PaymentVerifyModel.fromJson(responseModel.body);
+      return model;
+    } catch (e) {
+      throw e.toString();
+    }
   }
 
   @override
-  Future<PaymentVerifyModel> verifyPayment(String orderId) {
-    // TODO: implement verifyPayment
-    throw UnimplementedError();
+  Future<HomePujaBookModel> bookPuja(int id, String pujaType) async {
+    final res = await _networkService.post(
+        endpoint: ApiEndPoints.bookHomePuja(id),
+        queryParameters: {"pujaType": "FAMILY"});
+    if (res.error) {
+      throw res;
+    }
+    HomePujaBookModel data = HomePujaBookModel.fromJson(res.body);
+    return data;
   }
 }
