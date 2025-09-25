@@ -69,20 +69,21 @@ class Reel {
   final DateTime updatedAt;
   final String fullName;
   final String profilePicturePath;
+  final bool? isAdmin;
 
-  Reel({
-    required this.id,
-    required this.createdBy,
-    required this.likeCount,
-    required this.following,
-    required this.description,
-    required this.reelsVideo,
-    required this.duration,
-    required this.createdAt,
-    required this.updatedAt,
-    required this.fullName,
-    required this.profilePicturePath,
-  });
+  Reel(
+      {required this.id,
+      required this.createdBy,
+      required this.likeCount,
+      required this.following,
+      required this.description,
+      required this.reelsVideo,
+      required this.duration,
+      required this.createdAt,
+      required this.updatedAt,
+      required this.fullName,
+      required this.profilePicturePath,
+      this.isAdmin});
 
   factory Reel.fromJson(Map<String, dynamic> json) => Reel(
         id: json["id"],
@@ -97,6 +98,7 @@ class Reel {
         fullName: json["fullName"] ?? '',
         profilePicturePath: json["profilePicturePath"] ??
             'https://images.unsplash.com/photo-1511367461989-f85a21fda167',
+        isAdmin: json["isAdmin"],
       );
 }
 
