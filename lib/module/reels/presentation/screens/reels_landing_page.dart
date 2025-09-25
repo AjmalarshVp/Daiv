@@ -902,8 +902,16 @@ import 'arguments/add_reel_screen_args.dart';
 
 class ReelsLandingPage extends StatefulWidget {
   final String? initialReelUrl;
+  final bool? isLiked;
+  final int? id;
+  final int? count;
 
-  const ReelsLandingPage({super.key, this.initialReelUrl});
+  const ReelsLandingPage(
+      {super.key,
+      this.initialReelUrl,
+      this.id = 0,
+      this.isLiked = false,
+      this.count = 0});
 
   @override
   State<ReelsLandingPage> createState() => _ReelsLandingPageState();
@@ -922,6 +930,7 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
   bool isMuted = false;
   bool showMuteIcon = false;
   Timer? _iconTimer;
+  bool isAdmin = false;
 
   @override
   void initState() {
@@ -929,6 +938,7 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
 
     // If an external video URL is passed, make it the first reel
     if (widget.initialReelUrl != null && widget.initialReelUrl!.isNotEmpty) {
+      isAdmin = true;
       reels.add(
         ReelContent(
           reels: Reel(
@@ -941,18 +951,18 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
             ),
             createdBy: 0,
             profilePicturePath: '',
-            fullName: '',
+            fullName: 'Daiv',
             following: false,
-            likeCount: 0,
-            id: -1,
+            likeCount: 120,
+            id: widget.id ?? 0,
             description: '',
             duration: '',
             createdAt: DateTime.now(),
             updatedAt: DateTime.now(),
           ),
           userReelInteraction: UserReelInteraction(
-            liked: false,
-            id: -1,
+            liked: true,
+            id: widget.id ?? 0,
             shareFrequency: 0,
             watchFrequency: 0,
             watchDuration: 0,
@@ -960,7 +970,10 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
           ),
         ),
       );
-      favData.add(FavData(isLiked: false, reelsCount: 0));
+      favData.add(FavData(
+        isLiked: widget.isLiked ?? false,
+        reelsCount: widget.count ?? 0,
+      ));
       _initializeController(0); // start first reel immediately
     }
 
@@ -1143,6 +1156,7 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                           favData: [],
                           isLiked: favData[idx].isLiked,
                           reelsCount: favData[idx].reelsCount,
+                          isAdmin: isAdmin,
                         ),
                       ],
                     ),

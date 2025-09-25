@@ -76,12 +76,14 @@ class _HomeScreenState extends State<HomeScreen> {
   bool isSearchBarPinned = false;
   TempleExploreModel? exploreTemples;
   late SevaBloc sevaBloc;
+  late HomeClipBloc homeClipBloc;
   List<HomeScreeReelData> reelsData = [];
   bool isReelsLoading = true;
 
   @override
   void initState() {
     exploreTemples = widget.exploreTemple;
+    homeClipBloc = HomeClipBloc(HomeClipRepository())..add(GetHomeScreenClip());
     _scrollController.addListener(() {
       if (_scrollController.offset > 60 && !isSearchBarPinned) {
         setState(() => isSearchBarPinned = true);
@@ -130,9 +132,7 @@ class _HomeScreenState extends State<HomeScreen> {
         BlocProvider(
             create: (context) => HomeBloc(HomeRepository())
               ..add(GetCreateDaivMandirBannerEvent())),
-        BlocProvider(
-            create: (context) =>
-                HomeClipBloc(HomeClipRepository())..add(GetHomeScreenClip())),
+        BlocProvider(create: (context) => homeClipBloc),
       ],
       child: BlocListener<HomeBloc, HomeState>(
         listener: (context, state) {
@@ -333,6 +333,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               ? const CircularProgressIndicator()
                               : ClipsRailWidget(
                                   data: reelsData,
+                                  homeClipBloc: homeClipBloc,
                                 ),
 
                           // Column(
@@ -540,7 +541,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           //     ],
                           //   ),
                           // ),
-
 
                           Padding(
                             padding: const EdgeInsets.only(

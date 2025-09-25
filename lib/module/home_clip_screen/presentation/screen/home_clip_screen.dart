@@ -268,6 +268,7 @@
 
 import 'dart:async';
 import 'dart:math';
+import 'package:daiv/module/home_clip_screen/presentation/bloc/home_clip_bloc.dart';
 import 'package:daiv/module/home_screen/data/home_screen_reel.dart';
 import 'package:daiv/module/main_tab/presentation/argument/main_tab_argument.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -1662,8 +1663,10 @@ class ClipModel {
 
 class ClipsRailWidget extends StatefulWidget {
   final List<HomeScreeReelData> data;
+  final HomeClipBloc homeClipBloc;
 
-  const ClipsRailWidget({super.key, required this.data});
+  const ClipsRailWidget(
+      {super.key, required this.data, required this.homeClipBloc});
 
   @override
   State<ClipsRailWidget> createState() => _ClipsRailWidgetState();
@@ -1820,7 +1823,7 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
         }
       },
       child: SizedBox(
-        height: 250,
+        height: 260,
         child: NotificationListener<ScrollNotification>(
           onNotification: (notification) {
             if (notification is ScrollStartNotification) _onUserScrollStart();
@@ -1855,6 +1858,7 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
                     // Navigate to full clips viewer
                   },
                   isLiked: widget.data[dataIndex].isLiked ?? false,
+                  homeClipBloc: widget.homeClipBloc,
                 ),
               );
             },
@@ -1890,16 +1894,17 @@ class ClipCard extends StatefulWidget {
   final VideoPlayerController? controller;
   final VoidCallback onTap;
   final bool isLiked;
+  final HomeClipBloc homeClipBloc;
 
-  const ClipCard({
-    super.key,
-    required this.clip,
-    required this.isActive,
-    required this.isVisible,
-    this.controller,
-    required this.onTap,
-    required this.isLiked,
-  });
+  const ClipCard(
+      {super.key,
+      required this.clip,
+      required this.isActive,
+      required this.isVisible,
+      this.controller,
+      required this.onTap,
+      required this.isLiked,
+      required this.homeClipBloc});
 
   @override
   State<ClipCard> createState() => _ClipCardState();
@@ -1920,7 +1925,12 @@ class _ClipCardState extends State<ClipCard> {
 
     return GestureDetector(
       onTap: () => context.push(Routes.mainTab,
-          extra: MainTabArgument(index: 2, url: widget.clip.videoUrl ?? "")),
+          extra: MainTabArgument(
+              index: 2,
+              url: widget.clip.videoUrl ?? "",
+              id: widget.clip.id,
+              isLiked: isLiked,
+              count: 222)),
       child: Container(
         width: 170.w,
         margin: const EdgeInsets.only(right: 1, bottom: 16),
@@ -1948,7 +1958,11 @@ class _ClipCardState extends State<ClipCard> {
                   top: 6,
                   right: 0,
                   child: GestureDetector(
-                      onTap: () => setState(() => isLiked = !isLiked),
+                      onTap: () {
+                        widget.homeClipBloc.add(InteractWithReelEvent(
+                            reelId: widget.clip.id ?? 0, isLiked: !isLiked));
+                        setState(() => isLiked = !isLiked);
+                      },
                       child: Image.asset(
                         height: 35,
                         width: 35,

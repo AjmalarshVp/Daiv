@@ -365,6 +365,9 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
               ),
               ReelsLandingPage(
                 initialReelUrl: videoUrl ?? "",
+                id: widget.args?.id ?? 0,
+                isLiked: widget.args?.isLiked ?? false,
+                count: widget.args?.count ?? 0,
               ),
               MediaLandingPage(
                 panchangData: panchangData,

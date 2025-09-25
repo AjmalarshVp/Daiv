@@ -34,7 +34,6 @@ class HomeClipBloc extends Bloc<HomeClipEvent, HomeClipState> {
       final res = await repository.interactWithReel(
         reelsId: event.reelId,
         isLiked: event.isLiked,
-        isShared: event.isShared,
       );
       emit(ReelInteractionState(res));
     } catch (e) {

@@ -22,16 +22,16 @@ import 'package:share_plus/share_plus.dart';
 import 'package:video_player/video_player.dart';
 
 class ReelsPlayer extends StatefulWidget {
-  const ReelsPlayer({
-    super.key,
-    required this.reelContent,
-    required this.player,
-    required this.index,
-    required this.onLike,
-    required this.favData,
-    required this.isLiked,
-    required this.reelsCount,
-  });
+  const ReelsPlayer(
+      {super.key,
+      required this.reelContent,
+      required this.player,
+      required this.index,
+      required this.onLike,
+      required this.favData,
+      required this.isLiked,
+      required this.reelsCount,
+      required this.isAdmin});
 
   final Function(VideoPlayerController contro) player;
   final Function(int id, bool isLike, int count) onLike;
@@ -40,6 +40,7 @@ class ReelsPlayer extends StatefulWidget {
   final List<Map<int, bool>> favData;
   final int reelsCount;
   final bool isLiked;
+  final bool isAdmin;
 
   @override
   State<ReelsPlayer> createState() => _ReelsPlayerState();
@@ -241,10 +242,11 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                               //   widget.reelContent.reels.likeCount.toString(),
                               //   style: const TextStyle(color: Colors.white),
                               // ),
-                              Text(
-                                currLikeCount.toString(),
-                                style: const TextStyle(color: Colors.white),
-                              ),
+                              if (!widget.isAdmin)
+                                Text(
+                                  currLikeCount.toString(),
+                                  style: const TextStyle(color: Colors.white),
+                                ),
                             ],
                           ),
                         ),
@@ -267,248 +269,248 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                           ),
                         ),
                         20.hGap,
-                        GestureDetector(
-                          onTap: !AuthService.isLoggedIn
-                              ? () {
-                                  showLoginPromptDialog(context);
-                                }
-                              : () {
-                                  showModalBottomSheet(
-                                    context: context,
-                                    builder: (ctx) => CustomBottomSheetContent(
-                                      outerPadding: EdgeInsets.zero,
-                                      widget: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.start,
-                                        mainAxisSize: MainAxisSize.min,
-                                        children: [
-                                          Container(
-                                            width: 50,
-                                            height: 5,
-                                            decoration: BoxDecoration(
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                              color: Colors.grey,
+                        if (!widget.isAdmin)
+                          GestureDetector(
+                            onTap: !AuthService.isLoggedIn
+                                ? () {
+                                    showLoginPromptDialog(context);
+                                  }
+                                : () {
+                                    showModalBottomSheet(
+                                      context: context,
+                                      builder: (ctx) =>
+                                          CustomBottomSheetContent(
+                                        outerPadding: EdgeInsets.zero,
+                                        widget: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.start,
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Container(
+                                              width: 50,
+                                              height: 5,
+                                              decoration: BoxDecoration(
+                                                borderRadius:
+                                                    BorderRadius.circular(10),
+                                                color: Colors.grey,
+                                              ),
                                             ),
-                                          ),
-                                          30.hGap,
-                                          GestureDetector(
-                                              behavior: HitTestBehavior.opaque,
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  Row(
-                                                    children: [
-                                                      5.wGap,
-                                                      ValueListenableBuilder(
-                                                          valueListenable:
-                                                              isFollow,
-                                                          builder: (context,
-                                                              val, _) {
-                                                            final appLocalization =
-                                                                AppLocalizations.of(
-                                                                    context)!; // Initialize here
+                                            30.hGap,
+                                            GestureDetector(
+                                                behavior:
+                                                    HitTestBehavior.opaque,
+                                                child: Column(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.start,
+                                                  children: [
+                                                    if (!widget.isAdmin)
+                                                      Row(
+                                                        children: [
+                                                          5.wGap,
+                                                          ValueListenableBuilder(
+                                                              valueListenable:
+                                                                  isFollow,
+                                                              builder: (context,
+                                                                  val, _) {
+                                                                final appLocalization =
+                                                                    AppLocalizations.of(
+                                                                        context)!; // Initialize here
 
-                                                            return GestureDetector(
-                                                              onTap: () => _follow(
-                                                                  true,
-                                                                  appLocalization),
-                                                              child: Text(
-                                                                val
-                                                                    ? appLocalization
-                                                                        .unFollow
-                                                                    : appLocalization
-                                                                        .follow,
-                                                                style: const TextStyle(
-                                                                    fontSize:
-                                                                        16,
-                                                                    fontWeight:
-                                                                        FontWeight
-                                                                            .w700,
-                                                                    fontFamily:
-                                                                        'Cabinet Grotest'),
-                                                              ),
-                                                            );
-                                                          }),
-                                                    ],
-                                                  ),
+                                                                return GestureDetector(
+                                                                  onTap: () =>
+                                                                      _follow(
+                                                                          true,
+                                                                          appLocalization),
+                                                                  child: Text(
+                                                                    val
+                                                                        ? appLocalization
+                                                                            .unFollow
+                                                                        : appLocalization
+                                                                            .follow,
+                                                                    style: const TextStyle(
+                                                                        fontSize:
+                                                                            16,
+                                                                        fontWeight:
+                                                                            FontWeight
+                                                                                .w700,
+                                                                        fontFamily:
+                                                                            'Cabinet Grotest'),
+                                                                  ),
+                                                                );
+                                                              }),
+                                                        ],
+                                                      ),
 
-                                                  16.hGap,
-                                                  // GestureDetector(
-                                                  //   onTap: () {
-                                                  //     context.pop();
-                                                  //     showCustomBottomSheet(
-                                                  //       context: context,
-                                                  //       message:
-                                                  //           'Thanks For Your Feedback',
-                                                  //       description: '',
-                                                  //       icon:
-                                                  //           Icons.check_circle_outline,
-                                                  //       iconColor: Colors.green,
-                                                  //     );
-                                                  //   },
-                                                  //   child: Row(
-                                                  //     children: [
-                                                  //       5.wGap,
-                                                  //       const Text(
-                                                  //         'Not interested',
-                                                  //         style: TextStyle(
-                                                  //             fontSize: 16,
-                                                  //             fontWeight:
-                                                  //                 FontWeight.w700,
-                                                  //             fontFamily:
-                                                  //                 'Cabinet Grotest'),
-                                                  //       ),
-                                                  //     ],
-                                                  //   ),
-                                                  // ),
-                                                  // 16.hGap,
-                                                  Row(
-                                                    children: [
-                                                      5.wGap,
-                                                      GestureDetector(
-                                                        onTap: () {
-                                                          context.pop();
-                                                          showModalBottomSheet(
-                                                            context: context,
-                                                            builder: (ctx) =>
-                                                                CustomBottomSheetContent(
-                                                              height: 455.h,
-                                                              outerPadding:
-                                                                  EdgeInsets
-                                                                      .zero,
-                                                              widget: Column(
-                                                                mainAxisAlignment:
-                                                                    MainAxisAlignment
-                                                                        .start,
-                                                                crossAxisAlignment:
-                                                                    CrossAxisAlignment
-                                                                        .center,
-                                                                mainAxisSize:
-                                                                    MainAxisSize
-                                                                        .min,
-                                                                children: [
-                                                                  Container(
-                                                                    width: 50,
-                                                                    height: 5,
-                                                                    decoration:
-                                                                        BoxDecoration(
-                                                                      borderRadius:
-                                                                          BorderRadius.circular(
-                                                                              10),
-                                                                      color: Colors
-                                                                          .grey,
-                                                                    ),
-                                                                  ),
-                                                                  30.hGap,
-                                                                  Text(
-                                                                    appLocalizations
-                                                                        .report,
-                                                                    style: theme
-                                                                        .extension<
-                                                                            TextStyleThemeExtension>()!
-                                                                        .bold16!,
-                                                                  ),
-                                                                  10.hGap,
-                                                                  Text(appLocalizations
-                                                                      .whyAreYouReportingThisPost),
-                                                                  10.hGap,
-                                                                  ValueListenableBuilder(
-                                                                      valueListenable:
-                                                                          selectedVal,
-                                                                      builder:
-                                                                          (context,
+                                                    16.hGap,
+                                                    // GestureDetector(
+                                                    //   onTap: () {
+                                                    //     context.pop();
+                                                    //     showCustomBottomSheet(
+                                                    //       context: context,
+                                                    //       message:
+                                                    //           'Thanks For Your Feedback',
+                                                    //       description: '',
+                                                    //       icon:
+                                                    //           Icons.check_circle_outline,
+                                                    //       iconColor: Colors.green,
+                                                    //     );
+                                                    //   },
+                                                    //   child: Row(
+                                                    //     children: [
+                                                    //       5.wGap,
+                                                    //       const Text(
+                                                    //         'Not interested',
+                                                    //         style: TextStyle(
+                                                    //             fontSize: 16,
+                                                    //             fontWeight:
+                                                    //                 FontWeight.w700,
+                                                    //             fontFamily:
+                                                    //                 'Cabinet Grotest'),
+                                                    //       ),
+                                                    //     ],
+                                                    //   ),
+                                                    // ),
+                                                    // 16.hGap,
+                                                    if (!widget.isAdmin)
+                                                      Row(
+                                                        children: [
+                                                          5.wGap,
+                                                          GestureDetector(
+                                                            onTap: () {
+                                                              context.pop();
+                                                              showModalBottomSheet(
+                                                                context:
+                                                                    context,
+                                                                builder: (ctx) =>
+                                                                    CustomBottomSheetContent(
+                                                                  height: 455.h,
+                                                                  outerPadding:
+                                                                      EdgeInsets
+                                                                          .zero,
+                                                                  widget:
+                                                                      Column(
+                                                                    mainAxisAlignment:
+                                                                        MainAxisAlignment
+                                                                            .start,
+                                                                    crossAxisAlignment:
+                                                                        CrossAxisAlignment
+                                                                            .center,
+                                                                    mainAxisSize:
+                                                                        MainAxisSize
+                                                                            .min,
+                                                                    children: [
+                                                                      Container(
+                                                                        width:
+                                                                            50,
+                                                                        height:
+                                                                            5,
+                                                                        decoration:
+                                                                            BoxDecoration(
+                                                                          borderRadius:
+                                                                              BorderRadius.circular(10),
+                                                                          color:
+                                                                              Colors.grey,
+                                                                        ),
+                                                                      ),
+                                                                      30.hGap,
+                                                                      Text(
+                                                                        appLocalizations
+                                                                            .report,
+                                                                        style: theme
+                                                                            .extension<TextStyleThemeExtension>()!
+                                                                            .bold16!,
+                                                                      ),
+                                                                      10.hGap,
+                                                                      Text(appLocalizations
+                                                                          .whyAreYouReportingThisPost),
+                                                                      10.hGap,
+                                                                      ValueListenableBuilder(
+                                                                          valueListenable:
+                                                                              selectedVal,
+                                                                          builder: (context,
                                                                               val,
                                                                               _) {
-                                                                        return SizedBox(
-                                                                          height:
-                                                                              200.h,
-                                                                          child: ListView.builder(
-                                                                              itemCount: report.length,
-                                                                              itemBuilder: (context, index) {
-                                                                                return GestureDetector(
-                                                                                  onTap: () {
-                                                                                    selectedVal.value = index.toString();
-                                                                                  },
-                                                                                  child: Container(
-                                                                                    margin: EdgeInsets.symmetric(
-                                                                                      vertical: 8.h,
-                                                                                    ),
-                                                                                    child: Row(
-                                                                                      children: [
-                                                                                        CustomSvgIcons(icon: val == index.toString() ? SvgIcons.filledRadioButton : SvgIcons.radioButton),
-                                                                                        10.wGap,
-                                                                                        Text(
-                                                                                          report[index],
+                                                                            return SizedBox(
+                                                                              height: 200.h,
+                                                                              child: ListView.builder(
+                                                                                  itemCount: report.length,
+                                                                                  itemBuilder: (context, index) {
+                                                                                    return GestureDetector(
+                                                                                      onTap: () {
+                                                                                        selectedVal.value = index.toString();
+                                                                                      },
+                                                                                      child: Container(
+                                                                                        margin: EdgeInsets.symmetric(
+                                                                                          vertical: 8.h,
                                                                                         ),
-                                                                                      ],
-                                                                                    ),
-                                                                                  ),
-                                                                                );
-                                                                              }),
-                                                                        );
-                                                                      }),
-                                                                  15.hGap,
-                                                                  CommonElevatedButton(
-                                                                      label: appLocalizations
-                                                                          .submit,
-                                                                      onPressed:
-                                                                          () {
-                                                                        if (selectedVal.value !=
-                                                                            '') {
-                                                                          context
-                                                                              .pop();
-                                                                          showCustomBottomSheet(
-                                                                            context:
-                                                                                context,
-                                                                            message:
-                                                                                appLocalizations.thanksForYourFeedback,
-                                                                            description:
-                                                                                '',
-                                                                            icon:
-                                                                                Icons.check_circle_outline,
-                                                                            iconColor:
-                                                                                Colors.green,
-                                                                          );
-                                                                        }
-                                                                      })
-                                                                ],
-                                                              ),
+                                                                                        child: Row(
+                                                                                          children: [
+                                                                                            CustomSvgIcons(icon: val == index.toString() ? SvgIcons.filledRadioButton : SvgIcons.radioButton),
+                                                                                            10.wGap,
+                                                                                            Text(
+                                                                                              report[index],
+                                                                                            ),
+                                                                                          ],
+                                                                                        ),
+                                                                                      ),
+                                                                                    );
+                                                                                  }),
+                                                                            );
+                                                                          }),
+                                                                      15.hGap,
+                                                                      CommonElevatedButton(
+                                                                          label: appLocalizations
+                                                                              .submit,
+                                                                          onPressed:
+                                                                              () {
+                                                                            if (selectedVal.value !=
+                                                                                '') {
+                                                                              context.pop();
+                                                                              showCustomBottomSheet(
+                                                                                context: context,
+                                                                                message: appLocalizations.thanksForYourFeedback,
+                                                                                description: '',
+                                                                                icon: Icons.check_circle_outline,
+                                                                                iconColor: Colors.green,
+                                                                              );
+                                                                            }
+                                                                          })
+                                                                    ],
+                                                                  ),
+                                                                ),
+                                                              );
+                                                            },
+                                                            child: Text(
+                                                              appLocalizations
+                                                                  .report,
+                                                              style: const TextStyle(
+                                                                  fontSize: 16,
+                                                                  fontWeight:
+                                                                      FontWeight
+                                                                          .w700,
+                                                                  fontFamily:
+                                                                      'Cabinet Grotest'),
                                                             ),
-                                                          );
-                                                        },
-                                                        child: Text(
-                                                          appLocalizations
-                                                              .report,
-                                                          style: TextStyle(
-                                                              fontSize: 16,
-                                                              fontWeight:
-                                                                  FontWeight
-                                                                      .w700,
-                                                              fontFamily:
-                                                                  'Cabinet Grotest'),
-                                                        ),
+                                                          ),
+                                                        ],
                                                       ),
-                                                    ],
-                                                  ),
-                                                ],
-                                              )),
-                                        ],
+                                                  ],
+                                                )),
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                  );
-                                },
-                          child: SizedBox(
-                            height: 23.h,
-                            width: 23.w,
-                            child: CustomSvgIcons(
+                                    );
+                                  },
+                            child: SizedBox(
                               height: 23.h,
-                              icon: SvgIcons.horizontalThreeDots,
-                              color: Colors.white,
+                              width: 23.w,
+                              child: CustomSvgIcons(
+                                height: 23.h,
+                                icon: SvgIcons.horizontalThreeDots,
+                                color: Colors.white,
+                              ),
                             ),
                           ),
-                        ),
                         20.hGap,
                       ],
                     ),
@@ -535,9 +537,12 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                         extra:
                                             widget.reelContent.reels.createdBy),
                                 child: CircleAvatar(
-                                  backgroundImage: NetworkImage(
-                                    widget.reelContent.reels.profilePicturePath,
-                                  ),
+                                  backgroundImage: widget.isAdmin
+                                      ? const AssetImage(AssetsPath.daivLogo)
+                                      : NetworkImage(
+                                          widget.reelContent.reels
+                                              .profilePicturePath,
+                                        ),
                                   radius: 18,
                                 ),
                               ),
@@ -576,80 +581,83 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                 ],
                               ),
                               const SizedBox(height: 2),
-                              BlocListener<ReelBloc, ReelState>(
-                                listener: (context, state) {
-                                  if (state is FollowState) {
-                                    isFollow.value = state.res;
-                                    if (state.res) {
-                                      if (state.isPopUp) {
+                              if (!widget.isAdmin)
+                                BlocListener<ReelBloc, ReelState>(
+                                  listener: (context, state) {
+                                    if (state is FollowState) {
+                                      isFollow.value = state.res;
+                                      if (state.res) {
+                                        if (state.isPopUp) {
+                                          context.pop();
+                                        }
+
+                                        showCustomBottomSheet(
+                                          context: context,
+                                          message:
+                                              '${appLocalizations.following} @${widget.reelContent.reels.fullName}',
+                                          description: '',
+                                          icon: Icons.check_circle_outline,
+                                          iconColor: Colors.green,
+                                        );
+                                      }
+                                      if (state.isPopUp && !state.res) {
                                         context.pop();
                                       }
-
-                                      showCustomBottomSheet(
-                                        context: context,
-                                        message:
-                                            '${appLocalizations.following} @${widget.reelContent.reels.fullName}',
-                                        description: '',
-                                        icon: Icons.check_circle_outline,
-                                        iconColor: Colors.green,
-                                      );
                                     }
-                                    if (state.isPopUp && !state.res) {
-                                      context.pop();
-                                    }
-                                  }
-                                },
-                                child: ValueListenableBuilder(
-                                    valueListenable: isFollow,
-                                    builder: (context, val, _) {
-                                      return GestureDetector(
-                                        onTap: !AuthService.isLoggedIn
-                                            ? () {
-                                                showLoginPromptDialog(context);
-                                              }
-                                            : () => _follow(
-                                                false, appLocalizations),
-                                        child: Container(
-                                          height: 30.h,
-                                          width: 90.w,
-                                          padding: EdgeInsets.symmetric(
-                                              horizontal: 5.w),
-                                          decoration: BoxDecoration(
-                                            image: !val
-                                                ? const DecorationImage(
-                                                    image: AssetImage(AssetsPath
-                                                        .goldenButtonBG))
-                                                : null,
-                                            borderRadius:
-                                                BorderRadius.circular(5),
+                                  },
+                                  child: ValueListenableBuilder(
+                                      valueListenable: isFollow,
+                                      builder: (context, val, _) {
+                                        return GestureDetector(
+                                          onTap: !AuthService.isLoggedIn
+                                              ? () {
+                                                  showLoginPromptDialog(
+                                                      context);
+                                                }
+                                              : () => _follow(
+                                                  false, appLocalizations),
+                                          child: Container(
+                                            height: 30.h,
+                                            width: 90.w,
+                                            padding: EdgeInsets.symmetric(
+                                                horizontal: 5.w),
+                                            decoration: BoxDecoration(
+                                              image: !val
+                                                  ? const DecorationImage(
+                                                      image: AssetImage(
+                                                          AssetsPath
+                                                              .goldenButtonBG))
+                                                  : null,
+                                              borderRadius:
+                                                  BorderRadius.circular(5),
 
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.2),
-                                                spreadRadius: 4,
-                                                blurRadius: 10,
-                                                offset: const Offset(0, 3),
-                                              )
-                                            ],
+                                              boxShadow: [
+                                                BoxShadow(
+                                                  color: Colors.black
+                                                      .withOpacity(0.2),
+                                                  spreadRadius: 4,
+                                                  blurRadius: 10,
+                                                  offset: const Offset(0, 3),
+                                                )
+                                              ],
 
-                                            // border:
-                                            //     Border.all(color: Colors.white),
+                                              // border:
+                                              //     Border.all(color: Colors.white),
+                                            ),
+                                            alignment: Alignment.center,
+                                            child: Text(
+                                              val
+                                                  ? appLocalizations.following
+                                                  : appLocalizations.follow,
+                                              style: TextStyle(
+                                                  color: val
+                                                      ? Colors.white
+                                                      : Colors.black),
+                                            ),
                                           ),
-                                          alignment: Alignment.center,
-                                          child: Text(
-                                            val
-                                                ? appLocalizations.following
-                                                : appLocalizations.follow,
-                                            style: TextStyle(
-                                                color: val
-                                                    ? Colors.white
-                                                    : Colors.black),
-                                          ),
-                                        ),
-                                      );
-                                    }),
-                              )
+                                        );
+                                      }),
+                                )
                             ],
                           ),
                           const SizedBox(height: 10),
@@ -732,9 +740,6 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
   }
 
   _follow(bool isPop, AppLocalizations appLocalizations) {
-    print(".........isPop");
-    print(".........isPop");
-    print("....$isPop.....isPop");
     if (isFollow.value) {
       showModalBottomSheet(
           context: context,

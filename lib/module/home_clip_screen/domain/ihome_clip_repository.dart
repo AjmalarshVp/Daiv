@@ -5,6 +5,5 @@ abstract interface class IHomeClipRepository {
   Future<bool> interactWithReel({
     required int reelsId,
     bool isLiked,
-    bool isShared,
   });
 }

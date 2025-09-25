@@ -24,14 +24,13 @@ final class HomeClipRepository implements IHomeClipRepository {
   Future<bool> interactWithReel({
     required int reelsId,
     bool? isLiked,
-    bool? isShared,
   }) async {
     final res = await _networkService.post(
       endpoint: ApiEndPoints.interactWithReel,
       data: {
         "reelsId": reelsId,
         "isLiked": isLiked,
-        "isShared": isShared,
+        "isShared": false,
         "shareFrequency": 0,
         "watchFrequency": 0,
         "watchDuration": 0
