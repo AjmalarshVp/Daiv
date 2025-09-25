@@ -14,3 +14,16 @@ class GetPujaDetailsById extends HomeEvent {
 
   GetPujaDetailsById({required this.id});
 }
+
+class BookPoojaEvent extends HomeEvent {
+  final String pujaType;
+  final int pujaId;
+
+  BookPoojaEvent({required this.pujaType, required this.pujaId});
+}
+
+class VerifyPaymentHomePujaEvent extends HomeEvent {
+  final String id;
+
+  VerifyPaymentHomePujaEvent({required this.id});
+}
