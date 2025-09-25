@@ -893,6 +893,7 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:daiv/widget/video_card_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -1096,7 +1097,7 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
           ),
         ),
         body: isLoading && reels.isEmpty
-            ? const Center(child: CircularProgressIndicator())
+            ? const Center(child: VideoCardShimmer())
             : PageView.builder(
                 itemCount: reels.length,
                 scrollDirection: Axis.vertical,
@@ -1128,7 +1129,8 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                       children: [
                         controller != null && controller.value.isInitialized
                             ? VideoPlayer(controller)
-                            : const Center(child: CircularProgressIndicator()),
+                            : const Center(
+                                child: const Center(child: VideoCardShimmer())),
                         if (showMuteIcon)
                           Container(
                             decoration: BoxDecoration(

@@ -173,6 +173,7 @@ import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
 import '../../module/seva/presentation/args/add_seva_details_args.dart';
 import '../../module/seva/presentation/args/ecplore_temple_by_id.dart';
 import '../../module/seva/presentation/screens/single_seemore_temple_community.dart';
+import '../../module/splash_screen/presentation/screen/splash_screen.dart';
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
 import '../../module/store/landing_page/data/model/samagiri_model.dart';
