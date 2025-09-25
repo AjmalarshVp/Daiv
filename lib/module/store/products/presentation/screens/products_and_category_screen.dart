@@ -346,7 +346,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                           );
                         }
 
-                        return const ShimmerGridWidget();
+                        return const ShimmerGridWidget(itemCount:4,);
                       },
                     ),
                   )
