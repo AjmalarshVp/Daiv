@@ -9,19 +9,23 @@ class VideoCardShimmer extends StatelessWidget {
     final size = MediaQuery.of(context).size;
 
     return Scaffold(
-      body: Shimmer.fromColors(
-        baseColor: Colors.grey.shade300,
-        highlightColor: Colors.grey.shade100,
-        child: Stack(
-          children: [
-            Container(
+      body: Stack(
+        children: [
+          Shimmer.fromColors(
+            baseColor: Colors.grey.shade300,
+            highlightColor: Colors.grey.shade100,
+            child: Container(
               width: size.width,
               height: size.height,
-              color: Colors.grey.shade300,
+              color: Colors.black,
             ),
-            Positioned(
-              left: 16,
-              bottom: 80,
+          ),
+          Positioned(
+            left: 16,
+            bottom: 50,
+            child: Shimmer.fromColors(
+              baseColor: Colors.grey.shade500,
+              highlightColor: Colors.grey.shade400,
               child: Row(
                 children: [
                   Container(
@@ -52,8 +56,8 @@ class VideoCardShimmer extends StatelessWidget {
                 ],
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
