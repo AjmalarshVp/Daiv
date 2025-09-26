@@ -22,8 +22,8 @@ class PujariLandingShimmer extends StatelessWidget {
                   children: [
                     // Category title shimmer
                     Container(
-                      height: 20.h,
-                      width: 120.w,
+                      height: 25.h,
+                      width: 160.w,
                       decoration: BoxDecoration(
                         color: Colors.grey[300],
                         borderRadius: BorderRadius.circular(4),
@@ -40,7 +40,7 @@ class PujariLandingShimmer extends StatelessWidget {
                     ),
                   ],
                 ),
-                5.hGap,
+                10.hGap,
                 // Horizontal list shimmer
                 SizedBox(
                   height: 230.h,
