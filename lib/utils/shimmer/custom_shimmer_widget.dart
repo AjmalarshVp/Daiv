@@ -14,9 +14,8 @@ class ShimmerBodyWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: const Color(0xff17171F).withOpacity(0.9),
-      highlightColor: highlightColor?.withOpacity(0.5) ??
-          Color(0xff67687C).withOpacity(0.4),
+      baseColor: Colors.grey.shade300,
+      highlightColor:Colors.grey.shade300,
       child: shimmerWidget,
     );
   }
