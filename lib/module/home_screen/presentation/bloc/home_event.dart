@@ -5,3 +5,4 @@ sealed class HomeEvent {}
 
 class GetHomeBanner extends HomeEvent {}
 class GetCreateDaivMandirBannerEvent extends HomeEvent{}
+class GetGaneshPuja extends HomeEvent{}

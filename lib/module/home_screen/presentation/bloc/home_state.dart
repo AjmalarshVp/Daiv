@@ -19,4 +19,8 @@ final class CreateYourDaivMandirState extends HomeState{
   CreateYourDaivMandirState(this.madir);
 }
 
-final class CreateDaivMandirErrorState extends HomeState{}
+final class GaneshPujaState extends HomeState{
+  HomePujaBookModel pujaBook;
+  GaneshPujaState(this.pujaBook);
+
+}

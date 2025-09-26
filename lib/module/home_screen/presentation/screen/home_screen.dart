@@ -33,6 +33,7 @@ import '../../../media/presentation/widgets/daily_devotion_card.dart';
 import '../../../seva/presentation/args/ecplore_temple_by_id.dart';
 import '../../../seva/presentation/widgets/temple_explore_widget.dart';
 import '../../../store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
+import '../../data/ganesh_banner_model.dart';
 import '../../domain/home_repository.dart';
 import '../widgets/daily_dive.dart';
 import '../widgets/greeting_header.dart';
@@ -69,6 +70,9 @@ class _HomeScreenState extends State<HomeScreen> {
   bool isSearchBarPinned = false;
   TempleExploreModel? exploreTemples;
   late SevaBloc sevaBloc;
+  List<PujaContent>? content=[];
+
+
 
   @override
   void initState() {
@@ -120,7 +124,7 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         BlocProvider(
           create: (context) =>
-              HomeBloc(HomeRepository())..add(GetCreateDaivMandirBannerEvent()),
+              HomeBloc(HomeRepository())..add(GetCreateDaivMandirBannerEvent())..add(GetGaneshPuja()),
         ),
       ],
       child: BlocListener<HomeBloc, HomeState>(
@@ -138,6 +142,10 @@ class _HomeScreenState extends State<HomeScreen> {
             // else {
             //   storeIsTempleOnboard();
             // }
+          }
+
+          if(state is GaneshPujaState){
+            content=state.pujaBook.content;
           }
         },
         child: BlocListener<SevaBloc, SevaState>(
@@ -605,7 +613,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               itemCount: 4,
                               itemBuilder: (BuildContext context, int index) {
                                 return GaneshPujaCard(
-                                  title: "Ganesh Puja ${index + 1}",
+                                  title: content![index].pujaTitle??'',
                                   imageUrl:
                                   "https://tse1.mm.bing.net/th/id/OIP.nsWXDB_ItjIZSrCRzXxQTAHaEu?pid=Api&P=0&h=180",
                                 );

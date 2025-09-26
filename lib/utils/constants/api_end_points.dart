@@ -191,5 +191,6 @@ class ApiEndPoints {
   static String sevaCheckout(int id) => '/temple/user/order/check-out/$id';
   static String verifySevaPayment = 'temple/user/order/order/payment/status';
   static String verifyMerchandisePayment = 'e-commerce/order/payment-status';
+  static String getganesh = 'specialPuja/user/discover';
 
 }

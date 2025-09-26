@@ -3,8 +3,11 @@ import 'dart:async';
 import 'package:bloc/bloc.dart';
 import 'package:daiv/module/home_screen/data/CreateYourMandirModel.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
+import 'package:daiv/module/home_screen/data/ganesh_banner_model.dart';
 import 'package:daiv/module/home_screen/domain/ihome_repository.dart';
 import 'package:meta/meta.dart';
+
+import '../../data/ganesh_banner_model.dart';
 
 part 'home_event.dart';
 
@@ -16,6 +19,7 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
   HomeBloc(this.repository) : super(HomeInitial()) {
     on<GetHomeBanner>(_getBanner);
     on<GetCreateDaivMandirBannerEvent>(_getCreateDaivMandirBannerEvent);
+    on<GetGaneshPuja>(_getGaneshPuja);
   }
 
   _getBanner(GetHomeBanner event, emit) async {
@@ -33,7 +37,15 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
       final res = await repository.getYourTempleBanner();
       return emit(CreateYourDaivMandirState(res));
     } catch (e) {
-      return emit(CreateDaivMandirErrorState());
+      return emit(HomeErrorState());
+    }
+  }
+  Future<void>_getGaneshPuja(GetGaneshPuja event, Emitter<HomeState> emit) async{
+    try{
+      final res = await repository.GetGaneshPuja();
+      return emit(GaneshPujaState(res));
+    } catch (e) {
+      return emit(HomeErrorState());
     }
   }
 }
