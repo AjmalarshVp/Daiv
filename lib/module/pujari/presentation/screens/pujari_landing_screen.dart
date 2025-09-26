@@ -8,12 +8,13 @@ import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart'
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
+import '../widgets/pujari_landing_screen_shimmer.dart';
 
 class PujariLandingScreen extends StatefulWidget {
   const PujariLandingScreen({super.key});
@@ -191,14 +192,7 @@ class PujariLandingScreenState extends State<PujariLandingScreen> {
                         ),
                       );
                     } else {
-                      return Column(
-                        children: [
-                          SizedBox(
-                            height: MediaQuery.of(context).size.height / 3.h,
-                          ),
-                          Center(child: const CircularProgressIndicator()),
-                        ],
-                      );
+                      return const PujariLandingShimmer();
                     }
                   },
                 ),
