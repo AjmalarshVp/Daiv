@@ -16,6 +16,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../arguments/pujari_screen_args.dart';
+import '../widgets/pujari_details_screen_shimmer.dart';
 
 class PujaDetailScreen extends StatefulWidget {
   const PujaDetailScreen({required this.args, super.key});
@@ -177,6 +178,7 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                     },
                     builder: (context, state) {
                       if (state is SubCategoryDetailState) {
+                        //return const PujaDetailScreenShimmer();
                         return PujaDetailsWidget(
                           imageUrls: state.data.imagesUrl,
                           categoryText: state.data.subCategoryNames,
@@ -187,12 +189,7 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                           pujariBloc: _bloc,
                         );
                       } else {
-                        return SizedBox(
-                          height: 300.h,
-                          child: const Center(
-                            child: CircularProgressIndicator(),
-                          ),
-                        );
+                        return const PujaDetailScreenShimmer();
                       }
                     },
                   ),
