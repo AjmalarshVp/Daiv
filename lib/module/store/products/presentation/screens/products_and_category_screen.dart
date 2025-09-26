@@ -160,7 +160,6 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                   }
                 },
 
-
                 // onTap: () => !AuthService.isLoggedIn
                 //     ? showLoginPromptDialog(context)
                 //     : context.push(Routes.cartScreen,
@@ -285,7 +284,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                         ),
                       );
                     }
-                    return   SamagriTopShimmer();
+                    return SamagriTopShimmer();
                   }),
                   20.hGap,
                   Expanded(
@@ -347,11 +346,8 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                           );
                         }
 
-                        return Column(
-                          children: [
-
-                            const ShimmerGridWidget(itemCount:4,),
-                          ],
+                        return const ShimmerGridWidget(
+                          itemCount: 4,
                         );
                       },
                     ),
