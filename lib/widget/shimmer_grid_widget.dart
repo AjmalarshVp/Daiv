@@ -1,3 +1,4 @@
+import 'package:daiv/utils/shimmer/custom_shimmer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
 
@@ -19,10 +20,8 @@ class ShimmerGridWidget extends StatelessWidget {
       itemCount: 6,
       // number of shimmer items
       itemBuilder: (_, __) {
-        return Shimmer.fromColors(
-          baseColor: Colors.grey.shade300,
-          highlightColor: Colors.grey.shade100,
-          child: Container(
+        return ShimmerBodyWidget(
+          shimmerWidget: Container(
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(12),
