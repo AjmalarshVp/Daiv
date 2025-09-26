@@ -40,6 +40,7 @@ import 'package:video_player/video_player.dart';
 import 'package:video_thumbnail/video_thumbnail.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 import '../../../../utils/constants/routes_name.dart';
+import '../../../../utils/shimmer/samagri_top_shimmer.dart';
 import '../../../authentication/presentation/bloc/auth_bloc.dart';
 import '../../../home_clip_screen/presentation/screen/home_clip_screen.dart';
 import '../../../media/presentation/widgets/daily_devotion_card.dart';

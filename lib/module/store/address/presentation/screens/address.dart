@@ -497,7 +497,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         AddAddressWidget(
                           text: appLocalization.pincode,
                           controller: pinCode,
-                          keyboardType: TextInputType.number,
+                          keyboardType: TextInputType.number, fieldType: 'pincode',
                         ),
                         const SizedBox(height: 16),
                         Row(
@@ -505,14 +505,14 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                             Expanded(
                               child: AddAddressWidget(
                                 text: appLocalization.city,
-                                controller: city,
+                                controller: city, fieldType: 'other', keyboardType: TextInputType.text,
                               ),
                             ),
                             const SizedBox(width: 16),
                             Expanded(
                               child: AddAddressWidget(
                                 text: appLocalization.state,
-                                controller: stateValue,
+                                controller: stateValue, fieldType: 'other', keyboardType: TextInputType.text,
                               ),
                             ),
                           ],
@@ -520,12 +520,12 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         const SizedBox(height: 16),
                         AddAddressWidget(
                           text: appLocalization.flatNoBuildingName,
-                          controller: flatNumber,
+                          controller: flatNumber, fieldType: 'other', keyboardType: TextInputType.text,
                         ),
                         const SizedBox(height: 16),
                         AddAddressWidget(
                           text: appLocalization.localityStreetArea,
-                          controller: locality,
+                          controller: locality, fieldType: 'other', keyboardType: TextInputType.text,
                         ),
                         ValueListenableBuilder<bool>(
                           valueListenable: isDefaultAddress,
@@ -557,7 +557,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         const SizedBox(height: 16),
                         AddAddressWidget(
                           text: appLocalization.contactName,
-                          controller: contactName,
+                          controller: contactName, fieldType: 'name', keyboardType: TextInputType.name,
                         ),
                         const SizedBox(height: 16),
                         PhoneNumberField(

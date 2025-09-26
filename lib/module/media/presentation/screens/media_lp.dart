@@ -24,10 +24,12 @@ import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:daiv/utils/shimmer/banner_shimmer.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../utils/shimmer/daily_card_shimmer.dart';
 import '../../../../widget/shimmer_grid_widget.dart';
 import '../widgets/daily_devotion_card.dart';
 
@@ -166,6 +168,29 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                 ],
                               ),
                               24.hGap,
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  SizedBox(
+                                    child: Image.asset(
+                                      AssetsPath.diyaImage,
+                                      fit: BoxFit.contain,
+                                      width: 30,
+                                      height: 30,
+                                    ),
+                                  ),
+                                  5.wGap,
+                                  Text(
+                                      appLocalization.continueReading,
+                                      style: themeData
+                                          .extension<TextStyleThemeExtension>()
+                                          ?.bold16
+                                          ?.copyWith(
+                                        fontFamily:"CabinetGrotesk",
+                                      )
+                                  ),
+                                ],
+                              ),
                                BlocProvider(
                                 create: (context) => booksBloc
                                   ..add(
@@ -179,29 +204,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                       return Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          Row(
-                                            crossAxisAlignment: CrossAxisAlignment.center,
-                                            children: [
-                                              SizedBox(
-                                                child: Image.asset(
-                                                  AssetsPath.diyaImage,
-                                                  fit: BoxFit.contain,
-                                                  width: 30,
-                                                  height: 30,
-                                                ),
-                                              ),
-                                              5.wGap,
-                                              Text(
-                                                appLocalization.continueReading,
-                                                style: themeData
-                                                    .extension<TextStyleThemeExtension>()
-                                                    ?.bold16
-                                                    ?.copyWith(
-                                                  fontFamily:"CabinetGrotesk",
-                                                )
-                                              ),
-                                            ],
-                                          ),
+
                                           15.hGap,
                                           if (state.continueReadBooks
                                               .continueReadingResponses.isEmpty)
@@ -306,14 +309,33 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                         ],
                                       );
                                     }
-                                    return Container(
-                                        height: 130.h,
-                                      );
+                                    return BannerShimmer();
 
                                   },
                                 ),
                               ),
                               24.hGap,
+                              Row(
+                                children: [
+                                  SizedBox(
+                                    width: 25,
+                                    child: Image.asset(
+                                      AssetsPath.diyaImage,
+                                      fit: BoxFit.contain,
+                                    ),
+                                  ),
+                                  5.wGap,
+                                  Text(
+                                    appLocalization.dailyDevotion,
+                                    style: themeData
+                                        .extension<TextStyleThemeExtension>()
+                                        ?.bold16
+                                        ?.copyWith(
+                                      fontFamily:"CabinetGrotesk",
+                                    ),
+                                  )
+                                ],
+                              ),
                               BlocProvider(
                                 create: (context) =>
                                 MusicBloc(repository: MusicRepositoryImpl())
@@ -324,27 +346,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                       return Column(
                                         crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
-                                          Row(
-                                            children: [
-                                              SizedBox(
-                                                width: 25,
-                                                child: Image.asset(
-                                                  AssetsPath.diyaImage,
-                                                  fit: BoxFit.contain,
-                                                ),
-                                              ),
-                                              5.wGap,
-                                              Text(
-                                                appLocalization.dailyDevotion,
-                                                style: themeData
-                                                    .extension<TextStyleThemeExtension>()
-                                                    ?.bold16
-                                                    ?.copyWith(
-                                                  fontFamily:"CabinetGrotesk",
-                                                ),
-                                              )
-                                            ],
-                                          ),
+
                                           10.hGap,
                                           ListView.separated(
                                             shrinkWrap: true,
@@ -375,10 +377,7 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                         ],
                                       );
                                     }
-                                    return Container(
-                                      height: 130.h,
-                                    );
-
+                                    return DailyCardShimmer();
 
                                   },
                                 ),
