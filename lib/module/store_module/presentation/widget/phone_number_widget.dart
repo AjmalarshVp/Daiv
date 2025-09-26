@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
@@ -54,7 +55,11 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
         const SizedBox(height: 8),
         TextFormField(
           controller: widget.controller,
-          keyboardType: widget.keyboardType,
+          keyboardType: TextInputType.number,
+          inputFormatters: [
+            FilteringTextInputFormatter.digitsOnly,
+            LengthLimitingTextInputFormatter(10),
+          ],
           decoration: InputDecoration(
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(8),

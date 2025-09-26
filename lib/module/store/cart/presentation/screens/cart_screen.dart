@@ -1,9 +1,8 @@
 import 'package:daiv/core/cash_free_pg/cash_free_pg_service.dart';
-import 'package:daiv/module/pujari/presentation/screens/booked_pujari_screen.dart';
 import 'package:daiv/module/store/cart/data/model/cart_model.dart'
     show CartItem, CartModel;
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
-import 'package:daiv/module/store/cart/presentation/widgets/my_cart_widget.dart';
+import 'package:daiv/module/store/cart/presentation/bloc/price_update/priceupdate_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/shipping_address_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
@@ -15,12 +14,13 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:daiv/module/store/cart/presentation/bloc/price_update/priceupdate_bloc.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../../utils/common_widgets/common_border.dart';
 import '../../../../../utils/constants/routes_name.dart';
 import '../../../../pujari/presentation/widgets/custom_success_dialog_widget.dart';
 import '../../../product_details/presentation/screens/arguments/product_details_screen_args.dart';
+import '../widgets/cart_screen_shimmer.dart';
 import 'arguments/cart_screen_args.dart';
 
 // class CartScreen extends StatefulWidget {
@@ -621,6 +621,7 @@ class _CartScreenState extends State<CartScreen> {
     super.initState();
     _updatePriceTotals();
     cartBloc = BlocProvider.of<CartBloc>(widget.args.context);
+
     cartBloc.add(GetCart());
   }
 
@@ -779,11 +780,12 @@ class _CartScreenState extends State<CartScreen> {
               child: BlocBuilder<CartBloc, CartState>(
                 builder: (context, state) {
                   if (isCartLoading) {
-                    return const Center(child: CircularProgressIndicator());
+                    return const CartShimmer();
                   }
                   if (cartItems.isEmpty) {
                     return const Center(child: Text("No item Found"));
                   }
+                  //return const CartShimmer();
 
                   return SingleChildScrollView(
                     child: Column(
