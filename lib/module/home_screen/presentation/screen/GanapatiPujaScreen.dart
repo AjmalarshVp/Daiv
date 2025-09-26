@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:daiv/module/home_screen/data/home_puja_details_model.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
@@ -25,15 +27,15 @@ class GanapatiPujaScreen extends StatefulWidget {
 }
 
 class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
-  // CHANGED: Simple variables instead of ValueNotifiers since no user interaction
-  String startDate = 'DD/MM/YYYY'; // Will be set from API
-  String endDate = 'DD/MM/YYYY'; // Will be set from API
   final ValueNotifier<int?> selectedShulk = ValueNotifier<int?>(null);
   late PageController _pageController;
   int _currentPage = 0;
   late HomeBloc _homeBloc;
   bool isLoading = true;
   HomePujaDetailsModel data = HomePujaDetailsModel();
+  late Timer _autoScrollTimer;
+  final int _autoScrollDuration = 3;
+  bool showFullDescription = false;
 
   @override
   void initState() {
@@ -41,15 +43,83 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
     _homeBloc = HomeBloc(HomeRepository())
       ..add(GetPujaDetailsById(id: widget.args.id));
     _pageController = PageController();
+    _startAutoScroll();
   }
 
   @override
   void dispose() {
+    _autoScrollTimer.cancel();
     _pageController.dispose();
     super.dispose();
   }
 
-  bool showFullDescription = false;
+  void _startAutoScroll() {
+    _autoScrollTimer = Timer.periodic(
+      Duration(seconds: _autoScrollDuration),
+      (timer) {
+        if (_pageController.hasClients &&
+            data.posterImage != null &&
+            data.posterImage!.isNotEmpty) {
+          int nextPage = _currentPage + 1;
+          if (nextPage >= data.posterImage!.length) {
+            nextPage = 0;
+          }
+
+          _pageController.animateToPage(
+            nextPage,
+            duration: const Duration(milliseconds: 500),
+            curve: Curves.easeInOut,
+          );
+        }
+      },
+    );
+  }
+
+  void _onPageChanged(int index) {
+    setState(() {
+      _currentPage = index;
+    });
+
+    _autoScrollTimer.cancel();
+    _startAutoScroll();
+  }
+
+  String _getShortDescription(String fullDescription) {
+    if (fullDescription.isEmpty) return "";
+    if (fullDescription.length <= 150) return fullDescription;
+    return '${fullDescription.substring(0, 150)}...';
+  }
+
+  String _formatDate(dynamic dateValue) {
+    if (dateValue == null) return "DD/MM/YYYY";
+
+    try {
+      // Handle if it's already a DateTime object
+      if (dateValue is DateTime) {
+        return "${dateValue.day.toString().padLeft(2, '0')}/${dateValue.month.toString().padLeft(2, '0')}/${dateValue.year}";
+      }
+
+      // Handle if it's a String
+      if (dateValue is String) {
+        if (dateValue.isEmpty) return "DD/MM/YYYY";
+        DateTime date = DateTime.parse(dateValue);
+        return "${date.day.toString().padLeft(2, '0')}/${date.month.toString().padLeft(2, '0')}/${date.year}";
+      }
+
+      // If it's some other type, try to convert to string
+      return dateValue.toString();
+    } catch (e) {
+      // If parsing fails, return the placeholder
+      return "DD/MM/YYYY";
+    }
+  }
+
+  // ========== ADDED: Safe date check method ==========
+  bool _hasDate(dynamic dateValue) {
+    if (dateValue == null) return false;
+    if (dateValue is String && dateValue.isEmpty) return false;
+    return true;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,17 +129,11 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
         appBar: CustomAppBar(
           title: widget.args.title ?? "",
           action: [
-            CustomSvgIcons(
-              icon: SvgIcons.searchIcon,
-            ),
+            CustomSvgIcons(icon: SvgIcons.searchIcon),
             10.wGap,
-            CustomSvgIcons(
-              icon: SvgIcons.heart,
-            ),
+            CustomSvgIcons(icon: SvgIcons.heart),
             10.wGap,
-            CustomSvgIcons(
-              icon: SvgIcons.cart_icon,
-            ),
+            CustomSvgIcons(icon: SvgIcons.cart_icon),
             15.wGap,
           ],
         ),
@@ -79,8 +143,15 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
             child: BlocListener<HomeBloc, HomeState>(
               listener: (context, state) {
                 if (state is GetHomePujaDetails) {
-                  isLoading = false;
-                  data = state.data;
+                  setState(() {
+                    isLoading = false;
+                    data = state.data;
+                  });
+
+                  if (_autoScrollTimer.isActive) {
+                    _autoScrollTimer.cancel();
+                  }
+                  _startAutoScroll();
                 }
                 if (state is PaymentVerificationHomePujaState) {
                   if (mounted) {
@@ -88,9 +159,7 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
                       context: context,
                       builder: (context) {
                         Future.delayed(const Duration(seconds: 3), () {
-                          if (context.canPop()) {
-                            context.pop();
-                          }
+                          if (context.canPop()) context.pop();
                         });
 
                         return CustomSuccessDialog(
@@ -108,114 +177,144 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
                 if (state is HomeBookingPujaSuccessState) {
                   CashFreePaymentService service = CashFreePaymentService();
                   service.startPayment(
-                      orderId: state.data.orderId ?? '',
-                      sessionId: state.data.sessionId ?? '',
-                      onSuccess: (String text) {
-                        print(
-                            'object------------------------------------------------------02');
-
-                        _homeBloc.add(VerifyPaymentHomePujaEvent(
-                            id: state.data.orderId ?? ''));
-                      },
-                      onError: (_, text) {
-                        print(
-                            'object------------------------------------------------------09');
-                        CustomSnackBar(
-                                message: "Payment Cancelled", context: context)
-                            .showError();
-                      });
+                    orderId: state.data.orderId ?? '',
+                    sessionId: state.data.sessionId ?? '',
+                    onSuccess: (String text) {
+                      _homeBloc.add(VerifyPaymentHomePujaEvent(
+                          id: state.data.orderId ?? ''));
+                    },
+                    onError: (_, text) {
+                      CustomSnackBar(
+                        message: "Payment Cancelled",
+                        context: context,
+                      ).showError();
+                    },
+                  );
                 }
               },
               child: BlocBuilder<HomeBloc, HomeState>(
                 builder: (context, state) {
-                  return isLoading
-                      ? const CircularProgressIndicator()
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              height: 220,
-                              child: PageView(
-                                controller: _pageController,
-                                onPageChanged: (index) {
-                                  setState(() {
-                                    _currentPage = index;
-                                  });
-                                },
-                                children: data.posterImage!.map<Widget>((e) {
-                                  return Image.network(
-                                    e, // your image URL
-                                    fit: BoxFit.cover,
-                                    loadingBuilder:
-                                        (context, child, loadingProgress) {
-                                      if (loadingProgress == null) return child;
-                                      return const Center(
-                                        child: CircularProgressIndicator(),
-                                      );
-                                    },
-                                    errorBuilder:
-                                        (context, error, stackTrace) =>
-                                            const Icon(Icons.broken_image,
-                                                size: 50),
-                                  );
-                                }).toList(),
+                  if (isLoading) {
+                    return const Center(child: CircularProgressIndicator());
+                  }
+
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // Image Carousel with Auto-scroll
+                      SizedBox(
+                        height: 220,
+                        child: PageView(
+                          controller: _pageController,
+                          onPageChanged: _onPageChanged,
+                          // Fixed: using the method
+                          children: data.posterImage!.map<Widget>((e) {
+                            return Container(
+                              margin: const EdgeInsets.symmetric(horizontal: 4),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: ClipRRect(
+                                borderRadius: BorderRadius.circular(8),
+                                child: Image.network(
+                                  e,
+                                  fit: BoxFit.cover,
+                                  loadingBuilder:
+                                      (context, child, loadingProgress) {
+                                    if (loadingProgress == null) return child;
+                                    return const Center(
+                                      child: CircularProgressIndicator(),
+                                    );
+                                  },
+                                  errorBuilder: (context, error, stackTrace) =>
+                                      const Icon(Icons.broken_image, size: 50),
+                                ),
+                              ),
+                            );
+                          }).toList(),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+
+                      // Dynamic Scroll Indicators
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children:
+                            List.generate(data.posterImage!.length, (index) {
+                          return Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 4),
+                            width: 8.w,
+                            height: 8.h,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: _currentPage == index
+                                  ? Colors.orange
+                                  : Colors.grey.shade400,
+                            ),
+                          );
+                        }),
+                      ),
+                      const SizedBox(height: 12),
+
+                      // Title and Share Button
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            data.pujaTitle ?? "",
+                            style: const TextStyle(
+                              fontSize: 20,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black,
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.only(top: 8),
+                            child: GestureDetector(
+                              onTap: () => debugPrint("Share button tapped"),
+                              child: CustomSvgIcons(
+                                height: 24.h,
+                                width: 24.w,
+                                icon: SvgIcons.shareIcon1,
                               ),
                             ),
-                            const SizedBox(height: 12),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: List.generate(5, (index) {
-                                return Container(
-                                  margin:
-                                      const EdgeInsets.symmetric(horizontal: 4),
-                                  width: 8.w,
-                                  height: 8.h,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: _currentPage == index
-                                        ? Colors.orange
-                                        : Colors.grey.shade400,
-                                  ),
-                                );
-                              }),
-                            ),
-                            const SizedBox(height: 12),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
-                                Text.rich(
-                                  TextSpan(
-                                    text: data.pujaTitle,
-                                    style: const TextStyle(
-                                        fontSize: 22,
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.black),
-                                  ),
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 8),
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      debugPrint("Share button tapped");
-                                    },
-                                    child: CustomSvgIcons(
-                                      height: 24.h,
-                                      width: 24.w,
-                                      icon: SvgIcons.shareIcon1,
-                                    ),
-                                  ),
-                                ),
-                              ],
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+
+                      // Description with Show More/Less
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            showFullDescription
+                                ? data.pujaDescription ?? ""
+                                : _getShortDescription(
+                                    data.pujaDescription ?? ""),
+                            style: const TextStyle(
+                                fontSize: 12, color: Colors.black87),
+                          ),
+                          if (showFullDescription &&
+                              data.pujaAdditionalInfo != null) ...[
+                            const SizedBox(height: 16),
+                            const Text(
+                              "Additional Details",
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
                             ),
                             const SizedBox(height: 8),
-
                             Text(
-                              showFullDescription
-                                  ? data.pujaDescription ?? ""
-                                  : data.pujaAdditionalInfo ?? "",
+                              data.pujaAdditionalInfo!,
                               style: const TextStyle(
                                   fontSize: 12, color: Colors.black87),
                             ),
+                          ],
+                          if (data.pujaDescription != null &&
+                              data.pujaDescription!.length > 150)
                             Align(
                               alignment: Alignment.centerRight,
                               child: TextButton(
@@ -236,7 +335,8 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
                                       : "Show more",
                                   style: const TextStyle(
                                     color: Color(0xFF8C5E26),
-                                    fontSize: 16,
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.bold,
                                     decoration: TextDecoration.underline,
                                     decorationColor: Color(0xFF8C5E26),
                                     decorationThickness: 2.0,
@@ -244,318 +344,303 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
                                 ),
                               ),
                             ),
+                        ],
+                      ),
 
-                            const SizedBox(height: 24),
+                      const SizedBox(height: 24),
 
-                            const Text(
-                              "Puja Date",
-                              style: TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.w600),
+                      // Puja Date Section
+                      const Text(
+                        "Puja Date",
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.w600),
+                      ),
+                      const SizedBox(height: 8),
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Container(
+                              height: 52,
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(12),
+                                border: Border.all(
+                                  color: const Color(0xFFB0B0B0),
+                                  width: 1.0,
+                                ),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  // ========== UPDATED: Use the format method directly ==========
+                                  _formatDate(data.startDate),
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: 16.0,
+                                    fontWeight: FontWeight.bold,
+                                    // ========== UPDATED: Use the safe check method ==========
+                                    color: _hasDate(data.startDate)
+                                        ? Colors.black
+                                        : const Color(0xFF4C4C4C),
+                                    fontFamily: "CabinetGrotesk",
+                                  ),
+                                ),
+                              ),
                             ),
-                            const SizedBox(height: 8),
-                            Row(
-                              children: [
-                                // Start Date Box (Static)
-                                Expanded(
-                                  child: Container(
-                                    height: 52,
-                                    decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      borderRadius: BorderRadius.circular(12),
-                                      border: Border.all(
-                                        color: const Color(0xFFB0B0B0),
-                                        width: 1.0,
-                                      ),
-                                    ),
-                                    child: Center(
-                                      child: Text(
-                                        data.startDate.toString() ?? "",
-                                        // Will be set from API
-                                        textAlign: TextAlign.center,
-                                        style: TextStyle(
-                                            fontSize: 16.0,
-                                            fontWeight: FontWeight.bold,
-                                            color: startDate != 'DD/MM/YYYY'
-                                                ? Colors.black
-                                                : const Color(0xFF4C4C4C),
-                                            fontFamily: "CabinetGrotesk"),
-                                      ),
+                          ),
+                          if (!(data.sameDate ?? true)) ...[
+                            const Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 8.0),
+                              child: Text(
+                                "to",
+                                style: TextStyle(
+                                  fontSize: 16.0,
+                                  color: Colors.black,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: Container(
+                                height: 52,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: const Color(0xFFB0B0B0),
+                                    width: 1.0,
+                                  ),
+                                ),
+                                child: Center(
+                                  child: Text(
+                                    // ========== UPDATED: Use the format method directly ==========
+                                    _formatDate(data.endDate),
+                                    style: TextStyle(
+                                      fontSize: 16.0,
+                                      fontWeight: FontWeight.bold,
+                                      // ========== UPDATED: Use the safe check method ==========
+                                      color: _hasDate(data.endDate)
+                                          ? Colors.black
+                                          : const Color(0xFF4C4C4C),
+                                      fontFamily: "CabinetGrotesk",
                                     ),
                                   ),
                                 ),
-
-                                if (!data.sameDate!)
-                                  const Padding(
-                                    padding:
-                                        EdgeInsets.symmetric(horizontal: 8.0),
-                                    child: Text(
-                                      "to",
-                                      style: TextStyle(
-                                        fontSize: 16.0,
-                                        color: Colors.black,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    ),
-                                  ),
-
-                                if (!data.sameDate!)
-                                  Expanded(
-                                    child: Container(
-                                      height: 52,
-                                      decoration: BoxDecoration(
-                                        color: Colors.white,
-                                        borderRadius: BorderRadius.circular(12),
-                                        border: Border.all(
-                                          color: const Color(0xFFB0B0B0),
-                                          width: 1.0,
-                                        ),
-                                      ),
-                                      child: Center(
-                                        child: Text(
-                                          data.endDate.toString(),
-                                          style: TextStyle(
-                                              fontSize: 16.0,
-                                              fontWeight: FontWeight.bold,
-                                              color: endDate != 'DD/MM/YYYY'
-                                                  ? Colors.black
-                                                  : const Color(0xFF4C4C4C),
-                                              fontFamily: "CabinetGrotesk"),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                              ],
-                            ),
-
-                            // Descriptive text
-                            const SizedBox(height: 12),
-                            const Text(
-                              "After booking, a WhatsApp community link will be shared-join to get complete puja updates.",
-                              style: TextStyle(
-                                fontSize: 10,
-                                color: Colors.black87,
                               ),
                             ),
-
-                            const SizedBox(height: 17),
-
-                            // 🪔 Puja Shulk (unchanged)
-                            const Text(
-                              "Puja Shulk",
-                              style: TextStyle(
-                                  fontSize: 18, fontWeight: FontWeight.w600),
-                            ),
-                            const SizedBox(height: 8),
-
-                            ValueListenableBuilder<int?>(
-                              valueListenable: selectedShulk,
-                              builder: (context, val, _) {
-                                return Row(
-                                  children: [
-                                    // First Option - ₹ 999 Per Person
-                                    Expanded(
-                                      child: GestureDetector(
-                                        onTap: () => selectedShulk.value = 999,
-                                        child: Container(
-                                          padding: const EdgeInsets.all(8),
-                                          decoration: BoxDecoration(
-                                            gradient: const LinearGradient(
-                                              begin: Alignment.topLeft,
-                                              end: Alignment.bottomRight,
-                                              colors: [
-                                                Color.fromRGBO(
-                                                    255, 255, 255, 0.54),
-                                                Color.fromRGBO(
-                                                    255, 255, 255, 0.09),
-                                              ],
-                                              stops: [-0.0355, 1.0461],
-                                              transform: GradientRotation(
-                                                  152.57 * 3.14159 / 180),
-                                            ),
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                            border: Border.all(
-                                              color: val == 999
-                                                  ? const Color(0xffAE6F29)
-                                                  : const Color(0xFFB0B0B0),
-                                              width: 1,
-                                            ),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    "₹ ${data.individualPrice ?? 0}",
-                                                    style: const TextStyle(
-                                                      fontSize: 18,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color: Colors.black,
-                                                    ),
-                                                  ),
-                                                  Container(
-                                                    width: 16,
-                                                    height: 16,
-                                                    decoration: BoxDecoration(
-                                                      shape: BoxShape.circle,
-                                                      border: Border.all(
-                                                        color: val == 999
-                                                            ? const Color(
-                                                                0xffAE6F29)
-                                                            : Colors.grey,
-                                                        width: 2,
-                                                      ),
-                                                      color: val == 999
-                                                          ? const Color(
-                                                              0xffAE6F29)
-                                                          : Colors.transparent,
-                                                    ),
-                                                    child: val == 999
-                                                        ? const Icon(
-                                                            Icons.circle,
-                                                            size: 10,
-                                                            color: Colors.white,
-                                                          )
-                                                        : null,
-                                                  ),
-                                                ],
-                                              ),
-                                              const SizedBox(height: 4),
-                                              const Text(
-                                                "Per Person",
-                                                style: TextStyle(
-                                                  fontSize: 12,
-                                                  color: Colors.black54,
-                                                  fontWeight: FontWeight.w500,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(width: 12),
-                                    Expanded(
-                                      child: GestureDetector(
-                                        onTap: () => selectedShulk.value = 1999,
-                                        child: Container(
-                                          padding: const EdgeInsets.all(8),
-                                          decoration: BoxDecoration(
-                                            gradient: const LinearGradient(
-                                              begin: Alignment.topLeft,
-                                              end: Alignment.bottomRight,
-                                              colors: [
-                                                Color.fromRGBO(
-                                                    255, 255, 255, 0.54),
-                                                Color.fromRGBO(
-                                                    255, 255, 255, 0.09),
-                                              ],
-                                              stops: [-0.0355, 1.0461],
-                                              transform: GradientRotation(
-                                                  152.57 * 3.14159 / 180),
-                                            ),
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                            border: Border.all(
-                                              color: val == 1999
-                                                  ? const Color(0xffAE6F29)
-                                                  : const Color(0xFFB0B0B0),
-                                              width: 1,
-                                            ),
-                                          ),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  Text(
-                                                    "₹ ${data.familyPrice ?? 0}",
-                                                    style: const TextStyle(
-                                                      fontSize: 18,
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color: Colors.black,
-                                                    ),
-                                                  ),
-                                                  Container(
-                                                    width: 16,
-                                                    height: 16,
-                                                    decoration: BoxDecoration(
-                                                      shape: BoxShape.circle,
-                                                      border: Border.all(
-                                                        color: val == 1999
-                                                            ? const Color(
-                                                                0xffAE6F29)
-                                                            : Colors.grey,
-                                                        width: 2,
-                                                      ),
-                                                      color: val == 1999
-                                                          ? const Color(
-                                                              0xffAE6F29)
-                                                          : Colors.transparent,
-                                                    ),
-                                                    child: val == 1999
-                                                        ? const Icon(
-                                                            Icons.circle,
-                                                            size: 10,
-                                                            color: Colors.white,
-                                                          )
-                                                        : null,
-                                                  ),
-                                                ],
-                                              ),
-                                              const SizedBox(height: 4),
-                                              Text(
-                                                "${data.familyMemberCount} Family members",
-                                                style: const TextStyle(
-                                                  fontSize: 12,
-                                                  color: Colors.black54,
-                                                  fontWeight: FontWeight.w500,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                );
-                              },
-                            ),
-                            const SizedBox(height: 34),
-
-                            ValueListenableBuilder<int?>(
-                              valueListenable: selectedShulk,
-                              builder: (context, shulk, _) {
-                                // CHANGED: Only check shulk selection since dates come from API
-                                final isEnabled = shulk != null;
-
-                                return CommonElevatedButton(
-                                  isDisable: !isEnabled,
-                                  onPressed: isEnabled
-                                      ? () {
-                                          _homeBloc.add(BookPoojaEvent(
-                                              pujaType: "FAMILY", pujaId: 7));
-                                          debugPrint(
-                                              "Booked for Dates: $startDate to $endDate, Shulk: $shulk");
-                                        }
-                                      : null,
-                                  label: "Book",
-                                );
-                              },
-                            ),
                           ],
-                        );
+                        ],
+                      ),
+
+                      const SizedBox(height: 12),
+                      const Text(
+                        "After booking, a WhatsApp community link will be shared-join to get complete puja updates.",
+                        style: TextStyle(
+                          fontSize: 10,
+                          color: Colors.black87,
+                        ),
+                      ),
+
+                      const SizedBox(height: 17),
+
+                      // Puja Shulk Section
+                      const Text(
+                        "Puja Shulk",
+                        style: TextStyle(
+                            fontSize: 18, fontWeight: FontWeight.w600),
+                      ),
+                      const SizedBox(height: 8),
+
+                      ValueListenableBuilder<int?>(
+                        valueListenable: selectedShulk,
+                        builder: (context, val, _) {
+                          return Row(
+                            children: [
+                              Expanded(
+                                child: GestureDetector(
+                                  onTap: () => selectedShulk.value = 1,
+                                  child: Container(
+                                    padding: const EdgeInsets.all(8),
+                                    decoration: BoxDecoration(
+                                      gradient: const LinearGradient(
+                                        begin: Alignment.topLeft,
+                                        end: Alignment.bottomRight,
+                                        colors: [
+                                          Color.fromRGBO(255, 255, 255, 0.54),
+                                          Color.fromRGBO(255, 255, 255, 0.09),
+                                        ],
+                                        stops: [-0.0355, 1.0461],
+                                        transform: GradientRotation(
+                                            152.57 * 3.14159 / 180),
+                                      ),
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(
+                                        color: val == 1
+                                            ? const Color(0xffAE6F29)
+                                            : const Color(0xFFB0B0B0),
+                                        width: 1,
+                                      ),
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              "₹ ${data.individualPrice ?? 0}",
+                                              style: const TextStyle(
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors.black,
+                                              ),
+                                            ),
+                                            Container(
+                                              width: 16,
+                                              height: 16,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                border: Border.all(
+                                                  color: val == 1
+                                                      ? const Color(0xffAE6F29)
+                                                      : Colors.grey,
+                                                  width: 2,
+                                                ),
+                                                color: val == 1
+                                                    ? const Color(0xffAE6F29)
+                                                    : Colors.transparent,
+                                              ),
+                                              child: val == 1
+                                                  ? const Icon(Icons.circle,
+                                                      size: 10,
+                                                      color: Colors.white)
+                                                  : null,
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 4),
+                                        const Text(
+                                          "Per Person",
+                                          style: TextStyle(
+                                            fontSize: 12,
+                                            color: Colors.black54,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: GestureDetector(
+                                  onTap: () => selectedShulk.value = 2,
+                                  child: Container(
+                                    padding: const EdgeInsets.all(8),
+                                    decoration: BoxDecoration(
+                                      gradient: const LinearGradient(
+                                        begin: Alignment.topLeft,
+                                        end: Alignment.bottomRight,
+                                        colors: [
+                                          Color.fromRGBO(255, 255, 255, 0.54),
+                                          Color.fromRGBO(255, 255, 255, 0.09),
+                                        ],
+                                        stops: [-0.0355, 1.0461],
+                                        transform: GradientRotation(
+                                            152.57 * 3.14159 / 180),
+                                      ),
+                                      borderRadius: BorderRadius.circular(12),
+                                      border: Border.all(
+                                        color: val == 2
+                                            ? const Color(0xffAE6F29)
+                                            : const Color(0xFFB0B0B0),
+                                        width: 1,
+                                      ),
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              "₹ ${data.familyPrice ?? 0}",
+                                              style: const TextStyle(
+                                                fontSize: 18,
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors.black,
+                                              ),
+                                            ),
+                                            Container(
+                                              width: 16,
+                                              height: 16,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                border: Border.all(
+                                                  color: val == 2
+                                                      ? const Color(0xffAE6F29)
+                                                      : Colors.grey,
+                                                  width: 2,
+                                                ),
+                                                color: val == 2
+                                                    ? const Color(0xffAE6F29)
+                                                    : Colors.transparent,
+                                              ),
+                                              child: val == 2
+                                                  ? const Icon(Icons.circle,
+                                                      size: 10,
+                                                      color: Colors.white)
+                                                  : null,
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          "${data.familyMemberCount} Family members",
+                                          style: const TextStyle(
+                                            fontSize: 12,
+                                            color: Colors.black54,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 34),
+
+                      // Book Button
+                      ValueListenableBuilder<int?>(
+                        valueListenable: selectedShulk,
+                        builder: (context, shulk, _) {
+                          final isEnabled = shulk != null;
+
+                          return CommonElevatedButton(
+                            isDisable: !isEnabled,
+                            onPressed: isEnabled
+                                ? () {
+                                    _homeBloc.add(BookPoojaEvent(
+                                      pujaType:
+                                          shulk == 1 ? "INDIVIDUAL" : "FAMILY",
+                                      pujaId: widget.args.id,
+                                    ));
+                                  }
+                                : null,
+                            label: "Book",
+                          );
+                        },
+                      ),
+                    ],
+                  );
                 },
               ),
             ),
