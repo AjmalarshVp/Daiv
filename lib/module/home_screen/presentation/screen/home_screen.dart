@@ -162,16 +162,9 @@ class _HomeScreenState extends State<HomeScreen> {
         child: BlocListener<SevaBloc, SevaState>(
           listener: (context, state) {
             if (state is ExploreTempleDataFetchedState) {
-              // isSevaLoading = false;
-              // exploreTemples = null;
               exploreTemples = state.templeExplores;
-
-              print(".............ststeajmal");
             }
-            if (state is AllDeitiesFetchedState) {
-              // allDeityResponse = null;
-              // allDeityResponse = state.allDeities;
-            }
+            if (state is AllDeitiesFetchedState) {}
 
             // findLanguage();
           },
