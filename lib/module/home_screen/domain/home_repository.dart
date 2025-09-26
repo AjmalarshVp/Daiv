@@ -89,7 +89,7 @@ final class HomeRepository implements IHomeRepository {
   Future<HomePujaBookModel> bookPuja(int id, String pujaType) async {
     final res = await _networkService.post(
         endpoint: ApiEndPoints.bookHomePuja(id),
-        queryParameters: {"pujaType": "FAMILY"});
+        queryParameters: {"pujaType": pujaType});
     if (res.error) {
       throw res;
     }
