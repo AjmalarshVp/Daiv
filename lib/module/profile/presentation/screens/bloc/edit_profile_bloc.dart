@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:daiv/module/profile/data/model/order_list.dart';
 import 'package:daiv/utils/constants/curr_user_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -24,6 +25,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<GetAllFollowersEvent>(_getAllFollowersEvent);
     on<GetAllFollowingEvent>(_getAllFollowingEvent);
     on<GetOtherUserProfileEvent>(_getOtherUserProfileEvent);
+    on<FetchUserOrderList>(_fetchOrderList);
   }
 
   Future<void> _onProfileEvent(
@@ -203,10 +205,21 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     }
   }
 
-  Future<void> _getOtherUserProfileEvent(GetOtherUserProfileEvent event, Emitter<ProfileState> emit) async {
+
+  Future<void> _getOtherUserProfileEvent(
+      GetOtherUserProfileEvent event, Emitter<ProfileState> emit) async {
     try {
       final res = await profileRepository.getOtherUserProfile(event.id);
       emit(OtherProfileFetchedState(others: res));
+    } catch (e) {
+      return;
+    }
+  }
+  Future<void> _fetchOrderList(
+      FetchUserOrderList event, Emitter<ProfileState> emit) async {
+    try {
+      final List<OrderDatum> data = await profileRepository.fetchOrderList();
+      emit(GetUserOrderListState(data: data));
     } catch (e) {
       return;
     }

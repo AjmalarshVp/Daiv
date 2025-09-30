@@ -200,4 +200,5 @@ class ApiEndPoints {
    static String bookHomePuja(int id) => 'specialPuja/user/book/$id';
   // static String bookHomePuja = 'specialPuja/user/book';
   static String homePujaPaymentVerification = 'specialPuja/user/booking/status';
+  static String fetchOrderList = 'e-commerce/order/orders';
 }

@@ -9,6 +9,7 @@ import 'package:dio/dio.dart';
 
 import '../../../../core/network/network_service.dart';
 import '../../../../utils/constants/api_end_points.dart';
+import '../model/order_list.dart';
 import '../model/ph_otp_model.dart';
 import '../model/ph_otp_verify_model.dart';
 import '../model/user_profile_get_model.dart';
@@ -188,11 +189,24 @@ class ProfileRepository implements IProfileRepository {
     return followingList ?? [];
   }
 
-
   @override
   Future<OtherUserProfileModel> getOtherUserProfile(int userId) async {
     final res = await _networkService.get(
-        endpoint: ApiEndPoints.getOtherUsers.replaceFirst('{targetId}', userId.toString()));
+        endpoint: ApiEndPoints.getOtherUsers
+            .replaceFirst('{targetId}', userId.toString()));
     return OtherUserProfileModel.fromJson(res.body);
+  }
+
+  @override
+  Future<List<OrderDatum>> fetchOrderList() async {
+    final res = await _networkService.get(endpoint: ApiEndPoints.fetchOrderList);
+    if (res.error) {
+      throw res;
+    }
+    final data = OrderList.fromJson(res.body);
+
+
+    print("..........................list.........order.........");
+    return data.orderData ?? [];
   }
 }

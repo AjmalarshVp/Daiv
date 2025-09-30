@@ -63,3 +63,4 @@ final class GetOtherUserProfileEvent extends ProfileEvent {
   final int id;
   GetOtherUserProfileEvent(this.id);
 }
+class FetchUserOrderList extends ProfileEvent {}
