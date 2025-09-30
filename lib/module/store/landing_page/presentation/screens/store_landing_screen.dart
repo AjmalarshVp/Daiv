@@ -29,6 +29,8 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:daiv/utils/shimmer/samagri_top_shimmer.dart';
+import 'package:daiv/utils/shimmer/store_landing_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_carousel_widget/flutter_carousel_widget.dart';
@@ -355,7 +357,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                               return SizedBox(
                                 height: 250.h,
                                 child: widget.isPujariLoading
-                                    ? DailyDevotionCardShimmer(itemCount: 9,)
+                                    ? StoreLandingShimmer(itemCount: 5,)
                                     : widget.purohitCategories != null &&
                                             widget.purohitCategories!.isNotEmpty
                                         ? Padding(
@@ -428,6 +430,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                           )
                                         : SizedBox(),
                               );
+
                             },
                           ),
                           20.hGap,
@@ -449,9 +452,10 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                           BlocBuilder<BannerBloc, BannerState>(
                             builder: (context, state) {
                               return SizedBox(
+
                                 height: 250.h,
                                 child: widget.isStoreLoading
-                                    ? DailyDevotionCardShimmer(itemCount: 9,)
+                                    ? StoreLandingShimmer(itemCount: 5,)
                                     : widget.productCategories != null &&
                                             widget.productCategories!.isNotEmpty
                                         ? Padding(

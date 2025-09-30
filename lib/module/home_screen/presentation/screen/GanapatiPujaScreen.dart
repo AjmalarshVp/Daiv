@@ -903,7 +903,7 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
                           );
                         },
                       ),
-                      const SizedBox(height: 34),
+                      const SizedBox(height: 134),
 
                       // Book Button
                     ],

@@ -29,6 +29,7 @@ import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:daiv/utils/shimmer/banner_shimmer.dart';
 import 'package:daiv/utils/size_util.dart';
 import 'package:daiv/widget/screen_card_shimmer.dart';
 import 'package:flutter/foundation.dart';
@@ -40,6 +41,7 @@ import 'package:video_player/video_player.dart';
 import 'package:video_thumbnail/video_thumbnail.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 import '../../../../utils/constants/routes_name.dart';
+import '../../../../utils/shimmer/samagri_top_shimmer.dart';
 import '../../../authentication/presentation/bloc/auth_bloc.dart';
 import '../../../home_clip_screen/presentation/screen/home_clip_screen.dart';
 import '../../../media/presentation/widgets/daily_devotion_card.dart';
@@ -205,14 +207,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           10.hGap,
                           widget.isLoadingBanner
-                              ? SizedBox(
-                                  height:
-                                      MediaQuery.of(context).size.height * 0.2,
-                                  child: Center(
-                                      child: CircularProgressIndicator(
-                                    color: Theme.of(context).primaryColor,
-                                  )),
-                                )
+                              ? const BannerShimmer()
                               : widget.banner.isNotEmpty
                                   ? Padding(
                                       padding: EdgeInsets.only(
