@@ -5,12 +5,15 @@ import 'package:daiv/module/profile/data/model/followers_following_model.dart';
 import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
+import 'package:daiv/module/profile/data/model/order_list.dart';
 import 'package:daiv/module/profile/data/model/other_user_profile_model.dart';
 import 'package:daiv/module/profile/data/model/total_coins_model.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../../data/model/ph_otp_model.dart';
+import '../../../data/model/seva_details_model.dart';
 import '../../../data/model/user_profile_get_model.dart';
+import '../seva_details_screen.dart';
 
 abstract class ProfileState extends Equatable {
   @override
@@ -55,6 +58,7 @@ class UserProfileLoadedState extends ProfileState {
   final UserProfileModel userProfile;
 
   UserProfileLoadedState({required this.userProfile});
+
   @override
   List<Object> get props => [Random().nextDouble()];
 }
@@ -163,5 +167,21 @@ final class FollowingListState extends ProfileState {
 
 final class OtherProfileFetchedState extends ProfileState {
   final OtherUserProfileModel others;
+
   OtherProfileFetchedState({required this.others});
 }
+
+final class GetUserOrderListState extends ProfileState {
+  final List<OrderDatum> data;
+
+  GetUserOrderListState({required this.data});
+}
+
+class SevaDetailsLoaded extends ProfileState {
+  final OrderDetails sevaDetails;
+
+  SevaDetailsLoaded({required this.sevaDetails});
+}
+
+class SevaDetailsError extends ProfileState {}
+class SevaDetailsLoading extends ProfileState {}
