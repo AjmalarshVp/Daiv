@@ -197,8 +197,12 @@ class ApiEndPoints {
 
   static String howeScreenPujaDetails(int id) => 'specialPuja/user/puja/$id';
 
-   static String bookHomePuja(int id) => 'specialPuja/user/book/$id';
+  static String bookHomePuja(int id) => 'specialPuja/user/book/$id';
+
   // static String bookHomePuja = 'specialPuja/user/book';
   static String homePujaPaymentVerification = 'specialPuja/user/booking/status';
   static String fetchOrderList = 'e-commerce/order/orders';
+
+  static String fetchSevaOrderDetails(int id) =>
+      'temple/user/order/seva/order/22';
 }

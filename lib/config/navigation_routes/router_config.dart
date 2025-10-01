@@ -170,6 +170,7 @@ import '../../module/home_screen/presentation/screen/GanapatiPujaScreen.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/trending_vedio.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import '../../module/profile/presentation/screens/seva_details_screen.dart';
 import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
 import '../../module/seva/presentation/args/add_seva_details_args.dart';
 import '../../module/seva/presentation/args/ecplore_temple_by_id.dart';
@@ -596,12 +597,12 @@ final router = GoRouter(
     GoRoute(
       path: Routes.orderRelatedIssues,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey, child: const OrderRelatedIssues()),
+          key: state.pageKey, child: const OrderRelatedIssuesScreen()),
     ),
     GoRoute(
       path: Routes.reportIssueScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey, child: const ReportAnIssueScreen()),
+          key: state.pageKey, child: const SevaDetailsPage()),
     ),
     GoRoute(
         path: Routes.communityLandingPage,

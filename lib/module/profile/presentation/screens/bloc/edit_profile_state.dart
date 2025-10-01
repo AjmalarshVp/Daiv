@@ -11,7 +11,9 @@ import 'package:daiv/module/profile/data/model/total_coins_model.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../../data/model/ph_otp_model.dart';
+import '../../../data/model/seva_details_model.dart';
 import '../../../data/model/user_profile_get_model.dart';
+import '../seva_details_screen.dart';
 
 abstract class ProfileState extends Equatable {
   @override
@@ -174,3 +176,12 @@ final class GetUserOrderListState extends ProfileState {
 
   GetUserOrderListState({required this.data});
 }
+
+class SevaDetailsLoaded extends ProfileState {
+  final OrderDetails sevaDetails;
+
+  SevaDetailsLoaded({required this.sevaDetails});
+}
+
+class SevaDetailsError extends ProfileState {}
+class SevaDetailsLoading extends ProfileState {}

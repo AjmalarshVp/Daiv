@@ -26,6 +26,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<GetAllFollowingEvent>(_getAllFollowingEvent);
     on<GetOtherUserProfileEvent>(_getOtherUserProfileEvent);
     on<FetchUserOrderList>(_fetchOrderList);
+    on<FetchUserOrderDetails>(_fetchOrderDetails);
   }
 
   Future<void> _onProfileEvent(
@@ -205,7 +206,6 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     }
   }
 
-
   Future<void> _getOtherUserProfileEvent(
       GetOtherUserProfileEvent event, Emitter<ProfileState> emit) async {
     try {
@@ -215,11 +215,23 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       return;
     }
   }
+
   Future<void> _fetchOrderList(
       FetchUserOrderList event, Emitter<ProfileState> emit) async {
     try {
       final List<OrderDatum> data = await profileRepository.fetchOrderList();
       emit(GetUserOrderListState(data: data));
+    } catch (e) {
+      return;
+    }
+  }
+
+  Future<void> _fetchOrderDetails(
+      FetchUserOrderDetails event, Emitter<ProfileState> emit) async {
+    emit(SevaDetailsLoading());
+    try {
+      final data = await profileRepository.fetchOrderDetails(event.id);
+      emit(SevaDetailsLoaded(sevaDetails: data));
     } catch (e) {
       return;
     }

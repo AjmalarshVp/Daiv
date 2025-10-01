@@ -38,7 +38,7 @@ final class GetAllGeneralUsersEvent extends ProfileEvent {
   final int page;
   final int size;
 
-  GetAllGeneralUsersEvent({required this.size,required this.page});
+  GetAllGeneralUsersEvent({required this.size, required this.page});
 }
 
 final class GetAllMudrasHistoryEvent extends ProfileEvent {}
@@ -58,9 +58,16 @@ final class ToggleFollow extends ProfileEvent {
       this.isFollowing = false});
 }
 
-
 final class GetOtherUserProfileEvent extends ProfileEvent {
   final int id;
+
   GetOtherUserProfileEvent(this.id);
 }
+
 class FetchUserOrderList extends ProfileEvent {}
+
+class FetchUserOrderDetails extends ProfileEvent {
+  final int id;
+
+  FetchUserOrderDetails({required this.id});
+}

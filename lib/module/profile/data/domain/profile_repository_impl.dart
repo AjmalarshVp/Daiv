@@ -5,6 +5,7 @@ import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
 import 'package:daiv/module/profile/data/model/other_user_profile_model.dart';
 import 'package:daiv/module/profile/data/model/total_coins_model.dart';
+import 'package:daiv/module/profile/presentation/screens/seva_details_screen.dart';
 import 'package:dio/dio.dart';
 
 import '../../../../core/network/network_service.dart';
@@ -12,6 +13,7 @@ import '../../../../utils/constants/api_end_points.dart';
 import '../model/order_list.dart';
 import '../model/ph_otp_model.dart';
 import '../model/ph_otp_verify_model.dart';
+import '../model/seva_details_model.dart';
 import '../model/user_profile_get_model.dart';
 import '../model/user_profile_post_model.dart';
 import 'i_profile_repository.dart';
@@ -199,14 +201,23 @@ class ProfileRepository implements IProfileRepository {
 
   @override
   Future<List<OrderDatum>> fetchOrderList() async {
-    final res = await _networkService.get(endpoint: ApiEndPoints.fetchOrderList);
+    final res =
+        await _networkService.get(endpoint: ApiEndPoints.fetchOrderList);
     if (res.error) {
       throw res;
     }
     final data = OrderList.fromJson(res.body);
-
-
-    print("..........................list.........order.........");
     return data.orderData ?? [];
+  }
+
+  @override
+  Future<OrderDetails> fetchOrderDetails(int id) async {
+    final res = await _networkService.get(
+        endpoint: ApiEndPoints.fetchSevaOrderDetails(id));
+    if (res.error) {
+      throw res;
+    }
+    final data = OrderDetails.fromJson(res.body);
+    return data;
   }
 }
