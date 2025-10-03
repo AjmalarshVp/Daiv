@@ -141,4 +141,5 @@ class Routes {
   static const deitiesListScreen = '/deitiesListScreen';
   static const pujaListingScreen = '/pujaListingScreen';
 
+  static const String successfulOrderScreen = '/successful-order-screen';
 }
