@@ -171,6 +171,7 @@ import '../../module/media/presentation/screens/videos/presentation/screens/tren
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import '../../module/profile/presentation/screens/seva_details_screen.dart';
+import '../../module/profile/presentation/screens/store_details_page.dart';
 import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
 import '../../module/seva/presentation/args/add_seva_details_args.dart';
 import '../../module/seva/presentation/args/ecplore_temple_by_id.dart';
@@ -602,7 +603,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.reportIssueScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey, child: const SevaDetailsPage()),
+          key: state.pageKey, child: const ReportAnIssueScreen()),
     ),
     GoRoute(
         path: Routes.communityLandingPage,
@@ -669,6 +670,16 @@ final router = GoRouter(
       path: Routes.myOrdersScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
           key: state.pageKey, child: const MyOrders()),
+    ),
+    GoRoute(
+      path: Routes.sevaDetailsPage,
+      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+          key: state.pageKey, child:  SevaDetailsPage(orderId: state.extra as int,)),
+    ),
+ GoRoute(
+      path: Routes.storeDetailsPage,
+      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+          key: state.pageKey, child: const StoreDetailsPage()),
     ),
 
     GoRoute(

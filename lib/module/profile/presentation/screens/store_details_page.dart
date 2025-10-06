@@ -22,14 +22,14 @@ import 'package:intl/intl.dart';
 // Assume your OrderDetails model classes are imported here
 // import 'order_details_model.dart';
 
-class SevaDetailsPage extends StatefulWidget {
-  const SevaDetailsPage({super.key});
+class StoreDetailsPage extends StatefulWidget {
+  const StoreDetailsPage({super.key});
 
   @override
-  State<SevaDetailsPage> createState() => _SevaDetailsPageState();
+  State<StoreDetailsPage> createState() => _StoreDetailsPageState();
 }
 
-class _SevaDetailsPageState extends State<SevaDetailsPage> {
+class _StoreDetailsPageState extends State<StoreDetailsPage> {
   late ProfileBloc profileBloc;
 
   @override

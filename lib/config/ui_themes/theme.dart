@@ -816,6 +816,10 @@ ThemeData themeData = ThemeData(
         fontSize: 20,
         fontWeight: FontWeight.w600,
         color: Color(0xff0BFDC6),
+      ),bold20: const TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
+      color: Colors.white
       ),
       semiBold20BlackPrimary: const TextStyle(
         fontSize: 20,

@@ -32,12 +32,14 @@ class OrderDatum {
   num? quantity;
   num? price;
   String? location;
+  String? orderItemName;
   String? status;
   DateTime? updatedAt;
 
   OrderDatum({
     this.id,
     this.orderItemType,
+    this.orderItemName,
     this.name,
     this.description,
     this.quantity,
@@ -50,6 +52,7 @@ class OrderDatum {
   factory OrderDatum.fromJson(Map<String, dynamic> json) => OrderDatum(
     id: json["id"],
     orderItemType: json["orderItemType"],
+    orderItemName: json["orderItemName"],
     name: json["name"],
     description: json["description"],
     quantity: json["quantity"],

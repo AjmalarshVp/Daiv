@@ -89,6 +89,8 @@ class Routes {
   static const showCaseMeditationScreen = '/showCaseMeditationScreen';
 
   static const sevaCheckout = '/sevaCheckout';
+  static const sevaDetailsPage = '/sevaDetailsPage';
+  static const storeDetailsPage = '/storeDetailsPage';
   static const pujaDetailScreen = '/pujaDetailScreen';
   static const selectPujariScreen = '/selectPujariScreen';
   static const homePujaDetailsScreen = '/ganapatiPuja';
