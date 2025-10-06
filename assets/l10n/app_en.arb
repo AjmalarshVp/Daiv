@@ -716,5 +716,6 @@
   "dailyDevotion":"Daily Devotion",
   "muteNotification":"Mute Notification",
   "editProfile":"Edit Profile",
-  "unfollowed":"Unfollowed"
+  "unfollowed":"Unfollowed",
+  "proceedToPayment": "Proceed to Payment"
 }
