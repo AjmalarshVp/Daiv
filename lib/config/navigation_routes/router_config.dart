@@ -55,7 +55,9 @@ import 'package:daiv/module/help_center/presentation/screens/order_related_issue
 import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
 import 'package:daiv/module/help_center/presentation/screens/seva_raised_issue.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
+import 'package:daiv/module/home_screen/presentation/args/daiv_bharathi_pooja_args.dart';
 import 'package:daiv/module/home_screen/presentation/args/puja_details_args.dart';
+import 'package:daiv/module/home_screen/presentation/screen/add_daiv_details_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/language_selection_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
@@ -1136,6 +1138,14 @@ final router = GoRouter(
       path: Routes.deitiesListScreen,
       builder: (context, state) {
         return DeitiesListScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.addDaivPoojaDetails,
+      builder: (context, state) {
+        return DaivBharathiDetailsWidget(
+          args: state.extra as DaivBharathiPoojaArgs,
+        );
       },
     ),
   ],

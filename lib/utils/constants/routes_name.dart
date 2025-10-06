@@ -140,6 +140,7 @@ class Routes {
   static const SevaPreviewScreen = '/SevaPreviewScreen';
   static const deitiesListScreen = '/deitiesListScreen';
   static const pujaListingScreen = '/pujaListingScreen';
+  static const addDaivPoojaDetails = '/addDaivPoojaDetails';
 
   static const String successfulOrderScreen = '/successful-order-screen';
   static const String pujariOrderDetailsScreen = '/pujari-order-details-screen';

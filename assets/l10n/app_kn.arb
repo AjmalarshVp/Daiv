@@ -695,7 +695,8 @@
   "loginDialogText1": "You''re just one step away,\nLog in to unlock this experience.",
   "loginDialogText2": "Enjoy seamless access to all the features of Daiv",
   "doItLater": "I''ll do it Later!",
-  "loginNow": "Login Now"
+  "loginNow": "Login Now",
+  "proceedToPayment": "Proceed to Payment"
 }
 
 
