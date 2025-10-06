@@ -604,7 +604,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.reportIssueScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey, child: const SevaDetailsPage()),
+          key: state.pageKey, child: const ReportAnIssueScreen()),
     ),
     GoRoute(
         path: Routes.communityLandingPage,

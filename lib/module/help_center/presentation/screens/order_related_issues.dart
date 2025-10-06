@@ -397,10 +397,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:shimmer/shimmer.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
+import '../../../../utils/shimmer/my_order_card_shimmer.dart';
 import '../../../profile/data/domain/profile_repository_impl.dart';
 import '../../../profile/data/model/order_list.dart';
 import '../../../profile/presentation/screens/bloc/edit_profile_bloc.dart';
@@ -833,6 +835,22 @@ class _OrderRelatedIssuesScreenState extends State<OrderRelatedIssuesScreen> {
     profileBloc = ProfileBloc(profileRepository: ProfileRepository())
       ..add(FetchUserOrderList());
   }
+  Widget _tabShimmer() {
+    return Container(
+      width: 70,
+      height: 35,
+      child: Shimmer.fromColors(
+        baseColor: Colors.grey.shade300,
+        highlightColor: Colors.grey.shade100,
+        child: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(10),
+          ),
+        ),
+      ),
+    );
+  }
 
   /// Filter orders based on selected type
   List<OrderDatum> _getFilteredOrders() {
@@ -893,7 +911,42 @@ class _OrderRelatedIssuesScreenState extends State<OrderRelatedIssuesScreen> {
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 10.w),
                   child: isLoading
-                      ? const Center(child: CircularProgressIndicator())
+                      ? Column(
+                    children: [
+                      SizedBox(
+                        height: 40.h,
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: tabList.map((tab) {
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 4.0),
+                                child: _tabShimmer(),
+                              );
+                            }).toList(),
+                          ),
+                        ),
+                      ),
+
+                      SizedBox(height: 10.h),
+
+                      // Shimmer for order cards
+                      Column(
+                        children: List.generate(
+                          7,
+                              (index) => const MyOrderCardShimmer(),
+                        ),
+                      ),
+                    ],
+                  )
+                  // child: isLoading
+                  //     ? Column(
+                  //   children: List.generate(
+                  //     5, // number of shimmer cards you want
+                  //         (index) => const MyOrderCardShimmer(),
+                  //   ),
+                  // )
+
                       : Column(
                     children: [
                       // Scrollable Tabs

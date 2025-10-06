@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -70,12 +71,12 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SizedBox(
-                            width: 120,
-                            height: 120,
+                            width: 400,
+                            height: 150,
                             child: Image.network(
                               temple?.templePhoto ?? "",
-                              width: 190,
-                              height: 90,
+                              width: 300,
+                              height: 100,
                               fit: BoxFit.cover,
                             ),
                           ),
@@ -86,114 +87,186 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
                           //     child:
                           //   ),
 
-                          const SizedBox(width: 12),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(temple?.sevaName ?? "",
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleMedium
-                                      ?.copyWith(fontWeight: FontWeight.bold)),
-                              const SizedBox(height: 4),
-                              Text(temple?.templeName ?? "",
-                                  style: Theme.of(context).textTheme.bodySmall),
-                              const SizedBox(height: 6),
-                              Text("Order ID: ${temple?.sevaOrderId ?? "-"}"),
-                            ],
-                          )
+                          // const SizedBox(width: 12),
+                          // Column(
+                          //   crossAxisAlignment: CrossAxisAlignment.start,
+                          //   children: [
+                          //     Text(temple?.sevaName ?? "",
+                          //         style: Theme.of(context)
+                          //             .textTheme
+                          //             .titleMedium
+                          //             ?.copyWith(fontWeight: FontWeight.bold)),
+                          //     const SizedBox(height: 4),
+                          //     Text(temple?.templeName ?? "",
+                          //         style: Theme.of(context).textTheme.bodySmall),
+                          //     const SizedBox(height: 6),
+                          //     Text("Order ID: ${temple?.sevaOrderId ?? "-"}"),
+                          //   ],
+                          // )
                         ],
                       ),
                     ),
-                    const SizedBox(height: 20),
+                    const SizedBox(height: 16),
+                    const Text("Shre Ayyappa Swami Temple",
+                    style: TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 18,
+                        fontFamily: "Headings",
+                    ),),
+                    10.hGap,
+                    const Text("Darishanam Seva",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 18,
+                        fontFamily: "Headings",
+                      ),),
+                    const SizedBox(height: 14),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      decoration: BoxDecoration(
+                        color: Colors.white, // usually shadow works best with white background
+                        borderRadius: BorderRadius.circular(20),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Colors.black.withOpacity(0.1), // light shadow
+                            blurRadius: 6,                        // soft edges
+                            spreadRadius: 1,                      // little spread
+                            offset: const Offset(0, 3),           // move slightly down
+                          ),
+                        ],
+                      ),
+                      child: const Text(
+                        "End of adversities & diseases",
+                        style: TextStyle(fontSize: 12),
+                      ),
+                    ),
 
-                    // Delivery Date
-                    Text(
-                      "Delivery Date",
-                      style: Theme.of(context)
-                          .textTheme
-                          .titleMedium
-                          ?.copyWith(fontWeight: FontWeight.w600),
+                    const SizedBox(height: 24),
+
+                    // Timeline Status
+                    Column(
+                      children: [
+                        _statusTile("Seva Booked", "Date: 07/10/2024", true, false),
+                        _statusTile("Preparation Done", "On the way", true, false),
+                        _statusTile("Performed", "Watch Video", false, true),
+                      ],
                     ),
-                    const SizedBox(height: 4),
-                    Text(
-                      statuses.isNotEmpty
-                          ? DateFormat("dd MMMM yyyy")
-                          .format(statuses.first.date ?? DateTime.now())
-                          : "-",
-                      style: const TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.blue),
-                    ),
-                    const SizedBox(height: 20),
+
+
+                    // const SizedBox(height: 20),
 
                     // Booking Status Timeline
-                    Column(
-                      children: statuses.map((status) {
-                        return Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Icon(Icons.check_circle, color: Colors.green),
-                            const SizedBox(width: 10),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(status.status ?? "-",
-                                    style: const TextStyle(
-                                        fontWeight: FontWeight.w600)),
-                                if (status.date != null)
-                                  Text(DateFormat("dd/MM/yyyy")
-                                      .format(status.date!)),
-                              ],
-                            )
-                          ],
-                        );
-                      }).toList(),
-                    ),
+                    // Column(
+                    //   children: statuses.map((status) {
+                    //     return Row(
+                    //       crossAxisAlignment: CrossAxisAlignment.start,
+                    //       children: [
+                    //         const Icon(Icons.check_circle, color: Colors.green),
+                    //         const SizedBox(width: 10),
+                    //         Column(
+                    //           crossAxisAlignment: CrossAxisAlignment.start,
+                    //           children: [
+                    //             Text(status.status ?? "-",
+                    //                 style: const TextStyle(
+                    //                     fontWeight: FontWeight.w600)),
+                    //             if (status.date != null)
+                    //               Text(DateFormat("dd/MM/yyyy")
+                    //                   .format(status.date!)),
+                    //           ],
+                    //         )
+                    //       ],
+                    //     );
+                    //   }).toList(),
+                    // ),
 
                     const SizedBox(height: 20),
 
-                    // Location (mock for now)
-                    Text("Location",
+                    // Seva Details
+                    Text("Seva Details",
                         style: Theme.of(context)
                             .textTheme
                             .titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 6),
+                            ?.copyWith(fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 10),
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(
-                        color: Colors.grey.shade100,
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: const [
-                          Text(
-                              "A-416/2, Greenfield Apartments , Whitfield, Bengaluru, Karnataka - 560102"),
-                          Text("Contact - 9608904357"),
+                        boxShadow: [
+                          BoxShadow(
+                              color: Colors.grey.shade300,
+                              blurRadius: 4,
+                              offset: const Offset(0, 2))
                         ],
                       ),
+                      child: const Text(
+                        "Yajamana Details:\n"
+                            "1. Name, Gotra, Aries, NA\n"
+                            "2. Name, Gotra, Capricorn, NA\n"
+                            "3. Name, Gotra, Leo, NA\n"
+                            "4. Name, Gotra, Leo, NA\n"
+                            "5. Name, Gotra, Leo, NA\n\n"
+                            "Contact - 9608904357",
+                        style: TextStyle(fontSize: 14, height: 1.4),
+                      ),
                     ),
-
-                    const SizedBox(height: 20),
-
-                    // Buttons
-                    Row(
-                      children: [
-                        Expanded(
-                          child: OutlinedButton(
-                              onPressed: () {}, child: const Text("Rate the Product")),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: OutlinedButton(
-                              onPressed: () {}, child: const Text("Chat with us")),
-                        ),
-                      ],
-                    ),
+                    //
+                    // const SizedBox(height: 20),
+                    //
+                    // // Buttons
+                    // Row(
+                    //   children: [
+                    //     Expanded(
+                    //       child: OutlinedButton(
+                    //         style: OutlinedButton.styleFrom(
+                    //           side: const BorderSide(color: Color(0xFFF4A300), width: 1.5), // orange border
+                    //           shape: RoundedRectangleBorder(
+                    //             borderRadius: BorderRadius.circular(12), // rounded corners
+                    //           ),
+                    //           backgroundColor: Colors.white, // white background
+                    //           shadowColor: Colors.black26,
+                    //           elevation: 3, // adds shadow
+                    //           padding: const EdgeInsets.symmetric(vertical: 16),
+                    //         ),
+                    //         onPressed: () {},
+                    //         child: const Text(
+                    //           "Rate the Product",
+                    //           style: TextStyle(
+                    //             fontWeight: FontWeight.bold,
+                    //             fontSize: 16,
+                    //             color: Colors.black, // black text
+                    //           ),
+                    //         ),
+                    //       ),
+                    //     ),
+                    //     const SizedBox(width: 12),
+                    //     Expanded(
+                    //       child: OutlinedButton(
+                    //         style: OutlinedButton.styleFrom(
+                    //           side: const BorderSide(color: Color(0xFFF4A300), width: 1.5),
+                    //           shape: RoundedRectangleBorder(
+                    //             borderRadius: BorderRadius.circular(12),
+                    //           ),
+                    //           backgroundColor: Colors.white,
+                    //           shadowColor: Colors.black26,
+                    //           elevation: 3,
+                    //           padding: const EdgeInsets.symmetric(vertical: 16),
+                    //         ),
+                    //         onPressed: () {},
+                    //         child: const Text(
+                    //           "Chat with us",
+                    //           style: TextStyle(
+                    //             fontWeight: FontWeight.bold,
+                    //             fontSize: 16,
+                    //             color: Colors.black,
+                    //           ),
+                    //         ),
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
 
                     const SizedBox(height: 20),
 
@@ -223,15 +296,7 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
                     ),
 
                     const SizedBox(height: 20),
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          minimumSize: const Size(double.infinity, 48),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10)),
-                          backgroundColor: Colors.deepOrange),
-                      onPressed: () {},
-                      child: const Text("Download Receipt"),
-                    )
+                 CommonElevatedButton(label: "Download Receipt"),
                   ],
                 ),
               );
@@ -244,6 +309,64 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
       ),
     );
   }
+  Widget _statusTile(String title, String subtitle, bool isDone, bool isLast) {
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // Timeline Column
+        Column(
+          children: [
+            // Circle (Green with check or Grey)
+            Container(
+              width: 20,
+              height: 20,
+              decoration: BoxDecoration(
+                color: isDone ? Colors.green : Colors.grey,
+                shape: BoxShape.circle,
+              ),
+              child: isDone
+                  ? const Icon(Icons.check, color: Colors.white, size: 18)
+                  : null,
+            ),
+
+            // Vertical line (only if not last item)
+            if (!isLast)
+              Container(
+                width: 2,
+                height: 80, // adjust for spacing
+                color: Colors.orange.shade300,
+              ),
+          ],
+        ),
+
+        const SizedBox(width: 12),
+
+        // Text
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              title,
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                color: isDone ? Colors.black : Colors.grey,
+                fontSize: 14,
+              ),
+            ),
+            if (subtitle.isNotEmpty)
+              Text(
+                subtitle,
+                style: TextStyle(
+                  fontSize: 12,
+                  color: isDone ? Colors.black54 : Colors.grey,
+                ),
+              ),
+          ],
+        ),
+      ],
+    );
+  }
+
 
   Widget _billingRow(String title, num? value, {bool bold = false}) {
     return Padding(

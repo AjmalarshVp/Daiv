@@ -16,7 +16,7 @@ import '../widgets/order_card.dart';
 import 'bloc/edit_profile_bloc.dart';
 import 'bloc/edit_profile_state.dart';
 
-//
+
 // class MyOrders extends StatefulWidget {
 //   const MyOrders({super.key});
 //
@@ -368,7 +368,7 @@ class _MyOrdersState extends State<MyOrders> {
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 10.w),
                   child: isLoading
-                      ? CircularProgressIndicator()
+                      ? Center(child: CircularProgressIndicator())
                       : Column(
                           children: [
                             // Tab Buttons
