@@ -7,23 +7,21 @@ import 'package:daiv/module/store/address/presentation/bloc/address_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/cash_free_pg/cash_free_pg_service.dart';
 import '../../../../utils/common_widgets/custom_snack_bar.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/common_widgets/login_prompt_dialog.dart';
+import '../../../../utils/shimmer/booking_Puja_Screen_shimmer.dart';
 import '../../../pujari/presentation/widgets/custom_success_dialog_widget.dart';
-import '../../../store/address/data/model/address_model.dart';
 import '../../domain/home_repository.dart';
 import '../args/puja_details_args.dart';
 import '../bloc/home_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class GanapatiPujaScreen extends StatefulWidget {
   final PujaDetailsArgs args;
@@ -221,9 +219,9 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
               child: BlocBuilder<HomeBloc, HomeState>(
                 builder: (context, state) {
                   if (isLoading) {
-                    return const Center(child: CircularProgressIndicator());
+                    return const GanapatiPujaShimmer();
                   }
-
+                  //return const GanapatiPujaShimmer();
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

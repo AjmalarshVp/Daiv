@@ -108,7 +108,7 @@ class PujaDetailScreenShimmer extends StatelessWidget {
                 color: Colors.grey[300],
               ),
             ),
-            8.hGap,
+            16.hGap,
             Shimmer.fromColors(
               baseColor: Colors.grey.shade300,
               highlightColor: Colors.grey.shade100,
@@ -155,7 +155,7 @@ class PujaDetailScreenShimmer extends StatelessWidget {
                 color: Colors.grey[300],
               ),
             ),
-            8.hGap,
+            16.hGap,
             Shimmer.fromColors(
               baseColor: Colors.grey.shade300,
               highlightColor: Colors.grey.shade100,

@@ -15,7 +15,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../arguments/pujari_screen_args.dart';
+import '../../../profile/presentation/screens/order_successfull_screen.dart';
 import '../widgets/pujari_details_screen_shimmer.dart';
 
 class PujaDetailScreen extends StatefulWidget {
@@ -347,13 +347,33 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                         onPressed: isEnabled
                             ? () {
                                 context.push(
-                                  Routes.selectPujariScreen,
-                                  extra: PujariScreenArgs(
-                                    date: dateTime.value,
-                                    state: selectedState.value,
-                                    caste: caste.value,
-                                    mode: mode.value,
-                                    subCategory: widget.args.id,
+                                  Routes.successfulOrderScreen,
+                                  extra: OrderDetailsArgs(
+                                    bookingId: 123,
+                                    // Purohit/Pujari details
+                                    purohitDetails: PurohitDetails(
+                                      purohitId: 1,
+                                      // Placeholder image URL
+                                      profilePictureUrl:
+                                          'https://via.placeholder.com/150',
+                                      name: 'Kishan Ji',
+                                      samagriStatus: 'With Samagri',
+                                      bookingDate: '7 Oct 2024',
+                                      bookingTime: '08:00 AM',
+                                      mode: 'Online',
+                                      pujaName: 'Bhaglamukhi Pooja Havan',
+                                    ),
+                                    // Samagri list download URL (dummy)
+                                    samagriList:
+                                        'https://example.com/samagri.pdf',
+                                    // Address with contact number
+                                    address: 'http://www.jhrtysdrtydfgdfg\n',
+                                    // Billing details
+                                    price: 1400,
+                                    tax: 35,
+                                    mudraSavings: 50,
+                                    platformFee: 20,
+                                    totalAmount: 1870,
                                   ),
                                 );
                               }
