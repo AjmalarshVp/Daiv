@@ -53,7 +53,6 @@ import 'package:daiv/module/global_search/presentation/screens/global_search_scr
 import 'package:daiv/module/help_center/presentation/screens/help_center_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/order_related_issues.dart';
 import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
-import 'package:daiv/module/help_center/presentation/screens/report_an_issue.dart';
 import 'package:daiv/module/help_center/presentation/screens/seva_raised_issue.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/presentation/args/puja_details_args.dart';
@@ -169,7 +168,10 @@ import 'package:go_router/go_router.dart';
 import '../../module/home_screen/presentation/screen/GanapatiPujaScreen.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/trending_vedio.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
+import '../../module/profile/presentation/screens/arguments/pujari_order_details_args.dart';
 import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import '../../module/profile/presentation/screens/order_successfull_screen.dart';
+import '../../module/profile/presentation/screens/pujari_order_details_screen.dart';
 import '../../module/profile/presentation/screens/seva_details_screen.dart';
 import '../../module/profile/presentation/screens/store_details_page.dart';
 import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
@@ -850,11 +852,29 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
+      path: Routes.successfulOrderScreen,
+      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+        key: state.pageKey,
+        child: SuccessfulOrderScreen(
+          args: state.extra as OrderDetailsArgs,
+        ),
+      ),
+    ),
+    GoRoute(
       path: Routes.pujariProfileScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
         key: state.pageKey,
         child: PujariProfileScreen(
           args: state.extra as SelectPujariArgs,
+        ),
+      ),
+    ),
+    GoRoute(
+      path: Routes.pujariOrderDetailsScreen,
+      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+        key: state.pageKey,
+        child: PujariOrderDetailsScreen(
+          args: state.extra as PujariOrderDetailsArgs,
         ),
       ),
     ),
