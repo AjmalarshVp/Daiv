@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -295,15 +296,7 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
                     ),
 
                     const SizedBox(height: 20),
-                    ElevatedButton(
-                      style: ElevatedButton.styleFrom(
-                          minimumSize: const Size(double.infinity, 48),
-                          shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(10)),
-                          backgroundColor: Colors.deepOrange),
-                      onPressed: () {},
-                      child: const Text("Download Receipt"),
-                    )
+                 CommonElevatedButton(label: "Download Receipt"),
                   ],
                 ),
               );
