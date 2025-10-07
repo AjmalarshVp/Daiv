@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import '../widgets/billing_card_widget.dart';
 import '../widgets/seva_status_timeline_widget.dart';
 import '../widgets/yajamana_details_widget.dart';
-import 'arguments/pujari_order_details_args.dart';
+import '../arguments/pujari_order_details_args.dart';
 
 class PujariOrderDetailsScreen extends StatelessWidget {
   final PujariOrderDetailsArgs args;

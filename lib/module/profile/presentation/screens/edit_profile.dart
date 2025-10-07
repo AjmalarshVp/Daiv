@@ -23,9 +23,9 @@ import '../../data/domain/profile_repository_impl.dart';
 import '../../data/model/user_profile_post_model.dart';
 import '../widgets/ph_otp_widget.dart';
 import '../widgets/profile_card.dart';
-import 'bloc/edit_profile_bloc.dart';
-import 'bloc/edit_profile_event.dart';
-import 'bloc/edit_profile_state.dart';
+import '../bloc/edit_profile_bloc.dart';
+import '../bloc/edit_profile_event.dart';
+import '../bloc/edit_profile_state.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class EditProfilePage extends StatefulWidget {

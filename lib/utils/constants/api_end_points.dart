@@ -204,5 +204,7 @@ class ApiEndPoints {
   static String fetchOrderList = 'e-commerce/order/orders';
 
   static String fetchSevaOrderDetails(int id) =>
-      'temple/user/order/seva/order/22';
+      'temple/user/order/seva/order/$id';
+  static String fetchBookedPujariDetails(int id) =>
+      'purohit/booking/booking/details/$id';
 }

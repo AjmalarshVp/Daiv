@@ -2,7 +2,7 @@ import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/theme.dart';
 import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
 import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/temple/model/local_temple.dart';
 import 'package:daiv/utils/size_util.dart';
 import 'package:firebase_core/firebase_core.dart';

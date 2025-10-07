@@ -14,9 +14,12 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/module/profile/data/model/order_list.dart';
 import '../../../../utils/constants/routes_name.dart';
-import 'bloc/edit_profile_bloc.dart';
-import 'bloc/edit_profile_event.dart';
-import 'bloc/edit_profile_state.dart';
+import '../bloc/edit_profile_bloc.dart';
+import '../arguments/pujari_order_details_args.dart';
+import '../bloc/edit_profile_bloc.dart';
+import '../bloc/edit_profile_event.dart';
+import '../bloc/edit_profile_state.dart';
+import 'booked_pujari_details.dart';
 
 class MyOrders extends StatefulWidget {
   const MyOrders({super.key});
@@ -301,10 +304,17 @@ class MyOrderCard extends StatelessWidget {
                     print(data.orderItemType);
                     switch (data.orderItemType) {
                       case 'SEVA':
-                        context.push(Routes.sevaDetailsPage,extra:  data.id);
+                        context.push(Routes.sevaDetailsPage, extra: data.id);
                         break;
                       case 'PRODUCT':
                         context.push(Routes.storeDetailsPage);
+                        break;
+                      case 'DAIV_BHARATHI_PUJA':
+                        context.push(
+                          Routes.bookedPujariDetailsPage,
+                          extra: data.id,
+                        );
+
                         break;
                       default:
                         print('Just another day.');

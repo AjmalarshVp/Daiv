@@ -1,27 +1,18 @@
-import 'dart:convert';
 
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../common_import.dart';
-import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
-import '../../../../utils/common_widgets/custom_app_bar.dart';
-import '../../../../utils/common_widgets/custom_scaffold.dart';
-import '../../data/domain/profile_repository_impl.dart';
-import 'order_deatial.dart';
+import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 
 import 'package:flutter/material.dart';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
-
-// Assume your OrderDetails model classes are imported here
-// import 'order_details_model.dart';
 
 class SevaDetailsPage extends StatefulWidget {
   const SevaDetailsPage({super.key, required this.orderId});
@@ -50,7 +41,7 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
       create: (_) => profileBloc,
       child: CustomScaffold(
         appBar: AppBar(
-          title: const Text("Order Details"),
+          title: const Text("Order Detail"),
         ),
         body: BlocBuilder<ProfileBloc, ProfileState>(
           builder: (context, state) {

@@ -4,7 +4,7 @@ import 'package:daiv/module/profile/data/model/order_list.dart';
 import 'package:daiv/utils/constants/curr_user_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../data/domain/profile_repository_impl.dart'; // Import unified repository
+import '../../data/domain/profile_repository_impl.dart'; // Import unified repository
 import 'edit_profile_event.dart';
 import 'edit_profile_state.dart';
 
@@ -27,6 +27,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<GetOtherUserProfileEvent>(_getOtherUserProfileEvent);
     on<FetchUserOrderList>(_fetchOrderList);
     on<FetchUserOrderDetails>(_fetchOrderDetails);
+    on<GetBookedPujariDetails>(_getBookedPujariDetails);
   }
 
   Future<void> _onProfileEvent(
@@ -236,4 +237,16 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       return;
     }
   }
+
+  Future<void> _getBookedPujariDetails(
+      GetBookedPujariDetails event, Emitter<ProfileState> emit) async {
+    try {
+      final data = await profileRepository.fetchBookedPujariDetails(event.id);
+      emit(BookedPujariDetailState(sevaDetails: data));
+    } catch (e) {
+      return;
+    }
+  }
+
+
 }

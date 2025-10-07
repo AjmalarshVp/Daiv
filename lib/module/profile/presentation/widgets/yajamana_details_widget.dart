@@ -1,7 +1,7 @@
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
-import '../screens/arguments/pujari_order_details_args.dart';
+import '../arguments/pujari_order_details_args.dart';
 
 class YajamanaDetailsWidget extends StatelessWidget {
   final List<YajamanaDetail> details;

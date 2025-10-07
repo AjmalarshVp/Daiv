@@ -4,6 +4,7 @@ import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
 import 'package:daiv/module/profile/data/model/other_user_profile_model.dart';
+import 'package:daiv/module/profile/data/model/pujari_booked_model.dart';
 import 'package:daiv/module/profile/data/model/total_coins_model.dart';
 import 'package:daiv/module/profile/presentation/screens/seva_details_screen.dart';
 import 'package:dio/dio.dart';
@@ -218,6 +219,18 @@ class ProfileRepository implements IProfileRepository {
       throw res;
     }
     final data = OrderDetails.fromJson(res.body);
+    return data;
+  }
+
+  @override
+  Future<PujariBookedModel> fetchBookedPujariDetails(int id) async {
+    final res = await _networkService.get(
+        endpoint: ApiEndPoints.fetchBookedPujariDetails(id));
+    if (res.error) {
+      throw res;
+    }
+    final data = PujariBookedModel.fromJson(res.body);
+
     return data;
   }
 }
