@@ -1,30 +1,23 @@
-import 'dart:convert';
 
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../../../../common_import.dart';
-import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
-import '../../../../utils/common_widgets/custom_app_bar.dart';
-import '../../../../utils/common_widgets/custom_scaffold.dart';
-import '../../data/domain/profile_repository_impl.dart';
-import 'order_deatial.dart';
+import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 
 import 'package:flutter/material.dart';
 
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:intl/intl.dart';
-
-// Assume your OrderDetails model classes are imported here
-// import 'order_details_model.dart';
 
 class SevaDetailsPage extends StatefulWidget {
-  const SevaDetailsPage({super.key});
+  const SevaDetailsPage({super.key, required this.orderId});
+
+  final int orderId;
 
   @override
   State<SevaDetailsPage> createState() => _SevaDetailsPageState();
@@ -36,17 +29,19 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
   @override
   void initState() {
     profileBloc = ProfileBloc(profileRepository: ProfileRepository())
-      ..add(FetchUserOrderDetails(id: 72));
+      ..add(FetchUserOrderDetails(id: widget.orderId));
     super.initState();
   }
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final style = theme.extension<TextStyleThemeExtension>()!;
     return BlocProvider(
       create: (_) => profileBloc,
       child: CustomScaffold(
         appBar: AppBar(
-          title: const Text("Order Details"),
+          title: const Text("Order Detail"),
         ),
         body: BlocBuilder<ProfileBloc, ProfileState>(
           builder: (context, state) {
@@ -64,7 +59,6 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Temple / Seva Details
                     Padding(
                       padding: const EdgeInsets.only(top: 120),
                       child: Row(
@@ -80,114 +74,71 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
                               fit: BoxFit.cover,
                             ),
                           ),
-                          // SizedBox(
-                          //   width: 320,
-                          //   child: ClipRRect(
-                          //     borderRadius: BorderRadius.circular(10),
-                          //     child:
-                          //   ),
-
-                          // const SizedBox(width: 12),
-                          // Column(
-                          //   crossAxisAlignment: CrossAxisAlignment.start,
-                          //   children: [
-                          //     Text(temple?.sevaName ?? "",
-                          //         style: Theme.of(context)
-                          //             .textTheme
-                          //             .titleMedium
-                          //             ?.copyWith(fontWeight: FontWeight.bold)),
-                          //     const SizedBox(height: 4),
-                          //     Text(temple?.templeName ?? "",
-                          //         style: Theme.of(context).textTheme.bodySmall),
-                          //     const SizedBox(height: 6),
-                          //     Text("Order ID: ${temple?.sevaOrderId ?? "-"}"),
-                          //   ],
-                          // )
                         ],
                       ),
                     ),
                     const SizedBox(height: 16),
-                    const Text("Shre Ayyappa Swami Temple",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 18,
+                    Text(
+                      temple?.templeName ?? '',
+                      style: style.bold22!.copyWith(
                         fontFamily: "Headings",
-                    ),),
+                      ),
+                    ),
                     10.hGap,
-                    const Text("Darishanam Seva",
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 18,
+                    Text(
+                      temple?.sevaName ?? '',
+                      style: style.bold18!.copyWith(
                         fontFamily: "Headings",
-                      ),),
+                      ),
+                    ),
                     const SizedBox(height: 14),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 12, vertical: 6),
                       decoration: BoxDecoration(
-                        color: Colors.white, // usually shadow works best with white background
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(20),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.1), // light shadow
-                            blurRadius: 6,                        // soft edges
-                            spreadRadius: 1,                      // little spread
-                            offset: const Offset(0, 3),           // move slightly down
+                            color: Colors.black.withOpacity(0.1),
+                            blurRadius: 6,
+                            spreadRadius: 1,
+                            offset: const Offset(0, 3),
                           ),
                         ],
                       ),
-                      child: const Text(
+                      child: Text(
                         "End of adversities & diseases",
-                        style: TextStyle(fontSize: 12),
+                        style: style.bold12!,
                       ),
                     ),
-
-                    const SizedBox(height: 24),
-
-                    // Timeline Status
+                    24.hGap,
                     Column(
                       children: [
-                        _statusTile("Seva Booked", "Date: 07/10/2024", true, false),
-                        _statusTile("Preparation Done", "On the way", true, false),
-                        _statusTile("Performed", "Watch Video", false, true),
+                        _statusTile(
+                            "Seva Booked",
+                            "Date: 07/10/2024",
+                            statuses.any((test) => test.status == 'RECEIVED'),
+                            false),
+                        _statusTile(
+                            "Preparation Done",
+                            "On the way",
+                            statuses.any((test) => test.status == 'COMPLETED'),
+                            false),
+                        _statusTile(
+                            "Performed",
+                            "Watch Video",
+                            statuses.any((test) => test.status == 'VIDEO_SENT'),
+                            true),
                       ],
                     ),
-
-
-                    // const SizedBox(height: 20),
-
-                    // Booking Status Timeline
-                    // Column(
-                    //   children: statuses.map((status) {
-                    //     return Row(
-                    //       crossAxisAlignment: CrossAxisAlignment.start,
-                    //       children: [
-                    //         const Icon(Icons.check_circle, color: Colors.green),
-                    //         const SizedBox(width: 10),
-                    //         Column(
-                    //           crossAxisAlignment: CrossAxisAlignment.start,
-                    //           children: [
-                    //             Text(status.status ?? "-",
-                    //                 style: const TextStyle(
-                    //                     fontWeight: FontWeight.w600)),
-                    //             if (status.date != null)
-                    //               Text(DateFormat("dd/MM/yyyy")
-                    //                   .format(status.date!)),
-                    //           ],
-                    //         )
-                    //       ],
-                    //     );
-                    //   }).toList(),
-                    // ),
-
-                    const SizedBox(height: 20),
-
-                    // Seva Details
+                    20.hGap,
                     Text("Seva Details",
                         style: Theme.of(context)
                             .textTheme
                             .titleMedium
                             ?.copyWith(fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 10),
+                    10.hGap,
                     Container(
                       width: double.infinity,
                       padding: const EdgeInsets.all(12),
@@ -201,82 +152,49 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
                               offset: const Offset(0, 2))
                         ],
                       ),
-                      child: const Text(
-                        "Yajamana Details:\n"
-                            "1. Name, Gotra, Aries, NA\n"
-                            "2. Name, Gotra, Capricorn, NA\n"
-                            "3. Name, Gotra, Leo, NA\n"
-                            "4. Name, Gotra, Leo, NA\n"
-                            "5. Name, Gotra, Leo, NA\n\n"
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ...List.generate(
+                            participants.length,
+                            (index) {
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: 5.0),
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      "${index + 1}. ",
+                                      style: const TextStyle(
+                                          fontSize: 14, height: 1.4),
+                                    ),
+                                    Text(
+                                      "Name: ${participants.first.name}\n"
+                                      "Gotra: ${participants.first.gotra}\n"
+                                      "Rashi: ${participants.first.rashi}\n"
+                                      "Nakshatra: ${participants.first.nakshatra}",
+                                      style: const TextStyle(
+                                          fontSize: 14, height: 1.4),
+                                    ),
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                          const Text(
                             "Contact - 9608904357",
-                        style: TextStyle(fontSize: 14, height: 1.4),
+                            style: TextStyle(fontSize: 14, height: 1.4),
+                          )
+                        ],
                       ),
                     ),
-                    //
-                    // const SizedBox(height: 20),
-                    //
-                    // // Buttons
-                    // Row(
-                    //   children: [
-                    //     Expanded(
-                    //       child: OutlinedButton(
-                    //         style: OutlinedButton.styleFrom(
-                    //           side: const BorderSide(color: Color(0xFFF4A300), width: 1.5), // orange border
-                    //           shape: RoundedRectangleBorder(
-                    //             borderRadius: BorderRadius.circular(12), // rounded corners
-                    //           ),
-                    //           backgroundColor: Colors.white, // white background
-                    //           shadowColor: Colors.black26,
-                    //           elevation: 3, // adds shadow
-                    //           padding: const EdgeInsets.symmetric(vertical: 16),
-                    //         ),
-                    //         onPressed: () {},
-                    //         child: const Text(
-                    //           "Rate the Product",
-                    //           style: TextStyle(
-                    //             fontWeight: FontWeight.bold,
-                    //             fontSize: 16,
-                    //             color: Colors.black, // black text
-                    //           ),
-                    //         ),
-                    //       ),
-                    //     ),
-                    //     const SizedBox(width: 12),
-                    //     Expanded(
-                    //       child: OutlinedButton(
-                    //         style: OutlinedButton.styleFrom(
-                    //           side: const BorderSide(color: Color(0xFFF4A300), width: 1.5),
-                    //           shape: RoundedRectangleBorder(
-                    //             borderRadius: BorderRadius.circular(12),
-                    //           ),
-                    //           backgroundColor: Colors.white,
-                    //           shadowColor: Colors.black26,
-                    //           elevation: 3,
-                    //           padding: const EdgeInsets.symmetric(vertical: 16),
-                    //         ),
-                    //         onPressed: () {},
-                    //         child: const Text(
-                    //           "Chat with us",
-                    //           style: TextStyle(
-                    //             fontWeight: FontWeight.bold,
-                    //             fontSize: 16,
-                    //             color: Colors.black,
-                    //           ),
-                    //         ),
-                    //       ),
-                    //     ),
-                    //   ],
-                    // ),
-
-                    const SizedBox(height: 20),
-
-                    // Billing Section
+                    20.hGap,
                     Text("Billing",
                         style: Theme.of(context)
                             .textTheme
                             .titleMedium
                             ?.copyWith(fontWeight: FontWeight.w600)),
-                    const SizedBox(height: 10),
+                    10.hGap,
                     Card(
                       margin: EdgeInsets.zero,
                       child: Padding(
@@ -285,7 +203,8 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
                           children: [
                             _billingRow("Item Total", order.itemTotal),
                             _billingRow("Tax", order.tax),
-                            _billingRow("Saving using Mudras", -order.mudraSavings!),
+                            _billingRow(
+                                "Saving using Mudras", -order.mudraSavings!),
                             _billingRow("Platform Fee", order.platformFee),
                             const Divider(),
                             _billingRow("Total Amount", order.totalAmount,
@@ -294,14 +213,13 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
                         ),
                       ),
                     ),
-
-                    const SizedBox(height: 20),
-                 CommonElevatedButton(label: "Download Receipt"),
+                    20.hGap,
+                    CommonElevatedButton(label: 'Download Receipt'),
                   ],
                 ),
               );
             } else if (state is SevaDetailsError) {
-              return Center(child: Text("Error: ${"error"}"));
+              return const Center(child: Text("Error: ${"error"}"));
             }
             return const SizedBox();
           },
@@ -309,6 +227,7 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
       ),
     );
   }
+
   Widget _statusTile(String title, String subtitle, bool isDone, bool isLast) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -367,7 +286,6 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
     );
   }
 
-
   Widget _billingRow(String title, num? value, {bool bold = false}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
@@ -387,4 +305,3 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
     );
   }
 }
-

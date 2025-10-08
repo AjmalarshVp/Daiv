@@ -169,14 +169,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../module/help_center/presentation/screens/report_an_issue.dart';
 import '../../module/home_screen/presentation/screen/GanapatiPujaScreen.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/trending_vedio.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
-import '../../module/profile/presentation/screens/arguments/pujari_order_details_args.dart';
-import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import '../../module/profile/presentation/screens/order_successfull_screen.dart';
+import '../../module/profile/presentation/arguments/pujari_order_details_args.dart';
+import '../../module/profile/presentation/bloc/edit_profile_bloc.dart';
+import '../../module/profile/presentation/screens/booked_pujari_details.dart';
 import '../../module/profile/presentation/screens/pujari_order_details_screen.dart';
 import '../../module/profile/presentation/screens/seva_details_screen.dart';
+import '../../module/profile/presentation/screens/store_details_page.dart';
 import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
 import '../../module/seva/presentation/args/add_seva_details_args.dart';
 import '../../module/seva/presentation/args/ecplore_temple_by_id.dart';
@@ -676,6 +678,16 @@ final router = GoRouter(
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
           key: state.pageKey, child: const MyOrders()),
     ),
+    GoRoute(
+      path: Routes.sevaDetailsPage,
+      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+          key: state.pageKey, child:  SevaDetailsPage(orderId: state.extra as int,)),
+    ),
+ GoRoute(
+      path: Routes.storeDetailsPage,
+      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+          key: state.pageKey, child: const StoreDetailsPage()),
+    ),
 
     GoRoute(
       path: Routes.followReport,
@@ -845,11 +857,11 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
-      path: Routes.successfulOrderScreen,
+      path: Routes.bookedPujariDetailsPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
         key: state.pageKey,
-        child: SuccessfulOrderScreen(
-          args: state.extra as OrderDetailsArgs,
+        child: BookedPujariDetailsPage(
+          orderId: state.extra as int,
         ),
       ),
     ),

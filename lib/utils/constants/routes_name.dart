@@ -89,6 +89,8 @@ class Routes {
   static const showCaseMeditationScreen = '/showCaseMeditationScreen';
 
   static const sevaCheckout = '/sevaCheckout';
+  static const sevaDetailsPage = '/sevaDetailsPage';
+  static const storeDetailsPage = '/storeDetailsPage';
   static const pujaDetailScreen = '/pujaDetailScreen';
   static const selectPujariScreen = '/selectPujariScreen';
   static const homePujaDetailsScreen = '/ganapatiPuja';
@@ -142,6 +144,6 @@ class Routes {
   static const pujaListingScreen = '/pujaListingScreen';
   static const addDaivPoojaDetails = '/addDaivPoojaDetails';
 
-  static const String successfulOrderScreen = '/successful-order-screen';
+  static const String bookedPujariDetailsPage = '/bookedPujariDetailsPage';
   static const String pujariOrderDetailsScreen = '/pujari-order-details-screen';
 }

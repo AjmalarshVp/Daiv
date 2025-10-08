@@ -10,9 +10,9 @@ import '../../../../utils/common_widgets/otp_field/otp_field_state.dart';
 import '../../data/domain/profile_repository_impl.dart';
 
 import '../../data/model/ph_otp_verify_model.dart';
-import '../screens/bloc/edit_profile_bloc.dart';
-import '../screens/bloc/edit_profile_event.dart';
-import '../screens/bloc/edit_profile_state.dart';
+import '../bloc/edit_profile_bloc.dart';
+import '../bloc/edit_profile_event.dart';
+import '../bloc/edit_profile_state.dart';
 
 import '../../../../utils/common_widgets/otp_field/otp_field.dart';
 import '../../../../utils/common_widgets/otp_field/otp_field_style.dart';

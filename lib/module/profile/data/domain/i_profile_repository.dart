@@ -3,6 +3,7 @@ import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
 import 'package:daiv/module/profile/data/model/order_list.dart';
 import 'package:daiv/module/profile/data/model/other_user_profile_model.dart';
+import 'package:daiv/module/profile/data/model/pujari_booked_model.dart';
 import 'package:daiv/module/profile/data/model/total_coins_model.dart';
 
 import '../../presentation/screens/seva_details_screen.dart';
@@ -44,4 +45,5 @@ abstract class IProfileRepository {
 
   Future<List<OrderDatum>> fetchOrderList();
   Future<OrderDetails> fetchOrderDetails(int id);
+  Future<PujariBookedModel> fetchBookedPujariDetails(int id);
 }

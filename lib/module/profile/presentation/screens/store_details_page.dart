@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -22,14 +22,14 @@ import 'package:intl/intl.dart';
 // Assume your OrderDetails model classes are imported here
 // import 'order_details_model.dart';
 
-class SevaDetailsPage extends StatefulWidget {
-  const SevaDetailsPage({super.key});
+class StoreDetailsPage extends StatefulWidget {
+  const StoreDetailsPage({super.key});
 
   @override
-  State<SevaDetailsPage> createState() => _SevaDetailsPageState();
+  State<StoreDetailsPage> createState() => _StoreDetailsPageState();
 }
 
-class _SevaDetailsPageState extends State<SevaDetailsPage> {
+class _StoreDetailsPageState extends State<StoreDetailsPage> {
   late ProfileBloc profileBloc;
 
   @override
