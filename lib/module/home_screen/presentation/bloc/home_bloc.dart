@@ -7,6 +7,7 @@ import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/data/home_puja_list.dart';
 import 'package:daiv/module/home_screen/data/home_screen_reel.dart';
 import 'package:daiv/module/home_screen/domain/ihome_repository.dart';
+import 'package:daiv/module/home_screen/presentation/screen/add_daiv_details_screen.dart';
 import 'package:meta/meta.dart';
 
 import '../../../store/cart/data/model/payment_verify_model.dart';
@@ -72,8 +73,8 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
 
   Future<void> bookPooja(BookPoojaEvent event, Emitter<HomeState> emit) async {
     try {
-      HomePujaBookModel content =
-          await repository.bookPuja(event.pujaId, event.pujaType);
+      HomePujaBookModel content = await repository.bookPuja(
+          event.pujaId, event.pujaType, event.addresses, event.addressId);
       return emit(HomeBookingPujaSuccessState(data: content));
     } catch (e) {
       return emit(BookingPujaErrorState());

@@ -425,8 +425,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
               context: context,
               message: appLocalization.addressAddedSuccessfully,
             ).showSuccess();
-            context.pop(context);
-            // context.pop(context);
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              if (context.mounted) context.pop();
+            });
           } else if (state is AddressUpdatedState) {
             CustomSnackBar(
               context: context,
@@ -497,7 +498,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         AddAddressWidget(
                           text: appLocalization.pincode,
                           controller: pinCode,
-                          keyboardType: TextInputType.number, fieldType: 'pincode',
+                          keyboardType: TextInputType.number,
+                          fieldType: 'pincode',
                         ),
                         const SizedBox(height: 16),
                         Row(
@@ -505,14 +507,18 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                             Expanded(
                               child: AddAddressWidget(
                                 text: appLocalization.city,
-                                controller: city, fieldType: 'other', keyboardType: TextInputType.text,
+                                controller: city,
+                                fieldType: 'other',
+                                keyboardType: TextInputType.text,
                               ),
                             ),
                             const SizedBox(width: 16),
                             Expanded(
                               child: AddAddressWidget(
                                 text: appLocalization.state,
-                                controller: stateValue, fieldType: 'other', keyboardType: TextInputType.text,
+                                controller: stateValue,
+                                fieldType: 'other',
+                                keyboardType: TextInputType.text,
                               ),
                             ),
                           ],
@@ -520,12 +526,16 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         const SizedBox(height: 16),
                         AddAddressWidget(
                           text: appLocalization.flatNoBuildingName,
-                          controller: flatNumber, fieldType: 'other', keyboardType: TextInputType.text,
+                          controller: flatNumber,
+                          fieldType: 'other',
+                          keyboardType: TextInputType.text,
                         ),
                         const SizedBox(height: 16),
                         AddAddressWidget(
                           text: appLocalization.localityStreetArea,
-                          controller: locality, fieldType: 'other', keyboardType: TextInputType.text,
+                          controller: locality,
+                          fieldType: 'other',
+                          keyboardType: TextInputType.text,
                         ),
                         ValueListenableBuilder<bool>(
                           valueListenable: isDefaultAddress,
@@ -557,7 +567,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         const SizedBox(height: 16),
                         AddAddressWidget(
                           text: appLocalization.contactName,
-                          controller: contactName, fieldType: 'name', keyboardType: TextInputType.name,
+                          controller: contactName,
+                          fieldType: 'name',
+                          keyboardType: TextInputType.name,
                         ),
                         const SizedBox(height: 16),
                         PhoneNumberField(
