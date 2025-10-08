@@ -5,8 +5,8 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/greeting_header.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/module/pujari/presentation/arguments/puja_details_args.dart'
     show PoojaDetailArgs;
 import 'package:daiv/module/pujari/presentation/arguments/puja_list_args.dart'

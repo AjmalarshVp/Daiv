@@ -16,8 +16,8 @@ import 'package:daiv/module/home_screen/presentation/widgets/divine_widget.dart'
 import 'package:daiv/module/home_screen/presentation/widgets/ganesh_puja_card.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/spinner_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/spiritual_service_widget.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';

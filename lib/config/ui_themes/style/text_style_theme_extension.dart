@@ -129,6 +129,7 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
   final TextStyle? semiBold40PrimaryColor;
   final TextStyle? regular16PrimaryColor;
   final TextStyle? bold22;
+  final TextStyle? bold20;
   final TextStyle? regular16Red;
   final TextStyle? semiBold30White;
   final TextStyle? regular16Gray;
@@ -152,6 +153,7 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
 
   TextStyleThemeExtension({
     this.regular8Gray,
+    this.bold20,
     this.semiBold20,
     this.semiBold26,
     this.semiBold9,
@@ -303,6 +305,7 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
   @override
   ThemeExtension<TextStyleThemeExtension> copyWith({
     TextStyle? regular8,
+    TextStyle? bold20,
     TextStyle? semiBold20,
     TextStyle? semiBold26,
     TextStyle? regular8Gray,
@@ -452,6 +455,7 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
   }) {
     return TextStyleThemeExtension(
       semiBold9: semiBold9 ?? this.semiBold9,
+      bold20: bold20 ?? this.bold20,
       semiBold20: semiBold20 ?? this.semiBold20,
       semiBold26: semiBold20 ?? this.semiBold26,
       regular8Gray: regular8Gray ?? this.regular8Gray,
@@ -622,6 +626,7 @@ class TextStyleThemeExtension extends ThemeExtension<TextStyleThemeExtension> {
     }
     return TextStyleThemeExtension(
       semiBold9: TextStyle.lerp(semiBold9, other.semiBold9, t),
+      bold20: TextStyle.lerp(bold20, other.bold20, t),
       semiBold20: TextStyle.lerp(semiBold20, other.semiBold20, t),
       semiBold26: TextStyle.lerp(semiBold26, other.semiBold26, t),
       regular8Gray: TextStyle.lerp(regular8Gray, other.regular8Gray, t),

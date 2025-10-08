@@ -4,8 +4,8 @@ import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.d
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
 import 'package:daiv/module/profile/data/model/other_user_profile_model.dart';
 import 'package:daiv/module/profile/data/model/user_profile_get_model.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/module/reels/domain/repositories/reel_repository_impl.dart';
 import 'package:daiv/module/reels/presentation/bloc/reel_bloc.dart';
 import 'package:daiv/module/reels/presentation/screens/arguments/add_reel_screen_args.dart';
@@ -29,7 +29,7 @@ import '../widgets/follow_count.dart';
 import '../widgets/hamburger_menu.dart';
 import '../widgets/mYposts.dart';
 import '../widgets/profile_card.dart';
-import 'bloc/edit_profile_bloc.dart';
+import '../bloc/edit_profile_bloc.dart';
 
 class OtherProfileLandingPage extends StatefulWidget {
   final int userId;

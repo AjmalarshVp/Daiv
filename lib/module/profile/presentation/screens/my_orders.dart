@@ -1,303 +1,25 @@
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+
 import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
-import 'package:daiv/module/profile/data/model/order_list.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
-import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:flutter_svg/svg.dart';
-import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
-import '../../../../utils/common_widgets/custom_scaffold.dart';
-import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../../utils/common_widgets/custom_text_widget.dart';
-import '../widgets/order_card.dart';
-import 'bloc/edit_profile_bloc.dart';
-import 'bloc/edit_profile_state.dart';
-
-
-// class MyOrders extends StatefulWidget {
-//   const MyOrders({super.key});
-//
-//   @override
-//   State<MyOrders> createState() => _MyOrdersState();
-// }
-//
-// class _MyOrdersState extends State<MyOrders> {
-//   late String selectedType;
-//   late ProfileBloc profileBloc;
-//   List<OrderDatum> orderList = [];
-//
-//   final List<DataModel> dataList = [
-//     DataModel(
-//       title: 'Seva',
-//       subtitle1: "Nagraha Temple",
-//       subtitle2: 'End of adversities & diseases',
-//       status: 'Successful',
-//       location: 'Varanasi',
-//     ),
-//     DataModel(
-//       title: 'Pujari Booked',
-//       subtitle1: 'Shankar Ji (7yrs experience)',
-//       subtitle2: 'Satya Narayana  Puja',
-//       status: 'Pending',
-//       location: null,
-//     ),
-//     DataModel(
-//       title: 'Store',
-//       subtitle1: 'Diwali Puja Kit',
-//       subtitle2: 'Qty:2',
-//       status: 'Pending',
-//       location: null,
-//     ),
-//     DataModel(
-//       title: 'Seva',
-//       subtitle1: "Marudamalai",
-//       subtitle2: 'Love & Marriage',
-//       status: 'Successful',
-//       location: 'Varanasi',
-//     ),
-//     DataModel(
-//       title: 'Puja Order',
-//       subtitle1: "Shiva Temple",
-//       subtitle2: 'Cancellation Request',
-//       status: 'Cancelled',
-//       location: 'Kolkata',
-//     ),
-//   ];
-//
-//   @override
-//   void initState() {
-//     super.initState();
-//     selectedType = 'All';
-//     profileBloc = ProfileBloc(profileRepository: ProfileRepository())
-//       ..add(FetchUserOrderList());
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     final theme = Theme.of(context);
-//     final style = theme.extension<TextStyleThemeExtension>()!;
-//     final appLocalization = AppLocalizations.of(context)!;
-//     return BlocProvider(
-//       create: (context) => profileBloc,
-//       child: CustomScaffold(
-//         key: widget.key,
-//         backgroundColor: Colors.white,
-//         appBar: CustomAppBar(
-//           title: appLocalization.myOrder,
-//         ),
-//         body: BlocListener<ProfileBloc, ProfileState>(
-//           listener: (context, state) {
-//             if (state is GetUserOrderListState) {
-//               orderList = state.data;
-//             }
-//           },
-//           child: Container(
-//             // decoration: const BoxDecoration(
-//             //   image: DecorationImage(
-//             //     image: AssetImage(AssetsPath.bg),
-//             //     fit: BoxFit.fill,
-//             //   ),
-//             // ),
-//             child: SafeArea(
-//               child: Padding(
-//                 padding: EdgeInsets.symmetric(horizontal: 10.w),
-//                 child: Column(
-//                   children: [
-//                     Container(
-//                       // padding: const EdgeInsets.all(1),
-//                       decoration: BoxDecoration(
-//                         borderRadius: BorderRadius.circular(10),
-//                         color: Colors.white,
-//                       ),
-//                       child: Row(
-//                         mainAxisAlignment: MainAxisAlignment.center,
-//                         children: [
-//                           // All button
-//                           Expanded(
-//                             child: GestureDetector(
-//                               onTap: () {
-//                                 setState(() {
-//                                   selectedType = 'All';
-//                                 });
-//                               },
-//                               child: ElevatedButton(
-//                                 style: ElevatedButton.styleFrom(
-//                                   foregroundColor: selectedType == 'All'
-//                                       ? Colors.white
-//                                       : Colors.black,
-//                                   backgroundColor: selectedType == 'All'
-//                                       ? Colors.white
-//                                       : Colors.transparent,
-//                                   elevation: selectedType == 'All' ? 5 : 0,
-//                                   shape: RoundedRectangleBorder(
-//                                     borderRadius: BorderRadius.circular(10),
-//                                   ),
-//                                   side: BorderSide(
-//                                     color: selectedType == 'All'
-//                                         ? Colors.white
-//                                         : Colors.transparent,
-//                                   ),
-//                                 ),
-//                                 onPressed: () {
-//                                   setState(() {
-//                                     selectedType = 'All';
-//                                   });
-//                                 },
-//                                 child: TextWidget(
-//                                   textContent: appLocalization.all,
-//                                   tStyle: style.regular12!.copyWith(
-//                                     color: selectedType == 'All'
-//                                         ? Color(0xffAE6F29)
-//                                         : Colors.black,
-//                                   ),
-//                                 ),
-//                               ),
-//                             ),
-//                           ),
-//                           // Successful button
-//                           Expanded(
-//                             child: GestureDetector(
-//                               onTap: () {
-//                                 setState(() {
-//                                   selectedType = 'Successful';
-//                                 });
-//                               },
-//                               child: ElevatedButton(
-//                                 style: ElevatedButton.styleFrom(
-//                                   foregroundColor: selectedType == 'Successful'
-//                                       ? Colors.white
-//                                       : Colors.black,
-//                                   backgroundColor: selectedType == 'Successful'
-//                                       ? Colors.white
-//                                       : Colors.transparent,
-//                                   elevation:
-//                                       selectedType == 'Successful' ? 5 : 0,
-//                                   shape: RoundedRectangleBorder(
-//                                     borderRadius: BorderRadius.circular(10),
-//                                   ),
-//                                   side: BorderSide(
-//                                     color: selectedType == 'Successful'
-//                                         ? Colors.white
-//                                         : Colors.transparent,
-//                                   ),
-//                                 ),
-//                                 onPressed: () {
-//                                   setState(() {
-//                                     selectedType = 'Successful';
-//                                   });
-//                                 },
-//                                 child: TextWidget(
-//                                   textContent: appLocalization.successfully,
-//                                   tStyle: style.regular12!.copyWith(
-//                                     color: selectedType == 'Successful'
-//                                         ? Color(0xffAE6F29)
-//                                         : Colors.black,
-//                                   ),
-//                                 ),
-//                               ),
-//                             ),
-//                           ),
-//                           // Pending button
-//                           Expanded(
-//                             child: GestureDetector(
-//                               onTap: () {
-//                                 setState(() {
-//                                   selectedType = 'Pending';
-//                                 });
-//                               },
-//                               child: ElevatedButton(
-//                                 style: ElevatedButton.styleFrom(
-//                                   foregroundColor: selectedType == 'Pending'
-//                                       ? Colors.white
-//                                       : Colors.black,
-//                                   backgroundColor: selectedType == 'Pending'
-//                                       ? Colors.white
-//                                       : Colors.transparent,
-//                                   elevation: selectedType == 'Pending' ? 5 : 0,
-//                                   shape: RoundedRectangleBorder(
-//                                     borderRadius: BorderRadius.circular(10),
-//                                   ),
-//                                   side: BorderSide(
-//                                     color: selectedType == 'Pending'
-//                                         ? Colors.white
-//                                         : Colors.transparent,
-//                                   ),
-//                                 ),
-//                                 onPressed: () {
-//                                   setState(() {
-//                                     selectedType = 'Pending';
-//                                   });
-//                                 },
-//                                 child: TextWidget(
-//                                   textContent: appLocalization.pending,
-//                                   tStyle: style.regular12!.copyWith(
-//                                     color: selectedType == 'Pending'
-//                                         ? Color(0xffAE6F29)
-//                                         : Colors.black,
-//                                   ),
-//                                 ),
-//                               ),
-//                             ),
-//                           ),
-//                         ],
-//                       ),
-//                     ),
-//                     // 10.hGap,
-//                     // SizedBox(
-//                     //   height: 600.h,
-//                     //   child: Center(
-//                     //     child: Text(appLocalization.noOrdersFound),
-//                     //   ),
-//                     // ),
-//                     Expanded(
-//                       child: SingleChildScrollView(
-//                         scrollDirection: Axis.vertical,
-//                         child: Container(
-//                           decoration: BoxDecoration(
-//                             borderRadius: BorderRadius.only(
-//                               topLeft: Radius.circular(30),
-//                               topRight: Radius.circular(30),
-//                             ),
-//                           ),
-//                           child: Column(
-//                             children: _getFilteredOrders().map((order) {
-//                               return Column(
-//                                 children: [
-//                                   MyOrderCard(data: order),
-//                                   SizedBox(height: 5),
-//                                 ],
-//                               );
-//                             }).toList(),
-//                           ),
-//                         ),
-//                       ),
-//                     ),
-//                   ],
-//                 ),
-//               ),
-//             ),
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-//
-//   // Filter orders based on selectedType
-//   List<DataModel> _getFilteredOrders() {
-//     if (selectedType == 'All') {
-//       return dataList;
-//     } else {
-//       return dataList.where((order) => order.status == selectedType).toList();
-//     }
-//   }
-// }
-
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/module/profile/data/model/order_list.dart';
+import '../../../../utils/constants/routes_name.dart';
+import '../bloc/edit_profile_bloc.dart';
+import '../arguments/pujari_order_details_args.dart';
+import '../bloc/edit_profile_bloc.dart';
+import '../bloc/edit_profile_event.dart';
+import '../bloc/edit_profile_state.dart';
+import 'booked_pujari_details.dart';
 
 class MyOrders extends StatefulWidget {
   const MyOrders({super.key});
@@ -310,7 +32,6 @@ class _MyOrdersState extends State<MyOrders> {
   late String selectedType;
   late ProfileBloc profileBloc;
   List<OrderDatum> orderList = [];
-  bool isLoading = true;
 
   @override
   void initState() {
@@ -322,7 +43,6 @@ class _MyOrdersState extends State<MyOrders> {
 
   List<OrderDatum> _getFilteredOrders() {
     if (selectedType == 'All') {
-      // Show all orders even if status is null
       return orderList;
     } else {
       return orderList
@@ -339,89 +59,86 @@ class _MyOrdersState extends State<MyOrders> {
     final style = theme.extension<TextStyleThemeExtension>()!;
     final appLocalization = AppLocalizations.of(context)!;
 
-    return BlocProvider(
-      create: (context) => profileBloc,
-      child: CustomScaffold(
-        key: widget.key,
-        backgroundColor: Colors.white,
-        appBar: CustomAppBar(
-          title: appLocalization.myOrder,
-        ),
-        body: BlocListener<ProfileBloc, ProfileState>(
-          listener: (context, state) {
-            print(".............state....$state");
-            print(".............state....$state");
-            print(".............state....$state");
-            print(".............state....$state");
-            print(".............state....$state");
-            if (state is GetUserOrderListState) {
-              isLoading = false;
-              setState(() {
-                orderList = state.data;
-              });
-              _getFilteredOrders();
-            }
-          },
-          child: BlocBuilder<ProfileBloc, ProfileState>(
-            builder: (context, state) {
-              return SafeArea(
-                child: Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 10.w),
-                  child: isLoading
-                      ? Center(child: CircularProgressIndicator())
-                      : Column(
-                          children: [
-                            // Tab Buttons
-                            Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(10),
-                                color: Colors.white,
-                              ),
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  _buildTabButton(
-                                      appLocalization.all, 'All', style),
-                                  _buildTabButton(appLocalization.successfully,
-                                      'Successful', style),
-                                  _buildTabButton(appLocalization.pending,
-                                      'Pending', style),
-                                ],
-                              ),
-                            ),
-                            SizedBox(height: 10.h),
-                            // Order List
-                            Expanded(
-                              child: SingleChildScrollView(
-                                child: Column(
-                                  children: _getFilteredOrders().isNotEmpty
-                                      ? _getFilteredOrders().map((order) {
-                                          return Column(
-                                            children: [
-                                              MyOrderCard(
-                                                data: order,
-                                              ),
-                                              SizedBox(height: 5),
-                                            ],
-                                          );
-                                        }).toList()
-                                      : [
-                                          SizedBox(
-                                            height: 200,
-                                            child: Center(
-                                              child: Text(appLocalization
-                                                  .noOrdersFound),
-                                            ),
-                                          )
-                                        ],
-                                ),
-                              ),
-                            ),
-                          ],
+    return CustomScaffold(
+      key: widget.key,
+      backgroundColor: Colors.white,
+      appBar: CustomAppBar(
+        title: appLocalization.myOrder,
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 10.w),
+          child: BlocProvider(
+            create: (context) => profileBloc,
+            child: BlocListener<ProfileBloc, ProfileState>(
+              listener: (context, state) {
+                if (state is GetUserOrderListState) {
+                  setState(() {
+                    orderList = state.data;
+                  });
+                  _getFilteredOrders();
+                }
+              },
+              child: BlocBuilder<ProfileBloc, ProfileState>(
+                builder: (context, state) {
+                  if (state is GetUserOrderListState) {
+                    return Column(
+                      children: [
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(10),
+                            color: Colors.white,
+                          ),
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              _buildTabButton(
+                                  appLocalization.all, 'All', style),
+                              _buildTabButton(appLocalization.successfully,
+                                  'Successful', style),
+                              _buildTabButton(
+                                  appLocalization.pending, 'Pending', style),
+                            ],
+                          ),
                         ),
-                ),
-              );
-            },
+                        SizedBox(height: 10.h),
+                        // Order List
+                        Expanded(
+                          child: SingleChildScrollView(
+                            child: Column(
+                              children: _getFilteredOrders().isNotEmpty
+                                  ? _getFilteredOrders().map((order) {
+                                      return Column(
+                                        children: [
+                                          MyOrderCard(
+                                            data: order,
+                                          ),
+                                          SizedBox(height: 5),
+                                        ],
+                                      );
+                                    }).toList()
+                                  : [
+                                      SizedBox(
+                                        height: 200,
+                                        child: Center(
+                                          child: Text(
+                                              appLocalization.noOrdersFound),
+                                        ),
+                                      )
+                                    ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    );
+                  } else {
+                    return const Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  }
+                },
+              ),
+            ),
           ),
         ),
       ),
@@ -488,7 +205,7 @@ class MyOrderCard extends StatelessWidget {
                 children: [
                   // Title (order type like "Seva" / "Store" / "Donation")
                   Text(
-                    data.orderItemType ?? "Unknown",
+                    data.orderItemName ?? "Unknown",
                     style: const TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
@@ -584,7 +301,24 @@ class MyOrderCard extends StatelessWidget {
                 30.hGap,
                 CustomSvgIcons(
                   onTap: () {
-                    // handleOrderTap(context, data.status);
+                    print(data.orderItemType);
+                    switch (data.orderItemType) {
+                      case 'SEVA':
+                        context.push(Routes.sevaDetailsPage, extra: data.id);
+                        break;
+                      case 'PRODUCT':
+                        context.push(Routes.storeDetailsPage);
+                        break;
+                      case 'DAIV_BHARATHI_PUJA':
+                        context.push(
+                          Routes.bookedPujariDetailsPage,
+                          extra: data.id,
+                        );
+
+                        break;
+                      default:
+                        print('Just another day.');
+                    }
                   },
                   icon: SvgIcons.view_more,
                   height: 35,

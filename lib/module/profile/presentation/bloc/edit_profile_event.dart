@@ -1,5 +1,5 @@
-import '../../../data/model/ph_otp_verify_model.dart';
-import '../../../data/model/user_profile_post_model.dart';
+import '../../data/model/ph_otp_verify_model.dart';
+import '../../data/model/user_profile_post_model.dart';
 
 abstract class ProfileEvent {}
 
@@ -70,4 +70,9 @@ class FetchUserOrderDetails extends ProfileEvent {
   final int id;
 
   FetchUserOrderDetails({required this.id});
+}
+
+class GetBookedPujariDetails extends ProfileEvent{
+  final int id;
+  GetBookedPujariDetails({required this.id});
 }

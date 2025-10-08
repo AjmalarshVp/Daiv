@@ -405,9 +405,9 @@ import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/shimmer/my_order_card_shimmer.dart';
 import '../../../profile/data/domain/profile_repository_impl.dart';
 import '../../../profile/data/model/order_list.dart';
-import '../../../profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import '../../../profile/presentation/screens/bloc/edit_profile_event.dart';
-import '../../../profile/presentation/screens/bloc/edit_profile_state.dart';
+import '../../../profile/presentation/bloc/edit_profile_bloc.dart';
+import '../../../profile/presentation/bloc/edit_profile_event.dart';
+import '../../../profile/presentation/bloc/edit_profile_state.dart';
 
 //OrderRelatedIssuesScreen
 // class OrderRelatedIssuesScreen extends StatefulWidget {
