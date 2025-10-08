@@ -1,18 +1,16 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/profile/presentation/screens/puja_order_detail_screen.dart';
 import 'package:daiv/module/pujari/presentation/widgets/my_cart_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../../utils/constants/routes_name.dart';
 import '../widgets/action_button_widget.dart';
 import '../widgets/billing_card_widget.dart';
-import 'arguments/pujari_order_details_args.dart';
 
 class OrderDetailsArgs {
   final int bookingId;
@@ -162,52 +160,10 @@ class SuccessfulOrderScreen extends StatelessWidget {
                   width: MediaQuery.of(context).size.width,
                   onPressed: () {
                     // Handle download receipt
-                    context.push(
-                      Routes.pujariOrderDetailsScreen,
-                      extra: PujariOrderDetailsArgs(
-                        bannerImage:
-                            'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=600',
-                        bannerDate: '16 Oct 2024',
-                        templeName: 'Shri Ayyappa Swamy Temple',
-                        sevaName: 'Darshanam Seva',
-                        endOfAdharshan: 'End of adharshan & darshans',
-                        sevaStatus: SevaStatus(
-                          sevaBooked: StatusItem(
-                            title: 'Seva Booked',
-                            date: 'Date: 16 Oct 2024',
-                            isCompleted: true,
-                          ),
-                          preparationDone: StatusItem(
-                            title: 'Preparation Done',
-                            date: 'Date: 16 Oct 2024',
-                            isCompleted: true,
-                          ),
-                          performed: StatusItem(
-                            title: 'Performed',
-                            date: null,
-                            isCompleted: false,
-                            hasVideo: false,
-                          ),
-                        ),
-                        yajamanaDetails: [
-                          YajamanaDetail(
-                              label: 'Name', value: 'Chitra, Akila, NA'),
-                          YajamanaDetail(
-                              label: 'Nakshatra', value: 'Ashwini, NA'),
-                          YajamanaDetail(
-                              label: 'Name', value: 'Chitra, Leo, NA'),
-                          YajamanaDetail(
-                              label: 'Name', value: 'Chitra, Leo, NA'),
-                        ],
-                        contact: '9012805357',
-                        billingDetails: BillingDetails(
-                          itemTotal: 1400,
-                          tax: 100,
-                          couponDiscount: 50,
-                          savingUsingMudra: 50,
-                          platformFee: 20,
-                          totalAmount: 1870,
-                        ),
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const PujaDetailsScreen(),
                       ),
                     );
                   },
