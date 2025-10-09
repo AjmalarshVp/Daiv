@@ -159,6 +159,8 @@ import 'package:daiv/module/store_module/presentation/screen/category_list_scree
 import 'package:daiv/module/tarot/presentation/screens/sacred_cards_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/sacred_number_screen.dart';
 import 'package:daiv/module/tarot/presentation/screens/tarot_card_screen.dart';
+import 'package:daiv/module/tax_invoice/seva_invoice.dart';
+import 'package:daiv/module/tax_invoice/seva_tax.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/privacy_and_policy.dart';
 import 'package:daiv/module/terms_conditions/presentation/screens/terms_and_conditions.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -179,6 +181,7 @@ import '../../module/splash_screen/presentation/screen/splash_screen.dart';
 import '../../module/store/address/data/model/address_model.dart';
 import '../../module/store/address/presentation/screens/address.dart';
 import '../../module/store/landing_page/data/model/samagiri_model.dart';
+import '../../module/tax_invoice/product_tax_screen.dart';
 import '../../module/temple/presentation/screens/create_temple/presentation/screens/create_temple_screen2.dart';
 import '../../module/temple/presentation/screens/temple_screen_2.0.dart';
 import '../../module/terms_conditions/test_mandir/mandir.dart';
@@ -187,7 +190,7 @@ final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
-        path: Routes.root, builder: (context, state) => const SplashScreen()),
+        path: Routes.root, builder: (context, state) => const SevaInvoice()),
     GoRoute(
       path: Routes.walkThroughScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(

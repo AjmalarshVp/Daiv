@@ -17,7 +17,6 @@ class MyOrderCardShimmer extends StatelessWidget {
         padding: const EdgeInsets.all(13),
         child: Row(
           children: [
-            // Left side
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
