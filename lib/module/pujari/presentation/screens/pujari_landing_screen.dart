@@ -161,7 +161,7 @@ class PujariLandingScreenState extends State<PujariLandingScreen> {
                                                 subData[indexJ].subCategoryName,
                                             onTap: () {
                                               context.push(
-                                                Routes.pujaDetailScreen,
+                                                Routes.pujariDetailScreen,
                                                 extra: PoojaDetailArgs(
                                                   pujaType: subData[indexJ]
                                                       .subCategoryName,

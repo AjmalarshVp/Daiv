@@ -357,7 +357,9 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                               return SizedBox(
                                 height: 250.h,
                                 child: widget.isPujariLoading
-                                    ? StoreLandingShimmer(itemCount: 5,)
+                                    ? StoreLandingShimmer(
+                                        itemCount: 5,
+                                      )
                                     : widget.purohitCategories != null &&
                                             widget.purohitCategories!.isNotEmpty
                                         ? Padding(
@@ -382,7 +384,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                                       "",
                                                   onTap: () {
                                                     context.push(
-                                                      Routes.pujaDetailScreen,
+                                                      Routes.pujariDetailScreen,
                                                       extra: PoojaDetailArgs(
                                                         pujaType: widget
                                                                 .purohitCategories![
@@ -430,7 +432,6 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                           )
                                         : SizedBox(),
                               );
-
                             },
                           ),
                           20.hGap,
@@ -452,10 +453,11 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                           BlocBuilder<BannerBloc, BannerState>(
                             builder: (context, state) {
                               return SizedBox(
-
                                 height: 250.h,
                                 child: widget.isStoreLoading
-                                    ? StoreLandingShimmer(itemCount: 5,)
+                                    ? StoreLandingShimmer(
+                                        itemCount: 5,
+                                      )
                                     : widget.productCategories != null &&
                                             widget.productCategories!.isNotEmpty
                                         ? Padding(

@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 
 import '../../../../utils/common_widgets/custom_button.dart';
 
-class PujaDetailsScreen extends StatelessWidget {
-  const PujaDetailsScreen({super.key});
+class PujaOrderDetailScreen extends StatelessWidget {
+  const PujaOrderDetailScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
