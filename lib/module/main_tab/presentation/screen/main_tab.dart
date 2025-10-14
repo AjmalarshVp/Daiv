@@ -368,6 +368,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                 id: widget.args?.id ?? 0,
                 isLiked: widget.args?.isLiked ?? false,
                 count: widget.args?.count ?? 0,
+                bookId: widget.args?.bookId ?? 0,
               ),
               MediaLandingPage(
                 panchangData: panchangData,

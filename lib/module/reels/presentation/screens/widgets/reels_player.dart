@@ -1,5 +1,6 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/core/network/auth_service.dart';
+import 'package:daiv/module/home_screen/presentation/args/puja_details_args.dart';
 import 'package:daiv/module/reels/data/model/reels_model.dart';
 import 'package:daiv/module/reels/domain/repositories/reel_repository_impl.dart';
 import 'package:daiv/module/reels/presentation/bloc/reel_bloc.dart';
@@ -581,83 +582,147 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                 ],
                               ),
                               const SizedBox(height: 2),
-                              if (!widget.isAdmin)
-                                BlocListener<ReelBloc, ReelState>(
-                                  listener: (context, state) {
-                                    if (state is FollowState) {
-                                      isFollow.value = state.res;
-                                      if (state.res) {
-                                        if (state.isPopUp) {
-                                          context.pop();
+                              !widget.isAdmin
+                                  ? BlocListener<ReelBloc, ReelState>(
+                                      listener: (context, state) {
+                                        if (state is FollowState) {
+                                          isFollow.value = state.res;
+                                          if (state.res) {
+                                            if (state.isPopUp) {
+                                              context.pop();
+                                            }
+
+                                            showCustomBottomSheet(
+                                              context: context,
+                                              message:
+                                                  '${appLocalizations.following} @${widget.reelContent.reels.fullName}',
+                                              description: '',
+                                              icon: Icons.check_circle_outline,
+                                              iconColor: Colors.green,
+                                            );
+                                          }
+                                          if (state.isPopUp && !state.res) {
+                                            context.pop();
+                                          }
                                         }
+                                      },
+                                      child: ValueListenableBuilder(
+                                          valueListenable: isFollow,
+                                          builder: (context, val, _) {
+                                            return GestureDetector(
+                                              onTap: !AuthService.isLoggedIn
+                                                  ? () {
+                                                      showLoginPromptDialog(
+                                                          context);
+                                                    }
+                                                  : () => widget.isAdmin
+                                                      ? () {}
+                                                      : _follow(false,
+                                                          appLocalizations),
+                                              child: Container(
+                                                height: 30.h,
+                                                width: 90.w,
+                                                padding: EdgeInsets.symmetric(
+                                                    horizontal: 5.w),
+                                                decoration: BoxDecoration(
+                                                  image: !val
+                                                      ? const DecorationImage(
+                                                          image: AssetImage(
+                                                              AssetsPath
+                                                                  .goldenButtonBG))
+                                                      : null,
+                                                  borderRadius:
+                                                      BorderRadius.circular(5),
 
-                                        showCustomBottomSheet(
-                                          context: context,
-                                          message:
-                                              '${appLocalizations.following} @${widget.reelContent.reels.fullName}',
-                                          description: '',
-                                          icon: Icons.check_circle_outline,
-                                          iconColor: Colors.green,
-                                        );
-                                      }
-                                      if (state.isPopUp && !state.res) {
-                                        context.pop();
-                                      }
-                                    }
-                                  },
-                                  child: ValueListenableBuilder(
-                                      valueListenable: isFollow,
-                                      builder: (context, val, _) {
-                                        return GestureDetector(
-                                          onTap: !AuthService.isLoggedIn
-                                              ? () {
-                                                  showLoginPromptDialog(
-                                                      context);
-                                                }
-                                              : () => _follow(
-                                                  false, appLocalizations),
-                                          child: Container(
-                                            height: 30.h,
-                                            width: 90.w,
-                                            padding: EdgeInsets.symmetric(
-                                                horizontal: 5.w),
-                                            decoration: BoxDecoration(
-                                              image: !val
-                                                  ? const DecorationImage(
-                                                      image: AssetImage(
-                                                          AssetsPath
-                                                              .goldenButtonBG))
-                                                  : null,
-                                              borderRadius:
-                                                  BorderRadius.circular(5),
+                                                  boxShadow: [
+                                                    BoxShadow(
+                                                      color: Colors.black
+                                                          .withOpacity(0.2),
+                                                      spreadRadius: 4,
+                                                      blurRadius: 10,
+                                                      offset:
+                                                          const Offset(0, 3),
+                                                    )
+                                                  ],
 
-                                              boxShadow: [
-                                                BoxShadow(
-                                                  color: Colors.black
-                                                      .withOpacity(0.2),
-                                                  spreadRadius: 4,
-                                                  blurRadius: 10,
-                                                  offset: const Offset(0, 3),
-                                                )
-                                              ],
+                                                  // border:
+                                                  //     Border.all(color: Colors.white),
+                                                ),
+                                                alignment: Alignment.center,
+                                                child: Text(
+                                                  val
+                                                      ? appLocalizations
+                                                          .following
+                                                      : appLocalizations.follow,
+                                                  style: TextStyle(
+                                                      color: val
+                                                          ? Colors.white
+                                                          : Colors.black),
+                                                ),
+                                              ),
+                                            );
+                                          }),
+                                    )
+                                  : GestureDetector(
+                                      onTap: !AuthService.isLoggedIn
+                                          ? () {
+                                              showLoginPromptDialog(context);
+                                            }
+                                          : () {
+                                              controller.pause();
+                                              context
+                                                  .push(
+                                                      Routes
+                                                          .homePujaDetailsScreen,
+                                                      extra: PujaDetailsArgs(
+                                                          id: widget
+                                                                  .reelContent
+                                                                  .reels
+                                                                  .pujaId ??
+                                                              0,
+                                                          title: widget
+                                                                  .reelContent
+                                                                  .reels
+                                                                  .fullName ??
+                                                              ""))
+                                                  .then(
+                                                    (value) =>
+                                                        controller.play(),
+                                                  );
+                                            },
+                                      child: Container(
+                                        height: 30.h,
+                                        width: 90.w,
+                                        padding: EdgeInsets.symmetric(
+                                            horizontal: 5.w),
+                                        decoration: BoxDecoration(
+                                          image: const DecorationImage(
+                                              image: AssetImage(
+                                                  AssetsPath.goldenButtonBG)),
 
-                                              // border:
-                                              //     Border.all(color: Colors.white),
-                                            ),
-                                            alignment: Alignment.center,
-                                            child: Text(
-                                              val
-                                                  ? appLocalizations.following
-                                                  : appLocalizations.follow,
-                                              style: TextStyle(
-                                                  color: val
-                                                      ? Colors.white
-                                                      : Colors.black),
-                                            ),
-                                          ),
-                                        );
-                                      }),
-                                )
+                                          borderRadius:
+                                              BorderRadius.circular(5),
+
+                                          boxShadow: [
+                                            BoxShadow(
+                                              color:
+                                                  Colors.black.withOpacity(0.2),
+                                              spreadRadius: 4,
+                                              blurRadius: 10,
+                                              offset: const Offset(0, 3),
+                                            )
+                                          ],
+
+                                          // border:
+                                          //     Border.all(color: Colors.white),
+                                        ),
+                                        alignment: Alignment.center,
+                                        child: const Text(
+                                          "Book Now",
+                                          style: TextStyle(color: Colors.black),
+                                        ),
+                                      ),
+                                    )
                             ],
                           ),
                           const SizedBox(height: 10),
