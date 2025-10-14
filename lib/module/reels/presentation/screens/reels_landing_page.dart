@@ -906,13 +906,15 @@ class ReelsLandingPage extends StatefulWidget {
   final bool? isLiked;
   final int? id;
   final int? count;
+  final int? bookId;
 
   const ReelsLandingPage(
       {super.key,
       this.initialReelUrl,
       this.id = 0,
       this.isLiked = false,
-      this.count = 0});
+      this.count = 0,
+      this.bookId = 0});
 
   @override
   State<ReelsLandingPage> createState() => _ReelsLandingPageState();
@@ -960,7 +962,8 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
               duration: '',
               createdAt: DateTime.now(),
               updatedAt: DateTime.now(),
-              isAdmin: true),
+              isAdmin: true,
+              pujaId: widget.bookId ?? 0),
           userReelInteraction: UserReelInteraction(
             liked: true,
             id: widget.id ?? 0,

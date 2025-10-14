@@ -278,7 +278,11 @@ final router = GoRouter(
           args: state.extra is MainTabArgument
               ? state.extra as MainTabArgument
               : MainTabArgument(
-                  index: 0, url: "", isLiked: false, id: 0), // safe fallback
+                  index: 0,
+                  url: "",
+                  isLiked: false,
+                  id: 0,
+                  bookId: 0), // safe fallback
         ),
       ),
     ),
@@ -681,9 +685,12 @@ final router = GoRouter(
     GoRoute(
       path: Routes.sevaDetailsPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey, child:  SevaDetailsPage(orderId: state.extra as int,)),
+          key: state.pageKey,
+          child: SevaDetailsPage(
+            orderId: state.extra as int,
+          )),
     ),
- GoRoute(
+    GoRoute(
       path: Routes.storeDetailsPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
           key: state.pageKey, child: const StoreDetailsPage()),
