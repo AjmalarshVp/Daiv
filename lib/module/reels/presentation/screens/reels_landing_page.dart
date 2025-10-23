@@ -1154,12 +1154,19 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                           index: idx,
                           reelContent: reels[idx],
                           player: (_) {},
-                          onLike: (id, liked, count) {
-                            setState(() {
-                              favData[idx] =
-                                  FavData(isLiked: liked, reelsCount: count);
-                            });
+                          onLike: (int id, bool isLiked, int count) {
+                            if (isLiked) {
+                              favData[idx] = FavData(isLiked: true, reelsCount: count);
+                            } else {
+                              favData[idx] = FavData(isLiked: false, reelsCount: count);
+                            }
                           },
+                          // onLike: (id, liked, count) {
+                          //   setState(() {
+                          //     favData[idx] =
+                          //         FavData(isLiked: liked, reelsCount: count);
+                          //   });
+                          // },
                           favData: [],
                           isLiked: favData[idx].isLiked,
                           reelsCount: favData[idx].reelsCount,

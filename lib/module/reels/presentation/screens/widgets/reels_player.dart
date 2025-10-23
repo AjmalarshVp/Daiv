@@ -158,30 +158,28 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                   showLoginPromptDialog(context);
                                 }
                               : () {
-                                  setState(() {
-                                    isLiked = !isLiked;
-                                    if (isLiked) {
-                                      currLikeCount++;
-                                      // int actualCount =
-                                      //     widget.reelContent.reels.likeCount;
-                                      // currLikeCount = ++actualCount;
-                                    } else {
-                                      currLikeCount--;
-                                      // int actualCount =
-                                      //     widget.reelContent.reels.likeCount;
-                                      // currLikeCount = --actualCount;
-                                    }
-                                    if (isLiked) {
-                                      isAnimationCompleted =
-                                          false; // Reset so animation plays again
-                                    }
-                                  });
-                                  print('like');
+                                  final bloc = ReelBloc(reelApi: ReelApiImpl());
+                                  if (isLiked) {
+                                    bloc.add(InteractWithReelEvent(
+                                        reelId: widget.reelContent.reels.id,
+                                        isLiked: false));
+                                    currLikeCount--;
+                                  } else {
+                                    bloc.add(InteractWithReelEvent(
+                                        reelId: widget.reelContent.reels.id,
+                                        isLiked: true));
+                                    currLikeCount++;
+                                  }
+
                                   widget.onLike.call(
                                       widget.reelContent.reels.id,
                                       !widget.isLiked,
                                       currLikeCount);
+                                  setState(() {
+                                    isLiked = !isLiked;
+                                  });
                                 },
+
                           child: Column(
                             children: [
                               Stack(

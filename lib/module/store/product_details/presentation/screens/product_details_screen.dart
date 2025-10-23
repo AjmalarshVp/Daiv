@@ -28,6 +28,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../store_module/presentation/widget/similar_product_widget.dart';
+import '../../../products/domain/repositories/product_api_impl.dart'
+    show ProductApiImpl;
 import 'arguments/product_details_screen_args.dart';
 
 class ProductDetailsScreen extends StatefulWidget {
@@ -49,6 +51,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   ValueNotifier<int> quantity = ValueNotifier<int>(1);
   bool existsInCart = false;
   bool isFav = false;
+  final ProductsBloc productsBloc = ProductsBloc(productApi: ProductApiImpl());
 
   void decrementQuantity() {
     if (quantity.value > 1) {
@@ -794,6 +797,25 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                                         // productsBloc: widget.bloc,
                                                       ));
                                                 },
+                                                productData: state.details
+                                                            .similarProducts?[
+                                                        index] ??
+                                                    SimilarProduct(),
+                                                onFavUpdated: () {
+                                                  // productsBloc.add(
+                                                  //     GetProductsBySubCategory(
+                                                  //         subCategoryId: widget
+                                                  //             .args
+                                                  //             .subCategoryId,
+                                                  //         categoryId: widget
+                                                  //             .args.category));
+                                                },
+                                                favList: state
+                                                    .details.similarProducts!
+                                                    .where((item) =>
+                                                        item.favourite == true)
+                                                    .map((item) => item.id ?? 0)
+                                                    .toList(),
                                               ),
                                             );
                                           },
