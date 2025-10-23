@@ -719,7 +719,10 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                         alignment: Alignment.center,
                                         child: const Text(
                                           "Book Now",
-                                          style: TextStyle(color: Colors.black),
+                                          style: TextStyle(
+                                              color: Colors.black,
+                                              fontSize: 10,
+                                              fontWeight: FontWeight.w600),
                                         ),
                                       ),
                                     )
