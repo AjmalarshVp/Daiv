@@ -50,6 +50,17 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
 
   @override
   void dispose() {
+    for (final c in [
+      _numberController,
+      _addressController,
+      ...nameControllers,
+      ...gotraControllers,
+      ...rashiControllers,
+      ...nakshathraControllers,
+    ]) {
+      c.dispose();
+    }
+    super.dispose();
     super.dispose();
   }
 
@@ -77,6 +88,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
           buildDetailsContainer(nameControllers.length - 1),
         );
         count++;
+        // currAddressIdx++;
       });
     } else {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -86,25 +98,30 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
   }
 
   void removeContainer() {
-    if (detailsContainers.isNotEmpty && currAddressIdx > 0) {
+    if (detailsContainers.length >1) {
       setState(() {
         // Remove the last container and associated data
         detailsContainers.removeLast();
-        addresses.removeLast();
+        // addresses.removeLast();
 
         nameControllers.removeLast();
         gotraControllers.removeLast();
         rashiControllers.removeLast();
         nakshathraControllers.removeLast();
-
-        currAddressIdx--;
         count--;
       });
+
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('At least one person is required')),
-      );
+      // ScaffoldMessenger.of(context).showSnackBar(
+      //   const SnackBar(content: Text('At least one person is required')),
+      // );
+      if (mounted) { // ✅ Check again before using context
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('At least one person is required')),
+        );}
     }
+
+
   }
 
   @override
