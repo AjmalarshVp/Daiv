@@ -277,7 +277,11 @@ final router = GoRouter(
           args: state.extra is MainTabArgument
               ? state.extra as MainTabArgument
               : MainTabArgument(
-                  index: 0, url: "", isLiked: false, id: 0), // safe fallback
+                  index: 0,
+                  url: "",
+                  isLiked: false,
+                  id: 0,
+                  bookId: 0), // safe fallback
         ),
       ),
     ),

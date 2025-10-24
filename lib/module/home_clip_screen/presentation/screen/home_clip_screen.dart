@@ -309,7 +309,8 @@ class _ClipCardState extends State<ClipCard> {
               url: widget.clip.videoUrl ?? "",
               id: widget.clip.id,
               isLiked: isLiked,
-              count: 222)),
+              count: 222,
+              bookId: widget.clip.pujaId)),
       child: Container(
         width: 170.w,
         margin: const EdgeInsets.only(right: 1, bottom: 16),

@@ -59,6 +59,8 @@ class ReelContent {
 
 class Reel {
   final int id;
+  final int? pujaId;
+
   final int likeCount;
   final int createdBy;
   final bool following;
@@ -83,10 +85,12 @@ class Reel {
       required this.updatedAt,
       required this.fullName,
       required this.profilePicturePath,
-      this.isAdmin});
+      this.isAdmin,
+      this.pujaId});
 
   factory Reel.fromJson(Map<String, dynamic> json) => Reel(
         id: json["id"],
+        pujaId: json["pujaId"],
         createdBy: json["createdBy"],
         likeCount: json["likeCount"],
         following: json["following"],
