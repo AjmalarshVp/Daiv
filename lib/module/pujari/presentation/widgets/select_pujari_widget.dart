@@ -36,8 +36,10 @@ class SelectPujariWidget extends StatefulWidget {
   final PujariBloc bloc;
   final VoidCallback favTap;
   final bool isFavourite;
+  final List<Lineage> lineage;
 
   const SelectPujariWidget({
+    required this.lineage,
     required this.imagePath,
     required this.categoryText,
     required this.productName,
@@ -270,6 +272,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                 collapsed: const SizedBox(),
                 expanded: PujariProfileScreen(
                   args: SelectPujariArgs(
+                    lineage: widget.lineage,
                     pujariName: widget.productName,
                     experiance: widget.experiance,
                     place: widget.place,
@@ -380,6 +383,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                     width: MediaQuery.of(context).size.width - 50.w,
                     height: 55,
                     child: CommonElevatedButton(
+                      isDisable:  selectedPreference =="",
                       onPressed: () {
                         _bloc.add(AddToPujariCart(
                             requestModel: BookingRequest(

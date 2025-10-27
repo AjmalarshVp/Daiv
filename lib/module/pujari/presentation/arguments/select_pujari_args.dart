@@ -6,11 +6,13 @@ class SelectPujariArgs {
   final String experiance;
   final String ratings;
   final String imagepath;
+  final List<Lineage> lineage;
   final PujariContent pujariContent;
 
 
   SelectPujariArgs( {
     required this.pujariName,
+    required this.lineage,
     required this.place,
     required this.ratings,
     required this.experiance,
