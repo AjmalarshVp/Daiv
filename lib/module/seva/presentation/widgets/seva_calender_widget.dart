@@ -329,6 +329,42 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
       ..add(FetchTimeSlotEvent(templeId: widget.args.sevaId.toInt()));
   }
 
+  // void updateSlotData(TimeSlotModel timeSlotModel) {
+  //   _enabledWeekdays.clear();
+  //   _dayToSlotMap.clear();
+  //
+  //   for (final slot in timeSlotModel.availableSlot ?? []) {
+  //     final day = slot.day?.toUpperCase() ?? '';
+  //     final weekday = {
+  //       'MONDAY': DateTime.monday,
+  //       'TUESDAY': DateTime.tuesday,
+  //       'WEDNESDAY': DateTime.wednesday,
+  //       'THURSDAY': DateTime.thursday,
+  //       'FRIDAY': DateTime.friday,
+  //       'SATURDAY': DateTime.saturday,
+  //       'SUNDAY': DateTime.sunday,
+  //     }[day];
+  //
+  //     if (weekday != null) {
+  //       _enabledWeekdays.add(weekday);
+  //       final formattedSlots = slot.timings
+  //           .map<String>((t) =>
+  //               '${t.startTime.substring(0, 5)} - ${t.endTime.substring(0, 5)}')
+  //           .toList();
+  //       _dayToSlotMap[weekday] = formattedSlots;
+  //     }
+  //   }
+  //
+  //   // Default day slot
+  //   final currentWeekday = DateTime.now().weekday;
+  //   if (_enabledWeekdays.contains(currentWeekday)) {
+  //     _allSlots = _dayToSlotMap[currentWeekday] ?? [];
+  //     selectedSlot = _allSlots.isNotEmpty ? _allSlots.first : null;
+  //   }
+  //
+  //   setState(() {});
+  // }
+
   void updateSlotData(TimeSlotModel timeSlotModel) {
     _enabledWeekdays.clear();
     _dayToSlotMap.clear();
@@ -347,10 +383,20 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
 
       if (weekday != null) {
         _enabledWeekdays.add(weekday);
-        final formattedSlots = slot.timings
-            .map<String>((t) =>
-                '${t.startTime.substring(0, 5)} - ${t.endTime.substring(0, 5)}')
-            .toList();
+
+        final formattedSlots = slot.timings.map<String>((t) {
+          // Parse the time strings (assumes format like "09:00:00")
+          DateTime start = DateFormat("HH:mm").parse(t.startTime.substring(0, 5));
+          DateTime end = DateFormat("HH:mm").parse(t.endTime.substring(0, 5));
+
+          // Convert to 12-hour format with AM/PM
+          String startFormatted = DateFormat("hh:mm a").format(start).toLowerCase();
+          String endFormatted = DateFormat("hh:mm a").format(end).toLowerCase();
+
+
+          return '$startFormatted - $endFormatted';
+        }).toList();
+
         _dayToSlotMap[weekday] = formattedSlots;
       }
     }

@@ -224,12 +224,12 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                                 borderRadius: BorderRadius.circular(12),
                               ),
                               child: Padding(
-                                padding: const EdgeInsets.all(16.0),
+                                padding: const EdgeInsets.all(12.0),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      "itemType",
+                                      "Seva",
                                       style: style.bold16?.copyWith(
                                         fontFamily: "CabinetGrotesk",
                                         fontWeight: FontWeight.w700,
@@ -242,9 +242,10 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          "Time"
-                                          // '${DateFormat('d MMMM yyyy').format(widget.args.selectedDate!)},${widget.args.selectedDay}',
-                                          ,
+                                          formatCustomDate( widget.args.date),
+                                          // "Time"
+                                          //  '${DateFormat('d MMMM yyyy').format(widget.args.date!)},${widget.args.selectedDay}',
+
                                           style: const TextStyle(
                                             color: Color(0xFF67687C),
                                             fontSize: 14,
@@ -366,4 +367,31 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
       ),
     );
   }
+
+
+  String formatCustomDate(String dateString) {
+    // Parse the input string to DateTime
+    DateTime date = DateTime.parse(dateString);
+
+    // Get day, month, year, and weekday
+    String day = date.day.toString();
+    String month = DateFormat('MMMM').format(date);
+    String year = date.year.toString();
+    String weekday = DateFormat('EEEE').format(date);
+
+    // // Determine ordinal suffix (st, nd, rd, th)
+    // String suffix;
+    // if (day.endsWith('1') && day != '11') {
+    //   suffix = 'st';
+    // } else if (day.endsWith('2') && day != '12') {
+    //   suffix = 'nd';
+    // } else if (day.endsWith('3') && day != '13') {
+    //   suffix = 'rd';
+    // } else {
+    //   suffix = 'th';
+    // }
+
+    return '$day $month $year, $weekday';
+  }
+
 }
