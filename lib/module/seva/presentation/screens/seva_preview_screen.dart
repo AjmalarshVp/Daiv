@@ -242,7 +242,7 @@ class _SevaPreviewScreenState extends State<SevaPreviewScreen> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          formatCustomDate( widget.args.date),
+                                          formatCustomDate( widget.args.date) ?? "",
                                           // "Time"
                                           //  '${DateFormat('d MMMM yyyy').format(widget.args.date!)},${widget.args.selectedDay}',
 

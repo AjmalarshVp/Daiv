@@ -37,7 +37,7 @@ class ApiEndPoints {
   static const postQuizAnswer = "quiz/question/answer";
   static const addReels = "reels/upload";
   static const getMyReels = "reels/all";
-  static const musicCategory = "song/category/all";
+  static const musicCategory = "song/category/all/user";//"song/category/all";
   static const musicCategoryById = "song/category/songs";
   static const createPlayList = "song/playlist/create";
   static const getAllPlayList = "song/all/playlist";
