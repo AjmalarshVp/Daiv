@@ -20,7 +20,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import '../../../../common_import.dart';
 import '../../../../core/cash_free_pg/cash_free_pg_service.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
@@ -147,6 +146,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 },
               ).then((val) {
                 if (state.data.orderStatus == 'PAID') {
+                  context.pop();
                   context.pop();
                 }
               });
