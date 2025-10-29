@@ -19,6 +19,7 @@ import '../../../landing_page/data/model/samagiri_model.dart';
 import '../../../landing_page/domain/repository/store_landing_page_api_impl.dart';
 import '../../../landing_page/presentation/bloc/banner/banner_bloc.dart'
     show BannerBloc, BannerState, GetSamaGri, SamaGriList;
+import '../../../products/presentation/screens/products_and_category_screen.dart';
 
 class MoreCategoriesScreen extends StatefulWidget {
   const MoreCategoriesScreen({super.key, required this.args});
@@ -30,7 +31,10 @@ class MoreCategoriesScreen extends StatefulWidget {
 }
 
 class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
-  ValueNotifier<int> selectedCategory = ValueNotifier(-1);
+  ValueNotifier<SelectedCategoryModel> selectedCategory =
+      ValueNotifier(const SelectedCategoryModel(id: 0, type: ""));
+
+  // ValueNotifier<int> selectedCategory = ValueNotifier(-1);
   late CategoryBloc categoryBloc;
   late BannerBloc _bannerBloc;
   List<ProductCategory>? productCategories = [];
@@ -65,8 +69,19 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
           listener: (context, state) {
             if (state is SamaGriList) {
               isSamaGriLoading = false;
-              productCategories = state.productCategories;
-              selectedCategory.value = productCategories?.first.id ?? 0;
+              final filteredCategories = state.productCategories;
+              productCategories = filteredCategories
+                      ?.where((e) =>
+                          (e.productType ?? "").toLowerCase() !=
+                          "PUJA_KIT".toLowerCase())
+                      .toList() ??
+                  [];
+              if (productCategories != null && productCategories!.isNotEmpty) {
+                selectedCategory.value = SelectedCategoryModel(
+                  id: productCategories?.first.id ?? 0,
+                  type: productCategories?.first.productType ?? "",
+                );
+              }
 
               if (state.productCategories != null &&
                   state.productCategories!.isNotEmpty) {
@@ -105,16 +120,23 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
                                         const NeverScrollableScrollPhysics(),
                                     itemCount: productCategories!.length,
                                     itemBuilder: (context, index) {
-                                      return ValueListenableBuilder<int>(
+                                      return ValueListenableBuilder<
+                                              SelectedCategoryModel>(
                                           valueListenable: selectedCategory,
                                           builder:
                                               (buildContext, value, child) {
                                             return GestureDetector(
                                               onTap: () {
                                                 selectedCategory.value =
-                                                    productCategories![index]
-                                                            .id ??
-                                                        0;
+                                                    SelectedCategoryModel(
+                                                  id: productCategories![index]
+                                                          .id ??
+                                                      0,
+                                                  type:
+                                                      productCategories![index]
+                                                              .productType ??
+                                                          "",
+                                                );
 
                                                 BlocProvider.of<
                                                             SubCategoryBloc>(
@@ -134,10 +156,14 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
                                                 text: productCategories![index]
                                                         .name ??
                                                     "",
-                                                isSelected: selectedCategory
-                                                        .value ==
-                                                    productCategories![index]
-                                                        .id, // Update selection
+                                                isSelected: value.id ==
+                                                        productCategories![
+                                                                index]
+                                                            .id &&
+                                                    value.type ==
+                                                        productCategories![
+                                                                index]
+                                                            .productType, // Update selection
                                               ),
                                             );
                                           });
@@ -188,9 +214,8 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
                                                         context:
                                                             widget.args.context,
                                                         category:
-                                                            productCategories![
-                                                                        index]
-                                                                    .id ??
+                                                            selectedCategory
+                                                                    .value.id ??
                                                                 0));
                                               },
                                               child: CategoriesList(

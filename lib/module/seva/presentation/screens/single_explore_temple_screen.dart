@@ -75,6 +75,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
       allTotalAmount += i.price?.toInt() ?? 0;
     }
     for (var i in AllData.donations) {
+      print("...donation......${i.price}");
       donationAmount = i.price ?? 0;
       donationId = i.itemId?.toInt() ?? 0;
       allTotalAmount += i.price?.toInt() ?? 0;
@@ -177,6 +178,20 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                       .toList();
                   calculateTotalAmount();
                 }
+
+
+                // setState(() {
+                //   final existing = AllData.sevas
+                //       .indexWhere((s) => s.itemName == seva.itemName);
+                //
+                //   if (existing != -1) {
+                //     AllData.sevas.removeAt(existing);
+                //   } else {
+                //     AllData.sevas.add(seva);
+                //   }
+                //   allTotalAmount = 0;
+                //   calculateTotalAmount();
+                // });
               }
             },
             builder: (context, state) {
@@ -266,7 +281,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                         ShareResult result;
                                         if (canShare) {
                                           canShare = false;
-
                                           result = await Share.share(
                                               appLocalizations.templeShare(
                                                   widget.temple.templeName ??
@@ -492,17 +506,18 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                       SevaWidget(
                         seva: templeData?.sevas ?? [],
                         toggleSeva: (seva) {
-                          setState(() {
-                            final existing = AllData.sevas
-                                .indexWhere((s) => s.itemName == seva.itemName);
-                            if (existing != -1) {
-                              AllData.sevas.removeAt(existing);
-                            } else {
-                              AllData.sevas.add(seva);
-                            }
-                            allTotalAmount = 0;
-                            calculateTotalAmount();
-                          });
+                          // setState(() {
+                          //   final existing = AllData.sevas
+                          //       .indexWhere((s) => s.itemName == seva.itemName);
+                          //
+                          //   if (existing != -1) {
+                          //     AllData.sevas.removeAt(existing);
+                          //   } else {
+                          //     AllData.sevas.add(seva);
+                          //   }
+                          //   allTotalAmount = 0;
+                          //   calculateTotalAmount();
+                          // });
                         },
                         allTotalAmount: allTotalAmount,
                         selectedSlot: selectedSlot,
@@ -515,10 +530,12 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                       DonationWidget(
                         donations: templeData?.donations ?? [],
                         onDonationAdd: (seva) {
+                          print(".........clicked...........existing....");
                           setState(() {
                             final existingIndex = AllData.donations
                                 .indexWhere((s) => s.itemId == seva.itemId);
 
+                            print(".......existing.....$existingIndex");
                             if (existingIndex != -1) {
                               final existingSeva =
                                   AllData.donations[existingIndex];
@@ -538,7 +555,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                         },
                         onDonationRemove: (itemId) {
                           setState(() {
-                            AllData.sevas
+                            AllData.donations
                                 .removeWhere((s) => s.itemId == itemId);
                             allTotalAmount = 0;
                             calculateTotalAmount();
@@ -634,58 +651,104 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                               BorderRadius.circular(20),
                                         ),
                                         child: Padding(
-                                          padding: const EdgeInsets.all(24.0),
+                                          padding: const EdgeInsets.all(4.0),
                                           child: Column(
                                             children: [
-                                              Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.center,
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  TextWidget(
-                                                    textContent:
-                                                        appLocalizations.review,
-                                                    tStyle:
-                                                        style.bold16!.copyWith(
-                                                      color: Colors.black,
+                                              Padding(
+                                                padding: const EdgeInsets.only(
+                                                    top: 27,
+                                                    left: 16,
+                                                    right: 16),
+                                                child: Row(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    TextWidget(
+                                                      textContent:
+                                                          appLocalizations
+                                                              .review,
+                                                      tStyle: style.bold16!
+                                                          .copyWith(
+                                                        color: Colors.black,
+                                                      ),
                                                     ),
-                                                  ),
-                                                  CustomSvgIcons(
-                                                    onTap: () {
-                                                      Navigator.of(sheetContext)
-                                                          .pop();
-                                                    },
-                                                    icon: SvgIcons.closeIcon,
-                                                  ),
-                                                ],
+                                                    CustomSvgIcons(
+                                                      onTap: () {
+                                                        Navigator.of(
+                                                                sheetContext)
+                                                            .pop();
+                                                      },
+                                                      icon: SvgIcons.closeIcon,
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
                                               20.hGap,
                                               Expanded(
-                                                child: ListView.builder(
-                                                  itemCount:
-                                                      AllData.sevas.length,
-                                                  itemBuilder:
-                                                      (context, index) {
-                                                    final seva =
-                                                        AllData.sevas[index];
-                                                    return DonationItemCard(
-                                                      title:
-                                                          appLocalizations.seva,
-                                                      itemName: seva.itemName ??
-                                                          'Seva',
-                                                      amount:
-                                                          '₹ ${seva.price?.toString() ?? '0'}',
-                                                      onAddMorePressed: () {
-                                                        Navigator.of(context)
-                                                            .pop();
-                                                        _tabController
-                                                            .animateTo(
-                                                                0); // Seva tab
-                                                      },
-                                                    );
-                                                  },
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          left: 10, right: 10),
+                                                  child: ListView.builder(
+                                                    itemCount:
+                                                        AllData.sevas.length,
+                                                    itemBuilder:
+                                                        (context, index) {
+                                                      final seva =
+                                                          AllData.sevas[index];
+                                                      return DonationItemCard(
+                                                        title: appLocalizations
+                                                            .seva,
+                                                        itemName:
+                                                            seva.itemName ??
+                                                                'Seva',
+                                                        amount:
+                                                            '₹ ${seva.price?.toString() ?? '0'}',
+                                                        onAddMorePressed: () {
+                                                          Navigator.of(context)
+                                                              .pop();
+                                                          _tabController
+                                                              .animateTo(
+                                                                  0); // Seva tab
+                                                        },
+                                                      );
+                                                    },
+                                                  ),
+                                                ),
+                                              ),
+                                              Expanded(
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          right: 8, left: 8),
+                                                  child: ListView.builder(
+                                                    itemCount: AllData
+                                                        .donations.length,
+                                                    itemBuilder:
+                                                        (context, index) {
+                                                      final donation = AllData
+                                                          .donations[index];
+                                                      return DonationItemCard(
+                                                        title: appLocalizations
+                                                            .donation,
+                                                        itemName:
+                                                            donation.itemName ??
+                                                                'Donation',
+                                                        amount:
+                                                            '₹ ${donation.price?.toString() ?? '0'}',
+                                                        onAddMorePressed: () {
+                                                          Navigator.of(context)
+                                                              .pop();
+                                                          _tabController
+                                                              .animateTo(
+                                                                  1); // Seva tab
+                                                        },
+                                                      );
+                                                    },
+                                                  ),
                                                 ),
                                               ),
                                               10.hGap,
