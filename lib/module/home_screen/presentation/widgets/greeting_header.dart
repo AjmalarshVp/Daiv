@@ -651,7 +651,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                       ),
                       Positioned(
                         bottom: 3,
-                        left: 5.5,
+                        left: 5,
                         right: 0,
                         child: Text(
                           currentDate,
