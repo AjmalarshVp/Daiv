@@ -5,22 +5,14 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
-import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/greeting_header.dart';
-import 'package:daiv/module/home_screen/presentation/widgets/spiritual_service_widget.dart';
-import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
-import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
-import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
-import 'package:daiv/module/seva/presentation/screens/dummy_temple/all_dexplore_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/dummy_temple/d_temple_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
-import 'package:daiv/module/seva/presentation/widgets/temple_widgets.dart';
-import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
@@ -29,12 +21,10 @@ import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 import '../args/ecplore_temple_by_id.dart';
-import 'all_explore_temple_screen.dart';
-import 'dummy_temple/d_screen.dart';
 import 'dummy_temple/dummy_json.dart';
 
 // String jsonData = '''
@@ -441,7 +431,7 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                                         )
                                       : const Center(
                                           child: Text("No Data Found")),
-                                )
+                                ),
                           // if (exploreTemples != null)
                           //   Column(
                           //     crossAxisAlignment: CrossAxisAlignment.start,
@@ -484,79 +474,83 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                           // else
                           //   const Center(
                           //       child: CircularProgressIndicator()),
-                          // 12.hGap,
-                          // Stack(
-                          //   children: [
-                          //     // Background image
-                          //     Padding(
-                          //       padding: const EdgeInsets.all(16.0),
-                          //       child: ClipRRect(
-                          //         borderRadius: BorderRadius.circular(24),
-                          //         child: Image.asset(
-                          //           AssetsPath.sevaBannerImage,
-                          //           width:
-                          //               MediaQuery.of(context).size.width,
-                          //           height: 200.h,
-                          //           fit: BoxFit.cover,
-                          //         ),
-                          //       ),
-                          //     ),
-                          //     // Content on top of image
-                          //     Padding(
-                          //       padding:
-                          //           EdgeInsets.only(left: 34.0, top: 34.0),
-                          //       child: Column(
-                          //         crossAxisAlignment:
-                          //             CrossAxisAlignment.start,
-                          //         mainAxisAlignment:
-                          //             MainAxisAlignment.center,
-                          //         children: [
-                          //           const Text(
-                          //             'Join the Divine Mission',
-                          //             style: TextStyle(
-                          //                 color: Colors.white,
-                          //                 fontSize: 20,
-                          //                 fontWeight: FontWeight.w700,
-                          //                 fontFamily: 'Red Hat Display'),
-                          //           ),
-                          //           12.hGap,
-                          //           Row(
-                          //             children: [
-                          //               const Text(
-                          //                 'Register as',
-                          //                 style: TextStyle(
-                          //                     color: Colors.white,
-                          //                     fontSize: 14,
-                          //                     fontWeight: FontWeight.w500,
-                          //                     fontFamily:
-                          //                         'Red Hat Display'),
-                          //               ),
-                          //               4.wGap,
-                          //               const Text(
-                          //                 'Seva Karyakarta',
-                          //                 style: TextStyle(
-                          //                     color: Color(0xFFFFFB00),
-                          //                     fontSize: 14,
-                          //                     fontWeight: FontWeight.w500,
-                          //                     fontFamily:
-                          //                         'Red Hat Display'),
-                          //               ),
-                          //             ],
-                          //           ),
-                          //           12.hGap,
-                          //           const Text(
-                          //             '– Serve with devotion!',
-                          //             style: TextStyle(
-                          //                 color: Colors.white,
-                          //                 fontSize: 12,
-                          //                 fontWeight: FontWeight.w500,
-                          //                 fontFamily: 'Red Hat Display'),
-                          //           ),
-                          //         ],
-                          //       ),
-                          //     ),
-                          //   ],
-                          // ),
+                          //  12.hGap,
+                          GestureDetector(
+                            onTap: () {
+                              // TODO: Replace this URL with the one provided by the product team
+                              const String registrationUrl =
+                                  'https://admin.daiv.co.in/';
+                              print('Navigate to: $registrationUrl');
+                            },
+                            child: Stack(
+                              children: [
+                                // Background image
+                                Padding(
+                                  padding: const EdgeInsets.all(16.0),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(24),
+                                    child: Image.asset(
+                                      AssetsPath.sevaBannerImage,
+                                      width: MediaQuery.of(context).size.width,
+                                      height: 200.h,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                ),
+                                // Content on top of image
+                                Padding(
+                                  padding: const EdgeInsets.only(
+                                      left: 34.0, top: 34.0),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      const Text(
+                                        'Join the Divine Mission',
+                                        style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.w700,
+                                            fontFamily: 'Red Hat Display'),
+                                      ),
+                                      12.hGap,
+                                      Row(
+                                        children: [
+                                          const Text(
+                                            'Register as',
+                                            style: TextStyle(
+                                                color: Colors.white,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w500,
+                                                fontFamily: 'Red Hat Display'),
+                                          ),
+                                          4.wGap,
+                                          const Text(
+                                            'Seva Karyakarta',
+                                            style: TextStyle(
+                                                color: Color(0xFFFFFB00),
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.w500,
+                                                fontFamily: 'Red Hat Display'),
+                                          ),
+                                        ],
+                                      ),
+                                      12.hGap,
+                                      const Text(
+                                        '– Serve with devotion!',
+                                        style: TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 12,
+                                            fontWeight: FontWeight.w500,
+                                            fontFamily: 'Red Hat Display'),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
                           // if (allDeityResponse != null)
                           //   Column(
                           //     crossAxisAlignment: CrossAxisAlignment.start,

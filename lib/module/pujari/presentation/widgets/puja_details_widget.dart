@@ -1,12 +1,11 @@
-import 'package:daiv/module/boarding/presentation/screens/boarding_screen.dart';
 import 'package:daiv/module/pujari/domain/pujari_repo_impl.dart';
 import 'package:daiv/module/pujari/presentation/bloc/pujari_bloc.dart';
-import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:share_plus/share_plus.dart';
 
 class PujaDetailsWidget extends StatefulWidget {
   final List<String> imageUrls;
@@ -34,6 +33,7 @@ class PujaDetailsWidget extends StatefulWidget {
 class _PujaDetailsWidgetState extends State<PujaDetailsWidget> {
   int _currentIndex = 0;
   int quantity = 0;
+  bool _isSharing = false;
 
   void decrementQuantity() {
     if (quantity > 0) {
@@ -157,10 +157,51 @@ class _PujaDetailsWidgetState extends State<PujaDetailsWidget> {
                     const SizedBox(
                       width: 20,
                     ),
-                    SvgPicture.asset(
-                      SvgIcons.shareIcon,
-                      height: 20,
-                      width: 22,
+                    //need update the links as per required
+                    GestureDetector(
+                      onTap: () async {
+                        // Prevent multiple taps
+                        if (_isSharing) return;
+
+                        _isSharing = true;
+
+                        try {
+                          String shareMessage = '''
+                                    🙏 ${widget.categoryText}
+                                    
+                                    ${widget.description}
+                                    
+                                    Book your puja now!
+                                          '''
+                              .trim();
+
+                          // Share with image URL
+                          if (widget.imagePath.isNotEmpty) {
+                            await Share.shareUri(
+                              Uri.parse(widget.imagePath),
+                            );
+                          } else {
+                            await Share.share(shareMessage);
+                          }
+                        } catch (e) {
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Unable to share'),
+                                duration: Duration(seconds: 2),
+                              ),
+                            );
+                          }
+                        } finally {
+                          // Reset the flag after sharing is complete
+                          _isSharing = false;
+                        }
+                      },
+                      child: SvgPicture.asset(
+                        SvgIcons.shareIcon,
+                        height: 20,
+                        width: 22,
+                      ),
                     ),
                     10.wGap,
                   ],
