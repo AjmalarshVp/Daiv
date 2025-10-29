@@ -56,13 +56,8 @@ class _PanchangWidgetState extends State<PanchangWidget> {
       appBar: CustomAppBar(
         backGroundColor: Colors.white,
         title: "Panchanga",
-        action: [
-          CustomSvgIcons(
-            icon: SvgIcons.notificationdot,
-            onTap: () {
-              context.push(Routes.notificationAllPage);
-            },
-          ),
+        notificationIcon: true,
+        addNewAction: [
           20.wGap,
           CustomSvgIcons(
             icon: SvgIcons.calendar2,
@@ -87,7 +82,6 @@ class _PanchangWidgetState extends State<PanchangWidget> {
               );
             },
           ),
-          30.wGap
         ],
       ),
       body: widget.panchangData == null

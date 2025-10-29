@@ -19,10 +19,9 @@ final class HomeRepository implements IHomeRepository {
   Future<List<HomeBanner>> getBanner() async {
     String lang = await LanguageUseCase().checkIfThereAnyLocale();
 
-    final res = await _networkService
-        .get(endpoint: ApiEndPoints.homeBanner, queryParameters: {
-      'languageCode': lang,
-    });
+    final res = await _networkService.get(
+        endpoint: ApiEndPoints.homeBanner,
+        queryParameters: {'languageCode': lang, "screenName": "HOME"});
     if (res.error) {
       throw res;
     }

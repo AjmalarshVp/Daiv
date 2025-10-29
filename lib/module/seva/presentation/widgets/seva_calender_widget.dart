@@ -493,8 +493,15 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
                             _allSlots.isNotEmpty ? _allSlots.first : null;
                       });
                     },
-                    enabledDayPredicate: (day) =>
-                        _enabledWeekdays.contains(day.weekday),
+                    enabledDayPredicate: (day) {
+                      final isValidWeekday = _enabledWeekdays.contains(day.weekday);
+                      final isFutureOrToday = !day.isBefore(
+                        DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day),
+                      );
+                      return isValidWeekday && isFutureOrToday;
+                    },
+                    // enabledDayPredicate: (day) =>
+                    //     _enabledWeekdays.contains(day.weekday),
                     calendarStyle: CalendarStyle(
                       defaultTextStyle:
                           const TextStyle(color: Colors.black, fontSize: 16),

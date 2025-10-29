@@ -7,6 +7,7 @@ class MyCartPujariArgs {
   final String selectedPreference;
   final GetPujariCart getPujariCart;
   final String dateTime;
+  final bool isOnline;
 
   MyCartPujariArgs(
       {required this.pujariName,
@@ -14,5 +15,6 @@ class MyCartPujariArgs {
       required this.selectedPrize,
       required this.selectedPreference,
       required this.getPujariCart,
-      required this.dateTime});
+      required this.dateTime,
+      required this.isOnline});
 }
