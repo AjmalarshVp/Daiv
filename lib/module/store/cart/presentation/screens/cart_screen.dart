@@ -827,24 +827,25 @@ class _CartScreenState extends State<CartScreen> {
                                           ),
                                         );
                                       },
-                                      increment: () {
-                                        print(
-                                            "............${localQuantities[key]!}");
-
-                                        localQuantities[key] = localQty + 1;
-                                        print(
-                                            "............${localQuantities[key]!}");
-                                        setState(() {});
-
-                                        _updatePriceTotals();
-                                        print(
-                                            "............${localQuantities[key]!}");
-                                        context.read<CartBloc>().add(AddToCart(
-                                              productId: item.productId,
-                                              quantity: localQuantities[key]!,
-                                              productType: item.productType,
-                                            ));
-                                      },
+                                      increment: localQuantities[key]! >=
+                                              item.quantity
+                                          ? () {
+                                              CustomSnackBar(
+                                                context: context,
+                                                message: "Out Of stock",
+                                              ).showWarning();
+                                            }
+                                          : () {
+                                              context
+                                                  .read<CartBloc>()
+                                                  .add(AddToCart(
+                                                    productId: item.productId,
+                                                    quantity:
+                                                        localQuantities[key]!,
+                                                    productType:
+                                                        item.productType,
+                                                  ));
+                                            },
                                       decrement: () {
                                         _updatePriceTotals();
                                         if (localQty > 1) {
@@ -1128,7 +1129,7 @@ class _CartScreenState extends State<CartScreen> {
           ),
           floatingActionButtonLocation:
               FloatingActionButtonLocation.centerDocked,
-          floatingActionButton: Container(
+          bottomNavigationBar: Container(
             color: Colors.transparent,
             child: Container(
               height: 110.h,

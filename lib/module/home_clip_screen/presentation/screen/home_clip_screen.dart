@@ -35,8 +35,6 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
   int currentIndex = 0;
   late List<int> _shuffledIndexes;
 
-
-
   @override
   void initState() {
     super.initState();
@@ -174,7 +172,18 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
     setState(() {});
   }
 
+  // void _scrollToIndex(int nextIndex) {
+  //   _updateActiveVideo(nextIndex);
+  //   _scrollController.animateTo(
+  //     nextIndex * 165.0,
+  //     duration: const Duration(milliseconds: 500),
+  //     curve: Curves.easeInOut,
+  //   );
+  // }
+
   void _scrollToIndex(int nextIndex) {
+    if (!mounted || !_scrollController.hasClients) return;
+
     _updateActiveVideo(nextIndex);
     _scrollController.animateTo(
       nextIndex * 165.0,
@@ -195,15 +204,27 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
       int newIndex = pos.round().clamp(0, _shuffledIndexes.length - 1);
       _updateActiveVideo(newIndex);
     }
-
     Future.delayed(const Duration(seconds: 3), () {
-      if (!_userInteracting) {
+      if (!mounted) return;
+      if (!_userInteracting && _scrollController.hasClients) {
         _autoScrollTimer ??= Timer.periodic(
-            const Duration(seconds: 10),
-            (_) =>
-                _scrollToIndex((currentIndex + 1) % _shuffledIndexes.length));
+          const Duration(seconds: 10),
+          (_) {
+            if (!mounted || !_scrollController.hasClients) return;
+            _scrollToIndex((currentIndex + 1) % _shuffledIndexes.length);
+          },
+        );
       }
     });
+
+    // Future.delayed(const Duration(seconds: 3), () {
+    //   if (!_userInteracting) {
+    //     _autoScrollTimer ??= Timer.periodic(
+    //         const Duration(seconds: 10),
+    //         (_) =>
+    //             _scrollToIndex((currentIndex + 1) % _shuffledIndexes.length));
+    //   }
+    // });
   }
 
   @override

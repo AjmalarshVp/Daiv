@@ -66,7 +66,9 @@ class SevaListScreenState extends State<SevaListScreen> {
           return CustomScaffold(
             backgroundColor: Colors.white,
             appBar: CustomAppBar(
-              title: appLocalization.selectSeva,
+              title: widget.itemType.isNotEmpty
+                  ? '${widget.itemType[0].toUpperCase()}${widget.itemType.substring(1).toLowerCase()}'
+                  : '',
             ),
             body: SafeArea(
               child: Column(

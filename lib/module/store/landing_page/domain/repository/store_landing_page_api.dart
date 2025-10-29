@@ -3,7 +3,7 @@ import 'package:daiv/module/store/landing_page/data/model/purohit_category_model
 import 'package:daiv/module/store/landing_page/data/model/samagiri_model.dart';
 
 abstract class StoreLandingApi {
-  Future<BannersModel> getBanners();
+  Future< List<CBanner>> getBanners(String screenName);
   Future<SamagriLandingPage> getSamaGri();
   Future<PurohitCategory> getPurohitCategory();
 }

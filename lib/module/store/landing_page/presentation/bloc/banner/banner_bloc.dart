@@ -21,11 +21,15 @@ class BannerBloc extends Bloc<BannerEvent, BannerState> {
 
   void _getBanners(GetBanner event, Emitter<BannerState> emit) async {
     try {
-      BannersModel response = await storeLandingApi.getBanners();
-      if (response.banners.isNotEmpty) {
-        emit(Banners(data: response));
+      List<CBanner> response =
+          await storeLandingApi.getBanners(event.screenName);
+      if (response.isNotEmpty) {
+        emit(Banners(banners: response));
+      } else {
+        emit(Banners(banners: []));
       }
     } on NetworkResponseModel catch (e) {
+      // Banners(banners: []);
       emit(BannerError(errorMessage: e.message));
     }
   }
@@ -33,8 +37,6 @@ class BannerBloc extends Bloc<BannerEvent, BannerState> {
   void _getSamagri(GetSamaGri event, Emitter<BannerState> emit) async {
     try {
       SamagriLandingPage response = await storeLandingApi.getSamaGri();
-
-      print(".........ajmal......atate");
       if (response.productCategories != null) {
         emit(SamaGriList(productCategories: response.productCategories));
       }

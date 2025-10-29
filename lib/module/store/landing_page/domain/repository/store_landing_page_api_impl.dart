@@ -10,15 +10,16 @@ class StoreLandingApiImpl implements StoreLandingApi {
   final NetworkService networkService = NetworkService();
 
   @override
-  Future<BannersModel> getBanners() async {
+  Future<List<CBanner>> getBanners(String screenName) async {
     NetworkResponseModel response = await networkService.get(
-      endpoint: ApiEndPoints.eCommerceBanner,
-    );
+        endpoint: ApiEndPoints.commonBanner,
+        queryParameters: {"screenName": screenName});
     if (response.error) {
       throw response;
     }
 
-    return BannersModel.fromJson(response.body);
+    CommonBanner banner = CommonBanner.fromJson(response.body);
+    return banner.banners ?? [];
   }
 
   @override

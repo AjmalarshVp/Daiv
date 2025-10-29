@@ -84,6 +84,8 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
         listener: (context, state) {
           print("..........state.....$state");
           if (state is GetCartItemsCart) {
+            print("..........${widget.mode}");
+            print("..........${widget.mode}");
             context.pop();
             context.push(
               Routes.myCartPujariScreen,
@@ -94,6 +96,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                 selectedPreference: selectedPreference,
                 getPujariCart: state.data,
                 dateTime: isoDateTime,
+                isOnline: widget.mode == "ONLINE" || widget.mode == "BOTH",
               ),
             );
           }

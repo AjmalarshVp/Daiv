@@ -19,6 +19,7 @@ import 'package:daiv/module/store/review/presentation/widget/review_widget.dart'
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
@@ -109,7 +110,13 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
       ],
       child: PopScope(
         canPop: false,
-        onPopInvoked: (v) => context.pop(true),
+        onPopInvokedWithResult: (didPop, result) {
+          if (!didPop) {
+            WidgetsBinding.instance.addPostFrameCallback((_) {
+              context.pop(true);
+            });
+          }
+        },
         child: SafeArea(
           top: false,
           child: CustomScaffold(
@@ -172,6 +179,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
                   isFav = details.favourite ?? false;
                   bool showOff = details.sellingPrice! < details.mrp!;
+                  quantity.value = details.quantity ?? 1;
 
                   return SafeArea(
                     child: SingleChildScrollView(
@@ -510,36 +518,53 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                             );
                                           }),
                                       12.wGap,
-                                      GestureDetector(
-                                        onTap: incrementQuantity,
-                                        child: Container(
-                                          width: 35.w,
-                                          height: 35.w,
-                                          decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.black
-                                                    .withOpacity(0.2),
-                                                blurRadius: 4,
-                                                offset: const Offset(2, 2),
+                                      ValueListenableBuilder(
+                                          valueListenable: quantity,
+                                          builder: (context, value, _) {
+                                            String total = "${quantity.value}";
+                                            return GestureDetector(
+                                              onTap: quantity.value >=
+                                                      details.totalStock!
+                                                  ? () {
+                                                      if (!mounted) return;
+                                                      CustomSnackBar(
+                                                              context: context,
+                                                              message:
+                                                                  "Out Of stock")
+                                                          .showWarning();
+                                                    }
+                                                  : incrementQuantity,
+                                              child: Container(
+                                                width: 35.w,
+                                                height: 35.w,
+                                                decoration: BoxDecoration(
+                                                  color: Colors.white,
+                                                  borderRadius:
+                                                      BorderRadius.circular(12),
+                                                  boxShadow: [
+                                                    BoxShadow(
+                                                      color: Colors.black
+                                                          .withOpacity(0.2),
+                                                      blurRadius: 4,
+                                                      offset:
+                                                          const Offset(2, 2),
+                                                    ),
+                                                  ],
+                                                ),
+                                                child: const Center(
+                                                  child: Text(
+                                                    '+',
+                                                    style: TextStyle(
+                                                      fontSize: 24,
+                                                      fontWeight:
+                                                          FontWeight.bold,
+                                                      color: Colors.black,
+                                                    ),
+                                                  ),
+                                                ),
                                               ),
-                                            ],
-                                          ),
-                                          child: const Center(
-                                            child: Text(
-                                              '+',
-                                              style: TextStyle(
-                                                fontSize: 24,
-                                                fontWeight: FontWeight.bold,
-                                                color: Colors.black,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
+                                            );
+                                          }),
                                     ],
                                   ),
                                   1.hGap,
