@@ -9,13 +9,14 @@ import 'package:daiv/module/seva/presentation/widgets/border_gradient_button.dar
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+
+import '../widget/expandable_text.dart';
 
 class CommunityInfoScreen extends StatefulWidget {
   const CommunityInfoScreen({super.key, required this.community});
@@ -93,12 +94,12 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                 const SizedBox(height: 24),
                 Padding(
                   padding:
-                  EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
+                      EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
                   child: Container(
                     height: 60.h,
                     child: BorderGradientButton(
                       txt: appLocalization.leaveChannel,
-                      onTap:onLeave!,
+                      onTap: onLeave!,
                       width: 327.w,
                     ),
                   ),
@@ -106,7 +107,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                 20.hGap,
                 Padding(
                   padding:
-                  const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                   child: CommonElevatedButton(
                     label: appLocalization.cancel,
                     textColor: Colors.black,
@@ -148,7 +149,6 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
             onBackPressed: () {
               context.pop(isJoined);
             },
-
             notificationIcon: true,
           ),
           body: Padding(
@@ -183,51 +183,59 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 24),
                   Visibility(
-                    visible: widget.community.mythology?.isNotEmpty ?? false,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          appLocalizations.description,
-                          style: style.bold16?.copyWith(
-                            fontFamily: "CabinetGrotesk",
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          widget.community.mythology ?? '',
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w400,
-                            fontFamily: 'Manrope',
-                          ),
-                          textAlign: TextAlign.justify,
-                        ),
-                        const SizedBox(height: 16),
-                      ],
-                    ),
-                  ),
-                  Visibility(
-                    visible: widget.community.templeHistory?.isNotEmpty ?? false,
+                    visible:
+                        widget.community.templeHistory?.isNotEmpty ?? false,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           appLocalizations.historyOfTemple,
                           style: style.bold16?.copyWith(
-                            fontFamily: "CabinetGrotesk",
-                            fontWeight: FontWeight.w700,
-                          ),
+                              fontFamily: "CabinetGrotesk",
+                              fontWeight: FontWeight.w700,
+                              fontSize: 20),
                         ),
                         const SizedBox(height: 8),
-                        Text(
-                          widget.community.templeHistory ?? '',
+                        ExpandableText(
+                          text: widget.community.templeHistory ?? '',
                           style: const TextStyle(fontSize: 16, height: 1.5),
                           textAlign: TextAlign.justify,
+                          maxLines: 3,
+                          readMoreText: 'Read More',
+                          readLessText: 'Show Less',
+                          linkColor: const Color(0xFFCD9738),
                         ),
+                        const SizedBox(height: 16),
+                      ],
+                    ),
+                  ),
+                  Visibility(
+                    visible: widget.community.mythology?.isNotEmpty ?? false,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          appLocalizations.mythology,
+                          style: style.bold16?.copyWith(
+                              fontFamily: "CabinetGrotesk",
+                              fontWeight: FontWeight.w700,
+                              fontSize: 20),
+                        ),
+                        const SizedBox(height: 8),
+                        ExpandableText(
+                            text: widget.community.mythology ?? '',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: 'Manrope',
+                            ),
+                            textAlign: TextAlign.justify,
+                            maxLines: 3,
+                            readMoreText: 'Read More',
+                            readLessText: 'Show Less',
+                            linkColor: const Color(0xFFCD9738)),
                         const SizedBox(height: 16),
                       ],
                     ),
@@ -235,14 +243,15 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                   Text(
                     appLocalizations.media,
                     style: style.bold16?.copyWith(
-                      fontFamily: "CabinetGrotesk",
-                      fontWeight: FontWeight.w700,
-                    ),
+                        fontFamily: "CabinetGrotesk",
+                        fontWeight: FontWeight.w700,
+                        fontSize: 16),
                   ),
                   GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3,
                       crossAxisSpacing: 8,
                       mainAxisSpacing: 8,
@@ -257,8 +266,8 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                               image: templeImages[index], // Current image
                               allImages: templeImages, // All images
                               templeThumbImage:
-                              widget.community.templeThumbnail?.filePath ??
-                                  '',
+                                  widget.community.templeThumbnail?.filePath ??
+                                      '',
                               templeName: widget.community.templeName ?? '',
                             ),
                           );
@@ -275,12 +284,14 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                       );
                     },
                   ),
-                  SizedBox(height: 12,),
+                  SizedBox(
+                    height: 12,
+                  ),
                   Container(
                     width: 364.w,
                     height: 57.h,
                     decoration: BoxDecoration(
-                      border: Border.all(width: 1,color: Colors.grey),
+                      border: Border.all(width: 1, color: Colors.grey),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Padding(
@@ -296,14 +307,15 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                             ),
                           ),
                           Switch(
-                            value: isMute, // Use the state variable
+                            value: isMute,
+                            // Use the state variable
                             onChanged: (val) {
                               setState(() {
                                 isMute = val;
                               });
                             },
                             activeColor: Colors.white,
-                            inactiveTrackColor:const Color(0xFFFFEAAE),
+                            inactiveTrackColor: const Color(0xFFFFEAAE),
                             inactiveThumbColor: Colors.white,
                           ),
                         ],
@@ -311,7 +323,6 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                     ),
                   ),
                   const SizedBox(height: 100),
-
                 ],
               ),
             ),
@@ -329,31 +340,31 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
               builder: (context, state) {
                 return isJoined
                     ? Container(
-                  width: 343,
-                  height: 56,
-                  child: GradientButton(
-                    buttonText: appLocalizations.leaveChannel,
-                    onPressed: () {
-                      _showLeaveBottomSheet(
-                        context,
-                            () {
-                          context.read<CommunityBloc>().add(
-                            JoinCommunityEvent(
-                                widget.community.id.toString()),
-                          );
-                          Navigator.pop(context);
+                        width: 343,
+                        height: 56,
+                        child: GradientButton(
+                          buttonText: appLocalizations.leaveChannel,
+                          onPressed: () {
+                            _showLeaveBottomSheet(
+                              context,
+                              () {
+                                context.read<CommunityBloc>().add(
+                                      JoinCommunityEvent(
+                                          widget.community.id.toString()),
+                                    );
+                                Navigator.pop(context);
+                              },
+                            );
+                          },
+                        ),
+                      )
+                    : CommonElevatedButton(
+                        label: appLocalizations.join,
+                        onPressed: () {
+                          context.read<CommunityBloc>().add(JoinCommunityEvent(
+                              widget.community.id.toString()));
                         },
                       );
-                    },
-                  ),
-                )
-                    : CommonElevatedButton(
-                  label: appLocalizations.join,
-                  onPressed: () {
-                    context.read<CommunityBloc>().add(JoinCommunityEvent(
-                        widget.community.id.toString()));
-                  },
-                );
               },
             ),
           ),

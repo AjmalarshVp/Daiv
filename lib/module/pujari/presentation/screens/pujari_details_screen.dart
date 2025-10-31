@@ -324,7 +324,10 @@ class ProductDetailScreenState extends State<PujariDetailScreen> {
                                       ])),
                                   TextFieldWidget(
                                     text: '',
-                                    dropdownItems: state.data.availabilityModes,
+                                    dropdownItems: state.data.availabilityModes
+                                        .where((mode) =>
+                                            mode.toLowerCase() != 'both')
+                                        .toList(),
                                     hintText: 'Online/Offline',
                                     selectedValue: mode,
                                     // headline: fields[index]['headline'],
