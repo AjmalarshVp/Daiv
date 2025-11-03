@@ -1195,8 +1195,8 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                             decoration: BoxDecoration(
                               boxShadow: [
                                 BoxShadow(
-                                  blurRadius: 50,
-                                  spreadRadius: 5,
+                                  blurRadius: 100,
+                                  spreadRadius: 1,
                                   color: Colors.transparent.withOpacity(0.3),
                                   offset: const Offset(0, 0),
                                 ),
