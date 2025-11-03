@@ -190,16 +190,20 @@ class _CommunityScreenState extends State<CommunityScreen> {
                                   }
                                 });
                               },
-                              child: Text(
-                                appLocalization.seeMore,
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .bodyLarge!
-                                    .copyWith(
-                                      color: const Color(0xff8C5E26),
-                                      decoration: TextDecoration.underline,
-                                      decorationColor: const Color(0xff8C5E26),
-                                    ),
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Text(
+                                  appLocalization.seeMore,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodyLarge!
+                                      .copyWith(
+                                        color: const Color(0xff8C5E26),
+                                        decoration: TextDecoration.underline,
+                                        decorationColor:
+                                            const Color(0xff8C5E26),
+                                      ),
+                                ),
                               ),
                             ),
                           ],

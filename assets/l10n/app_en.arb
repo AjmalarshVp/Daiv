@@ -162,7 +162,7 @@
   "muteNotification": "Mute Notification",
   "leaveChannel": "Leave Community",
   "community": "Temple Community",
-  "communityChannels": "Temple Communitys",
+  "communityChannels": "Temple Community",
   "exploreChannels": "Explore Channels",
   "seeMore": "See More",
   "books": "Books",
@@ -717,6 +717,5 @@
   "muteNotification": "Mute Notification",
   "editProfile": "Edit Profile",
   "unfollowed": "Unfollowed",
-  "proceedToPayment": "Proceed to Payment",
-  "mythology": "Mythology"
+  "proceedToPayment": "Proceed to Payment"
 }
