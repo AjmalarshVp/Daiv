@@ -149,6 +149,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
             onBackPressed: () {
               context.pop(isJoined);
             },
+            addNewAction: [],
             notificationIcon: true,
           ),
           body: Padding(
@@ -247,7 +248,9 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                         fontWeight: FontWeight.w700,
                         fontSize: 16),
                   ),
+                  const SizedBox(height: 12),
                   GridView.builder(
+                    padding: EdgeInsets.zero,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate:
@@ -284,8 +287,8 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                       );
                     },
                   ),
-                  SizedBox(
-                    height: 12,
+                  const SizedBox(
+                    height: 24,
                   ),
                   Container(
                     width: 364.w,
@@ -314,9 +317,11 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                                 isMute = val;
                               });
                             },
-                            activeColor: Colors.white,
-                            inactiveTrackColor: const Color(0xFFFFEAAE),
-                            inactiveThumbColor: Colors.white,
+                            activeColor: const Color(0xFFffffff),
+                            activeTrackColor:
+                                const Color(0xFFCD9738).withOpacity(0.5),
+                            inactiveThumbColor: const Color(0xFFCD9738),
+                            inactiveTrackColor: Colors.grey.shade300,
                           ),
                         ],
                       ),
