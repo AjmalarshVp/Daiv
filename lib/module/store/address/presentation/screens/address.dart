@@ -589,6 +589,13 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                   onChanged: (newValue) {
                                     isDefaultAddress.value = newValue;
                                     // isButtonEnabled.value = true;
+                                    if (!newValue) {
+                                      isButtonEnabled.value = false;
+                                    }
+                                    // If toggle is turned ON and fields are valid, enable button
+                                    else {
+                                      _validateFields();
+                                    }
                                   },
                                   activeColor: const Color(0xFFCD9738),
                                   inactiveThumbColor: Colors.white,
