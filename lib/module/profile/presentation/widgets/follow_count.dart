@@ -1,4 +1,3 @@
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -6,6 +5,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
+import '../../../../utils/constants/assets_path.dart';
 import '../../../../utils/constants/routes_name.dart';
 
 class FollowersContainer extends StatelessWidget {
@@ -27,7 +27,6 @@ class FollowersContainer extends StatelessWidget {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final appLocalization = AppLocalizations.of(context)!;
-
     final size = MediaQuery.sizeOf(context);
     return Container(
       padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 20),
@@ -47,21 +46,31 @@ class FollowersContainer extends StatelessWidget {
                   extra: coinsCount,
                 ),
                 child: SizedBox(
-                  width: size.width * 0.36,
+                  width: size.width * 0.47,
                   child: Row(
                     children: [
                       Image.asset(
-                        AssetsPath.daivMudraHistory,
+                        AssetsPath.daivMudra,
                         width: 25.w,
                         height: 25.h,
                       ),
                       // Text(appLocalization.myMudras(coinsCount), style: style.bold14),
                       8.wGap,
-                      Flexible(
+                      // Flexible(
+                      //   child: TextWidget(
+                      //     textContent: appLocalization.myMudras(coinsCount),
+                      //     tStyle: style.bold12!.copyWith(
+                      //       color: Colors.black,
+                      //       fontWeight: FontWeight.w700,
+                      //     ),
+                      //   ),
+                      // ),
+                      Container(
                         child: TextWidget(
                           textContent: appLocalization.myMudras(coinsCount),
                           tStyle: style.bold12!.copyWith(
                             color: Colors.black,
+                            fontWeight: FontWeight.w700,
                           ),
                         ),
                       ),
@@ -155,7 +164,7 @@ class FollowersContainer extends StatelessWidget {
                       '$following',
                       style: style.bold18!.copyWith(
                         color: const Color(0xFFAE6F29),
-                        fontWeight:FontWeight.w700,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                     const SizedBox(height: 5),

@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:daiv/common_import.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/core/network/auth_service.dart';
@@ -11,20 +12,12 @@ import 'package:daiv/module/home_screen/data/home_screen_reel.dart';
 import 'package:daiv/module/home_screen/presentation/bloc/home_bloc.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/bottom_banner.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
-import 'package:daiv/module/home_screen/presentation/widgets/custom_border_widget.dart';
-import 'package:daiv/module/home_screen/presentation/widgets/divine_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/ganesh_puja_card.dart';
-import 'package:daiv/module/home_screen/presentation/widgets/spinner_widget.dart';
-import 'package:daiv/module/home_screen/presentation/widgets/spiritual_service_widget.dart';
-import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
-import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
-import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/enums.dart';
@@ -32,27 +25,19 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/shimmer/banner_shimmer.dart';
 import 'package:daiv/utils/size_util.dart';
 import 'package:daiv/widget/screen_card_shimmer.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_carousel_widget/flutter_carousel_widget.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:video_player/video_player.dart';
-import 'package:video_thumbnail/video_thumbnail.dart';
-import 'package:visibility_detector/visibility_detector.dart';
+
 import '../../../../utils/constants/routes_name.dart';
-import '../../../../utils/shimmer/samagri_top_shimmer.dart';
-import '../../../authentication/presentation/bloc/auth_bloc.dart';
 import '../../../home_clip_screen/presentation/screen/home_clip_screen.dart';
 import '../../../media/presentation/widgets/daily_devotion_card.dart';
-import '../../../seva/presentation/args/ecplore_temple_by_id.dart';
-import '../../../seva/presentation/widgets/temple_explore_widget.dart';
-import '../../../store/products/presentation/screens/arguments/product_and_category_screen_args.dart';
 import '../../domain/home_repository.dart';
 import '../widgets/daily_dive.dart';
 import '../widgets/greeting_header.dart';
-import '../widgets/home_category_widgets.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -529,7 +514,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               right: 10,
                             ),
                             child: CommonSeeMoreListTile(
-                              txt: "Daily Divine Guidance",
+                              txt: "Know your day",
                               // appLocalization.exploreTemple,
                               seeMoreText: appLocalization.showMore,
                               isSeeMore: false,
