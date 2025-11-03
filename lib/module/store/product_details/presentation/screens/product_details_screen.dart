@@ -530,7 +530,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                                       CustomSnackBar(
                                                               context: context,
                                                               message:
-                                                                  "Out Of stock")
+                                                                  "Oops! Out of Stock")
                                                           .showWarning();
                                                     }
                                                   : incrementQuantity,

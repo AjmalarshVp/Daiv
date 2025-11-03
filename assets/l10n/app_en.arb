@@ -713,9 +713,9 @@
   "loginDialogText2": "Enjoy seamless access to all the features of Daiv",
   "doItLater": "I''ll do it Later!",
   "loginNow": "Login Now",
-  "dailyDevotion":"Daily Devotion",
-  "muteNotification":"Mute Notification",
-  "editProfile":"Edit Profile",
-  "unfollowed":"Unfollowed",
+  "dailyDevotion": "Daily Devotion",
+  "muteNotification": "Mute Notification",
+  "editProfile": "Edit Profile",
+  "unfollowed": "Unfollowed",
   "proceedToPayment": "Proceed to Payment"
 }
