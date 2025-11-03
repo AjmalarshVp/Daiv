@@ -6,6 +6,7 @@ import 'package:daiv/module/pujari/presentation/widgets/select_pujari_widget.dar
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -64,11 +65,11 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.only(top: 8, left: 8, right: 8),
+            padding:  EdgeInsets.symmetric(vertical: 10.h, horizontal: 8.w,),
             child: BlocProvider(
               create: (context) => _bloc,
               child: SizedBox(
-                height: MediaQuery.of(context).size.height,
+                height: 780.h,
                 child: BlocListener<PujariBloc, PujariState>(
                   listener: (context, state) {
                     if (state is FilteredPujariState) {
@@ -103,6 +104,7 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
                               itemBuilder: (context, index) {
                                 final pujari = data[index];
                                 return SelectPujariWidget(
+                                  lineage: pujari.lineages??[],
                                     imagePath: pujari.profilePictureUrl ?? "",
                                     categoryText: pujari.raingCount.toString(),
                                     productName: pujari.purohitName ?? "",

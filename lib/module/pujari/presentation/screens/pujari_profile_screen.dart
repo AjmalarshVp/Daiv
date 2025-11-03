@@ -112,6 +112,7 @@ class _PujariProfileScreenState extends State<PujariProfileScreen> {
     ];
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       PujariProfileWidget(
+        lineage: widget.args.lineage,
         imagePath: widget.args.imagepath,
         productName: widget.args.pujariName,
         ratings: widget.args.ratings,

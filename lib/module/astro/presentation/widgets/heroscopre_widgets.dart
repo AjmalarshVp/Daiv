@@ -19,6 +19,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/network/network_service.dart';
 import '../../../../utils/common_widgets/custom_border_widget.dart';
@@ -735,9 +736,16 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     bg: AssetsPath.daily_right_bottom,
                     isTopIcon: true,
                     isRightSide: true,
-                    onTap: () => !AuthService.isLoggedIn
-                        ? showLoginPromptDialog(context)
-                        : null,
+                    onTap: !AuthService.isLoggedIn
+                        ? () => showLoginPromptDialog(context)
+                        : () async {
+                            final Uri url = Uri.parse(
+                                'https://api.whatsapp.com/send?phone=918951264763');
+
+                            if (!await launchUrl(url)) {
+                              throw Exception('Could not launch $url');
+                            }
+                          },
                   ),
                 ],
               ),

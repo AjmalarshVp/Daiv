@@ -8,9 +8,9 @@ sealed class BannerState extends Equatable {
 class InitialState extends BannerState {}
 
 class Banners extends BannerState {
-  final BannersModel data;
+  final List<CBanner> banners;
 
-  Banners({required this.data});
+  Banners({required this.banners});
 }
 
 class BannerError extends BannerState {
@@ -30,6 +30,7 @@ class SamaGriListError extends BannerState {
 
   SamaGriListError({required this.errorMessage});
 }
+
 class PurohitCategoryList extends BannerState {
   final List<PurohitCategoryData>? purohitCategories;
 

@@ -52,7 +52,7 @@ class _CreatePreferWidgetState extends State<CreatePreferWidget> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              widget.prize,
+                              '₹ ${widget.prize}',
                               style: const TextStyle(
                                 fontSize: 16,
                                 color: Colors.black,
