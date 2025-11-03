@@ -6,8 +6,11 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+
+import '../bloc/favourite_bloc.dart';
 
 class FavouriteGridsWidget extends StatelessWidget {
   const FavouriteGridsWidget(
@@ -46,12 +49,12 @@ class FavouriteGridsWidget extends StatelessWidget {
                       child: Container(
                         height: 245.h,
                         width: 162.w,
-                        padding: const EdgeInsets.all(12.0),
+                        // padding: const EdgeInsets.all(12.0),
                         child: GestureDetector(
                           onTap: () => context.push(Routes.productDetailsScreen,
                               extra: ProductDetailsScreenArgs(
                                   productId: product.productId,
-                                  context: context, productType: "Product")),
+                                  context: context, productType: "PRODUCT")),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -154,13 +157,12 @@ class FavouriteGridsWidget extends StatelessWidget {
                     Positioned(
                       top: 20,
                       right: 10,
-                      child: GestureDetector(
-                        onTap: () {},
-                        child: SvgPicture.asset(
-                          SvgIcons.favIcon,
-                          height: 20,
-                          width: 20,
-                        ),
+                      child: SvgPicture.asset(
+                        product.favourite ?
+                        SvgIcons.favFilledIcon
+                       : SvgIcons.favIcon,
+                        height: 20,
+                        width: 20,
                       ),
                     ),
                   ],

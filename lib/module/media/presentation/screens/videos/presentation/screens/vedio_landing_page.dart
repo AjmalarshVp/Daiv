@@ -41,16 +41,16 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
     _bloc.add(GetAllTrendingVideo());
 
     super.initState();
-    _scrollController.addListener(() {
-      if (_scrollController.offset > 60 && !isSearchBarPinned) {
-        setState(() => isSearchBarPinned = true);
-      } else if (_scrollController.offset <= 60 && isSearchBarPinned) {
-        setState(() => isSearchBarPinned = false);
-      }
-      // else {
-      //   setState(() => isSearchBarPinned = false);
-      // }
-    });
+    // _scrollController.addListener(() {
+    //   if (_scrollController.offset > 60 && !isSearchBarPinned) {
+    //     setState(() => isSearchBarPinned = true);
+    //   } else if (_scrollController.offset <= 60 && isSearchBarPinned) {
+    //     setState(() => isSearchBarPinned = false);
+    //   }
+    //   // else {
+    //   //   setState(() => isSearchBarPinned = false);
+    //   // }
+    // });
   }
 
   @override
@@ -73,7 +73,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
       ),
       body: SafeArea(
         child: CustomScrollView(
-          controller: _scrollController,
+           controller: _scrollController,
           slivers: [
             // SliverToBoxAdapter(
             //     child: GreetingHeader(

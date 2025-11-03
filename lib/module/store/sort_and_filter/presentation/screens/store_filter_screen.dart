@@ -1,3 +1,5 @@
+
+import 'dart:developer' as dev;
 import 'package:daiv/common_import.dart';
 import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -12,6 +14,7 @@ class StoreFilterScreen extends StatefulWidget {
   final categoryId;
   final bool isCategory;
   final int? subcategoryId;
+  final Map<String, dynamic>? filtersValues;
 
   const StoreFilterScreen(
       {super.key,
@@ -19,7 +22,8 @@ class StoreFilterScreen extends StatefulWidget {
       required this.categoryId,
       required this.isProduct,
       required this.isCategory,
-      this.subcategoryId});
+      this.subcategoryId,this.filtersValues,
+      });
 
   @override
   State<StoreFilterScreen> createState() => _StoreFilterScreenState();
@@ -49,16 +53,27 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
   };
 
   Map<String, List<bool>> categorySelection = {};
-
+  Map<String, dynamic> selectedFilters = {};
   TextEditingController searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
-
+    assignFilters();
+    // dev.log("_priceRange end :"+_priceRange.end.toString());
     categoryOptions.forEach((key, value) {
       categorySelection[key] = List.generate(value.length, (index) => false);
     });
+  }
+
+  assignFilters(){
+   if( widget.filtersValues != null){
+     if(widget.filtersValues?["Price"]?["highRange"] != null && widget.filtersValues?["Price"]?["lowRange"]!= null){
+       _priceRange = RangeValues(double.parse((widget.filtersValues?["Price"]?["lowRange"] ?? "").toString()),double.parse((widget.filtersValues?["Price"]?["highRange"] ?? "").toString()));
+     }
+
+   }
+
   }
 
   void applyFilters(BuildContext context) {
@@ -106,8 +121,9 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
           categoryId: widget.categoryId,
           queryParameters: queryParameters));
     }
-
-    context.pop();
+    dev.log("_priceRange start :"+_priceRange.start.toString());
+    dev.log("_priceRange end :"+_priceRange.end.toString());
+    context.pop({"filters": selectedFilters});
   }
 
   @override
@@ -200,6 +216,7 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
                                   onChanged: (RangeValues values) {
                                     setState(() {
                                       _priceRange = values;
+
                                     });
                                   },
                                 ),
@@ -310,7 +327,7 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
                     label: "Clear All",
                     onPressed: () {
                       setState(() {
-                        _priceRange = const RangeValues(0, 10000);
+                        _priceRange = const RangeValues(0, 5000);
                         categorySelection.forEach((key, value) {
                           for (int i = 0; i < value.length; i++) {
                             value[i] = false;

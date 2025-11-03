@@ -62,6 +62,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
   List<ProductCategory> content = [];
   bool isProduct = false;
   int categoryId = 0;
+  Map<String, dynamic> selectedFilters = {};
   ValueNotifier<SelectedCategoryModel> selectedCategory =
       ValueNotifier(const SelectedCategoryModel(id: 0, type: ""));
 
@@ -437,8 +438,8 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                       }),
                       Container(
                           height: 30, width: 2, color: Colors.grey.shade300),
-                      _buildActionButton("Filter", SvgIcons.filterIcon, () {
-                        showModalBottomSheet(
+                      _buildActionButton("Filter", SvgIcons.filterIcon, ()async {
+                      final result = await   showModalBottomSheet(
                           isScrollControlled: true,
                           context: context,
                           builder: (_) => StoreFilterScreen(
@@ -446,9 +447,20 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                             categoryId: selectedCategory.value,
                             isProduct: isProduct,
                             isCategory: true,
+                            filtersValues:selectedFilters,
                           ),
                         );
+                      if (result != null && result["filters"] != null) {
+                        selectedFilters = result["filters"];
+                        // productsBloc.add(GetProductsByCategory(
+                        //   categoryId: selectedCategory.value,
+                        //   isProduct: isProduct,
+                        //   sortBy: sortingKey[index],
+                        //   filters: selectedFilters,
+                        // ));
+                      }
                       }),
+
                     ],
                   ),
                 );

@@ -88,7 +88,7 @@ class VideoContent {
         videoUrl: json["videoUrl"],
         thumbNailUrl: json["thumbNailUrl"],
         favourite: json["favourite"],
-        durationInSecs: json["durationInSecs"],
+        durationInSecs: json["durationInSecs"]?? 0,
       );
 
   Map<String, dynamic> toJson() => {

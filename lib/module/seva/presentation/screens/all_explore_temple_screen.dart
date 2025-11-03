@@ -94,7 +94,7 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
         },
         child: CustomScaffold(
           appBar: CustomAppBar(
-            title: appLocalization.exploreTemple,
+            title:appLocalization.exploreTemple,
             titleStyle: style.bold16?.copyWith(
               fontFamily: "CabinetGrotesk",
               fontWeight: FontWeight.w500,

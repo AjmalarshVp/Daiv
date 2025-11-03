@@ -106,7 +106,7 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                                 textColor: Colors.black,
                                 bgColor: Colors.white,
                                 onPressed: () {},
-                              )
+                               )
                             ],
                           ),
                           const SizedBox(height: 8),
@@ -411,7 +411,7 @@ class _PrasadhamTempleScreenState extends State<PrasadhamTempleScreen> {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: CommonElevatedButton(
-                          label: appLocalization.proceed,
+                          label:appLocalization.proceed,
                           onPressed: () {
                             context.push(
                               Routes.newDetailsScreen,

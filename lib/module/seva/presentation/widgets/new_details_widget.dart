@@ -50,19 +50,28 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
 
   @override
   void dispose() {
+    for (final c in [
+      _numberController,
+      _addressController,
+      ...nameControllers,
+      ...gotraControllers,
+      ...rashiControllers,
+      ...nakshathraControllers,
+    ]) {
+      c.dispose();
+    }
     super.dispose();
   }
 
   void addNewContainer() {
-    final appLocalization = AppLocalizations.of(context)!;
-
-    if (_numberController.text.isEmpty) {
-      CustomSnackBar(
-        context: context,
-        message: appLocalization.enterPhoneNumber,
-      ).showError();
-      return;
-    }
+    // final appLocalization = AppLocalizations.of(context)!;
+    // if (_numberController.text.isEmpty) {
+    //   CustomSnackBar(
+    //     context: context,
+    //     message: appLocalization.enterPhoneNumber,
+    //   ).showError();
+    //   return;
+    // }
 
     if (detailsContainers.length < maxContainers) {
       setState(() {
@@ -77,34 +86,34 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
           buildDetailsContainer(nameControllers.length - 1),
         );
         count++;
+        // currAddressIdx++;
       });
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('You can only add up to $maxContainers people')),
-      );
+        CustomSnackBar(context: context,message: 'You can only add up to $maxContainers people').showError();
     }
   }
 
   void removeContainer() {
-    if (detailsContainers.isNotEmpty && currAddressIdx > 0) {
+    if (detailsContainers.length >1) {
       setState(() {
         // Remove the last container and associated data
         detailsContainers.removeLast();
-        addresses.removeLast();
+        // addresses.removeLast();
 
         nameControllers.removeLast();
         gotraControllers.removeLast();
         rashiControllers.removeLast();
         nakshathraControllers.removeLast();
-
-        currAddressIdx--;
         count--;
       });
+
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('At least one person is required')),
-      );
+      if (mounted) {
+          CustomSnackBar(context: context,message: 'At least one person is required').showError();
+        }
     }
+
+
   }
 
   @override
@@ -139,7 +148,10 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
                           width: 40.w,
                           height: 40.h,
                           child: UnicornOutlineButton(
-                            onPressed: count > 1 ? removeContainer : null,
+                            onPressed: count > 1 ? removeContainer : (){
+                              print("Hello thus is Tommmm m::::: ");
+                              CustomSnackBar(context: context,message: 'At least one person is required').showError();
+                            },
                             strokeWidth: 1.0,
                             radius: 12,
                             gradient: count > 1
@@ -177,7 +189,11 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
                           width: 40.w,
                           height: 40.h,
                           child: UnicornOutlineButton(
-                            onPressed: count < 5 ? addNewContainer : null,
+                            // onPressed:addNewContainer,
+                             onPressed: count < 5 ? addNewContainer : (){
+                               print("Hello thus is Tommmm m:::::111 ");
+                               CustomSnackBar(context: context,message: 'You can only add up to $maxContainers people').showError();
+                             },
                             strokeWidth: 1.0,
                             radius: 12,
                             gradient: count < 5
@@ -383,7 +399,7 @@ class _NewDetailsWidgetState extends State<NewDetailsWidget> {
       bottomNavigationBar: Padding(
         padding: const EdgeInsets.all(16.0),
         child: CommonElevatedButton(
-            label: appLocalization.submit,
+            label: appLocalization.proceed,
             color: Colors.white,
             width: MediaQuery.of(context).size.width,
             height: 50,
