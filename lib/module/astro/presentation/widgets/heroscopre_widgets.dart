@@ -6,11 +6,8 @@ import 'package:daiv/module/astro/data/models/rashi_model.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_bloc.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_event.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_state.dart';
-import 'package:daiv/module/astro/presentation/widgets/panchang_text_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/daily_dive.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
-import 'package:daiv/utils/common_widgets/custom_button.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -682,7 +679,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                 right: 10,
               ),
               child: CommonSeeMoreListTile(
-                txt: "Know your day",
+                txt: "Daily Divine Guidance",
                 // appLocalization.exploreTemple,
                 seeMoreText: appLocalization.showMore,
                 isSeeMore: false,
