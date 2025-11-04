@@ -55,8 +55,12 @@ class VideoRepoImpl extends VideoRepo {
       if (responseModel.error) {
         throw responseModel;
       }
-      VideoByCategoryModel videoByCategoryModel =
-          VideoByCategoryModel.fromJson(responseModel.body);
+      // VideoByCategoryModel videoByCategoryModel =
+      //     VideoByCategoryModel.fromJson(responseModel.body);
+      // return videoByCategoryModel.content;
+      final videoByCategoryModel =
+      VideoByCategoryModel.fromJson(responseModel.body);
+
       return videoByCategoryModel.content;
     } catch (e) {
       return [];

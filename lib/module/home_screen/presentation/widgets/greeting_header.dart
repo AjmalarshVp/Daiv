@@ -360,6 +360,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 
 class GreetingHeader extends StatefulWidget {
   final String? userName;
@@ -468,6 +469,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
 
   @override
   Widget build(BuildContext context) {
+    final currentDate = DateFormat('d').format(DateTime.now()); // e.g. '28'
     final appLocalization = AppLocalizations.of(context)!;
 
     String getGreeting(BuildContext context) {
@@ -559,7 +561,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                         ? const SizedBox()
                                         : Expanded(
                                             child: Text(
-                                              userData?.fullName ?? "User",
+                                               userData?.fullName ?? "User",
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .titleMedium
@@ -624,6 +626,45 @@ class _GreetingHeaderState extends State<GreetingHeader> {
           Row(
             children: [
               15.wGap,
+              if (widget.showCalender!)
+                Padding(
+                  padding: EdgeInsets.only(right: 15.w),
+                  child: Stack(
+                    children: [
+                      CustomSvgIcons(
+                        icon: SvgIcons.calendar2,
+                        onTap: () {
+                          showModalBottomSheet(
+                            context: context,
+                            shape: const RoundedRectangleBorder(
+                              borderRadius:
+                              BorderRadius.vertical(top: Radius.circular(16)),
+                            ),
+                            isScrollControlled: true,
+                            builder: (context) {
+                              return CalenderWidget(
+                                panchangData: widget.panchangData,
+                              );
+                            },
+                          );
+                        },
+                      ),
+                      Positioned(
+                        bottom: 3,
+                        left: 5,
+                        right: 0,
+                        child: Text(
+                          currentDate,
+                          style: const TextStyle(
+                            fontSize: 8,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               BlocProvider(
                 create: (context) => NotificationBloc(NotificationRepoImpl()),
                 child: BlocBuilder<NotificationBloc, NotificationState>(
@@ -642,28 +683,6 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                 ),
               ),
               15.wGap,
-              if (widget.showCalender!)
-                Padding(
-                  padding: EdgeInsets.only(right: 15.w),
-                  child: CustomSvgIcons(
-                    icon: SvgIcons.calendar2,
-                    onTap: () {
-                      showModalBottomSheet(
-                        context: context,
-                        shape: const RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.vertical(top: Radius.circular(16)),
-                        ),
-                        isScrollControlled: true,
-                        builder: (context) {
-                          return CalenderWidget(
-                            panchangData: widget.panchangData,
-                          );
-                        },
-                      );
-                    },
-                  ),
-                ),
               if (!widget.showCalender!)
                 BlocProvider(
                   create: (context) =>

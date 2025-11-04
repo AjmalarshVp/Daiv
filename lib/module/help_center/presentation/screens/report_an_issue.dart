@@ -286,12 +286,12 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                                     ),
                                     disabledBorder: InputBorder.none,
                                   ),
-                                  inputFormatters: [
-                                    FilteringTextInputFormatter.allow(
-                                        RegExp(r'[a-zA-Z0-9]')),
-                                    FilteringTextInputFormatter.deny(
-                                        RegExp(r'^\d+$')),
-                                  ],
+                                  // inputFormatters: [
+                                    // FilteringTextInputFormatter.allow(
+                                    //     RegExp(r'[a-zA-Z0-9]')),
+                                    // FilteringTextInputFormatter.deny(
+                                    //     RegExp(r'^\d+$')),
+                                   // ],
                                 ),
                               ),
                             ),

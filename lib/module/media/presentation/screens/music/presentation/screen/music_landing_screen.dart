@@ -93,6 +93,27 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
             body: SingleChildScrollView(
               child: BlocBuilder<MusicBloc, MusicState>(
                 builder: (context, state) {
+                  if(state is DailyMixSongListState){
+                      dailyMixSongs = state.songs;
+                      isDailyMix = false;
+                  }
+
+                  if (state is FetchMusicCategoryState) {
+                      musicCategory = state.musicCategory;
+                      isCategoryLoading = false;
+                  } else if (state is ShowLoadingIndicator) {
+                      isCategoryLoading = true;
+                  } else if (state is HideLoadingIndicator) {
+                      isCategoryLoading = false;
+                  }
+                  if (state is FetchPopularAlbumsState) {
+                      albums = state.albums;
+                  }
+                  if (state is FetchArtistsState) {
+                      artists = state.artists;
+                  }
+
+
                   return Column(
                     children: [
                       SingleChildScrollView(

@@ -151,9 +151,9 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                       decoration: BoxDecoration(
                         boxShadow: [
                           BoxShadow(
-                            blurRadius: 20,
+                            blurRadius: 100,
                             spreadRadius: 1,
-                            color: Colors.transparent.withOpacity(0.3),
+                            color: Colors.transparent.withOpacity(0.15),
                             offset: const Offset(0, 0),
                           ),
                         ],
@@ -540,9 +540,9 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                         decoration: BoxDecoration(
                           boxShadow: [
                             BoxShadow(
-                              blurRadius: 40,
+                              blurRadius: 100,
                               spreadRadius: 1,
-                              color: Colors.transparent.withOpacity(0.3),
+                              color: Colors.transparent.withOpacity(0.15),
                               offset: const Offset(0, 0),
                             ),
                           ],
@@ -561,8 +561,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                         }
                                       : () => context.push(
                                           Routes.otherProfileLandingScreen,
-                                          extra:
-                                              widget.reelContent.reels.createdBy),
+                                          extra: widget
+                                              .reelContent.reels.createdBy),
                                   child: CircleAvatar(
                                     backgroundImage: widget.isAdmin
                                         ? const AssetImage(AssetsPath.daivLogo)
@@ -598,7 +598,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                             "User Audio",
                                             maxLines: 1,
                                             overflow: TextOverflow.ellipsis,
-                                            style: style.regularWhite14?.copyWith(
+                                            style:
+                                                style.regularWhite14?.copyWith(
                                               color: Colors.white,
                                             ),
                                           ),
@@ -623,7 +624,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                 message:
                                                     '${appLocalizations.following} @${widget.reelContent.reels.fullName}',
                                                 description: '',
-                                                icon: Icons.check_circle_outline,
+                                                icon:
+                                                    Icons.check_circle_outline,
                                                 iconColor: Colors.green,
                                               );
                                             }
@@ -658,17 +660,19 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                                     .goldenButtonBG))
                                                         : null,
                                                     borderRadius:
-                                                        BorderRadius.circular(5),
+                                                        BorderRadius.circular(
+                                                            5),
 
                                                     boxShadow: [
                                                       BoxShadow(
-                                                        color: Colors.black
-                                                            .withOpacity(0.2),
-                                                        spreadRadius: 4,
-                                                        blurRadius: 40,
+                                                        blurRadius: 100,
+                                                        spreadRadius: 1,
+                                                        color: Colors
+                                                            .transparent
+                                                            .withOpacity(0.15),
                                                         offset:
-                                                            const Offset(0, 3),
-                                                      )
+                                                            const Offset(0, 0),
+                                                      ),
                                                     ],
 
                                                     // border:
@@ -679,7 +683,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                                     val
                                                         ? appLocalizations
                                                             .following
-                                                        : appLocalizations.follow,
+                                                        : appLocalizations
+                                                            .follow,
                                                     style: TextStyle(
                                                         color: val
                                                             ? Colors.white
@@ -731,12 +736,12 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
 
                                             boxShadow: [
                                               BoxShadow(
-                                                color:
-                                                    Colors.black.withOpacity(0.2),
-                                                spreadRadius: 4,
-                                                blurRadius: 40,
-                                                offset: const Offset(0, 3),
-                                              )
+                                                blurRadius: 100,
+                                                spreadRadius: 1,
+                                                color: Colors.transparent
+                                                    .withOpacity(0.15),
+                                                offset: const Offset(0, 0),
+                                              ),
                                             ],
 
                                             // border:

@@ -4,4 +4,5 @@ class FavouriteScreenArgs {
   FavouriteScreenArgs({required this.context});
 
   final BuildContext? context;
+
 }

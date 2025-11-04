@@ -49,6 +49,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   ValueNotifier<bool> viewAllReview = ValueNotifier<bool>(false);
   ValueNotifier<int> quantity = ValueNotifier<int>(1);
   bool existsInCart = false;
+
+  // bool isFav = false;
   bool isFav = false;
   bool _isSharing = false;
 
@@ -83,6 +85,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    print("HELLO THIS IS PRODUXCT TYPE: ${widget.args.productType}");
     final themeData = Theme.of(context);
 
     return MultiBlocProvider(
@@ -138,7 +141,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                     onTap: () {
                       context.push(Routes.eCommFavouriteScreen,
                           extra:
-                              FavouriteScreenArgs(context: favouriteContext));
+                              FavouriteScreenArgs(context: favouriteContext,));
                     },
                     icon: SvgIcons.favIcon,
                     color: const Color(0xff67687c),
@@ -174,8 +177,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
                 if (state is ProductDetails) {
                   ProductDetailsModel details = state.details;
-
-                  isFav = details.favourite ?? false;
+                  if (favourite.value == null) {
+                    favourite.value = details.favourite ?? false;
+                  }
+                  // isFav = details.favourite ?? false;
                   bool showOff = details.sellingPrice! < details.mrp!;
                   quantity.value = details.quantity ?? 1;
 
@@ -258,9 +263,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                         listener: (context, state) {
                                           if (state is FavouriteAdded) {
                                             if (state.isAdded) {
-                                              isFav = true;
+                                              // isFav = true;
+                                              favourite.value = true;
                                             } else {
-                                              isFav = false;
+                                              // isFav = false;
+                                              favourite.value = false;
                                             }
                                           }
                                         },
@@ -279,12 +286,17 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                                               "",
                                                     ));
                                               },
-                                              child: SvgPicture.asset(
-                                                isFav
-                                                    ? SvgIcons.favFilledIcon
-                                                    : SvgIcons.favIcon,
-                                                height: 20,
-                                                width: 20,
+                                              child: ValueListenableBuilder(
+                                                valueListenable:favourite ,
+                                                builder: (context,value,_) {
+                                                  return SvgPicture.asset(
+                                                    (value ?? false)
+                                                        ? SvgIcons.favFilledIcon
+                                                        : SvgIcons.favIcon,
+                                                    height: 20,
+                                                    width: 20,
+                                                  );
+                                                }
                                               ),
                                             );
                                           },
@@ -572,7 +584,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                                       CustomSnackBar(
                                                               context: context,
                                                               message:
-                                                                  "Out Of stock")
+                                                                  "Oops! Out of Stock")
                                                           .showWarning();
                                                     }
                                                   : incrementQuantity,

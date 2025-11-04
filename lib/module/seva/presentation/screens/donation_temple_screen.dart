@@ -79,7 +79,7 @@ class _DonationTempleScreenState extends State<DonationTempleScreen> {
         builder: (context, state) {
           return CustomScaffold(
             backgroundColor: Colors.white,
-            appBar: CustomAppBar(title: widget.args.temple.templeName ?? ''),
+            appBar: CustomAppBar(title:widget.args.temple.templeName ?? ''),
             body: SafeArea(
               child: SingleChildScrollView(
                 child: Column(
