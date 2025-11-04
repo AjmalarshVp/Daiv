@@ -334,7 +334,7 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                                 Padding(
                                   padding: EdgeInsets.only(left: 7.w),
                                   child: const Text(
-                                    'Keep a note:',
+                                    'Keep a note: ',
                                     style: TextStyle(
                                       fontSize: 18,
                                       fontWeight: FontWeight.w600,
