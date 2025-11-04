@@ -748,7 +748,6 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
               ),
             ),
             30.hGap,
-
             // Row(
             //   children: [
             //     Container(
