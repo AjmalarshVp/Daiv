@@ -114,11 +114,8 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                   }
                   if (state is FetchMusicCategoryByIdState) {
                     songResponseList = state.songResponseList;
-                    showCategoryMusic = true;
-                    if(state.id == 1){
-                      selectedTab =1;
-                    }else{
-                      selectedTab = 2;
+                    if(songResponseList.isNotEmpty){
+                      showCategoryMusic = true;
                     }
                     isCategoryLoading = false;
                   }
@@ -145,15 +142,17 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                                   child: CategoryGrid(
                                     selectedId: selectedTab,
                                     categories: musicCategory,
-                                    onCategorySelected: (categoryName) {
+                                    onCategorySelected: (categoryName,index) {
                                       _musicBloc.add(
                                           FetchMusicCategoryById(id: categoryName));
+                                      selectedTab= index;
                                     },
+
                                   ),
                                 ),
                                 // CreatePlaylistWidget
                                 if (showCategoryMusic) ...[
-                                  MusicList(
+                                   MusicList(
                                     categoryName: "",
                                     musicData: songResponseList,
                                   ),
