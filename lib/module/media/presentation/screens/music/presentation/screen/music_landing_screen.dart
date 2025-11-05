@@ -112,6 +112,21 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                   if (state is FetchArtistsState) {
                       artists = state.artists;
                   }
+                  if (state is FetchMusicCategoryByIdState) {
+                    songResponseList = state.songResponseList;
+                    showCategoryMusic = true;
+                    if(state.id == 1){
+                      selectedTab =1;
+                    }else{
+                      selectedTab = 2;
+                    }
+                    isCategoryLoading = false;
+                  }
+                  // else if (state is ShowLoadingIndicator) {
+                  //   isCategoryLoading = true;
+                  // } else if (state is HideLoadingIndicator) {
+                  //   isCategoryLoading = false;
+                  // }
 
 
                   return Column(
