@@ -30,7 +30,7 @@
     "dailyDevotion",
     "editProfile",
     "unfollowed",
-    "mythology"
+    "mythologyCaps"
   ],
 
   "kn": [
@@ -55,6 +55,6 @@
     "dailyDevotion",
     "editProfile",
     "unfollowed",
-    "mythology"
+    "mythologyCaps"
   ]
 }

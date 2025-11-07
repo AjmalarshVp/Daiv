@@ -218,7 +218,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          appLocalizations.mythology,
+                          appLocalizations.mythologyCaps,
                           style: style.bold16?.copyWith(
                               fontFamily: "CabinetGrotesk",
                               fontWeight: FontWeight.w700,
