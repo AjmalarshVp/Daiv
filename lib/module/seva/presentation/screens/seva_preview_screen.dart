@@ -3,7 +3,7 @@ import 'package:daiv/module/pujari/presentation/screens/booked_pujari_screen.dar
 import 'package:daiv/module/seva/data/book_seva_model.dart';
 import 'package:daiv/module/seva/data/details_args_screen.dart';
 import 'package:daiv/module/seva/presentation/args/add_seva_details_args.dart';
-import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/seva_explore_landing_screen.dart';
 import 'package:daiv/module/seva/presentation/widgets/dottedline_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';

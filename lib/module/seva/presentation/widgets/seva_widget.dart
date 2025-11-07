@@ -1,6 +1,7 @@
 import 'package:daiv/module/seva/data/seva_model.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:daiv/utils/shimmer/custom_shimmer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
 
@@ -41,11 +42,13 @@ class SevaModuleWidget extends StatelessWidget {
                 height: 40,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) {
-                  return const Center(
-                      child: SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator()));
+                  return Center(
+                      child: ShimmerBodyWidget(
+                          shimmerWidget: Container(
+                    color: Colors.red,
+                    height: 30,
+                    width: 30,
+                  )));
                 },
               ),
             ),
@@ -77,9 +80,6 @@ class SevaModuleWidget extends StatelessWidget {
   }
 }
 
-
-
-
 class SevaDeityWidget extends StatelessWidget {
   final DietyByidContent item;
   final String selectedItemId;
@@ -94,6 +94,8 @@ class SevaDeityWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+
     return Container(
       height: 55,
       margin: EdgeInsets.symmetric(vertical: 5.w, horizontal: 16),
@@ -114,11 +116,13 @@ class SevaDeityWidget extends StatelessWidget {
                 height: 40,
                 fit: BoxFit.cover,
                 errorBuilder: (_, __, ___) {
-                  return const Center(
-                      child: SizedBox(
-                          height: 20,
-                          width: 20,
-                          child: CircularProgressIndicator()));
+                  return Center(
+                      child: ShimmerBodyWidget(
+                          shimmerWidget: Container(
+                    color: Colors.red,
+                    height: 30,
+                    width: 30,
+                  )));
                 },
               ),
             ),

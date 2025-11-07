@@ -8,6 +8,7 @@ class GradientBorderContainer extends StatelessWidget {
   final List<Color>? gradientColors;
   final EdgeInsetsGeometry? padding;
   final double? borderRadius;
+  final Color? bgColor;
 
   const GradientBorderContainer({
     super.key,
@@ -17,6 +18,7 @@ class GradientBorderContainer extends StatelessWidget {
     this.gradientColors,
     this.padding,
     this.borderRadius,
+    this.bgColor = Colors.white,
   });
 
   @override
@@ -27,20 +29,18 @@ class GradientBorderContainer extends StatelessWidget {
         borderRadius: borderRadius,
       ),
       child: Padding(
-        padding:  EdgeInsets.all(1.w),
+        padding: EdgeInsets.all(1.w),
         child: Container(
-
           alignment: Alignment.center,
           height: height,
           width: width,
-          
-          padding: padding ?? EdgeInsets.all(
-            12.w,
-          ),
+          padding: padding ??
+              EdgeInsets.all(
+                12.w,
+              ),
           decoration: BoxDecoration(
-              color: Colors.white,
-            borderRadius: BorderRadius.circular(12)
-          ),
+              color: bgColor,
+              borderRadius: BorderRadius.circular(borderRadius ?? 12)),
           child: child,
         ),
       ),
@@ -53,6 +53,7 @@ class GradientBorderPainter extends CustomPainter {
   final double? borderRadius;
 
   GradientBorderPainter({this.colors, this.borderRadius});
+
   @override
   void paint(Canvas canvas, Size size) {
     final Paint paint = Paint()
@@ -65,7 +66,8 @@ class GradientBorderPainter extends CustomPainter {
       ..strokeWidth = 1.5;
 
     final Rect rect = Rect.fromLTWH(0, 0, size.width, size.height);
-    final RRect rrect = RRect.fromRectAndRadius(rect, Radius.circular(borderRadius ??  12));
+    final RRect rrect =
+        RRect.fromRectAndRadius(rect, Radius.circular(borderRadius ?? 12));
 
     // Draw the rounded rectangle with gradient border
     canvas.drawRRect(rrect, paint);

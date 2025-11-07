@@ -80,6 +80,20 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     );
   }
 
+  void _showOutOfStockSnackBar() {
+    CustomSnackBar(
+      context: context,
+      message: "Oops! Out of Stock",
+    ).showWarning();
+  }
+
+  void _showMaxLimitSnackBar() {
+    CustomSnackBar(
+      context: context,
+      message: "Oops! Reached Max Limit",
+    ).showWarning();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -142,8 +156,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   CustomSvgIcons(
                     onTap: () {
                       context.push(Routes.eCommFavouriteScreen,
-                          extra:
-                              FavouriteScreenArgs(context: favouriteContext,));
+                          extra: FavouriteScreenArgs(
+                            context: favouriteContext,
+                            bloc: productsBloc,
+                          ));
                     },
                     icon: SvgIcons.favIcon,
                     color: const Color(0xff67687c),
@@ -184,7 +200,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   }
                   // isFav = details.favourite ?? false;
                   bool showOff = details.sellingPrice! < details.mrp!;
-                  quantity.value = details.quantity ?? 1;
+                  quantity.value =
+                      details.quantity == 0 ? 1 : details.quantity ?? 1;
 
                   return SafeArea(
                     child: SingleChildScrollView(
@@ -289,17 +306,17 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                                     ));
                                               },
                                               child: ValueListenableBuilder(
-                                                valueListenable:favourite ,
-                                                builder: (context,value,_) {
-                                                  return SvgPicture.asset(
-                                                    (value ?? false)
-                                                        ? SvgIcons.favFilledIcon
-                                                        : SvgIcons.favIcon,
-                                                    height: 20,
-                                                    width: 20,
-                                                  );
-                                                }
-                                              ),
+                                                  valueListenable: favourite,
+                                                  builder: (context, value, _) {
+                                                    return SvgPicture.asset(
+                                                      (value ?? false)
+                                                          ? SvgIcons
+                                                              .favFilledIcon
+                                                          : SvgIcons.favIcon,
+                                                      height: 20,
+                                                      width: 20,
+                                                    );
+                                                  }),
                                             );
                                           },
                                         ),
@@ -537,15 +554,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                             return GestureDetector(
                                               onTap: quantity.value >=
                                                       details.totalStock!
-                                                  ? () {
-                                                      if (!mounted) return;
-                                                      CustomSnackBar(
-                                                              context: context,
-                                                              message:
-                                                                  "Oops! Out of Stock")
-                                                          .showWarning();
-                                                    }
-                                                  : incrementQuantity,
+                                                  ? () =>
+                                                      _showOutOfStockSnackBar()
+                                                  : quantity.value == 5
+                                                      ? _showMaxLimitSnackBar
+                                                      : incrementQuantity,
                                               child: Container(
                                                 width: 35.w,
                                                 height: 35.w,

@@ -236,15 +236,15 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                             BlocBuilder<BannerBloc, BannerState>(
                               builder: (context, state) {
                                 return isLoadingBanner
-                                    ? SizedBox(
-                                        height:
-                                            MediaQuery.of(context).size.height *
-                                                0.2,
-                                        child: Center(
-                                            child: CircularProgressIndicator(
-                                          color: Theme.of(context).primaryColor,
-                                        )),
-                                      )
+                                    ? const SizedBox(
+                                        // height:
+                                        //     MediaQuery.of(context).size.height *
+                                        //         0.2,
+                                        // child: Center(
+                                        //     child: CircularProgressIndicator(
+                                        //   color: Theme.of(context).disabledColor,
+                                        // )),
+                                        )
                                     : banner.isNotEmpty
                                         ? Padding(
                                             padding: EdgeInsets.only(
