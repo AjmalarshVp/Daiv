@@ -4,7 +4,7 @@ import 'package:daiv/module/seva/data/details_args_screen.dart';
 import 'package:daiv/module/seva/data/new_details_screen_args.dart';
 import 'package:daiv/module/seva/data/seva_cart.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
-import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/seva_explore_landing_screen.dart';
 import 'package:daiv/module/seva/presentation/widgets/donation_items_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';

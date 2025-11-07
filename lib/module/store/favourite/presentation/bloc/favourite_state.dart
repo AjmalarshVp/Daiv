@@ -8,7 +8,7 @@ sealed class FavouriteState extends Equatable {
 class InitialState extends FavouriteState {}
 
 class Favourites extends FavouriteState {
-  final FavouriteModel data;
+  final ProductListModel data;
 
   Favourites({required this.data});
 

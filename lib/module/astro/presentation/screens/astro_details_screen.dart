@@ -30,8 +30,6 @@ class AstroDetailsScreen extends StatefulWidget {
   State<AstroDetailsScreen> createState() => _AstroDetailsScreenState();
 }
 
-
-
 class _AstroDetailsScreenState extends State<AstroDetailsScreen>
     with SingleTickerProviderStateMixin {
   late final TabController _tabController;
@@ -46,7 +44,8 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
   void initState() {
     super.initState();
     _tabController = TabController(length: 3, vsync: this, initialIndex: 1);
-    _astroBloc = AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()));
+    _astroBloc =
+        AstroBloc(astroRepository: AstroRepositoryImpl(NetworkService()));
     _tabController.addListener(_onTabChanged);
     print("zodiac got this Page ${widget.zodiac}");
   }
@@ -58,10 +57,14 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
     final appLocalization = AppLocalizations.of(context)!;
 
     astroDetails = [
-      AstroDetailsModel(name: appLocalization.health, value: 68, image: GifPath.health),
-      AstroDetailsModel(name: appLocalization.money, value: 72, image: GifPath.moneyIcon),
-      AstroDetailsModel(name: appLocalization.love, value: 32, image: GifPath.loveIcon),
-      AstroDetailsModel(name: appLocalization.career, value: 59, image: GifPath.careerIcon),
+      AstroDetailsModel(
+          name: appLocalization.health, value: 68, image: GifPath.health),
+      AstroDetailsModel(
+          name: appLocalization.money, value: 72, image: GifPath.moneyIcon),
+      AstroDetailsModel(
+          name: appLocalization.love, value: 32, image: GifPath.loveIcon),
+      AstroDetailsModel(
+          name: appLocalization.career, value: 59, image: GifPath.careerIcon),
     ];
 
     currAstroDetail = astroDetails.first;
@@ -69,6 +72,7 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
     // Fetch prediction for today
     _fetchPredictionForTab(1);
   }
+
   void _onTabChanged() {
     if (!_tabController.indexIsChanging) {
       _fetchPredictionForTab(_tabController.index);
@@ -116,7 +120,6 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
       appLocalization.today,
       appLocalization.tomorrow,
     ];
-
 
     return CustomScaffold(
       appBar: CustomAppBar(
@@ -186,7 +189,11 @@ class _AstroDetailsScreenState extends State<AstroDetailsScreen>
                   },
                   builder: (context, state) {
                     if (state is AstroLoadingState) {
-                      return const Center(child: CircularProgressIndicator(),);
+                      return SizedBox(
+                          height: MediaQuery.of(context).size.height-300,
+                          child: const Center(
+                            child: CircularProgressIndicator(),
+                          ));
                       //   const Column(
                       //   mainAxisAlignment: MainAxisAlignment.center,
                       //   children: [

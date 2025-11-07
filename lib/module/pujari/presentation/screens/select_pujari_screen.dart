@@ -65,7 +65,10 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding:  EdgeInsets.symmetric(vertical: 10.h, horizontal: 8.w,),
+            padding: EdgeInsets.symmetric(
+              vertical: 10.h,
+              horizontal: 8.w,
+            ),
             child: BlocProvider(
               create: (context) => _bloc,
               child: SizedBox(
@@ -95,7 +98,7 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
                                   textContent: 'No results found',
                                   tStyle: Theme.of(context)
                                       .extension<TextStyleThemeExtension>()!
-                                      .medium20!,
+                                      .regular18!,
                                 )
                               ],
                             )
@@ -104,7 +107,7 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
                               itemBuilder: (context, index) {
                                 final pujari = data[index];
                                 return SelectPujariWidget(
-                                  lineage: pujari.lineages??[],
+                                    lineage: pujari.lineages ?? [],
                                     imagePath: pujari.profilePictureUrl ?? "",
                                     categoryText: pujari.raingCount.toString(),
                                     productName: pujari.purohitName ?? "",
