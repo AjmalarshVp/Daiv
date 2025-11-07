@@ -447,7 +447,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                                       "",
                                                   onTap: () {
                                                     context.push(
-                                                      Routes.pujaDetailScreen,
+                                                      Routes.pujariDetailScreen,
                                                       extra: PoojaDetailArgs(
                                                         pujaType: widget
                                                                 .purohitCategories![

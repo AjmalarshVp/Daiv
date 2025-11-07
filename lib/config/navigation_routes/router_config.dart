@@ -173,10 +173,9 @@ import '../../module/help_center/presentation/screens/report_an_issue.dart';
 import '../../module/home_screen/presentation/screen/GanapatiPujaScreen.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/trending_vedio.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
-import '../../module/profile/presentation/arguments/pujari_order_details_args.dart';
 import '../../module/profile/presentation/bloc/edit_profile_bloc.dart';
 import '../../module/profile/presentation/screens/booked_pujari_details.dart';
-import '../../module/profile/presentation/screens/pujari_order_details_screen.dart';
+import '../../module/profile/presentation/screens/puja_order_detail_screen.dart';
 import '../../module/profile/presentation/screens/seva_details_screen.dart';
 import '../../module/profile/presentation/screens/store_details_page.dart';
 import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
@@ -821,12 +820,20 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
-        path: Routes.pujaDetailScreen,
+        path: Routes.pujariDetailScreen,
         pageBuilder: (context, state) => _buildPageWithDefaultTransition(
               key: state.pageKey,
-              child: PujaDetailScreen(
+              child: PujariDetailScreen(
                 args: state.extra as PoojaDetailArgs,
               ),
+            )),
+    GoRoute(
+        path: Routes.pujariOrderDetailsScreen,
+        pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+              key: state.pageKey,
+              child: const PujaOrderDetailScreen(
+                  // args: state.extra as PujaOrderDetailScreen,
+                  ),
             )),
     GoRoute(
         path: Routes.pujariListLandingScreen,
@@ -881,15 +888,15 @@ final router = GoRouter(
         ),
       ),
     ),
-    GoRoute(
-      path: Routes.pujariOrderDetailsScreen,
-      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-        child: PujariOrderDetailsScreen(
-          args: state.extra as PujariOrderDetailsArgs,
-        ),
-      ),
-    ),
+    // GoRoute(
+    //   path: Routes.pujariOrderDetailsScreen,
+    //   pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+    //     key: state.pageKey,
+    //     child: PujariOrderDetailsScreen(
+    //       args: state.extra as PujariOrderDetailsArgs,
+    //     ),
+    //   ),
+    // ),
     GoRoute(
       path: Routes.pujariAddAddressScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
