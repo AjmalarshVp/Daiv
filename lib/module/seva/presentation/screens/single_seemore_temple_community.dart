@@ -1,4 +1,3 @@
-import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
 import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
@@ -12,6 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../community_screen/data/temple_image_view_screen_args.dart';
 import '../../data/single_temple_community_info_model.dart';

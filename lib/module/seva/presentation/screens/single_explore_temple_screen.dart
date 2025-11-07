@@ -179,7 +179,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                   calculateTotalAmount();
                 }
 
-
                 // setState(() {
                 //   final existing = AllData.sevas
                 //       .indexWhere((s) => s.itemName == seva.itemName);
@@ -1551,7 +1550,7 @@ class DonationItem extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Text(
                         '₹ $amount',
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
                           color: Colors.black87,

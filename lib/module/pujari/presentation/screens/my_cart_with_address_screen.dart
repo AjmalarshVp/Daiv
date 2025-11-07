@@ -4,11 +4,7 @@ import 'package:daiv/module/pujari/data/model/booking_pooja.dart'
 import 'package:daiv/module/pujari/presentation/arguments/my_cart_pujari_args.dart';
 import 'package:daiv/module/pujari/presentation/bloc/pujari_bloc.dart';
 import 'package:daiv/module/pujari/presentation/widgets/my_cart_widget.dart';
-import 'package:daiv/module/pujari/presentation/widgets/pujari_bill_summary_widget.dart';
-import 'package:daiv/module/pujari/presentation/widgets/pujari_shipping_address_widget.dart';
 import 'package:daiv/module/store/address/domain/address_repo_impl.dart';
-import 'package:daiv/module/store/cart/presentation/bloc/price_update/priceupdate_bloc.dart'
-    show PriceupdateBloc, PriceupdateState, UpdateProductPriceState;
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -27,8 +23,6 @@ import '../../../../utils/constants/routes_name.dart';
 import '../../../store/address/presentation/bloc/address_bloc.dart';
 import '../../domain/pujari_repo_impl.dart';
 import '../widgets/custom_success_dialog_widget.dart';
-import 'cart_without_address_screen.dart';
-import 'package:daiv/module/store/cart/presentation/widgets/shipping_address_widget.dart';
 
 class MyCartPujariScreen extends StatefulWidget {
   final MyCartPujariArgs args;
@@ -175,102 +169,108 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                           );
                         },
                       ),
-                      if (widget.args.isOnline)
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 1.w),
-                          child: BlocListener<AddressBloc, AddressState>(
-                            listener: (context, state) {
-                              if (state is AddressDeletedState) {
-                                context
-                                    .read<AddressBloc>()
-                                    .add(GetAllAddress());
-                              }
-                            },
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: EdgeInsets.only(left: 7.w),
-                                  child: const Text(
-                                    'Shipping Address',
-                                    style: TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.w600,
-                                      color: Colors.black,
-                                      fontFamily: 'CabinetGrotesk',
+                      widget.args.isOnline
+                          ? Padding(
+                              padding: EdgeInsets.symmetric(horizontal: 1.w),
+                              child: BlocListener<AddressBloc, AddressState>(
+                                listener: (context, state) {
+                                  if (state is AddressDeletedState) {
+                                    context
+                                        .read<AddressBloc>()
+                                        .add(GetAllAddress());
+                                  }
+                                },
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Padding(
+                                      padding: EdgeInsets.only(left: 7.w),
+                                      child: const Text(
+                                        'Puja Location',
+                                        style: TextStyle(
+                                          fontSize: 18,
+                                          fontWeight: FontWeight.w600,
+                                          color: Colors.black,
+                                          fontFamily: 'CabinetGrotesk',
+                                        ),
+                                      ),
                                     ),
-                                  ),
-                                ),
-                                10.hGap,
-                                BlocBuilder<AddressBloc, AddressState>(
-                                  builder: (context, state) {
-                                    if (state is ShippingAddressState) {
-                                      if (state
-                                          .addresses.addresses.isNotEmpty) {
-                                        final defaultAddress = state
-                                            .addresses.addresses
-                                            .firstWhere(
-                                          (e) => e.isDefault == true,
-                                          orElse: () =>
-                                              state.addresses.addresses.first,
-                                        );
+                                    10.hGap,
+                                    BlocBuilder<AddressBloc, AddressState>(
+                                      builder: (context, state) {
+                                        if (state is ShippingAddressState) {
+                                          if (state
+                                              .addresses.addresses.isNotEmpty) {
+                                            final defaultAddress = state
+                                                .addresses.addresses
+                                                .firstWhere(
+                                              (e) => e.isDefault == true,
+                                              orElse: () => state
+                                                  .addresses.addresses.first,
+                                            );
 
-                                        // WidgetsBinding.instance
-                                        //     .addPostFrameCallback((_) {
-                                        addressId = defaultAddress.addressId;
-                                        // });
+                                            // WidgetsBinding.instance
+                                            //     .addPostFrameCallback((_) {
+                                            addressId =
+                                                defaultAddress.addressId;
+                                            // });
 
-                                        return Padding(
-                                          padding: const EdgeInsets.only(
-                                              bottom: 16.0),
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              color: Colors.transparent,
-                                              borderRadius:
-                                                  BorderRadius.circular(12),
-                                            ),
-                                            width: MediaQuery.of(context)
-                                                    .size
-                                                    .width -
-                                                40,
-                                            child: Padding(
-                                              padding:
-                                                  const EdgeInsets.all(8.0),
+                                            return Padding(
+                                              padding: const EdgeInsets.only(
+                                                  bottom: 16.0),
                                               child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
                                                 children: [
-                                                  Row(
-                                                    children: [
-                                                      TextWidget(
-                                                        textContent:
-                                                            defaultAddress
-                                                                    .name ??
-                                                                "No Name",
-                                                        tStyle: style.bold14!,
-                                                      ),
-                                                      7.wGap,
-                                                      const Spacer(),
-                                                    ],
+                                                  Container(
+                                                    width:
+                                                        MediaQuery.of(context)
+                                                            .size
+                                                            .width,
+                                                    decoration: BoxDecoration(
+                                                      color: const Color(
+                                                          0xffF6F1EB),
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              12),
+                                                      // border: Border.all(
+                                                      //     color: Colors.brown.withOpacity(0.3)),
+                                                    ),
+                                                    padding:
+                                                        const EdgeInsets.all(
+                                                            16),
+                                                    child: Column(
+                                                      crossAxisAlignment:
+                                                          CrossAxisAlignment
+                                                              .start,
+                                                      children: [
+                                                        TextWidget(
+                                                          textContent:
+                                                              '${defaultAddress.addressLine1}, ${defaultAddress.addressLine2}, ${defaultAddress.city ?? ""}, ${defaultAddress.state ?? ""} - ${defaultAddress.pinCode}',
+                                                          tStyle: style
+                                                              .medium14Black!
+                                                              .copyWith(
+                                                            color: Colors.black,
+                                                            height: 1.5,
+                                                          ),
+                                                          tAlign:
+                                                              TextAlign.start,
+                                                        ),
+                                                        5.hGap,
+                                                        if (defaultAddress
+                                                            .phoneNumber
+                                                            .isNotEmpty)
+                                                          TextWidget(
+                                                            textContent:
+                                                                'Contact - ${defaultAddress.phoneNumber}',
+                                                            tStyle: style
+                                                                .medium14!
+                                                                .copyWith(
+                                                                    color: Colors
+                                                                        .black),
+                                                          ),
+                                                      ],
+                                                    ),
                                                   ),
-                                                  5.hGap,
-                                                  TextWidget(
-                                                    textContent:
-                                                        '${defaultAddress.addressLine1}, ${defaultAddress.addressLine2} ${defaultAddress.pinCode}',
-                                                    tStyle: style.medium14Black!
-                                                        .copyWith(
-                                                            color:
-                                                                Colors.black),
-                                                    overFlow:
-                                                        TextOverflow.ellipsis,
-                                                  ),
-                                                  5.hGap,
-                                                  TextWidget(
-                                                    textContent: defaultAddress
-                                                        .addressLine2,
-                                                    tStyle: style.medium14!,
-                                                  ),
-                                                  10.hGap,
+                                                  8.hGap,
                                                   Align(
                                                     alignment:
                                                         Alignment.centerRight,
@@ -301,34 +301,70 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                                                   ),
                                                 ],
                                               ),
-                                            ),
-                                          ),
-                                        );
-                                      } else {
-                                        return _buildAddAddressButton(
-                                            style, context);
-                                      }
-                                    }
+                                            );
+                                          } else {
+                                            return _buildAddAddressButton(
+                                                style, context);
+                                          }
+                                        }
 
-                                    return const Padding(
-                                      padding: EdgeInsets.all(16),
-                                      child: Center(
-                                          child: CircularProgressIndicator()),
-                                    );
-                                  },
+                                        return const Padding(
+                                          padding: EdgeInsets.all(16),
+                                          child: Center(
+                                              child:
+                                                  CircularProgressIndicator()),
+                                        );
+                                      },
+                                    ),
+                                    1.hGap,
+                                  ],
                                 ),
-                                1.hGap,
+                              ),
+
+                              // ShippingAddressScreen(
+                              //   redeemText:
+                              //       "Redeem ${widget.args.getPujariCart.savingsUsingMudras ?? 0} Mudras",
+                              //   onAddressFetched: (id) =>
+                              //       addressId.value = int.parse(id),
+                              // ),
+                            )
+                          : Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: EdgeInsets.only(left: 7.w),
+                                  child: const Text(
+                                    'Keep a note: ',
+                                    style: TextStyle(
+                                      fontSize: 18,
+                                      fontWeight: FontWeight.w600,
+                                      color: Colors.black,
+                                      fontFamily: 'CabinetGrotesk',
+                                    ),
+                                  ),
+                                ),
+                                10.hGap,
+                                Container(
+                                  width: MediaQuery.of(context).size.width,
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xffF6F1EB),
+                                    borderRadius: BorderRadius.circular(12),
+                                    // border: Border.all(
+                                    //     color: Colors.brown.withOpacity(0.3)),
+                                  ),
+                                  padding: const EdgeInsets.all(16),
+                                  child: const Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                          "Your online puja link, Purohit contact details & Samagri list for your booked puja will be shared post-checkout"),
+                                    ],
+                                  ),
+                                ),
                               ],
                             ),
-                          ),
-
-                          // ShippingAddressScreen(
-                          //   redeemText:
-                          //       "Redeem ${widget.args.getPujariCart.savingsUsingMudras ?? 0} Mudras",
-                          //   onAddressFetched: (id) =>
-                          //       addressId.value = int.parse(id),
-                          // ),
-                        ),
+                      15.hGap,
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12.0),
                         child: Container(
