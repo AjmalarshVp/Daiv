@@ -331,7 +331,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               right: 10,
                             ),
                             child: CommonSeeMoreListTile(
-                              txt: "Know your day",
+                              txt: "Daily Divine Guidance",
                               // appLocalization.exploreTemple,
                               seeMoreText: appLocalization.showMore,
                               isSeeMore: false,

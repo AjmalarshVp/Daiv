@@ -5,17 +5,11 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
-import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/greeting_header.dart';
-import 'package:daiv/module/home_screen/presentation/widgets/spiritual_service_widget.dart';
-import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
-import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
-import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
-import 'package:daiv/module/seva/presentation/screens/dummy_temple/all_dexplore_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/dummy_temple/d_temple_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
@@ -30,6 +24,8 @@ import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_carousel_widget/flutter_carousel_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -38,8 +34,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../store/landing_page/data/model/banners_model.dart';
 import '../../../store/landing_page/domain/repository/store_landing_page_api_impl.dart';
 import '../args/ecplore_temple_by_id.dart';
-import 'all_explore_temple_screen.dart';
-import 'dummy_temple/d_screen.dart';
 import 'dummy_temple/dummy_json.dart';
 
 // String jsonData = '''
@@ -375,34 +369,192 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
                               },
                             ),
 
-                            SizedBox(
-                              height: 15.h,
-                              child: Center(
-                                child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: List.generate(
-                                    banner.length,
-                                    (index) => AnimatedContainer(
-                                      duration:
-                                          const Duration(milliseconds: 300),
-                                      margin: const EdgeInsets.symmetric(
-                                          horizontal: 4),
-                                      width:
-                                          _currentBannerIndex == index ? 9 : 6,
-                                      height:
-                                          _currentBannerIndex == index ? 9 : 6,
-                                      decoration: BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          color: _currentBannerIndex == index
-                                              ? Color(0xffAE6F29)
-                                              : Colors.grey.shade500),
+                            widget.sevaLoading
+                                ? SizedBox(
+                                    height: size.height * 0.32,
+                                    child: Center(
+                                        child: CircularProgressIndicator(
+                                      color: Theme.of(context).primaryColor,
+                                    )))
+                                : SizedBox(
+                                    height: size.height * 0.315,
+                                    child: widget.exploreTemple != null &&
+                                            widget.exploreTemple!.content
+                                                .isNotEmpty
+                                        ? Padding(
+                                            padding: EdgeInsets.only(
+                                                left: 18.w, top: 10.h),
+                                            child: BlocBuilder<SevaBloc,
+                                                SevaState>(
+                                              builder: (context, state) {
+                                                return TempleExploreWidget(
+                                                  temples: widget
+                                                      .exploreTemple!.content,
+                                                  exploreTemples:
+                                                      widget.exploreTemple!,
+                                                  // onFavTap: () {},
+                                                );
+                                              },
+                                            ),
+                                          )
+                                        : const Center(
+                                            child: Text("No Data Found")),
+                                  ),
+                            // if (exploreTemples != null)
+                            //   Column(
+                            //     crossAxisAlignment: CrossAxisAlignment.start,
+                            //     children: [
+                            //       Padding(
+                            //         padding: EdgeInsets.only(
+                            //           left: 15.w,
+                            //           right: 10.w,
+                            //         ),
+                            //         child: CommonSeeMoreListTile(
+                            //           txt: appLocalization.exploreTemple,
+                            //           seeMoreText: appLocalization.showMore,
+                            //           isSeeMore: true,
+                            //           onTap: () {
+                            //             context.push(
+                            //               Routes.allExploreTempleScreen,
+                            //               extra: exploreTemples,
+                            //             );
+                            //           },
+                            //         ),
+                            //       ),
+                            //       Padding(
+                            //         padding: EdgeInsets.only(left: 15.w),
+                            //         child: SizedBox(
+                            //           height: size.height * 0.32,
+                            //           child: BlocProvider<SevaBloc>.value(
+                            //             value: _sevaBloc,
+                            //             child: TempleExploreWidget(
+                            //               temples: exploreTemples!.content,
+                            //               exploreTemples: exploreTemples,
+                            //               // onFavTap: () {
+                            //               //   // _sevaBloc.add(AddTempleToFavEvent(exploreTemples!.content[0].templeId.toString()));
+                            //               // },
+                            //             ),
+                            //           ),
+                            //         ),
+                            //       )
+                            //     ],
+                            //   )
+                            // else
+                            //   const Center(
+                            //       child: CircularProgressIndicator()),
+                            //  12.hGap,
+                            GestureDetector(
+                              onTap: () {
+                                // TODO: Replace this URL with the one provided by the product team
+                                const String registrationUrl =
+                                    'https://admin.daiv.co.in/';
+                                print('Navigate to: $registrationUrl');
+                              },
+                              child: Stack(
+                                children: [
+                                  // Background image
+                                  Padding(
+                                    padding: const EdgeInsets.all(16.0),
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(24),
+                                      child: Image.asset(
+                                        AssetsPath.sevaBannerImage,
+                                        width:
+                                            MediaQuery.of(context).size.width,
+                                        height: 200.h,
+                                        fit: BoxFit.cover,
+                                      ),
                                     ),
                                   ),
-                                ),
+                                  // Content on top of image
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                        left: 34.0, top: 34.0),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        const Text(
+                                          'Join the Divine Mission',
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 20,
+                                              fontWeight: FontWeight.w700,
+                                              fontFamily: 'Red Hat Display'),
+                                        ),
+                                        12.hGap,
+                                        Row(
+                                          children: [
+                                            const Text(
+                                              'Register as',
+                                              style: TextStyle(
+                                                  color: Colors.white,
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontFamily:
+                                                      'Red Hat Display'),
+                                            ),
+                                            4.wGap,
+                                            const Text(
+                                              'Seva Karyakarta',
+                                              style: TextStyle(
+                                                  color: Color(0xFFFFFB00),
+                                                  fontSize: 14,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontFamily:
+                                                      'Red Hat Display'),
+                                            ),
+                                          ],
+                                        ),
+                                        12.hGap,
+                                        const Text(
+                                          '– Serve with devotion!',
+                                          style: TextStyle(
+                                              color: Colors.white,
+                                              fontSize: 12,
+                                              fontWeight: FontWeight.w500,
+                                              fontFamily: 'Red Hat Display'),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                            SevaCategoryWidget(),
-                            24.hGap,
+                            // if (allDeityResponse != null)
+                            //   Column(
+                            //     crossAxisAlignment: CrossAxisAlignment.start,
+                            //     children: [
+                            // Padding(
+                            //   padding:
+                            //       EdgeInsets.only(left: 15, right: 10),
+                            //   child: CommonSeeMoreListTile(
+                            //     txt: 'God of Your Choice',
+                            //     isSeeMore: true,
+                            //     onTap: () {
+                            //       context.push(
+                            //         Routes.selectDeityScreen,
+                            //         extra: allDeityResponse,
+                            //       );
+                            //     },
+                            //   ),
+                            // ),
+                            // Padding(
+                            //   padding: const EdgeInsets.only(left: 5),
+                            //   child: SizedBox(
+                            //     height: 130,
+                            //     child: SevaCircleAvatarWidget(
+                            //       allDeitiesList:
+                            //           allDeityResponse!.content,
+                            //     ),
+                            //   ),
+                            // ),
+                            //   ],
+                            // )
+                            // else
+                            //   const Center(child: CircularProgressIndicator()),
 
                             Padding(
                               padding: EdgeInsets.only(left: 17.w, right: 5.w),

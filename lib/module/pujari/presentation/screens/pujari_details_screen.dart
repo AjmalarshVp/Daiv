@@ -15,12 +15,11 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../profile/presentation/screens/booked_pujari_details.dart';
 import '../arguments/pujari_screen_args.dart';
 import '../widgets/pujari_details_screen_shimmer.dart';
 
-class PujaDetailScreen extends StatefulWidget {
-  const PujaDetailScreen({required this.args, super.key});
+class PujariDetailScreen extends StatefulWidget {
+  const PujariDetailScreen({required this.args, super.key});
 
   final PoojaDetailArgs args;
 
@@ -28,7 +27,7 @@ class PujaDetailScreen extends StatefulWidget {
   ProductDetailScreenState createState() => ProductDetailScreenState();
 }
 
-class ProductDetailScreenState extends State<PujaDetailScreen> {
+class ProductDetailScreenState extends State<PujariDetailScreen> {
   late PujariBloc _bloc;
   final ValueNotifier<String> dateTime =
       ValueNotifier<String>('DD/MM/YYYY - HH,AM/PM');
@@ -325,7 +324,10 @@ class ProductDetailScreenState extends State<PujaDetailScreen> {
                                       ])),
                                   TextFieldWidget(
                                     text: '',
-                                    dropdownItems: state.data.availabilityModes,
+                                    dropdownItems: state.data.availabilityModes
+                                        .where((mode) =>
+                                            mode.toLowerCase() != 'both')
+                                        .toList(),
                                     hintText: 'Online/Offline',
                                     selectedValue: mode,
                                     // headline: fields[index]['headline'],
