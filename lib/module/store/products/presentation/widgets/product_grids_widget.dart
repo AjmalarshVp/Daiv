@@ -317,11 +317,10 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                       }
                                     } else if (state is FavouriteError) {
                                       // Optionally show error
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        SnackBar(
-                                            content: Text(state.errorMessage)),
-                                      );
+                                      CustomSnackBar(
+                                              context: context,
+                                              message: state.errorMessage)
+                                          .showError();
                                     }
                                   },
                                   child: BlocBuilder<FavouriteBloc,
@@ -380,37 +379,10 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                               product.productType ?? "",
                                         ),
                                       );
-
-                                      ScaffoldMessenger.of(context)
-                                          .showSnackBar(
-                                        SnackBar(
-                                          content: const Row(
-                                            children: [
-                                              Icon(Icons.check_circle,
-                                                  color: Colors.white),
-                                              SizedBox(width: 12),
-                                              Expanded(
-                                                child: Text(
-                                                  "Added to cart",
-                                                  style:
-                                                      TextStyle(fontSize: 12),
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                          behavior: SnackBarBehavior.floating,
-                                          backgroundColor:
-                                              const Color(0xffFA6D00),
-                                          shape: RoundedRectangleBorder(
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                          ),
-                                          margin: const EdgeInsets.symmetric(
-                                              horizontal: 16, vertical: 12),
-                                          duration: const Duration(seconds: 2),
-                                          elevation: 8,
-                                        ),
-                                      );
+                                      CustomSnackBar(
+                                              context: context,
+                                              message: "Added to cart")
+                                          .showSuccess();
                                     },
                                   )
                                 : Container(
