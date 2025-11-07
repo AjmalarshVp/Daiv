@@ -40,6 +40,7 @@ import 'package:daiv/module/temple/presentation/usecase/hive_helper.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/enums.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -245,9 +246,11 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                   while (context.canPop()) {
                     context.pop();
                   }
-                  if (state.extra == '') {
+                  if(state.path == 'reelScreen'){
+                    _motionTabBarController.animateTo(2);
+                  } else if (state.extra == '') {
                     context.push(state.path);
-                  } else {
+                  }  else {
                     context.push(state.path, extra: state.extra);
                   }
                 }

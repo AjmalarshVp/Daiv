@@ -257,7 +257,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                             if (!_isSharing) {
                               _isSharing = true;
                               await Share.share(
-                                  appLocalizations.otherReelShare);
+                                  appLocalizations.otherReelShare(widget.reelContent.reels.id));
                               Future.delayed(const Duration(seconds: 1), () {
                                 _isSharing = false;
                               });

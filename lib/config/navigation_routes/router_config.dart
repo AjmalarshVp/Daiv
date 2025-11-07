@@ -272,19 +272,24 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.mainTab,
-      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-        child: MainTab(
-          args: state.extra is MainTabArgument
-              ? state.extra as MainTabArgument
-              : MainTabArgument(
-                  index: 0,
-                  url: "",
-                  isLiked: false,
-                  id: 0,
-                  bookId: 0), // safe fallback
-        ),
-      ),
+      pageBuilder: (context, state) {
+        final uri = state.uri;
+
+        return _buildPageWithDefaultTransition(
+          key: state.pageKey,
+          child: MainTab(
+            args: state.extra is MainTabArgument
+                ? state.extra as MainTabArgument
+                : MainTabArgument(
+                    index:
+                        int.tryParse(uri.queryParameters['index'] ?? '0') ?? 0,
+                    url: "",
+                    isLiked: false,
+                    id: 0,
+                    bookId: 0), // safe fallback
+          ),
+        );
+      },
     ),
     GoRoute(
       path: Routes.showCaseCreateTempleScreen,
