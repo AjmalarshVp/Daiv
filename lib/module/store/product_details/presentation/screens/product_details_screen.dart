@@ -8,6 +8,8 @@ import 'package:daiv/module/store/favourite/presentation/screens/arguments/favou
 import 'package:daiv/module/store/product_details/data/model/product_details_model.dart';
 import 'package:daiv/module/store/product_details/domain/repositories/product_details_api_impl.dart';
 import 'package:daiv/module/store/product_details/presentation/bloc/product_details_bloc.dart';
+import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart'
+    show ProductsBloc;
 import 'package:daiv/module/store/review/data/model/review_model.dart';
 import 'package:daiv/module/store/review/domain/repositories/review_api_impl.dart';
 import 'package:daiv/module/store/review/presentation/bloc/review_bloc.dart';
@@ -53,6 +55,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   // bool isFav = false;
   bool isFav = false;
   bool _isSharing = false;
+  final ProductsBloc productsBloc = ProductsBloc(productApi: ProductApiImpl());
 
   void decrementQuantity() {
     if (quantity.value > 1) {
