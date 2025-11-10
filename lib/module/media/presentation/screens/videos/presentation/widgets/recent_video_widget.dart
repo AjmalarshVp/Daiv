@@ -65,7 +65,8 @@ class RecentVideoWidget extends StatelessWidget {
                         .push(
                           Routes.videoPlayerScreen,
                           extra: VideoArguments(
-                            url: cleanImageUrl(data[index].s3VideoPath),
+                            url: data[index].s3VideoPath,
+                            // url: cleanImageUrl(data[index].s3VideoPath),
                             title: data[index].title,
                             isFav: data[index].favourite,
                             id: data[index].videoId,
@@ -90,7 +91,8 @@ class RecentVideoWidget extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                           image: DecorationImage(
                             image: NetworkImage(
-                              cleanImageUrl(data[index].s3ThumbPath),
+                              // cleanImageUrl(data[index].s3ThumbPath),
+                                data[index].s3ThumbPath
                             ),
                             fit: BoxFit.fill,
                           ),
@@ -162,7 +164,7 @@ class RecentVideoWidget extends StatelessWidget {
       // Extract path parts
       final segments = uri.pathSegments;
 
-      // If the last two segments are identical (like temple1.jpg/temple1.jpg)
+      // Remove Unwnted segments are
       if (segments.length >= 2 &&
           segments[segments.length - 1] == segments[segments.length - 2]) {
         // Remove the duplicate
