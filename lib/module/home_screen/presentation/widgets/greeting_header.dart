@@ -633,32 +633,36 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                     children: [
                       CustomSvgIcons(
                         icon: SvgIcons.calendar2,
-                        onTap: () {
-                          showModalBottomSheet(
-                            context: context,
-                            shape: const RoundedRectangleBorder(
-                              borderRadius:
-                              BorderRadius.vertical(top: Radius.circular(16)),
-                            ),
-                            isScrollControlled: true,
-                            builder: (context) {
-                              return CalenderWidget(
-                                panchangData: widget.panchangData,
-                              );
-                            },
-                          );
-                        },
                       ),
                       Positioned(
-                        bottom: 3,
-                        left: 5,
+                         bottom: 3,
+                        left: 0,
                         right: 0,
-                        child: Text(
-                          currentDate,
-                          style: const TextStyle(
-                            fontSize: 8,
-                            fontWeight: FontWeight.bold,
-                            color: Colors.black,
+                        child: GestureDetector(
+                          onTap: (){
+                            showModalBottomSheet(
+                              context: context,
+                              shape: const RoundedRectangleBorder(
+                                borderRadius:
+                                BorderRadius.vertical(top: Radius.circular(16)),
+                              ),
+                              isScrollControlled: true,
+                              builder: (context) {
+                                return CalenderWidget(
+                                  panchangData: widget.panchangData,
+                                );
+                              },
+                            );
+                          },
+                          child: Center(
+                            child: Text(
+                              currentDate,
+                              style: const TextStyle(
+                                fontSize: 8,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
                           ),
                         ),
                       ),

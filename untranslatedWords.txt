@@ -29,7 +29,8 @@
     "games",
     "dailyDevotion",
     "editProfile",
-    "unfollowed"
+    "unfollowed",
+    "mythologyCaps"
   ],
 
   "kn": [
@@ -53,6 +54,7 @@
     "games",
     "dailyDevotion",
     "editProfile",
-    "unfollowed"
+    "unfollowed",
+    "mythologyCaps"
   ]
 }

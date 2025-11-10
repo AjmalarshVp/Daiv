@@ -565,7 +565,7 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                                   ),
                                 ),
                                 Text(
-                                  '₹${(widget.args.getPujariCart.totalAmount! + 50) - (isChecked ? widget.args.getPujariCart.savingsUsingMudras!.toDouble() : 0)}',
+                                  '₹${(widget.args.getPujariCart.totalAmount!) - (isChecked ? widget.args.getPujariCart.savingsUsingMudras!.toDouble() : 0)}',
                                   style: const TextStyle(
                                       fontSize: 19,
                                       fontWeight: FontWeight.w600,

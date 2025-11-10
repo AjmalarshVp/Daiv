@@ -3,13 +3,14 @@ import 'package:daiv/core/network/network_service.dart';
 import 'package:daiv/module/store/favourite/data/model/favourite_model.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 
+import '../../../products/data/model/products_model.dart' show ProductListModel;
 import 'favourite_api.dart';
 
 class FavouriteApiImpl extends FavouriteApi {
   final NetworkService networkService = NetworkService();
 
   @override
-  Future<FavouriteModel> getFavourites() async {
+  Future<ProductListModel> getFavourites() async {
     NetworkResponseModel response = await networkService.get(
       endpoint: ApiEndPoints.eCommFavourites,
     );
@@ -17,7 +18,7 @@ class FavouriteApiImpl extends FavouriteApi {
       throw response;
     }
 
-    return FavouriteModel.fromJson(response.body);
+    return ProductListModel.fromJson(response.body);
   }
 
   @override

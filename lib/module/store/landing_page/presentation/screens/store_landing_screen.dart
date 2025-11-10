@@ -242,20 +242,18 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                               ],
                             ),
                           ),
-
-                          ///this for banner (developer:AJmal)
                           BlocBuilder<BannerBloc, BannerState>(
                             builder: (context, state) {
                               return isLoadingBanner
                                   ? SizedBox(
-                                      height:
-                                          MediaQuery.of(context).size.height *
-                                              0.2,
-                                      child: Center(
-                                          child: CircularProgressIndicator(
-                                        color: Theme.of(context).primaryColor,
-                                      )),
-                                    )
+                                      // height:
+                                      //     MediaQuery.of(context).size.height *
+                                      //         0.2,
+                                      // child: Center(
+                                      //     child: CircularProgressIndicator(
+                                      //   color: Theme.of(context).primaryColor,
+                                      // )),
+                                      )
                                   : banner.isNotEmpty
                                       ? Padding(
                                           padding: EdgeInsets.only(
@@ -447,7 +445,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                                       "",
                                                   onTap: () {
                                                     context.push(
-                                                      Routes.pujaDetailScreen,
+                                                      Routes.pujariDetailScreen,
                                                       extra: PoojaDetailArgs(
                                                         pujaType: widget
                                                                 .purohitCategories![

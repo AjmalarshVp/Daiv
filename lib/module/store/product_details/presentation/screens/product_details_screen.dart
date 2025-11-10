@@ -1,6 +1,4 @@
 import 'package:daiv/config/ui_themes/style/custom_colors.dart';
-import 'package:daiv/module/pujari/presentation/screens/pujari_profile_screen.dart';
-import 'package:daiv/module/seva/presentation/widgets/custom_text_field.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/screens/arguments/cart_screen_args.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
@@ -10,7 +8,8 @@ import 'package:daiv/module/store/favourite/presentation/screens/arguments/favou
 import 'package:daiv/module/store/product_details/data/model/product_details_model.dart';
 import 'package:daiv/module/store/product_details/domain/repositories/product_details_api_impl.dart';
 import 'package:daiv/module/store/product_details/presentation/bloc/product_details_bloc.dart';
-import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
+import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart'
+    show ProductsBloc;
 import 'package:daiv/module/store/review/data/model/review_model.dart';
 import 'package:daiv/module/store/review/domain/repositories/review_api_impl.dart';
 import 'package:daiv/module/store/review/presentation/bloc/review_bloc.dart';
@@ -27,6 +26,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../store_module/presentation/widget/similar_product_widget.dart';
 import '../../../products/domain/repositories/product_api_impl.dart'
@@ -54,6 +54,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
   // bool isFav = false;
   bool isFav = false;
+  bool _isSharing = false;
   final ProductsBloc productsBloc = ProductsBloc(productApi: ProductApiImpl());
 
   void decrementQuantity() {
@@ -78,6 +79,20 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         productType: widget.args.productType ?? "",
       ),
     );
+  }
+
+  void _showOutOfStockSnackBar() {
+    CustomSnackBar(
+      context: context,
+      message: "Oops! Out of Stock",
+    ).showWarning();
+  }
+
+  void _showMaxLimitSnackBar() {
+    CustomSnackBar(
+      context: context,
+      message: "Oops! Reached Max Limit",
+    ).showWarning();
   }
 
   @override
@@ -142,8 +157,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   CustomSvgIcons(
                     onTap: () {
                       context.push(Routes.eCommFavouriteScreen,
-                          extra:
-                              FavouriteScreenArgs(context: favouriteContext,));
+                          extra: FavouriteScreenArgs(
+                            context: favouriteContext,
+                            bloc: productsBloc,
+                          ));
                     },
                     icon: SvgIcons.favIcon,
                     color: const Color(0xff67687c),
@@ -184,7 +201,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   }
                   // isFav = details.favourite ?? false;
                   bool showOff = details.sellingPrice! < details.mrp!;
-                  quantity.value = details.quantity ?? 1;
+                  quantity.value =
+                      details.quantity == 0 ? 1 : details.quantity ?? 1;
 
                   return SafeArea(
                     child: SingleChildScrollView(
@@ -289,17 +307,17 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                                     ));
                                               },
                                               child: ValueListenableBuilder(
-                                                valueListenable:favourite ,
-                                                builder: (context,value,_) {
-                                                  return SvgPicture.asset(
-                                                    (value ?? false)
-                                                        ? SvgIcons.favFilledIcon
-                                                        : SvgIcons.favIcon,
-                                                    height: 20,
-                                                    width: 20,
-                                                  );
-                                                }
-                                              ),
+                                                  valueListenable: favourite,
+                                                  builder: (context, value, _) {
+                                                    return SvgPicture.asset(
+                                                      (value ?? false)
+                                                          ? SvgIcons
+                                                              .favFilledIcon
+                                                          : SvgIcons.favIcon,
+                                                      height: 20,
+                                                      width: 20,
+                                                    );
+                                                  }),
                                             );
                                           },
                                         ),
@@ -307,10 +325,54 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                       const SizedBox(
                                         width: 20,
                                       ),
-                                      SvgPicture.asset(
-                                        SvgIcons.shareIcon,
-                                        height: 20,
-                                        width: 20,
+                                      //links and all need to update
+                                      GestureDetector(
+                                        onTap: () async {
+                                          // Prevent multiple taps
+                                          if (_isSharing) return;
+
+                                          _isSharing = true;
+
+                                          try {
+                                            String shareMessage = '''
+                                              ${details.name ?? "Product"}
+                                              Price: ₹${details.sellingPrice?.toStringAsFixed(2)}
+                                              ${details.description ?? ""}
+                                              '''
+                                                .trim();
+
+                                            // If you want to include the product image
+                                            if (details.imageUrls != null &&
+                                                details.imageUrls!.isNotEmpty) {
+                                              await Share.shareUri(
+                                                Uri.parse(
+                                                    details.imageUrls!.first),
+                                              );
+                                            } else {
+                                              await Share.share(shareMessage);
+                                            }
+                                          } catch (e) {
+                                            if (context.mounted) {
+                                              ScaffoldMessenger.of(context)
+                                                  .showSnackBar(
+                                                const SnackBar(
+                                                  content:
+                                                      Text('Unable to share'),
+                                                  duration:
+                                                      Duration(seconds: 2),
+                                                ),
+                                              );
+                                            }
+                                          } finally {
+                                            // Reset the flag after sharing is complete
+                                            _isSharing = false;
+                                          }
+                                        },
+                                        child: SvgPicture.asset(
+                                          SvgIcons.shareIcon,
+                                          height: 20,
+                                          width: 20,
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -391,57 +453,57 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                     ],
                                   ),
                                   8.hGap,
-                                  const SizedBox(height: 3),
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        // width: 240,
-                                        child: CustomTextField(
-                                          label: "Check Delivery",
-                                          keyboardType: TextInputType.number,
-                                          maxLength: 6,
-                                        ),
-                                      ),
-                                      8.wGap,
-                                      Padding(
-                                        padding: EdgeInsets.only(top: 15.h),
-                                        child: Container(
-                                          width: 95.w,
-                                          height: 50,
-                                          decoration: BoxDecoration(
-                                            borderRadius:
-                                                BorderRadius.circular(12),
-                                            gradient:
-                                                const LinearGradient(colors: [
-                                              Color(0xffAE6F29),
-                                              Color(0xffF2CF66),
-                                              Color(0xffFFD55D),
-                                              Color(0xffCD9738),
-                                            ]),
-                                            boxShadow: [
-                                              BoxShadow(
-                                                color: Colors.white
-                                                    .withOpacity(0.3),
-                                                spreadRadius: 2,
-                                                blurRadius: 8,
-                                                offset: const Offset(0, 3),
-                                              ),
-                                            ],
-                                          ),
-                                          child: const Center(
-                                            child: Text(
-                                              'Check',
-                                              style: TextStyle(
-                                                // color: Color(0xFFACAEC3),
-                                                fontSize: 14,
-                                                fontWeight: FontWeight.w700,
-                                              ),
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
+                                  //const SizedBox(height: 3),
+                                  // Row(
+                                  //   children: [
+                                  //     Expanded(
+                                  //       // width: 240,
+                                  //       child: CustomTextField(
+                                  //         label: "Check Delivery",
+                                  //         keyboardType: TextInputType.number,
+                                  //         maxLength: 6,
+                                  //       ),
+                                  //     ),
+                                  //     8.wGap,
+                                  //     Padding(
+                                  //       padding: EdgeInsets.only(top: 15.h),
+                                  //       child: Container(
+                                  //         width: 95.w,
+                                  //         height: 50,
+                                  //         decoration: BoxDecoration(
+                                  //           borderRadius:
+                                  //               BorderRadius.circular(12),
+                                  //           gradient:
+                                  //               const LinearGradient(colors: [
+                                  //             Color(0xffAE6F29),
+                                  //             Color(0xffF2CF66),
+                                  //             Color(0xffFFD55D),
+                                  //             Color(0xffCD9738),
+                                  //           ]),
+                                  //           boxShadow: [
+                                  //             BoxShadow(
+                                  //               color: Colors.white
+                                  //                   .withOpacity(0.3),
+                                  //               spreadRadius: 2,
+                                  //               blurRadius: 8,
+                                  //               offset: const Offset(0, 3),
+                                  //             ),
+                                  //           ],
+                                  //         ),
+                                  //         child: const Center(
+                                  //           child: Text(
+                                  //             'Check',
+                                  //             style: TextStyle(
+                                  //               // color: Color(0xFFACAEC3),
+                                  //               fontSize: 14,
+                                  //               fontWeight: FontWeight.w700,
+                                  //             ),
+                                  //           ),
+                                  //         ),
+                                  //       ),
+                                  //     ),
+                                  //   ],
+                                  // ),
                                   Row(
                                     children: [
                                       SvgPicture.asset(
@@ -537,15 +599,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                             return GestureDetector(
                                               onTap: quantity.value >=
                                                       details.totalStock!
-                                                  ? () {
-                                                      if (!mounted) return;
-                                                      CustomSnackBar(
-                                                              context: context,
-                                                              message:
-                                                                  "Oops! Out of Stock")
-                                                          .showWarning();
-                                                    }
-                                                  : incrementQuantity,
+                                                  ? () =>
+                                                      _showOutOfStockSnackBar()
+                                                  : quantity.value == 5
+                                                      ? _showMaxLimitSnackBar
+                                                      : incrementQuantity,
                                               child: Container(
                                                 width: 35.w,
                                                 height: 35.w,

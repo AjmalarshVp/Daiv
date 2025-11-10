@@ -59,9 +59,9 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: EdgeInsets.only(left: 7.w),
+              padding: EdgeInsets.only(left: 16.w),
               child: const Text(
-                'Puja Location',
+                'Shipping Address',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
@@ -85,19 +85,19 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                     });
 
                     return Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      padding:  EdgeInsets.symmetric(horizontal: 16.w),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Container(
                             width: MediaQuery.of(context).size.width,
                             decoration: BoxDecoration(
-                              color: const Color(0xffF6F1EB),
+                              color:  Colors.transparent,
                               borderRadius: BorderRadius.circular(12),
                               // border: Border.all(
                               //     color: Colors.brown.withOpacity(0.3)),
                             ),
-                            padding: const EdgeInsets.all(16),
+                            // padding: const EdgeInsets.all(16),
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [

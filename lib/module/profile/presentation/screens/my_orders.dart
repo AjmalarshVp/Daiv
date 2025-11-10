@@ -1,25 +1,20 @@
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
-import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
-import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:go_router/go_router.dart';
-import 'package:intl/intl.dart';
-
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
+import 'package:daiv/module/profile/data/model/order_list.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/module/profile/data/model/order_list.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../../../utils/constants/routes_name.dart';
-import '../bloc/edit_profile_bloc.dart';
-import '../arguments/pujari_order_details_args.dart';
 import '../bloc/edit_profile_bloc.dart';
 import '../bloc/edit_profile_event.dart';
 import '../bloc/edit_profile_state.dart';
-import 'booked_pujari_details.dart';
 
 class MyOrders extends StatefulWidget {
   const MyOrders({super.key});
@@ -301,10 +296,14 @@ class MyOrderCard extends StatelessWidget {
                 30.hGap,
                 CustomSvgIcons(
                   onTap: () {
+                    print('data.orderItemType');
                     print(data.orderItemType);
                     switch (data.orderItemType) {
                       case 'SEVA':
                         context.push(Routes.sevaDetailsPage, extra: data.id);
+                        break;
+                      case 'PRODUCT':
+                        context.push(Routes.pujariOrderDetailsScreen);
                         break;
                       case 'PRODUCT':
                         context.push(Routes.storeDetailsPage);
