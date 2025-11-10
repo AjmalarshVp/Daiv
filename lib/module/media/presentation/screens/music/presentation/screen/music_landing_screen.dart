@@ -112,6 +112,18 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                   if (state is FetchArtistsState) {
                       artists = state.artists;
                   }
+                  if (state is FetchMusicCategoryByIdState) {
+                    songResponseList = state.songResponseList;
+                    if(songResponseList.isNotEmpty){
+                      showCategoryMusic = true;
+                    }
+                    isCategoryLoading = false;
+                  }
+                  // else if (state is ShowLoadingIndicator) {
+                  //   isCategoryLoading = true;
+                  // } else if (state is HideLoadingIndicator) {
+                  //   isCategoryLoading = false;
+                  // }
 
 
                   return Column(
@@ -130,15 +142,17 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                                   child: CategoryGrid(
                                     selectedId: selectedTab,
                                     categories: musicCategory,
-                                    onCategorySelected: (categoryName) {
+                                    onCategorySelected: (categoryName,index) {
                                       _musicBloc.add(
                                           FetchMusicCategoryById(id: categoryName));
+                                      selectedTab= index;
                                     },
+
                                   ),
                                 ),
                                 // CreatePlaylistWidget
                                 if (showCategoryMusic) ...[
-                                  MusicList(
+                                   MusicList(
                                     categoryName: "",
                                     musicData: songResponseList,
                                   ),

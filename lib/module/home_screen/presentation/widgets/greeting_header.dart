@@ -469,7 +469,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
 
   @override
   Widget build(BuildContext context) {
-    final currentDate = DateFormat('d').format(DateTime.now()); // e.g. '28'
+    final currentDate = DateFormat('dd').format(DateTime.now()); // e.g. '28'
     final appLocalization = AppLocalizations.of(context)!;
 
     String getGreeting(BuildContext context) {

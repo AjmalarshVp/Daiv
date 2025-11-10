@@ -105,6 +105,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         .medium15!
                         .copyWith(
                           color: Colors.black,
+                fontWeight: FontWeight.w700
                         ),
           ),
       actions: action ??

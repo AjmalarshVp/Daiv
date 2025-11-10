@@ -295,12 +295,15 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                   //   productId: product.productId,
                                   //   productType: product.productType,
                                   // ));
+
                                   favBloc.add(AddFavourite(
                                       productId: product.productId,
                                       productType: product.productType));
 
+
                                   setState(() {
                                     isFav = !isFav;
+                                     widget.onFavUpdated!();
                                   });
                                   // favBloc.add(AddFavourite(
                                   //     productId: product.productId,
@@ -327,8 +330,10 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                       FavouriteState>(
                                     builder: (context, state) {
                                       return SvgPicture.asset(
-                                        widget.favList!
-                                                .contains(product.productId)
+                                        product.favourite
+                                        // isFav
+                                        // widget.favList!
+                                        //         .contains(product.productId)
                                             ? SvgIcons.favFilledIcon
                                             : SvgIcons.favIcon,
                                         height: 20,

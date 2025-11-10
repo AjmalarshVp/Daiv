@@ -57,6 +57,8 @@ class RecentVideoWidget extends StatelessWidget {
               scrollDirection: Axis.horizontal,
               itemCount: data.length,
               itemBuilder: (_, index) {
+                // print("imageUrl:"+data[index].s3ThumbPath.toString());
+                // print("imageUrl:1 "+cleanImageUrl(data[index].s3VideoPath));
                 return GestureDetector(
                   onTap: () {
                     context
@@ -64,6 +66,7 @@ class RecentVideoWidget extends StatelessWidget {
                           Routes.videoPlayerScreen,
                           extra: VideoArguments(
                             url: data[index].s3VideoPath,
+                            // url: cleanImageUrl(data[index].s3VideoPath),
                             title: data[index].title,
                             isFav: data[index].favourite,
                             id: data[index].videoId,
@@ -88,7 +91,8 @@ class RecentVideoWidget extends StatelessWidget {
                           borderRadius: BorderRadius.circular(8),
                           image: DecorationImage(
                             image: NetworkImage(
-                              data[index].s3ThumbPath,
+                              // cleanImageUrl(data[index].s3ThumbPath),
+                                data[index].s3ThumbPath
                             ),
                             fit: BoxFit.fill,
                           ),
@@ -151,5 +155,29 @@ class RecentVideoWidget extends StatelessWidget {
         ],
       ),
     );
+  }
+  String cleanImageUrl(String url) {
+    try {
+      // Parse URL safely
+      final uri = Uri.parse(url);
+
+      // Extract path parts
+      final segments = uri.pathSegments;
+
+      // Remove Unwnted segments are
+      if (segments.length >= 2 &&
+          segments[segments.length - 1] == segments[segments.length - 2]) {
+        // Remove the duplicate
+        final cleanedSegments = List<String>.from(segments)..removeLast();
+        final cleanedUri = uri.replace(pathSegments: cleanedSegments);
+        return cleanedUri.toString();
+      }
+
+      // Otherwise return original
+      return uri.toString();
+    } catch (e) {
+      debugPrint('Invalid URL: $e');
+      return url;
+    }
   }
 }
