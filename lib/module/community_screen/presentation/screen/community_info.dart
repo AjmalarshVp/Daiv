@@ -15,7 +15,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 
+import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../widget/expandable_text.dart';
 
 class CommunityInfoScreen extends StatefulWidget {
@@ -31,6 +33,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
   List<String> templeImages = [];
   bool isJoined = false;
   bool isMute = false;
+  bool _isSharing = false;
 
   @override
   void initState() {
@@ -94,7 +97,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                 const SizedBox(height: 24),
                 Padding(
                   padding:
-                      EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
+                  EdgeInsets.symmetric(horizontal: 10.w, vertical: 3.h),
                   child: Container(
                     height: 60.h,
                     child: BorderGradientButton(
@@ -107,7 +110,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                 20.hGap,
                 Padding(
                   padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
                   child: CommonElevatedButton(
                     label: appLocalization.cancel,
                     textColor: Colors.black,
@@ -149,8 +152,17 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
             onBackPressed: () {
               context.pop(isJoined);
             },
-            addNewAction: [],
-            notificationIcon: true,
+            addNewAction: [
+              CustomSvgIcons(
+                icon: SvgIcons.shareIcon, // Make sure you have a share icon
+                onTap: () {
+                  // Add your share functionality here
+                  _shareCommunity();
+                },
+              ),
+              15.wGap,
+            ],
+            // notificationIcon: true,
           ),
           body: Padding(
             padding: const EdgeInsets.only(top: 80.0),
@@ -178,7 +190,8 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${widget.community.followerCount} ${appLocalizations.members}',
+                          '${widget.community.followerCount} ${appLocalizations
+                              .members}',
                           style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ],
@@ -187,7 +200,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                   const SizedBox(height: 24),
                   Visibility(
                     visible:
-                        widget.community.templeHistory?.isNotEmpty ?? false,
+                    widget.community.templeHistory?.isNotEmpty ?? false,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -254,7 +267,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate:
-                        const SliverGridDelegateWithFixedCrossAxisCount(
+                    const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3,
                       crossAxisSpacing: 8,
                       mainAxisSpacing: 8,
@@ -269,8 +282,8 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                               image: templeImages[index], // Current image
                               allImages: templeImages, // All images
                               templeThumbImage:
-                                  widget.community.templeThumbnail?.filePath ??
-                                      '',
+                              widget.community.templeThumbnail?.filePath ??
+                                  '',
                               templeName: widget.community.templeName ?? '',
                             ),
                           );
@@ -319,7 +332,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                             },
                             activeColor: const Color(0xFFffffff),
                             activeTrackColor:
-                                const Color(0xFFCD9738).withOpacity(0.5),
+                            const Color(0xFFCD9738).withOpacity(0.5),
                             inactiveThumbColor: const Color(0xFFCD9738),
                             inactiveTrackColor: Colors.grey.shade300,
                           ),
@@ -345,36 +358,68 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
               builder: (context, state) {
                 return isJoined
                     ? Container(
-                        width: 343,
-                        height: 56,
-                        child: GradientButton(
-                          buttonText: appLocalizations.leaveChannel,
-                          onPressed: () {
-                            _showLeaveBottomSheet(
-                              context,
-                              () {
-                                context.read<CommunityBloc>().add(
-                                      JoinCommunityEvent(
-                                          widget.community.id.toString()),
-                                    );
-                                Navigator.pop(context);
-                              },
-                            );
-                          },
-                        ),
-                      )
-                    : CommonElevatedButton(
-                        label: appLocalizations.join,
-                        onPressed: () {
-                          context.read<CommunityBloc>().add(JoinCommunityEvent(
-                              widget.community.id.toString()));
+                  width: 343,
+                  height: 56,
+                  child: GradientButton(
+                    buttonText: appLocalizations.leaveChannel,
+                    onPressed: () {
+                      _showLeaveBottomSheet(
+                        context,
+                            () {
+                          context.read<CommunityBloc>().add(
+                            JoinCommunityEvent(
+                                widget.community.id.toString()),
+                          );
+                          Navigator.pop(context);
                         },
                       );
+                    },
+                  ),
+                )
+                    : CommonElevatedButton(
+                  label: appLocalizations.join,
+                  onPressed: () {
+                    context.read<CommunityBloc>().add(JoinCommunityEvent(
+                        widget.community.id.toString()));
+                  },
+                );
               },
             ),
           ),
         ),
       ),
     );
+  }
+
+  Future<void> _shareCommunity() async {
+    if (_isSharing) return;
+
+    _isSharing = true;
+
+    try {
+      final shareText = 'Check out ${widget.community
+          .templeName} community on Daiv App!\n\n'
+          'Temple: ${widget.community.templeName}\n'
+          'Members: ${widget.community.followerCount}\n'
+          'Join the community to stay connected!';
+
+      await Share.share(shareText);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Unable to share'),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
+    } finally {
+      // Reset the flag after sharing is complete - EXACT SAME PATTERN
+      if (mounted) {
+        setState(() {
+          _isSharing = false;
+        });
+      }
+    }
   }
 }

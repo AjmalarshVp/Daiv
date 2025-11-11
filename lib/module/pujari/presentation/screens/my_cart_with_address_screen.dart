@@ -169,7 +169,7 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                           );
                         },
                       ),
-                      widget.args.isOnline
+                      !widget.args.isOnline
                           ? Padding(
                               padding: EdgeInsets.symmetric(horizontal: 1.w),
                               child: BlocListener<AddressBloc, AddressState>(

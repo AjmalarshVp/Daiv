@@ -12,6 +12,7 @@ class FollowingCards extends StatelessWidget {
   final String name;
   final bool status;
   final VoidCallback onButtonPressed;
+  final VoidCallback? onTap;
   final bool isFollowWidget;
   final bool buttonLoading;
 
@@ -21,6 +22,7 @@ class FollowingCards extends StatelessWidget {
       required this.name,
       required this.status,
       required this.onButtonPressed,
+        this.onTap,
       required this.isFollowWidget,
       required this.buttonLoading});
 
@@ -37,64 +39,67 @@ class FollowingCards extends StatelessWidget {
       return baseWidth + extraWidth;
     }
 
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Row(
-            children: [
-              imagePath.isEmpty
-                  ? const CircleAvatar(
-                      radius: 23,
-                      backgroundImage: AssetImage(AssetsPath.daivLogo),
-                    )
-                  : CircleAvatar(
-                      radius: 20,
-                      backgroundImage: NetworkImage(imagePath),
-                      onBackgroundImageError: (_, __) =>
-                          const Icon(Icons.error),
-                    ),
-              20.wGap,
-              Container(
-                constraints: BoxConstraints(
-                  maxWidth: MediaQuery.of(context).size.width * 0.3,
-                ),
-                child: TextWidget(
-                  textContent:
-                      name.isEmpty ? appLocalization.unavailable : name,
-                  tStyle: style.bold14!.copyWith(
-                    color: Colors.black,
-                    overflow: TextOverflow.ellipsis,
+    return GestureDetector(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Row(
+              children: [
+                imagePath.isEmpty
+                    ? const CircleAvatar(
+                        radius: 23,
+                        backgroundImage: AssetImage(AssetsPath.daivLogo),
+                      )
+                    : CircleAvatar(
+                        radius: 20,
+                        backgroundImage: NetworkImage(imagePath),
+                        onBackgroundImageError: (_, __) =>
+                            const Icon(Icons.error),
+                      ),
+                20.wGap,
+                Container(
+                  constraints: BoxConstraints(
+                    maxWidth: MediaQuery.of(context).size.width * 0.3,
                   ),
-                ),
-              ),
-            ],
-          ),
-          buttonLoading
-              ? const CircularProgressIndicator()
-              : GestureDetector(
-                  onTap: onButtonPressed,
-                  child: GradientBorderContainer(
-                    padding: EdgeInsets.zero,
-                    // width: getLocalizationsWidth(appLocalization),
-                    width: 84.w,
-                    height: 32.h,
-                    borderRadius: 8,
-                    gradientColors: const [
-                      Color(0xFFFFEAAE),
-                      Color(0xFFCD9738),
-                    ],
-                    child: Text(
-                      isFollowWidget
-                          ? status
-                              ? appLocalization.unFollow
-                              : appLocalization.follow
-                          : appLocalization.unFollow,
+                  child: TextWidget(
+                    textContent:
+                        name.isEmpty ? appLocalization.unavailable : name,
+                    tStyle: style.bold14!.copyWith(
+                      color: Colors.black,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
                 ),
-        ],
+              ],
+            ),
+            buttonLoading
+                ? const CircularProgressIndicator()
+                : GestureDetector(
+                    onTap: onButtonPressed,
+                    child: GradientBorderContainer(
+                      padding: EdgeInsets.zero,
+                      // width: getLocalizationsWidth(appLocalization),
+                      width: 84.w,
+                      height: 32.h,
+                      borderRadius: 8,
+                      gradientColors: const [
+                        Color(0xFFFFEAAE),
+                        Color(0xFFCD9738),
+                      ],
+                      child: Text(
+                        isFollowWidget
+                            ? status
+                                ? appLocalization.unFollow
+                                : appLocalization.follow
+                            : appLocalization.unFollow,
+                      ),
+                    ),
+                  ),
+          ],
+        ),
       ),
     );
   }
