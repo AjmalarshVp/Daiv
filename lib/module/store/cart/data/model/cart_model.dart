@@ -42,6 +42,7 @@ class CartItem {
   final num finalPrice;
   final String productType;
   final double taxPriceForEachUnit;
+  final num availableStock;
 
   CartItem(
       {required this.cartItemId,
@@ -53,7 +54,8 @@ class CartItem {
       required this.sellingPrice,
       required this.finalPrice,
       required this.productType,
-      required this.taxPriceForEachUnit});
+      required this.taxPriceForEachUnit,
+      required this.availableStock});
 
   factory CartItem.fromJson(Map<String, dynamic> json) => CartItem(
         cartItemId: json["cartItemId"],
@@ -66,5 +68,6 @@ class CartItem {
         finalPrice: json["finalPrice"],
         productType: json["productType"],
         taxPriceForEachUnit: json["taxPriceForEachUnit"],
+        availableStock: json["availableStock"],
       );
 }

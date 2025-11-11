@@ -3,6 +3,7 @@ import 'package:daiv/module/pujari/presentation/arguments/my_cart_pujari_args.da
 import 'package:daiv/module/pujari/presentation/arguments/select_pujari_args.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/dummy.dart';
@@ -84,7 +85,10 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
       create: (context) => _bloc,
       child: BlocListener<PujariBloc, PujariState>(
         listener: (context, state) {
-          print("..........state.....$state");
+          if (state is BookingPujariErrorState) {
+            context.pop();
+            CustomSnackBar(context: context, message: state.error).showError();
+          }
           if (state is GetCartItemsCart) {
             print("..........${widget.mode}");
             print("..........${widget.mode}");
@@ -98,7 +102,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                 selectedPreference: selectedPreference,
                 getPujariCart: state.data,
                 dateTime: isoDateTime,
-                isOnline: widget.mode == "ONLINE" || widget.mode == "BOTH",
+                isOnline: widget.mode == "OFFLINE",
               ),
             );
           }
@@ -386,7 +390,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                     width: MediaQuery.of(context).size.width - 50.w,
                     height: 55,
                     child: CommonElevatedButton(
-                      isDisable:  selectedPreference =="",
+                      isDisable: selectedPreference == "",
                       onPressed: () {
                         _bloc.add(AddToPujariCart(
                             requestModel: BookingRequest(

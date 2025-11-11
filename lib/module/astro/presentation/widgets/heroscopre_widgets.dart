@@ -672,7 +672,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     ),
                   );
                 }),
-
+            10.hGap,
             Padding(
               padding: const EdgeInsets.only(
                 left: 15,

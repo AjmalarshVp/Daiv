@@ -13,8 +13,6 @@ import 'package:go_router/go_router.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart' as model;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-
-
 class ExploreTempleDietyStateScreen extends StatefulWidget {
   const ExploreTempleDietyStateScreen({
     super.key,
@@ -85,21 +83,35 @@ class _ExploreTempleDietyStateScreenState
                 // ),
                 child: Column(
                   children: [
-                    if (templeData != null)
+                    if (templeData == null) ...[
+                      const Center(child: CircularProgressIndicator()),
+                    ] else if (templeData!.content == null ||
+                        templeData!.content!.isEmpty) ...[
+                      const Center(
+                        child: Text(
+                          "No data available",
+                          style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w500,
+                            color: Colors.grey,
+                          ),
+                        ),
+                      ),
+                    ] else ...[
                       Expanded(
                         child: ListView.builder(
                           padding: const EdgeInsets.symmetric(
                               vertical: 10, horizontal: 15),
-                          itemCount: templeData?.content.length,
+                          itemCount: templeData!.content!.length,
                           itemBuilder: (context, index) {
-                            final temple = templeData?.content[index];
+                            final temple = templeData!.content![index];
+
                             return GestureDetector(
                               onTap: () {
                                 context.push(
                                   Routes.singleExploreTempleScreen,
                                   extra: model.SevaContent.fromJson(
-                                    temple!.toJson(),
-                                  ),
+                                      temple.toJson()),
                                 );
                               },
                               child: Container(
@@ -130,7 +142,7 @@ class _ExploreTempleDietyStateScreenState
                                             borderRadius:
                                                 BorderRadius.circular(8),
                                             child: Image.network(
-                                              temple?.templeThumbnailUrl ?? '',
+                                              temple.templeThumbnailUrl ?? '',
                                               width: double.infinity,
                                               height: 190,
                                               fit: BoxFit.cover,
@@ -153,7 +165,7 @@ class _ExploreTempleDietyStateScreenState
                                             CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            temple?.templeName ?? '',
+                                            temple.templeName ?? '',
                                             style: const TextStyle(
                                               fontSize: 16,
                                               fontWeight: FontWeight.bold,
@@ -164,7 +176,7 @@ class _ExploreTempleDietyStateScreenState
                                           Row(
                                             children: [
                                               Text(
-                                                " ${temple?.mainDeityName}",
+                                                temple.mainDeityName ?? '',
                                                 style: const TextStyle(
                                                   fontSize: 14,
                                                   color: Colors.black,
@@ -177,7 +189,7 @@ class _ExploreTempleDietyStateScreenState
                                                       icon: SvgIcons.starIcon),
                                                   const SizedBox(width: 5),
                                                   Text(
-                                                    "${temple?.rating} Ratings",
+                                                    "${temple.rating} Ratings",
                                                     style: TextStyle(
                                                       fontSize: 14,
                                                       color: Colors.grey[500],
@@ -195,7 +207,7 @@ class _ExploreTempleDietyStateScreenState
                                               const SizedBox(width: 5),
                                               Expanded(
                                                 child: Text(
-                                                  temple?.address ?? '',
+                                                  temple.address ?? '',
                                                   style: const TextStyle(
                                                     fontSize: 14,
                                                     color: Colors.black,
@@ -213,9 +225,8 @@ class _ExploreTempleDietyStateScreenState
                             );
                           },
                         ),
-                      )
-                    else
-                      const Center(child: CircularProgressIndicator()),
+                      ),
+                    ]
                   ],
                 ),
               ),

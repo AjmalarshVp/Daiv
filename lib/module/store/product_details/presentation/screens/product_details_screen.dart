@@ -8,6 +8,8 @@ import 'package:daiv/module/store/favourite/presentation/screens/arguments/favou
 import 'package:daiv/module/store/product_details/data/model/product_details_model.dart';
 import 'package:daiv/module/store/product_details/domain/repositories/product_details_api_impl.dart';
 import 'package:daiv/module/store/product_details/presentation/bloc/product_details_bloc.dart';
+import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart'
+    show ProductsBloc;
 import 'package:daiv/module/store/review/data/model/review_model.dart';
 import 'package:daiv/module/store/review/domain/repositories/review_api_impl.dart';
 import 'package:daiv/module/store/review/presentation/bloc/review_bloc.dart';
@@ -53,6 +55,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   // bool isFav = false;
   bool isFav = false;
   bool _isSharing = false;
+  final ProductsBloc productsBloc = ProductsBloc(productApi: ProductApiImpl());
 
   void decrementQuantity() {
     if (quantity.value > 1) {
@@ -76,6 +79,20 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
         productType: widget.args.productType ?? "",
       ),
     );
+  }
+
+  void _showOutOfStockSnackBar() {
+    CustomSnackBar(
+      context: context,
+      message: "Oops! Out of Stock",
+    ).showWarning();
+  }
+
+  void _showMaxLimitSnackBar() {
+    CustomSnackBar(
+      context: context,
+      message: "Oops! Reached Max Limit",
+    ).showWarning();
   }
 
   @override
@@ -140,8 +157,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   CustomSvgIcons(
                     onTap: () {
                       context.push(Routes.eCommFavouriteScreen,
-                          extra:
-                              FavouriteScreenArgs(context: favouriteContext,));
+                          extra: FavouriteScreenArgs(
+                            context: favouriteContext,
+                            bloc: productsBloc,
+                          ));
                     },
                     icon: SvgIcons.favIcon,
                     color: const Color(0xff67687c),
@@ -182,7 +201,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   }
                   // isFav = details.favourite ?? false;
                   bool showOff = details.sellingPrice! < details.mrp!;
-                  quantity.value = details.quantity ?? 1;
+                  quantity.value =
+                      details.quantity == 0 ? 1 : details.quantity ?? 1;
 
                   return SafeArea(
                     child: SingleChildScrollView(
@@ -287,17 +307,17 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                                     ));
                                               },
                                               child: ValueListenableBuilder(
-                                                valueListenable:favourite ,
-                                                builder: (context,value,_) {
-                                                  return SvgPicture.asset(
-                                                    (value ?? false)
-                                                        ? SvgIcons.favFilledIcon
-                                                        : SvgIcons.favIcon,
-                                                    height: 20,
-                                                    width: 20,
-                                                  );
-                                                }
-                                              ),
+                                                  valueListenable: favourite,
+                                                  builder: (context, value, _) {
+                                                    return SvgPicture.asset(
+                                                      (value ?? false)
+                                                          ? SvgIcons
+                                                              .favFilledIcon
+                                                          : SvgIcons.favIcon,
+                                                      height: 20,
+                                                      width: 20,
+                                                    );
+                                                  }),
                                             );
                                           },
                                         ),
@@ -579,15 +599,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                             return GestureDetector(
                                               onTap: quantity.value >=
                                                       details.totalStock!
-                                                  ? () {
-                                                      if (!mounted) return;
-                                                      CustomSnackBar(
-                                                              context: context,
-                                                              message:
-                                                                  "Oops! Out of Stock")
-                                                          .showWarning();
-                                                    }
-                                                  : incrementQuantity,
+                                                  ? () =>
+                                                      _showOutOfStockSnackBar()
+                                                  : quantity.value == 5
+                                                      ? _showMaxLimitSnackBar
+                                                      : incrementQuantity,
                                               child: Container(
                                                 width: 35.w,
                                                 height: 35.w,

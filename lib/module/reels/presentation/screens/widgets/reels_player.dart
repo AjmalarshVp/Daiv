@@ -254,7 +254,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                 //   widget.reelContent.reels.likeCount.toString(),
                                 //   style: const TextStyle(color: Colors.white),
                                 // ),
-                                if (!widget.isAdmin)
+                                // if (!widget.isAdmin)
                                   Text(
                                     currLikeCount.toString(),
                                     style: const TextStyle(color: Colors.white),
