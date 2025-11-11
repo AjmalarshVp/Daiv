@@ -62,8 +62,12 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
   List<ProductCategory> content = [];
   bool isProduct = false;
   int categoryId = 0;
+  Map<String, dynamic> selectedFilters = {};
+  ValueNotifier<SelectedCategoryModel> selectedCategory =
+      ValueNotifier(const SelectedCategoryModel(id: 0, type: ""));
 
-  ValueNotifier<int> selectedCategory = ValueNotifier(-1);
+  // ValueNotifier<int> selectedCategory = ValueNotifier(-1);
+  // ValueNotifier<String> selectedCategoryType = ValueNotifier("");
   final List<String> sortingValue = [
     "Recommended",
     "New Arrivals",
@@ -131,7 +135,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
               CustomSvgIcons(
                 onTap: () {
                   context.push(Routes.eCommFavouriteScreen,
-                      extra: FavouriteScreenArgs(context: favouriteContext));
+                      extra: FavouriteScreenArgs(context: favouriteContext, bloc: productsBloc));
                 },
                 icon: SvgIcons.favIcon,
                 color: const Color(0xff67687c),
@@ -153,7 +157,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                       // context.read<CartBloc>().add(GetCart());
 
                       productsBloc.add(GetProductsByCategory(
-                        categoryId: selectedCategory.value,
+                        categoryId: selectedCategory.value.id,
                         isProduct: isProduct,
                       ));
                     }
@@ -218,10 +222,14 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                 if (state is SamaGriList) {
                   isSamaGriLoading = false;
                   productCategories = state.productCategories;
-                  selectedCategory.value = productCategories?.first.id ?? 0;
+
+                  selectedCategory.value = SelectedCategoryModel(
+                    id: productCategories?.first.id ?? 0,
+                    type: productCategories?.first.productType ?? "",
+                  );
 
                   context.read<ProductsBloc>().add(GetProductsByCategory(
-                        categoryId: selectedCategory.value,
+                        categoryId: selectedCategory.value.id,
                         isProduct: false,
                       ));
                 }
@@ -241,12 +249,22 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                           child: Row(
                             children: List.generate(
                               content.length,
-                              (index) => ValueListenableBuilder<int>(
+                              (index) =>
+                                  ValueListenableBuilder<SelectedCategoryModel>(
                                 valueListenable: selectedCategory,
                                 builder: (_, value, __) => GestureDetector(
                                   onTap: () {
+                                    // selectedCategory.value =
+                                    //     content[index].id ?? 0;
+                                    // selectedCategoryType.value =
+                                    //     content[index].productType ?? "";
+
                                     selectedCategory.value =
-                                        content[index].id ?? 0;
+                                        SelectedCategoryModel(
+                                      id: content[index].id ?? 0,
+                                      type: content[index].productType ?? "",
+                                    );
+
                                     context
                                         .read<SortAndFilterBloc>()
                                         .add(ClearFilters());
@@ -263,8 +281,10 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                                     child: CategoryWidget(
                                       imagePath: content[index].iconUrl ?? "",
                                       categoryText: content[index].name ?? "",
-                                      isSelected: selectedCategory.value ==
-                                          content[index].id,
+                                      isSelected:
+                                          value.id == content[index].id &&
+                                              value.type ==
+                                                  content[index].productType,
                                     ),
                                   ),
                                 ),
@@ -311,7 +331,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                               context: widget.args.context,
                               onFavUpdated: () {
                                 productsBloc.add(GetProductsByCategory(
-                                  categoryId: selectedCategory.value,
+                                  categoryId: selectedCategory.value.id,
                                   isProduct: isProduct,
                                 ));
                               },
@@ -404,7 +424,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                               ),
                               onTap: () {
                                 productsBloc.add(GetProductsByCategory(
-                                  categoryId: selectedCategory.value,
+                                  categoryId: selectedCategory.value.id,
                                   isProduct: index == 0 ? false : true,
                                   sortBy: sortingKey[index],
                                 ));
@@ -418,8 +438,8 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                       }),
                       Container(
                           height: 30, width: 2, color: Colors.grey.shade300),
-                      _buildActionButton("Filter", SvgIcons.filterIcon, () {
-                        showModalBottomSheet(
+                      _buildActionButton("Filter", SvgIcons.filterIcon, ()async {
+                      final result = await   showModalBottomSheet(
                           isScrollControlled: true,
                           context: context,
                           builder: (_) => StoreFilterScreen(
@@ -427,9 +447,20 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                             categoryId: selectedCategory.value,
                             isProduct: isProduct,
                             isCategory: true,
+                            filtersValues:selectedFilters,
                           ),
                         );
+                      if (result != null && result["filters"] != null) {
+                        selectedFilters = result["filters"];
+                        // productsBloc.add(GetProductsByCategory(
+                        //   categoryId: selectedCategory.value,
+                        //   isProduct: isProduct,
+                        //   sortBy: sortingKey[index],
+                        //   filters: selectedFilters,
+                        // ));
+                      }
                       }),
+
                     ],
                   ),
                 );
@@ -441,6 +472,16 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
       ),
     );
   }
+}
+
+class SelectedCategoryModel {
+  final int id;
+  final String type;
+
+  const SelectedCategoryModel({
+    required this.id,
+    required this.type,
+  });
 }
 
 // class ProductsAndCategoryScreen extends StatefulWidget {

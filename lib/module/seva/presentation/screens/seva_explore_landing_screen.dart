@@ -30,8 +30,8 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import '../../../community_screen/presentation/bloc/community_bloc.dart';
-import '../widgets/single_explore_temple_screen_shimmer.dart';
+import 'package:daiv/module/community_screen/presentation/bloc/community_bloc.dart';
+import 'package:daiv/module/seva/presentation/widgets/single_explore_temple_screen_shimmer.dart';
 
 class SingleExploreTempleScreen extends StatefulWidget {
   const SingleExploreTempleScreen({super.key, required this.temple});
@@ -75,6 +75,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
       allTotalAmount += i.price?.toInt() ?? 0;
     }
     for (var i in AllData.donations) {
+      print("...donation......${i.price}");
       donationAmount = i.price ?? 0;
       donationId = i.itemId?.toInt() ?? 0;
       allTotalAmount += i.price?.toInt() ?? 0;
@@ -177,6 +178,19 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                       .toList();
                   calculateTotalAmount();
                 }
+
+                // setState(() {
+                //   final existing = AllData.sevas
+                //       .indexWhere((s) => s.itemName == seva.itemName);
+                //
+                //   if (existing != -1) {
+                //     AllData.sevas.removeAt(existing);
+                //   } else {
+                //     AllData.sevas.add(seva);
+                //   }
+                //   allTotalAmount = 0;
+                //   calculateTotalAmount();
+                // });
               }
             },
             builder: (context, state) {
@@ -266,7 +280,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                         ShareResult result;
                                         if (canShare) {
                                           canShare = false;
-
                                           result = await Share.share(
                                               appLocalizations.templeShare(
                                                   widget.temple.templeName ??
@@ -492,13 +505,13 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                       SevaWidget(
                         seva: templeData?.sevas ?? [],
                         toggleSeva: (seva) {
+                          print("........toggleSeva");
                           setState(() {
                             final existing = AllData.sevas
                                 .indexWhere((s) => s.itemName == seva.itemName);
+
                             if (existing != -1) {
                               AllData.sevas.removeAt(existing);
-                            } else {
-                              AllData.sevas.add(seva);
                             }
                             allTotalAmount = 0;
                             calculateTotalAmount();
@@ -515,10 +528,12 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                       DonationWidget(
                         donations: templeData?.donations ?? [],
                         onDonationAdd: (seva) {
+                          print(".........clicked...........existing....");
                           setState(() {
                             final existingIndex = AllData.donations
                                 .indexWhere((s) => s.itemId == seva.itemId);
 
+                            print(".......existing.....$existingIndex");
                             if (existingIndex != -1) {
                               final existingSeva =
                                   AllData.donations[existingIndex];
@@ -538,7 +553,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                         },
                         onDonationRemove: (itemId) {
                           setState(() {
-                            AllData.sevas
+                            AllData.donations
                                 .removeWhere((s) => s.itemId == itemId);
                             allTotalAmount = 0;
                             calculateTotalAmount();
@@ -634,58 +649,104 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                               BorderRadius.circular(20),
                                         ),
                                         child: Padding(
-                                          padding: const EdgeInsets.all(24.0),
+                                          padding: const EdgeInsets.all(4.0),
                                           child: Column(
                                             children: [
-                                              Row(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.center,
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment
-                                                        .spaceBetween,
-                                                children: [
-                                                  TextWidget(
-                                                    textContent:
-                                                        appLocalizations.review,
-                                                    tStyle:
-                                                        style.bold16!.copyWith(
-                                                      color: Colors.black,
+                                              Padding(
+                                                padding: const EdgeInsets.only(
+                                                    top: 27,
+                                                    left: 16,
+                                                    right: 16),
+                                                child: Row(
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment
+                                                          .spaceBetween,
+                                                  children: [
+                                                    TextWidget(
+                                                      textContent:
+                                                          appLocalizations
+                                                              .review,
+                                                      tStyle: style.bold16!
+                                                          .copyWith(
+                                                        color: Colors.black,
+                                                      ),
                                                     ),
-                                                  ),
-                                                  CustomSvgIcons(
-                                                    onTap: () {
-                                                      Navigator.of(sheetContext)
-                                                          .pop();
-                                                    },
-                                                    icon: SvgIcons.closeIcon,
-                                                  ),
-                                                ],
+                                                    CustomSvgIcons(
+                                                      onTap: () {
+                                                        Navigator.of(
+                                                                sheetContext)
+                                                            .pop();
+                                                      },
+                                                      icon: SvgIcons.closeIcon,
+                                                    ),
+                                                  ],
+                                                ),
                                               ),
                                               20.hGap,
                                               Expanded(
-                                                child: ListView.builder(
-                                                  itemCount:
-                                                      AllData.sevas.length,
-                                                  itemBuilder:
-                                                      (context, index) {
-                                                    final seva =
-                                                        AllData.sevas[index];
-                                                    return DonationItemCard(
-                                                      title:
-                                                          appLocalizations.seva,
-                                                      itemName: seva.itemName ??
-                                                          'Seva',
-                                                      amount:
-                                                          '₹ ${seva.price?.toString() ?? '0'}',
-                                                      onAddMorePressed: () {
-                                                        Navigator.of(context)
-                                                            .pop();
-                                                        _tabController
-                                                            .animateTo(
-                                                                0); // Seva tab
-                                                      },
-                                                    );
-                                                  },
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          left: 10, right: 10),
+                                                  child: ListView.builder(
+                                                    itemCount:
+                                                        AllData.sevas.length,
+                                                    itemBuilder:
+                                                        (context, index) {
+                                                      final seva =
+                                                          AllData.sevas[index];
+                                                      return DonationItemCard(
+                                                        title: appLocalizations
+                                                            .seva,
+                                                        itemName:
+                                                            seva.itemName ??
+                                                                'Seva',
+                                                        amount:
+                                                            '₹ ${seva.price?.toString() ?? '0'}',
+                                                        onAddMorePressed: () {
+                                                          Navigator.of(context)
+                                                              .pop();
+                                                          _tabController
+                                                              .animateTo(
+                                                                  0); // Seva tab
+                                                        },
+                                                      );
+                                                    },
+                                                  ),
+                                                ),
+                                              ),
+                                              Expanded(
+                                                child: Padding(
+                                                  padding:
+                                                      const EdgeInsets.only(
+                                                          right: 8, left: 8),
+                                                  child: ListView.builder(
+                                                    itemCount: AllData
+                                                        .donations.length,
+                                                    itemBuilder:
+                                                        (context, index) {
+                                                      final donation = AllData
+                                                          .donations[index];
+                                                      return DonationItemCard(
+                                                        title: appLocalizations
+                                                            .donation,
+                                                        itemName:
+                                                            donation.itemName ??
+                                                                'Donation',
+                                                        amount:
+                                                            '₹ ${donation.price?.toString() ?? '0'}',
+                                                        onAddMorePressed: () {
+                                                          Navigator.of(context)
+                                                              .pop();
+                                                          _tabController
+                                                              .animateTo(
+                                                                  1); // Seva tab
+                                                        },
+                                                      );
+                                                    },
+                                                  ),
                                                 ),
                                               ),
                                               10.hGap,
@@ -785,113 +846,6 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                                     },
                                   );
                                 }),
-                            // CustomSvgIcons(
-                            //   icon: SvgIcons.dropdowncollapse,
-                            //   width: 9.w,
-                            //   height: 16.h,
-                            //   onTap: () {
-                            //     showModalBottomSheet(
-                            //       context: context,
-                            //       isScrollControlled: true,
-                            //       shape: const RoundedRectangleBorder(
-                            //         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
-                            //       ),
-                            //       builder: (BuildContext sheetContext) {
-                            //         return Container(
-                            //           height: MediaQuery.of(sheetContext).size.height * 0.6,
-                            //           decoration: BoxDecoration(
-                            //             color: Colors.white,
-                            //             borderRadius: BorderRadius.circular(20),
-                            //           ),
-                            //           child: Padding(
-                            //             padding: const EdgeInsets.all(24.0),
-                            //             child: ListView(
-                            //               children: [
-                            //                 Row(
-                            //                   crossAxisAlignment: CrossAxisAlignment.center,
-                            //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            //                   children: [
-                            //                     TextWidget(
-                            //                       textContent: appLocalizations.review,
-                            //                       tStyle: style.bold16!.copyWith(color: Colors.black),
-                            //                     ),
-                            //                     CustomSvgIcons(
-                            //                       onTap: () {
-                            //                         Navigator.of(sheetContext).pop(); // ✅ Correct context
-                            //                       },
-                            //                       icon: SvgIcons.closeIcon,
-                            //                     ),
-                            //                   ],
-                            //                 ),
-                            //                 20.hGap,
-                            //                 DonationItemCard(
-                            //                   title: appLocalizations.donation,
-                            //                   itemName: 'Anna Danam',
-                            //                   amount: '₹ 2000',
-                            //                   onAddMorePressed: () {},
-                            //                 ),
-                            //                 DonationItemCard(
-                            //                   title: appLocalizations.seva,
-                            //                   itemName: 'Archana Seva',
-                            //                   amount: '₹ 800',
-                            //                   onAddMorePressed: () {},
-                            //                 ),
-                            //                 10.hGap,
-                            //                 Row(
-                            //                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            //                   children: [
-                            //                     Column(
-                            //                       children: [
-                            //                         Text(
-                            //                           '₹$allTotalAmount',
-                            //                           style: style.bold16?.copyWith(
-                            //                             fontFamily: "CabinetGrotesk",
-                            //                             fontWeight: FontWeight.w700,
-                            //                             fontSize: 18,
-                            //                           ),
-                            //                         ),
-                            //                         const Text(
-                            //                           '3 Item',
-                            //                           style: TextStyle(
-                            //                             fontSize: 16,
-                            //                             fontWeight: FontWeight.w400,
-                            //                           ),
-                            //                         ),
-                            //                       ],
-                            //                     ),
-                            //                     CustomSvgIcons(
-                            //                       icon: SvgIcons.dropdowncollapse,
-                            //                       width: 9.w,
-                            //                       height: 16.h,
-                            //                       onTap: () {},
-                            //                     ),
-                            //                     Container(
-                            //                       width: 224.w,
-                            //                       height: 70.h,
-                            //                       padding: const EdgeInsets.symmetric(
-                            //                           vertical: 10, horizontal: 5),
-                            //                       decoration: BoxDecoration(
-                            //                         borderRadius: BorderRadius.circular(12),
-                            //                       ),
-                            //                       child: CommonElevatedButton(
-                            //                         label: AppLocalizations.of(context)!.proceed,
-                            //                         isDisable: false,
-                            //                         bgColor: null,
-                            //                         onPressed: () {
-                            //
-                            //                         },
-                            //                       ),
-                            //                     ),
-                            //                   ],
-                            //                 ),
-                            //               ],
-                            //             ),
-                            //           ),
-                            //         );
-                            //       },
-                            //     );
-                            //   },
-                            // ),
                             Container(
                               width: 190.w,
                               height: 75.h,
@@ -1276,97 +1230,6 @@ class _DonationWidgetState extends State<DonationWidget> {
   }
 }
 
-// class _DonationWidgetState extends State<DonationWidget> {
-//   int? selectedIndex;
-//   int? selectedAmount;
-//   int? lastTapTime;
-//   int? doubleTapCandidate;
-//
-//   void onDonateTap(int index, int tappedAmount) {
-//     final now = DateTime.now().millisecondsSinceEpoch;
-//
-//     final isDoubleTap = selectedIndex == index &&
-//         selectedAmount == tappedAmount &&
-//         doubleTapCandidate == index &&
-//         now - (lastTapTime ?? 0) < 500;
-//
-//     final isSameAgain = selectedIndex == index && selectedAmount == tappedAmount;
-//
-//     if (isDoubleTap || isSameAgain) {
-//       // Tap again on same amount -> deselect
-//       setState(() {
-//         selectedIndex = null;
-//         selectedAmount = null;
-//       });
-//     } else {
-//       // Select new amount
-//       setState(() {
-//         selectedIndex = index;
-//         selectedAmount = tappedAmount;
-//         lastTapTime = now;
-//         doubleTapCandidate = index;
-//       });
-//
-//       widget.onDonationAdd(
-//         Seva(
-//           itemType: '',
-//           itemId: widget.donations[index].itemId,
-//           thumbnailUrl: widget.donations[index].thumbnailUrl,
-//           price: tappedAmount,
-//           description: widget.donations[index].description,
-//           itemName: widget.donations[index].itemName,
-//         ),
-//       );
-//     }
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Padding(
-//       padding: const EdgeInsets.all(8.0),
-//       child: ListView.builder(
-//         shrinkWrap: true,
-//         physics: const NeverScrollableScrollPhysics(),
-//         itemCount: widget.donations.length,
-//         itemBuilder: (context, index) {
-//           final donation = widget.donations[index];
-//           final isDisabled =
-//               selectedIndex != null && selectedIndex != index;
-//
-//           return Padding(
-//             padding: const EdgeInsets.all(6),
-//             child: Opacity(
-//               opacity: isDisabled ? 0.4 : 1.0,
-//               child: IgnorePointer(
-//                 ignoring: isDisabled,
-//                 child: Card(
-//                   elevation: selectedIndex == index ? 6 : 3,
-//                   shape: RoundedRectangleBorder(
-//                     borderRadius: BorderRadius.circular(12),
-//                   ),
-//                   child: Padding(
-//                     padding: const EdgeInsets.all(7),
-//                     child: DonationItem(
-//                       price: donation.price?.toInt() ?? 0,
-//                       imageUrl: donation.thumbnailUrl ?? '',
-//                       title: donation.itemName ?? "",
-//                       description: donation.description ?? "",
-//                       onDonateButtonClick: (amount) =>
-//                           onDonateTap(index, amount),
-//                       prices: (donation.amounts ?? [])
-//                           .map((e) => e.toInt())
-//                           .toList(),
-//                     ),
-//                   ),
-//                 ),
-//               ),
-//             ),
-//           );
-//         },
-//       ),
-//     );
-//   }
-// }
 class DonationItem extends StatelessWidget {
   final String imageUrl;
   final String title;
@@ -1488,7 +1351,7 @@ class DonationItem extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Text(
                         '₹ $amount',
-                        style: TextStyle(
+                        style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           fontSize: 14,
                           color: Colors.black87,
@@ -1506,180 +1369,7 @@ class DonationItem extends StatelessWidget {
   }
 }
 
-// class DonationItem extends StatefulWidget {
-//   final String imageUrl;
-//   final String title;
-//   final String description;
-//   final void Function(int) onDonateButtonClick;
-//   final int price;
-//   final List<int> prices;
-//   final int? selectedAmount;
-//
-//
-//
-//   const DonationItem({
-//     super.key,
-//     required this.imageUrl,
-//     required this.title,
-//     required this.description,
-//     required this.onDonateButtonClick,
-//     required this.price,
-//     required this.prices,
-//     this.selectedAmount,
-//
-//   });
-//
-//   @override
-//   State<DonationItem> createState() => _DonationItemState();
-// }
-//
-// class _DonationItemState extends State<DonationItem> {
-//   final ValueNotifier<int?> selectedIndex = ValueNotifier<int?>(null);
-//   final _donateController = TextEditingController();
-//
-//   @override
-//   void dispose() {
-//     selectedIndex.dispose();
-//     _donateController.dispose();
-//     super.dispose();
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     return Padding(
-//       padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 4.w),
-//       child: Container(
-//         width: 393.w,
-//         decoration: BoxDecoration(
-//           color: Colors.white,
-//           borderRadius: BorderRadius.circular(16),
-//         ),
-//         child: Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             Row(
-//               children: [
-//                 ClipRRect(
-//                   borderRadius: BorderRadius.circular(8),
-//                   child: Image.network(
-//                     widget.imageUrl,
-//                     height: 60.w,
-//                     width: 60.w,
-//                     fit: BoxFit.cover,
-//                     errorBuilder: (context, error, stackTrace) {
-//                       return Container(
-//                         height: 60.w,
-//                         width: 60.w,
-//                         color: Colors.grey[300],
-//                         alignment: Alignment.center,
-//                         child: Icon(
-//                           Icons.broken_image,
-//                           color: Colors.grey[700],
-//                         ),
-//                       );
-//                     },
-//                   ),
-//                 ),
-//                 // ClipRRect(
-//                 //   borderRadius: BorderRadius.circular(8),
-//                 //   child: Image.network(
-//                 //     widget.imageUrl,
-//                 //     height: 60.h,
-//                 //     width: 60.w,
-//                 //     fit: BoxFit.cover,
-//                 //   ),
-//                 // ),
-//                 const SizedBox(width: 10),
-//                 Expanded(
-//                   child: Column(
-//                     crossAxisAlignment: CrossAxisAlignment.start,
-//                     children: [
-//                       Text(
-//                         widget.title,
-//                         style: const TextStyle(
-//                           fontSize: 14,
-//                           fontWeight: FontWeight.bold,
-//                         ),
-//                       ),
-//                       const SizedBox(height: 4),
-//                       Text(
-//                         'Cause: ${widget.description}',
-//                         maxLines: 3,
-//                         overflow: TextOverflow.ellipsis,
-//                         style: const TextStyle(
-//                           fontSize: 13,
-//                           color: Colors.black,
-//                           fontWeight: FontWeight.w500,
-//                         ),
-//                       ),
-//                     ],
-//                   ),
-//                 ),
-//               ],
-//             ),
-//
-//             const SizedBox(height: 16),
-//
-//             /// Donation options with ValueListenableBuilder
-//             Container(
-//               padding: EdgeInsets.symmetric(horizontal: 0.w, vertical: 5.h),
-//               width: 323.w,
-//               child: ValueListenableBuilder<int?>(
-//                 valueListenable: selectedIndex,
-//                 builder: (context, value, _) {
-//                   return GridView.builder(
-//                     shrinkWrap: true,
-//                     physics: const NeverScrollableScrollPhysics(),
-//                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-//                       crossAxisCount: 3,
-//                       mainAxisSpacing: 10.h,
-//                       crossAxisSpacing: 10.w,
-//                       childAspectRatio: 79.w / 46.h,
-//                     ),
-//                     itemCount: widget.prices.length,
-//                     itemBuilder: (context, index) {
-//                       final amount = widget.prices[index];
-//                       final isSelected = index == value;
-//
-//                       return GestureDetector(
-//                         onTap: () {
-//                           selectedIndex.value = index;
-//                           widget.onDonateButtonClick(amount);
-//                         },
-//                         child: Container(
-//                           decoration: BoxDecoration(
-//                             color: Colors.white,
-//                             borderRadius: BorderRadius.circular(6),
-//                             border: Border.all(
-//                               color:
-//                                   isSelected ? Colors.orange : Colors.black12,
-//                               width: isSelected ? 2.w : 1.w,
-//                             ),
-//                           ),
-//                           alignment: Alignment.center,
-//                           child: Text(
-//                             '₹ $amount',
-//                             style: const TextStyle(
-//                               fontWeight: FontWeight.bold,
-//                               fontSize: 14,
-//                               color: Colors.black87,
-//                             ),
-//                           ),
-//                         ),
-//                       );
-//                     },
-//                   );
-//                 },
-//               ),
-//             )
-//           ],
-//         ),
-//       ),
-//     );
-//   }
-// }
-
-class PrasadhamWidget extends StatelessWidget {
+class PrasadhamWidget extends StatefulWidget {
   const PrasadhamWidget({
     super.key,
     required this.onTotalAmountChange1,
@@ -1690,6 +1380,13 @@ class PrasadhamWidget extends StatelessWidget {
   final void Function(int, String, int) onTotalAmountChange1;
   final void Function(int, String, int) onTotalAmountChange2;
   final List<temple.Donation> prasadhams;
+
+  @override
+  State<PrasadhamWidget> createState() => _PrasadhamWidgetState();
+}
+
+class _PrasadhamWidgetState extends State<PrasadhamWidget> {
+  bool isSevaAdded = false;
 
   @override
   Widget build(BuildContext context) {
@@ -1716,94 +1413,18 @@ class PrasadhamWidget extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  /*const Text(
-                    'Check delivery',
-                    style: TextStyle(
-                      fontSize: 18,
-                    ),
-                  ),
-                  10.hGap,
-                  Row(
-                    children: [
-                      Expanded(
-                        child: CustomTextFormField(
-                          textEditingController: TextEditingController(),
-                          hintText: 'Enter pincode',
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      ElevatedButton(
-                        onPressed: () {
-                          // Handle check pincode logic
-                          CustomSnackBar(
-                            context: context,
-                            message: 'Not able to check right now',
-                          ).showWarning();
-                        },
-                        style: ElevatedButton.styleFrom(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(8),
-                          ),
-                        ),
-                        child: const Text(
-                          'Check',
-                          style: TextStyle(
-                            color: Colors.black,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),*/
-                  // Row(
-                  //   children: [
-                  //     CustomSvgIcons(
-                  //       icon: SvgIcons.box,
-                  //     ),
-                  //     const SizedBox(width: 5),
-                  //     Text(
-                  //       appLocalization.expectedDeliveryIn7to8Days,
-                  //       style: const TextStyle(color: Colors.grey),
-                  //     ),
-                  //   ],
-                  // ),
-                  // const SizedBox(height: 10),
-                  // Product List
-                  ...List.generate(prasadhams.length, (idx) {
+                  ...List.generate(widget.prasadhams.length, (idx) {
                     return ProductItem(
-                      imageUrl: prasadhams[idx].thumbnailUrl ?? '',
-                      title: prasadhams[idx].itemName ?? '',
-                      description: prasadhams[idx].description ?? '',
-                      price: prasadhams[idx].price?.toInt() ?? 0,
-                      weight: prasadhams[idx].quantity ?? '0 grams',
+                      imageUrl: widget.prasadhams[idx].thumbnailUrl ?? '',
+                      title: widget.prasadhams[idx].itemName ?? '',
+                      description: widget.prasadhams[idx].description ?? '',
+                      price: widget.prasadhams[idx].price?.toInt() ?? 0,
+                      weight: widget.prasadhams[idx].quantity ?? '0 grams',
                       onTotalAmountChange: (v) {
-                        onTotalAmountChange1(v, 'Ladoo', 500);
+                        widget.onTotalAmountChange1(v, 'Ladoo', 500);
                       },
                     );
                   })
-                  // ProductItem(
-                  //   imageUrl:
-                  //       'https://www.ruchikrandhap.com/wp-content/uploads/2020/09/Coconut-Laddoos_1-1.jpg',
-                  //   title: 'Ladoo',
-                  //   description:
-                  //       'The Meenakshi Temple complex is literally a city – one of the largest of its kind in India and undoubtedly one of the oldest too.',
-                  //   price: 1600,
-                  //   weight: '500 grams',
-                  //   onTotalAmountChange: (v) {
-                  //     onTotalAmountChange1(v, 'Ladoo', 500);
-                  //   },
-                  // ),
-                  // ProductItem(
-                  //   imageUrl:
-                  //       'https://www.relishthebite.com/wp-content/uploads/2015/01/CurdRice-3.jpg',
-                  //   title: 'Curd Rice',
-                  //   description:
-                  //       'The Meenakshi Temple complex is literally a city – one of the largest...',
-                  //   price: 800,
-                  //   weight: '500 grams',
-                  //   onTotalAmountChange: (v) {
-                  //     onTotalAmountChange1(v, 'Curd Rice', 500);
-                  //   },
-                  // ),
                 ],
               ),
             ),
@@ -1910,81 +1531,6 @@ class _ProductItemState extends State<ProductItem> {
                   fontWeight: FontWeight.bold,
                 ),
               ),
-              /*  const SizedBox(height: 10),
-              if (isAdded)
-                Row(
-                  children: [
-                    IconButton(
-                      onPressed: () {
-                        if (quantity > 1) {
-                          setState(() {
-                            quantity--;
-                            totalAmount -= widget.price;
-                            widget.onTotalAmountChange(totalAmount);
-                          });
-                        } else {
-                          setState(() {
-                            isAdded = false;
-                          });
-                        }
-                      },
-                      icon: Container(
-                        decoration: BoxDecoration(
-                          border: Border.all(
-                            color: Theme.of(context).disabledColor,
-                          ),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        padding: const EdgeInsets.all(3),
-                        child: const Icon(Icons.remove),
-                      ),
-                    ),
-                    Text(
-                      quantity.toString().padLeft(2, '0'),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    IconButton(
-                      onPressed: () {
-                        setState(() {
-                          quantity++;
-                          if (quantity > 1) {
-                            isAdded = true;
-                          }
-                          totalAmount += widget.price;
-                          widget.onTotalAmountChange(totalAmount);
-                        });
-                      },
-                      icon: const GradientBorderContainer(
-                        borderRadius: 8,
-                        gradientColors: [
-                          Color(0xFFFFEAAE),
-                          Color(0xFFCD9738),
-                        ],
-                        padding: EdgeInsets.all(3),
-                        child: Icon(Icons.add),
-                      ),
-                    ),
-                  ],
-                )
-              else
-                GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      isAdded = true;
-                    });
-                  },
-                  child: const GradientBorderContainer(
-                    borderRadius: 8,
-                    width: 117,
-                    height: 32,
-                    gradientColors: [
-                      Color(0xFFFFEAAE),
-                      Color(0xFFCD9738),
-                    ],
-                    padding: EdgeInsets.all(3),
-                    child: Text('Add'),
-                  ),
-                ),*/
             ],
           ),
         ],
@@ -1993,7 +1539,7 @@ class _ProductItemState extends State<ProductItem> {
   }
 }
 
-class SevaWidget extends StatelessWidget {
+class SevaWidget extends StatefulWidget {
   const SevaWidget({
     super.key,
     required this.toggleSeva,
@@ -2014,6 +1560,25 @@ class SevaWidget extends StatelessWidget {
   final int cartId;
 
   @override
+  State<SevaWidget> createState() => _SevaWidgetState();
+}
+
+class _SevaWidgetState extends State<SevaWidget> {
+  bool isSevaAdded = false;
+
+  @override
+  void initState() {
+    isSevaAdded = widget.seva.any((e) => e.bookingDate != null);
+    super.initState();
+  }
+
+  void toggleSevaState() {
+    setState(() {
+      isSevaAdded = false;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final appLocalization = AppLocalizations.of(context)!;
 
@@ -2023,7 +1588,7 @@ class SevaWidget extends StatelessWidget {
         child: ListView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          itemCount: seva.length,
+          itemCount: widget.seva.length,
           itemBuilder: (BuildContext context, int index) {
             return Padding(
               padding: const EdgeInsets.all(6),
@@ -2035,32 +1600,34 @@ class SevaWidget extends StatelessWidget {
                 child: Padding(
                     padding: const EdgeInsets.all(7),
                     child: SevaItem(
-                      cartId: cartId,
-                      imageUrl: seva[index].thumbnailUrl ?? '',
-                      title: seva[index].itemName ?? '',
-                      description: seva[index].description ?? '',
-                      price: seva[index].price?.toInt() ?? 0,
+                      cartId: widget.cartId,
+                      imageUrl: widget.seva[index].thumbnailUrl ?? '',
+                      title: widget.seva[index].itemName ?? '',
+                      description: widget.seva[index].description ?? '',
+                      price: widget.seva[index].price?.toInt() ?? 0,
                       resources: [],
                       onAddItem: (v) {
-                        toggleSeva(
+                        widget.toggleSeva(
                           Seva(
                             itemType: '',
-                            itemId: seva[index].itemId,
-                            thumbnailUrl: seva[index].thumbnailUrl,
-                            price: seva[index].price,
-                            description: seva[index].description,
-                            itemName: seva[index].itemName,
+                            itemId: widget.seva[index].itemId,
+                            thumbnailUrl: widget.seva[index].thumbnailUrl,
+                            price: widget.seva[index].price,
+                            description: widget.seva[index].description,
+                            itemName: widget.seva[index].itemName,
                           ),
                         );
                       },
-                      allTotalAmount: allTotalAmount,
-                      selectedSlot: selectedSlot,
-                      temple: templeData,
-                      id: seva[index].itemId ?? 0,
-                      seva: seva[index],
-                      sevaContent: templeData,
-                      isAddedDateData: seva[index].bookingDate != null,
-                      sevaBloc: sevaBloc,
+                      allTotalAmount: widget.allTotalAmount,
+                      selectedSlot: widget.selectedSlot,
+                      temple: widget.templeData,
+                      id: widget.seva[index].itemId ?? 0,
+                      seva: widget.seva[index],
+                      sevaContent: widget.templeData,
+                      isAddedDateData: widget.seva[index].bookingDate != null,
+                      sevaBloc: widget.sevaBloc,
+                      sevaAdded: isSevaAdded,
+                      onSevaStateChange: (bool value) => toggleSevaState(),
                     )),
               ),
             );
@@ -2087,6 +1654,8 @@ class SevaItem extends StatefulWidget {
   final bool isAddedDateData;
   final SevaBloc sevaBloc;
   final int? cartId;
+  final bool sevaAdded;
+  final ValueChanged<bool> onSevaStateChange;
 
   const SevaItem(
       {super.key,
@@ -2104,7 +1673,9 @@ class SevaItem extends StatefulWidget {
       required this.sevaContent,
       required this.isAddedDateData,
       required this.sevaBloc,
-      this.cartId});
+      this.cartId,
+      required this.sevaAdded,
+      required this.onSevaStateChange});
 
   @override
   State<SevaItem> createState() => _SevaItemState();
@@ -2113,6 +1684,7 @@ class SevaItem extends StatefulWidget {
 class _SevaItemState extends State<SevaItem> {
   bool isAdded = false;
   bool isAddedDate = false;
+  bool isSevaAdded = false;
 
   @override
   void initState() {
@@ -2120,6 +1692,7 @@ class _SevaItemState extends State<SevaItem> {
       isAdded = true;
       isAddedDate = true;
     }
+    isSevaAdded = widget.sevaAdded;
     super.initState();
   }
 
@@ -2195,31 +1768,44 @@ class _SevaItemState extends State<SevaItem> {
                           ),
                         ),
                         GestureDetector(
-                          onTap: () {
-                            if (!isAdded) {
-                              widget.onAddItem(widget.price);
-                              setState(() {
-                                isAdded = true;
-                              });
-                            } else {
-                              widget.sevaBloc.add(RemoveSevaBooking(
-                                  orderId: widget.seva.orderId ?? 0,
-                                  itemId: widget.cartId ?? 0));
-                              widget.onAddItem(widget.price);
-                              setState(() {
-                                isAddedDate = false;
-                                isAdded = false;
-                              });
-                            }
-                          },
+                          onTap: (widget.sevaAdded) && !(isAdded)
+                              ? () {}
+                              : () {
+                                  if (!isAdded) {
+                                    widget.onAddItem(widget.price);
+                                    setState(() {
+                                      isAdded = true;
+                                    });
+                                  } else {
+                                    widget.sevaBloc.add(RemoveSevaBooking(
+                                        orderId: widget.seva.orderId ?? 0,
+                                        itemId: widget.cartId ?? 0));
+                                    widget.onAddItem(widget.price);
+                                    widget.onSevaStateChange(false);
+                                    setState(() {
+                                      isSevaAdded = false;
+                                      isAddedDate = false;
+                                      isAdded = false;
+                                    });
+                                  }
+                                },
                           child: GradientBorderContainer(
                             height: 32.h,
                             width: 117.w,
-                            gradientColors: const [
-                              Color(0xFFFFEAAE),
-                              Color(0xFFCD9738),
-                            ],
-                            borderRadius: 8,
+                            bgColor: (widget.sevaAdded) && !(isAdded)
+                                ? Colors.grey
+                                : Colors.white,
+                            gradientColors: (widget.sevaAdded) && !(isAdded)
+                                ? [
+                                    Colors.grey,
+                                    Colors.grey,
+                                  ]
+                                : const [
+                                    Color(0xFFFFEAAE),
+                                    Color(0xFFCD9738),
+                                  ],
+                            borderRadius:
+                                (widget.sevaAdded) && !(isAdded) ? 6 : 8,
                             padding: EdgeInsets.zero,
                             child: Text(isAdded ? 'Remove' : 'Add'),
                           ),

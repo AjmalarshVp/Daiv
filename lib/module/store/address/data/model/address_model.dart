@@ -56,7 +56,7 @@ class Address {
       state: json['state'],
       country: json['country'],
       pinCode: json['pinCode'],
-      isDefault: json['default'] ?? false,
+      isDefault: json['isDefault'] ?? false,
     );
   }
 }
@@ -94,7 +94,7 @@ class AddAddress {
       'state': state,
       'country': country,
       'pinCode': pinCode,
-      'default': isDefault,
+      'isDefault': isDefault,
     };
   }
 }

@@ -93,6 +93,39 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
             body: SingleChildScrollView(
               child: BlocBuilder<MusicBloc, MusicState>(
                 builder: (context, state) {
+                  if(state is DailyMixSongListState){
+                      dailyMixSongs = state.songs;
+                      isDailyMix = false;
+                  }
+
+                  if (state is FetchMusicCategoryState) {
+                      musicCategory = state.musicCategory;
+                      isCategoryLoading = false;
+                  } else if (state is ShowLoadingIndicator) {
+                      isCategoryLoading = true;
+                  } else if (state is HideLoadingIndicator) {
+                      isCategoryLoading = false;
+                  }
+                  if (state is FetchPopularAlbumsState) {
+                      albums = state.albums;
+                  }
+                  if (state is FetchArtistsState) {
+                      artists = state.artists;
+                  }
+                  if (state is FetchMusicCategoryByIdState) {
+                    songResponseList = state.songResponseList;
+                    if(songResponseList.isNotEmpty){
+                      showCategoryMusic = true;
+                    }
+                    isCategoryLoading = false;
+                  }
+                  // else if (state is ShowLoadingIndicator) {
+                  //   isCategoryLoading = true;
+                  // } else if (state is HideLoadingIndicator) {
+                  //   isCategoryLoading = false;
+                  // }
+
+
                   return Column(
                     children: [
                       SingleChildScrollView(
@@ -109,15 +142,17 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                                   child: CategoryGrid(
                                     selectedId: selectedTab,
                                     categories: musicCategory,
-                                    onCategorySelected: (categoryName) {
+                                    onCategorySelected: (categoryName,index) {
                                       _musicBloc.add(
                                           FetchMusicCategoryById(id: categoryName));
+                                      selectedTab= index;
                                     },
+
                                   ),
                                 ),
                                 // CreatePlaylistWidget
                                 if (showCategoryMusic) ...[
-                                  MusicList(
+                                   MusicList(
                                     categoryName: "",
                                     musicData: songResponseList,
                                   ),

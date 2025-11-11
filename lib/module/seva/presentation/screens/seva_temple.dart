@@ -299,7 +299,7 @@ class _SevaTempleScreenState extends State<SevaTempleScreen> {
           return Scaffold(
             backgroundColor: Colors.white,
             appBar: CustomAppBar(
-              title: widget.sevaArgs.temple.templeName ?? '',
+              title:widget.sevaArgs.temple.templeName ?? '',
             ),
             body: SingleChildScrollView(
               child: Column(

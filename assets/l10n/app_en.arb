@@ -162,7 +162,7 @@
   "muteNotification": "Mute Notification",
   "leaveChannel": "Leave Community",
   "community": "Temple Community",
-  "communityChannels": "Temple Communitys",
+  "communityChannels": "Temple Community",
   "exploreChannels": "Explore Channels",
   "seeMore": "See More",
   "books": "Books",
@@ -227,7 +227,7 @@
   "bringTempleCloser": "Get Sevas done on behalf of devotees with DAIV, join our spiritual platform as a Purohit or Seva Karyakarta and offer your services to devotees.",
   "registerNow": "Register Now!",
   "continueText": "Continue",
-  "pleaseSelectLanguage": "Please select a language",
+  "pleaseSelectLanguage": "Please select your preferred language",
   "home": "Home",
   "astro": "Astro",
   "mesevadia": "Media",
@@ -718,4 +718,6 @@
   "editProfile": "Edit Profile",
   "unfollowed": "Unfollowed",
   "proceedToPayment": "Proceed to Payment"
+  "proceedToPayment": "Proceed to Payment",
+  "mythologyCaps": "Mythology"
 }

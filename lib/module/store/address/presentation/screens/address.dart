@@ -365,6 +365,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   final TextEditingController phnNumber = TextEditingController();
   final ValueNotifier<bool> isDefaultAddress = ValueNotifier<bool>(false);
   final ValueNotifier<bool> isButtonEnabled = ValueNotifier<bool>(false);
+  final ValueNotifier<String?> pincodeError = ValueNotifier<String?>(null);
 
   late AddressBloc _addressBloc;
   bool locationLoadingIndicator = false;
@@ -396,6 +397,14 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     phnNumber.addListener(_validateFields);
   }
 
+  bool _isPincodeValid(String value) {
+    if (value.isEmpty) return false;
+    if (value.length != 6 || !RegExp(r'^[0-9]+$').hasMatch(value)) {
+      return false;
+    }
+    return true;
+  }
+
   void _validateFields() {
     // Check if all required fields are not empty
     isButtonEnabled.value = pinCode.text.isNotEmpty &&
@@ -405,6 +414,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         locality.text.isNotEmpty &&
         contactName.text.isNotEmpty &&
         phnNumber.text.isNotEmpty;
+    pincodeError.value == null;
   }
 
   @override
@@ -495,11 +505,35 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                           ),
                         ),
                         15.hGap,
-                        AddAddressWidget(
-                          text: appLocalization.pincode,
-                          controller: pinCode,
-                          keyboardType: TextInputType.number,
-                          fieldType: 'pincode',
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AddAddressWidget(
+                              text: appLocalization.pincode,
+                              controller: pinCode,
+                              keyboardType: TextInputType.number,
+                              fieldType: 'pincode',
+                            ),
+                            ValueListenableBuilder<String?>(
+                              valueListenable: pincodeError,
+                              builder: (context, error, _) {
+                                if (error != null) {
+                                  return Padding(
+                                    padding: const EdgeInsets.only(
+                                        top: 4.0, left: 4.0),
+                                    child: Text(
+                                      error,
+                                      style: const TextStyle(
+                                        color: Colors.red,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  );
+                                }
+                                return const SizedBox.shrink();
+                              },
+                            ),
+                          ],
                         ),
                         const SizedBox(height: 16),
                         Row(
@@ -555,6 +589,13 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                   onChanged: (newValue) {
                                     isDefaultAddress.value = newValue;
                                     // isButtonEnabled.value = true;
+                                    if (!newValue) {
+                                      isButtonEnabled.value = false;
+                                    }
+                                    // If toggle is turned ON and fields are valid, enable button
+                                    else {
+                                      _validateFields();
+                                    }
                                   },
                                   activeColor: const Color(0xFFCD9738),
                                   inactiveThumbColor: Colors.white,
@@ -602,6 +643,13 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                   isDisable: !isEnabled,
                   onPressed: isEnabled
                       ? () {
+                          if (!_isPincodeValid(pinCode.text)) {
+                            pincodeError.value =
+                                'Enter a valid 6 digit Pincode';
+                            return;
+                          }
+
+                          pincodeError.value = null;
                           if (widget.address != null) {
                             _addressBloc.add(
                               UpdateAddress(
@@ -665,6 +713,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     phnNumber.dispose();
     isDefaultAddress.dispose();
     isButtonEnabled.dispose();
+    pincodeError.dispose();
     _addressBloc.close();
     super.dispose();
   }

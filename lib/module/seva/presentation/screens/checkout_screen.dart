@@ -4,7 +4,7 @@ import 'package:daiv/module/seva/data/details_args_screen.dart';
 import 'package:daiv/module/seva/data/new_details_screen_args.dart';
 import 'package:daiv/module/seva/data/seva_cart.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
-import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/seva_explore_landing_screen.dart';
 import 'package:daiv/module/seva/presentation/widgets/donation_items_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -20,7 +20,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
-
 import '../../../../common_import.dart';
 import '../../../../core/cash_free_pg/cash_free_pg_service.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
@@ -43,7 +42,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   String redeemMudrasSelected = '';
   double totalAmount = 0;
   double shippingCharges = 50;
-  double subTotalInclTax = 100;
+  double subTotalInclTax = 0.0;
   final _hundiController = TextEditingController();
   late final SevaBloc _sevaBloc;
   bool isCartLoading = true;
@@ -130,7 +129,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 });
           }
           if (state is PaymentVerificationSevaState) {
-            if(mounted) {
+            if (mounted) {
               showDialog(
                 context: context,
                 builder: (context) {
@@ -147,6 +146,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 },
               ).then((val) {
                 if (state.data.orderStatus == 'PAID') {
+                  context.pop();
                   context.pop();
                 }
               });
@@ -210,6 +210,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 itemBuilder: (context, index) {
                                   final item =
                                       sevaCart!.donationCartItems![index];
+                                  print(
+                                      "........Dontaion........${item.amount}");
+
                                   return CustomDonationWidget(
                                     selectedDate:
                                         widget.detailScreenArgs.selectedDate!,
@@ -423,21 +426,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         Text(
-                                          'Tax (5%)',
+                                          'Tax',
                                           style: style.bold16?.copyWith(
                                             fontFamily: "CabinetGrotesk",
                                             fontWeight: FontWeight.w700,
                                             color: const Color(0xFF67687C),
                                           ),
                                         ),
-                                        // Text(
-                                        //   '₹$subTotalInclTax',
-                                        //   style: style.bold16?.copyWith(
-                                        //     fontFamily: "CabinetGrotesk",
-                                        //     fontWeight: FontWeight.w700,
-                                        //     color: const Color(0xFF67687C),
-                                        //   ),
-                                        // ),
+                                        Text(
+                                          '₹$subTotalInclTax',
+                                          style: style.bold16?.copyWith(
+                                            fontFamily: "CabinetGrotesk",
+                                            fontWeight: FontWeight.w700,
+                                            color: const Color(0xFF67687C),
+                                          ),
+                                        ),
                                       ],
                                     ),
                                   ),
@@ -457,7 +460,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                           ),
                                         ),
                                         Text(
-                                          '₹${(isChecked ? totalPrice - (sevaCart?.coinsRedeemResponse?.redeemableCoins ?? 0) + (double.tryParse(_hundiController.text) ?? 0) : totalPrice + (double.tryParse(_hundiController.text) ?? 0)).toStringAsFixed(2)}',
+                                          '₹${(isChecked ? totalPrice - (sevaCart?.coinsRedeemResponse?.redeemableCoins ?? 0) + (hundiAmount ?? 0) : totalPrice + (hundiAmount ?? 0)).toStringAsFixed(2)}',
                                           style: style.bold18?.copyWith(
                                             fontFamily: "CabinetGrotesk",
                                             fontWeight: FontWeight.w700,
@@ -487,7 +490,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 _sevaBloc.add(InitiatePaymentSeva(
                     id: sevaCart?.cartId ?? 0,
                     mudraUsed: isChecked,
-                    hundiAmount: int.parse(_hundiController.text)));
+                    hundiAmount: _hundiController.text.isNotEmpty
+                        ? int.parse(_hundiController.text)
+                        : 0));
               },
             ),
           ),

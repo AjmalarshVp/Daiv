@@ -1,4 +1,5 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/store/address/data/model/address_model.dart';
 import 'package:daiv/module/store/address/domain/address_repo_impl.dart';
 import 'package:daiv/module/store/address/presentation/bloc/address_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -115,35 +116,6 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                       ),
                     ),
                   ),
-
-                  // Container(
-                  //   height: 60,
-                  //
-                  //   decoration: BoxDecoration(
-                  //       borderRadius: const BorderRadius.all(Radius.circular(10)),
-                  //       border: Border.all(color: Colors.grey)),
-                  //   child: SizedBox(
-                  //     height: 52.h,
-                  //     child: Padding(
-                  //       padding: const EdgeInsets.only(left: 20),
-                  //       child: Row(
-                  //         mainAxisAlignment: MainAxisAlignment.start,
-                  //         children: [
-                  //           Text(
-                  //             appLocalization.addNewAddress,
-                  //             style: const TextStyle(fontWeight: FontWeight.w700),
-                  //           ),
-                  //           5.wGap,
-                  //           const Icon(
-                  //             Icons.add,
-                  //             color: Color(0xff67687C),
-                  //             size: 25.0,
-                  //           ),
-                  //         ],
-                  //       ),
-                  //     ),
-                  //   ),
-                  // ),
                 ),
                 22.hGap,
                 BlocProvider(
@@ -153,22 +125,46 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                       if (state is AddressDeletedState) {
                         _bloc.add(GetAllAddress());
                       }
+                      if (state is AddressUpdatedState) {
+                        _bloc.add(GetAllAddress());
+                      }
                     },
                     child: BlocBuilder<AddressBloc, AddressState>(
                       builder: (context, state) {
                         if (state is ShippingAddressState) {
+                          final addresses = state.addresses.addresses;
+                          final defaultIndex =
+                              addresses.indexWhere((e) => e.isDefault);
+                          _isSwitched.value =
+                              defaultIndex != -1 ? defaultIndex : 0;
                           return SizedBox(
                             height: 605.h,
                             child: ListView.separated(
                               itemCount: state.addresses.addresses.length,
                               itemBuilder: (context, index) {
                                 final data = state.addresses.addresses[index];
-                                if (data.isDefault) {
-                                  _isSwitched.value = index;
-                                }
+                                // if (data.isDefault) {
+                                //   _isSwitched.value = index;
+                                // }
                                 return GestureDetector(
                                   onTap: () {
                                     _isSwitched.value = index;
+                                    _bloc.add(
+                                      UpdateAddress(
+                                        id: data.addressId.toString(),
+                                        address: AddAddress(
+                                          name: data.name,
+                                          phoneNumber: data.phoneNumber,
+                                          addressLine1: data.addressLine1,
+                                          addressLine2: data.addressLine2,
+                                          city: data.city,
+                                          state: data.state,
+                                          country: 'India',
+                                          pinCode: data.pinCode,
+                                          isDefault: true,
+                                        ),
+                                      ),
+                                    );
                                   },
                                   child: Row(
                                     crossAxisAlignment:

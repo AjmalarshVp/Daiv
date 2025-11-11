@@ -108,268 +108,280 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
             notificationIcon: true,
             cartIcon: true,
           ),
-          body: SafeArea(
-            child: CustomScrollView(
-              controller: _scrollController,
-              // Assign the scroll controller here
-              slivers: [
-                SliverPersistentHeader(
-                  pinned: true,
-                  delegate: SearchBarDelegate(isPinned: isSearchBarPinned),
-                ),
-                // Conditionally render the ListView.builder based on whether data is available
-                exploreTemples == null || exploreTemples!.content.isEmpty
-                    ? const SliverFillRemaining(
-                        child: Center(
-                            child:
-                                CircularProgressIndicator()), // Or a message like "No temples found"
-                      )
-                    : SliverToBoxAdapter(
-                        child: ListView.builder(
-                          // Set shrinkWrap and physics to allow it to be nested in CustomScrollView
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          padding: const EdgeInsets.all(16),
-                          itemCount: exploreTemples!.content.length,
-                          // Use exploreTemples here
-                          itemBuilder: (context, index) {
-                            final temple = exploreTemples!
-                                .content[index]; // Use exploreTemples here
-                            return GestureDetector(
-                              onTap: !AuthService.isLoggedIn
-                                  ? () => showLoginPromptDialog(context)
-                                  : () => context
-                                      .push(
-                                        Routes.singleExploreTempleScreen,
-                                        extra: temple,
-                                      )
-                                      .then(
-                                        (value) => sevaBloc
-                                            .add(GetAllExploreTempleEvent()),
+          body: PopScope(
+            canPop: false,
+            onPopInvokedWithResult: (r, v) {
+              sevaBloc.add(GetAllExploreTempleEvent());
+              context.pop();
+            },
+            child: SafeArea(
+              child: CustomScrollView(
+                controller: _scrollController,
+                // Assign the scroll controller here
+                slivers: [
+                  SliverPersistentHeader(
+                    pinned: true,
+                    delegate: SearchBarDelegate(isPinned: isSearchBarPinned),
+                  ),
+                  // Conditionally render the ListView.builder based on whether data is available
+                  exploreTemples == null || exploreTemples!.content.isEmpty
+                      ? const SliverFillRemaining(
+                          child: Center(
+                              child:
+                                  CircularProgressIndicator()), // Or a message like "No temples found"
+                        )
+                      : SliverToBoxAdapter(
+                          child: ListView.builder(
+                            // Set shrinkWrap and physics to allow it to be nested in CustomScrollView
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            padding: const EdgeInsets.all(16),
+                            itemCount: exploreTemples!.content.length,
+                            // Use exploreTemples here
+                            itemBuilder: (context, index) {
+                              final temple = exploreTemples!
+                                  .content[index]; // Use exploreTemples here
+                              return GestureDetector(
+                                onTap: !AuthService.isLoggedIn
+                                    ? () => showLoginPromptDialog(context)
+                                    : () => context
+                                        .push(
+                                          Routes.singleExploreTempleScreen,
+                                          extra: temple,
+                                        )
+                                        .then(
+                                          (value) => sevaBloc
+                                              .add(GetAllExploreTempleEvent()),
+                                        ),
+                                child: Container(
+                                  margin:
+                                      const EdgeInsets.symmetric(vertical: 10),
+                                  padding: const EdgeInsets.all(10),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(16),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.grey.withOpacity(0.3),
+                                        blurRadius: 5,
+                                        spreadRadius: 2,
+                                        offset: const Offset(0, 3),
                                       ),
-                              child: Container(
-                                margin:
-                                    const EdgeInsets.symmetric(vertical: 10),
-                                padding: const EdgeInsets.all(10),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  borderRadius: BorderRadius.circular(16),
-                                  boxShadow: [
-                                    BoxShadow(
-                                      color: Colors.grey.withOpacity(0.3),
-                                      blurRadius: 5,
-                                      spreadRadius: 2,
-                                      offset: const Offset(0, 3),
-                                    ),
-                                  ],
-                                ),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(12.0),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Stack(
-                                        children: [
-                                          ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(8),
-                                            child: Image.network(
-                                              temple.templeThumbnailUrl ?? '',
-                                              // 'temple' is now non-null
-                                              width: double.infinity,
-                                              height: 190,
-                                              fit: BoxFit.fill,
-                                            ),
-                                          ),
-                                          BlocBuilder<SevaBloc, SevaState>(
-                                            builder: (context, state) {
-                                              return Positioned(
-                                                right: 10,
-                                                top: 10,
-                                                child: GestureDetector(
-                                                  onTap: !AuthService.isLoggedIn
-                                                      ? () =>
-                                                          showLoginPromptDialog(
-                                                              context)
-                                                      : () {
-                                                          context
-                                                              .read<SevaBloc>()
-                                                              .add(
-                                                                AddTempleToFavEvent(
-                                                                  temple
-                                                                      .templeId
-                                                                      .toString(),
-                                                                ),
-                                                              );
-
-                                                          setState(() {
-                                                            loadingTempleId =
-                                                                temple.templeId;
-
-                                                            final current =
-                                                                favMap[temple
-                                                                        .templeId] ??
-                                                                    false;
-                                                            favMap[temple
-                                                                    .templeId!] =
-                                                                !current;
-                                                            likedList[index] =
-                                                                !likedList[
-                                                                    index];
-                                                          });
-
-                                                          String
-                                                              bottomSheetText =
-                                                              likedList[index]
-                                                                  ? "Added to Favorites"
-                                                                  : "Removed from Favorites";
-
-                                                          String
-                                                              bottomSheetIcon =
-                                                              likedList[index]
-                                                                  ? SvgIcons
-                                                                      .checkicon
-                                                                  : SvgIcons
-                                                                      .cross_icon;
-
-                                                          showModalBottomSheet(
-                                                            context: context,
-                                                            isDismissible:
-                                                                false,
-                                                            shape:
-                                                                const RoundedRectangleBorder(
-                                                              borderRadius:
-                                                                  BorderRadius
-                                                                      .vertical(
-                                                                top: Radius
-                                                                    .circular(
-                                                                        20),
-                                                              ),
-                                                            ),
-                                                            builder: (context) {
-                                                              Future.delayed(
-                                                                  Duration(
-                                                                      seconds:
-                                                                          2),
-                                                                  () {
-                                                                Navigator.of(
-                                                                        context)
-                                                                    .pop();
-                                                              });
-
-                                                              return Container(
-                                                                height: 110.h,
-                                                                alignment:
-                                                                    Alignment
-                                                                        .center,
-                                                                child: Row(
-                                                                  mainAxisAlignment:
-                                                                      MainAxisAlignment
-                                                                          .center,
-                                                                  children: [
-                                                                    CustomSvgIcons(
-                                                                      icon:
-                                                                          bottomSheetIcon,
-                                                                      height:
-                                                                          25.h,
-                                                                      width:
-                                                                          25.w,
-                                                                    ),
-                                                                    10.wGap,
-                                                                    Text(
-                                                                      bottomSheetText,
-                                                                      style: Theme.of(
-                                                                              context)
-                                                                          .extension<
-                                                                              TextStyleThemeExtension>()
-                                                                          ?.bold18!,
-                                                                    ),
-                                                                  ],
-                                                                ),
-                                                              );
-                                                            },
-                                                          );
-                                                        },
-                                                  child: firstFavLoading ||
-                                                          isFavLoading &&
-                                                              loadingTempleId ==
-                                                                  temple
-                                                                      .templeId
-                                                      ? const SizedBox(
-                                                          height: 10,
-                                                          width: 10,
-                                                          child:
-                                                              CircularProgressIndicator(),
-                                                        )
-                                                      : CustomSvgIcons(
-                                                          icon: likedList[index]
-                                                              ? SvgIcons
-                                                                  .favFilledIcon
-                                                              : SvgIcons
-                                                                  .heartIcon,
-                                                        ),
-                                                ),
-                                              );
-                                            },
-                                          ),
-                                        ],
-                                      ),
-                                      const SizedBox(height: 10),
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            temple.templeName ?? '',
-                                            style: style.bold16?.copyWith(
-                                              fontFamily: "CabinetGrotesk",
-                                              fontWeight: FontWeight.w700,
-                                            ),
-                                          ),
-                                          8.hGap,
-                                          Row(
-                                            children: [
-                                              Text(
-                                                " ${temple.mainDeityName}",
-                                                style: const TextStyle(
-                                                  fontSize: 14,
-                                                  color: Colors.black,
-                                                  fontWeight: FontWeight.w400,
-                                                ),
+                                    ],
+                                  ),
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(12.0),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Stack(
+                                          children: [
+                                            ClipRRect(
+                                              borderRadius:
+                                                  BorderRadius.circular(8),
+                                              child: Image.network(
+                                                temple.templeThumbnailUrl ?? '',
+                                                // 'temple' is now non-null
+                                                width: double.infinity,
+                                                height: 190,
+                                                fit: BoxFit.fill,
                                               ),
-                                              const SizedBox(width: 10),
-                                            ],
-                                          ),
-                                          8.hGap,
-                                          Row(
-                                            children: [
-                                              CustomSvgIcons(
-                                                  icon: SvgIcons.location_icon),
-                                              4.wGap,
-                                              Expanded(
-                                                child: Text(
-                                                  temple.address ?? '',
+                                            ),
+                                            BlocBuilder<SevaBloc, SevaState>(
+                                              builder: (context, state) {
+                                                return Positioned(
+                                                  right: 10,
+                                                  top: 10,
+                                                  child: GestureDetector(
+                                                    onTap: !AuthService
+                                                            .isLoggedIn
+                                                        ? () =>
+                                                            showLoginPromptDialog(
+                                                                context)
+                                                        : () {
+                                                            context
+                                                                .read<
+                                                                    SevaBloc>()
+                                                                .add(
+                                                                  AddTempleToFavEvent(
+                                                                    temple
+                                                                        .templeId
+                                                                        .toString(),
+                                                                  ),
+                                                                );
+
+                                                            setState(() {
+                                                              loadingTempleId =
+                                                                  temple
+                                                                      .templeId;
+
+                                                              final current =
+                                                                  favMap[temple
+                                                                          .templeId] ??
+                                                                      false;
+                                                              favMap[temple
+                                                                      .templeId!] =
+                                                                  !current;
+                                                              likedList[index] =
+                                                                  !likedList[
+                                                                      index];
+                                                            });
+
+                                                            String
+                                                                bottomSheetText =
+                                                                likedList[index]
+                                                                    ? "Added to Favorites"
+                                                                    : "Removed from Favorites";
+
+                                                            String
+                                                                bottomSheetIcon =
+                                                                likedList[index]
+                                                                    ? SvgIcons
+                                                                        .checkicon
+                                                                    : SvgIcons
+                                                                        .cross_icon;
+
+                                                            showModalBottomSheet(
+                                                              context: context,
+                                                              isDismissible:
+                                                                  false,
+                                                              shape:
+                                                                  const RoundedRectangleBorder(
+                                                                borderRadius:
+                                                                    BorderRadius
+                                                                        .vertical(
+                                                                  top: Radius
+                                                                      .circular(
+                                                                          20),
+                                                                ),
+                                                              ),
+                                                              builder:
+                                                                  (context) {
+                                                                Future.delayed(
+                                                                    const Duration(
+                                                                        seconds:
+                                                                            2),
+                                                                    () {
+                                                                  Navigator.of(
+                                                                          context)
+                                                                      .pop();
+                                                                });
+
+                                                                return Container(
+                                                                  height: 110.h,
+                                                                  alignment:
+                                                                      Alignment
+                                                                          .center,
+                                                                  child: Row(
+                                                                    mainAxisAlignment:
+                                                                        MainAxisAlignment
+                                                                            .center,
+                                                                    children: [
+                                                                      CustomSvgIcons(
+                                                                        icon:
+                                                                            bottomSheetIcon,
+                                                                        height:
+                                                                            25.h,
+                                                                        width:
+                                                                            25.w,
+                                                                      ),
+                                                                      10.wGap,
+                                                                      Text(
+                                                                        bottomSheetText,
+                                                                        style: Theme.of(context)
+                                                                            .extension<TextStyleThemeExtension>()
+                                                                            ?.bold18!,
+                                                                      ),
+                                                                    ],
+                                                                  ),
+                                                                );
+                                                              },
+                                                            );
+                                                          },
+                                                    child: firstFavLoading ||
+                                                            isFavLoading &&
+                                                                loadingTempleId ==
+                                                                    temple
+                                                                        .templeId
+                                                        ? const SizedBox(
+                                                            height: 10,
+                                                            width: 10,
+                                                            child:
+                                                                CircularProgressIndicator(),
+                                                          )
+                                                        : CustomSvgIcons(
+                                                            icon: likedList[
+                                                                    index]
+                                                                ? SvgIcons
+                                                                    .favFilledIcon
+                                                                : SvgIcons
+                                                                    .heartIcon,
+                                                          ),
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                          ],
+                                        ),
+                                        const SizedBox(height: 10),
+                                        Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              temple.templeName ?? '',
+                                              style: style.bold16?.copyWith(
+                                                fontFamily: "CabinetGrotesk",
+                                                fontWeight: FontWeight.w700,
+                                              ),
+                                            ),
+                                            8.hGap,
+                                            Row(
+                                              children: [
+                                                Text(
+                                                  " ${temple.mainDeityName}",
                                                   style: const TextStyle(
-                                                    fontSize: 12,
+                                                    fontSize: 14,
                                                     color: Colors.black,
                                                     fontWeight: FontWeight.w400,
                                                   ),
                                                 ),
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    ],
+                                                const SizedBox(width: 10),
+                                              ],
+                                            ),
+                                            8.hGap,
+                                            Row(
+                                              children: [
+                                                CustomSvgIcons(
+                                                    icon:
+                                                        SvgIcons.location_icon),
+                                                4.wGap,
+                                                Expanded(
+                                                  child: Text(
+                                                    temple.address ?? '',
+                                                    style: const TextStyle(
+                                                      fontSize: 12,
+                                                      color: Colors.black,
+                                                      fontWeight:
+                                                          FontWeight.w400,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          ],
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
-                              ),
-                            );
-                          },
+                              );
+                            },
+                          ),
                         ),
-                      ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

@@ -39,7 +39,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool favIcon;
   final bool cartIcon;
   final Widget? titleWidget;
-
+ 
   CustomAppBar({
     super.key,
     required this.title,
@@ -105,6 +105,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                         .medium15!
                         .copyWith(
                           color: Colors.black,
+                fontWeight: FontWeight.w700
                         ),
           ),
       actions: action ??

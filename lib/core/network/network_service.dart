@@ -1,3 +1,4 @@
+import 'package:daiv/config/environment/environment.dart';
 import 'package:dio/dio.dart';
 
 import 'app_config.dart';
@@ -21,7 +22,7 @@ class NetworkService {
   final int outOfScopeErrorCode = 998;
 
   final _dio = Dio(BaseOptions(
-    baseUrl: AppConfig.baseUrl,
+    baseUrl: Environment.baseUrl,
     connectTimeout: const Duration(seconds: 60),
     receiveTimeout: const Duration(seconds: 60),
     sendTimeout: const Duration(seconds: 60),

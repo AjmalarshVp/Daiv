@@ -61,7 +61,7 @@ class SamajiriCardWidget extends StatelessWidget {
                           style: style.bold12!
                               .copyWith(fontWeight: FontWeight.w800),
                         ),
-                        Text("Starts from: ${price}", style: style.regular11),
+                        Text("Starts from: ₹$price", style: style.regular11),
                       ],
                     ),
                   ),

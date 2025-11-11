@@ -59,18 +59,18 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: EdgeInsets.only(left: 7.w),
+              padding: EdgeInsets.only(left: 16.w),
               child: const Text(
                 'Shipping Address',
                 style: TextStyle(
                   fontSize: 18,
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w700,
                   color: Colors.black,
                   fontFamily: 'CabinetGrotesk',
                 ),
               ),
             ),
-            10.hGap,
+            8.hGap,
             BlocBuilder<AddressBloc, AddressState>(
               builder: (context, state) {
                 if (state is ShippingAddressState) {
@@ -85,67 +85,68 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                     });
 
                     return Padding(
-                      padding: const EdgeInsets.only(bottom: 16.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.transparent,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        width: MediaQuery.of(context).size.width - 40,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
+                      padding:  EdgeInsets.symmetric(horizontal: 16.w),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                              color:  Colors.transparent,
+                              borderRadius: BorderRadius.circular(12),
+                              // border: Border.all(
+                              //     color: Colors.brown.withOpacity(0.3)),
+                            ),
+                            // padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                TextWidget(
+                                  textContent:
+                                      '${defaultAddress.addressLine1}, ${defaultAddress.addressLine2}, ${defaultAddress.city ?? ""}, ${defaultAddress.state ?? ""} - ${defaultAddress.pinCode}',
+                                  tStyle: style.medium14Black!.copyWith(
+                                    color: Colors.black,
+                                    height: 1.5,
+                                  ),
+                                  tAlign: TextAlign.start,
+                                ),
+                                5.hGap,
+                                if (defaultAddress.phoneNumber.isNotEmpty)
                                   TextWidget(
                                     textContent:
-                                        defaultAddress.name ?? "No Name",
-                                    tStyle: style.bold14!,
+                                        'Contact - ${defaultAddress.phoneNumber}',
+                                    tStyle: style.medium14!
+                                        .copyWith(color: Colors.black),
                                   ),
-                                  7.wGap,
-                                  const Spacer(),
-                                ],
-                              ),
-                              5.hGap,
-                              TextWidget(
-                                textContent:
-                                    '${defaultAddress.addressLine1}, ${defaultAddress.addressLine2} ${defaultAddress.pinCode}',
-                                tStyle: style.medium14Black!
-                                    .copyWith(color: Colors.black),
-                                overFlow: TextOverflow.ellipsis,
-                              ),
-                              5.hGap,
-                              TextWidget(
-                                textContent: defaultAddress.addressLine2,
-                                tStyle: style.medium14!,
-                              ),
-                              10.hGap,
-                              Align(
-                                alignment: Alignment.centerRight,
-                                child: GestureDetector(
-                                  onTap: () async {
-                                    final result = await context
-                                        .push(Routes.ecommAddressLandingScreen);
-                                    if (result == true) {
-                                      context
-                                          .read<AddressBloc>()
-                                          .add(GetAllAddress());
-                                    }
-                                  },
-                                  child: const Text(
-                                    "Change Address",
-                                    style: TextStyle(
-                                        color: Color(0xffA06329),
-                                        fontSize: 15,
-                                        decoration: TextDecoration.underline),
-                                  ),
+                              ],
+                            ),
+                          ),
+                          8.hGap,
+                          Align(
+                            alignment: Alignment.centerRight,
+                            child: GestureDetector(
+                              onTap: () async {
+                                final result = await context
+                                    .push(Routes.ecommAddressLandingScreen);
+                                if (result == true) {
+                                  context
+                                      .read<AddressBloc>()
+                                      .add(GetAllAddress());
+                                }
+                              },
+                              child: const Text(
+                                "Change Address",
+                                style: TextStyle(
+                                  color: Color(0xffA06329),
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w500,
+                                  decoration: TextDecoration.underline,
+                                  fontFamily: 'CabinetGrotesk',
                                 ),
                               ),
-                            ],
+                            ),
                           ),
-                        ),
+                        ],
                       ),
                     );
                   } else {
@@ -159,7 +160,7 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                 );
               },
             ),
-            1.hGap,
+            15.hGap,
           ],
         ),
       ),

@@ -38,7 +38,7 @@ class ProductApiImpl extends ProductApi {
         : {"productType": "PRODUCT", "subCategoryIds": subCategoryId};
     NetworkResponseModel response = await networkService.get(
       endpoint:
-          ApiEndPoints.eCommProductsBySubCategory(subCategoryId, category),
+          ApiEndPoints.eCommProductsBySubCategory(subCategoryId, 0),
       queryParameters: queryParams,
     );
     if (response.error) {

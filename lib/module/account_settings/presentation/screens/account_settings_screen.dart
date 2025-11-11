@@ -1,15 +1,12 @@
-import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/astro/presentation/screens/astro_details_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
 class AccountSettingsScreen extends StatelessWidget {
   const AccountSettingsScreen({super.key});
@@ -23,10 +20,8 @@ class AccountSettingsScreen extends StatelessWidget {
 
     return CustomScaffold(
       appBar: CustomAppBar(
-
-          title: appLocalization.accountSettings,),
-
-
+        title: appLocalization.accountSettings,
+      ),
       body: SafeArea(
         child: Stack(
           children: [
@@ -55,7 +50,7 @@ class AccountSettingsScreen extends StatelessWidget {
                     onTap: () {
                       context.push(Routes.ecommAddressLandingScreen);
                     },
-                    title: appLocalization.accountSettings,
+                    title: appLocalization.addressSettings,
                   ),
                   20.hGap,
                   SettingWidget(
@@ -64,7 +59,7 @@ class AccountSettingsScreen extends StatelessWidget {
                     onTap: () {
                       context.push(Routes.deleteAccLandingScreen);
                     },
-                    title:  appLocalization.deleteAccount,
+                    title: appLocalization.deleteAccount,
                   ),
                   20.hGap,
                 ],

@@ -25,8 +25,8 @@ class ApiEndPoints {
   // static const getCalendarEvents = "calendar/get/all";
   // static const getCalendarEventsdates = "calendar/get/by-month";
 
-  static const getCalendarEvents = "calendar/get/by/date";
-  static const getCalendarEventsdates = "calendar/get/all";
+  static const getCalendarEvents = "calendar/get/by/date/user";
+  static const getCalendarEventsdates = "calendar/user/get/all";
 
   static const postUpdateUserProfile = "user/profiles/update";
   static const postSendOtp = "user/profiles/send/otp";
@@ -37,7 +37,7 @@ class ApiEndPoints {
   static const postQuizAnswer = "quiz/question/answer";
   static const addReels = "reels/upload";
   static const getMyReels = "reels/all";
-  static const musicCategory = "song/category/all";
+  static const musicCategory = "song/category/all/user";//"song/category/all";
   static const musicCategoryById = "song/category/songs";
   static const createPlayList = "song/playlist/create";
   static const getAllPlayList = "song/all/playlist";
@@ -81,7 +81,7 @@ class ApiEndPoints {
   static const getBookCategories = "books/categories";
   static const getBookPreviewById = "books/category";
   static const getAboutBook = "books/";
-  static const continueBookRead = "books/continue-reading";
+  static const continueBookRead = "books/continue/reading";
   static const getBookContent = "books/chapters/";
   static const getCommunities = "temple/user/temple";
   static const joinCommunity = "temple/join/";
@@ -119,7 +119,7 @@ class ApiEndPoints {
   static const addBookFavorite = "books/favorite/create";
   static const removeBookFavorite = "books/favorites/";
   static const likeCommunity = "community/post/like/";
-  static const addBookToContinueReading = "books/continue-reading/add";
+  static const addBookToContinueReading = "books/continue/reading/add";
   static const getJumbleWordsLevelsAndDetails = "game/jumble/level";
   static const getTryBhagya = "bhagya/chakra/all";
   static const postBhagya = "bhagya/chakra/spin/award";
@@ -202,6 +202,7 @@ class ApiEndPoints {
   // static String bookHomePuja = 'specialPuja/user/book';
   static String homePujaPaymentVerification = 'specialPuja/user/booking/status';
   static String fetchOrderList = 'e-commerce/order/orders';
+  static String commonBanner = 'home/banners/user/all';
 
   static String fetchSevaOrderDetails(int id) =>
       'temple/user/order/seva/order/$id';

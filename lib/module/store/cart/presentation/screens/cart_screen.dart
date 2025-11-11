@@ -23,512 +23,6 @@ import '../../../product_details/presentation/screens/arguments/product_details_
 import '../widgets/cart_screen_shimmer.dart';
 import 'arguments/cart_screen_args.dart';
 
-// class CartScreen extends StatefulWidget {
-//   const CartScreen({required this.args, super.key});
-//
-//   final CartScreenArgs args;
-//
-//   @override
-//   State<CartScreen> createState() => _CartScreenState();
-// }
-//
-// class _CartScreenState extends State<CartScreen> {
-//   ValueNotifier<bool> isDisabled = ValueNotifier(true);
-//   num finalPrice = 0;
-//   bool isChecked = true;
-//   double mudraCoin = 0;
-//   late CartBloc cartBloc;
-//   late CartModel localCartItems;
-//   bool isCartLoading = true;
-//   List<CartItem> cartItems = [];
-//   Map<String, int> localQuantities = {};
-//
-//   @override
-//   void initState() {
-//     super.initState();
-//     final cartBloc = BlocProvider.of<CartBloc>(widget.args.context);
-//     cartBloc.add(GetCart()); // Called once
-//   }
-//
-//   void _updatePriceTotals() {
-//     final updatedTotals = cartItems.map((item) {
-//       final key = "${item.productId}-${item.productType}";
-//       final qty = localQuantities[key] ?? 0;
-//       final price = item.sellingPrice * qty;
-//       final tax = item.taxPriceForEachUnit.toInt() * qty;
-//       return {
-//         "totalPrice": price,
-//         "totalTax": tax,
-//       };
-//     }).toList();
-//
-//     final totalPrice =
-//         updatedTotals.fold<num>(0, (sum, e) => sum + e["totalPrice"]!);
-//     final totalTax =
-//         updatedTotals.fold<num>(0, (sum, e) => sum + e["totalTax"]!);
-//
-//     context.read<PriceupdateBloc>().add(UpdateProductPrice(
-//           totalPrice: totalPrice.toInt(),
-//           totalTax: totalTax.toInt(),
-//         ));
-//   }
-//
-//   @override
-//   Widget build(BuildContext context) {
-//     final themeData = Theme.of(context);
-//     return CustomScaffold(
-//       appBar: CustomAppBar(
-//         title: "My Cart",
-//         leadingWidget: BackButton(
-//           onPressed: () {
-//             context.pop(true);
-//           },
-//         ),
-//       ),
-//       body: MultiBlocProvider(
-//           providers: [
-//             BlocProvider.value(
-//               value: BlocProvider.of<CartBloc>(widget.args.context)
-//                 ..add(GetCart()),
-//             ),
-//             BlocProvider(
-//               create: (context) => PriceupdateBloc(),
-//             ),
-//           ],
-//           child: BlocListener<CartBloc, CartState>(
-//             listener: (context, state) {
-//               if (state is Cart) {
-//                 if (isCartLoading) {
-//                   cartItems = List.from(state.data.cartItems);
-//                   localCartItems = state.data;
-//                   isCartLoading = false;
-//
-//                   localQuantities.clear();
-//                   for (var item in cartItems) {
-//                     final key = "${item.productId}-${item.productType}";
-//                     localQuantities[key] = item.quantity;
-//                   }
-//                 } else {
-//                   for (var item in state.data.cartItems) {
-//                     final key = "${item.productId}-${item.productType}";
-//                     localQuantities[key] = item.quantity;
-//                   }
-//                 }
-//                 _updatePriceTotals();
-//               }
-//             },
-//             child: BlocBuilder<CartBloc, CartState>(
-//               builder: (context, state) {
-//                 return isCartLoading
-//                     ? const Center(child: CircularProgressIndicator())
-//                     : cartItems.isNotEmpty && !isCartLoading
-//                         ? SingleChildScrollView(
-//                             child: SafeArea(
-//                               child: Padding(
-//                                 padding: const EdgeInsets.all(8.0),
-//                                 child: Column(
-//                                   children: [
-//                                     ListView.builder(
-//                                       addAutomaticKeepAlives: false,
-//                                       shrinkWrap: true,
-//                                       physics:
-//                                           const NeverScrollableScrollPhysics(),
-//                                       itemCount: cartItems.length,
-//                                       itemBuilder: (context, index) {
-//                                         final item = cartItems[index];
-//                                         final key =
-//                                             "${item.productId}-${item.productType}";
-//                                         final localQty = localQuantities[key] ??
-//                                             item.quantity;
-//
-//                                         mudraCoin =
-//                                             localCartItems.mudraSavings ?? 0;
-//                                         finalPrice =
-//                                             cartItems[index].sellingPrice *
-//                                                 cartItems[index].quantity;
-//                                         return Column(
-//                                           children: [
-//                                             Padding(
-//                                               padding:
-//                                                   const EdgeInsets.all(8.0),
-//                                               child: MyCartWidget(
-//                                                 cartImage:
-//                                                     cartItems[index].image,
-//                                                 cartPrize: cartItems[index]
-//                                                     .sellingPrice,
-//                                                 cartRating: "",
-//                                                 cartName: cartItems[index]
-//                                                     .productName,
-//                                                 cartDelivery: cartItems[index]
-//                                                     .productName,
-//                                                 cartOffer: cartItems[index]
-//                                                     .productName,
-//
-//                                                 // cartItems[index].quantity,
-//                                                 productType: cartItems[index]
-//                                                     .productType,
-//                                                 productId:
-//                                                     cartItems[index].productId,
-//                                                 mrp: cartItems[index].price,
-//                                                 tax: cartItems[index]
-//                                                     .taxPriceForEachUnit
-//                                                     .toInt(),
-//                                                 onTap: () {
-//                                                   context.push(
-//                                                       Routes
-//                                                           .productDetailsScreen,
-//                                                       extra:
-//                                                           ProductDetailsScreenArgs(
-//                                                         productId:
-//                                                             localCartItems
-//                                                                 .cartItems[
-//                                                                     index]
-//                                                                 .productId,
-//                                                         context: context,
-//                                                         productType:
-//                                                             localCartItems
-//                                                                 .cartItems[
-//                                                                     index]
-//                                                                 .productType,
-//                                                       ));
-//                                                 },
-//                                                 increment: () {
-//                                                   setState(() {
-//                                                     localQuantities[key] =
-//                                                         localQty + 1;
-//                                                   });
-//                                                   context
-//                                                       .read<CartBloc>()
-//                                                       .add(AddToCart(
-//                                                         productId:
-//                                                             item.productId,
-//                                                         quantity:
-//                                                             localQuantities[
-//                                                                 key]!,
-//                                                         productType:
-//                                                             item.productType,
-//                                                       ));
-//                                                   _updatePriceTotals();
-//                                                 },
-//                                                 decrement: () {
-//                                                   if (localQty > 1) {
-//                                                     setState(() {
-//                                                       localQuantities[key] =
-//                                                           localQty - 1;
-//                                                     });
-//
-//                                                     context
-//                                                         .read<CartBloc>()
-//                                                         .add(AddToCart(
-//                                                           productId:
-//                                                               item.productId,
-//                                                           quantity:
-//                                                               localQuantities[
-//                                                                   key]!,
-//                                                           productType:
-//                                                               item.productType,
-//                                                         ));
-//                                                   } else {
-//                                                     // Save quantity = 0 before removing from map
-//                                                     final zeroQty = 0;
-//
-//                                                     setState(() {
-//                                                       cartItems.removeWhere((e) =>
-//                                                           e.productId ==
-//                                                               item.productId &&
-//                                                           e.productType ==
-//                                                               item.productType);
-//                                                       localQuantities
-//                                                           .remove(key);
-//                                                     });
-//
-//                                                     context
-//                                                         .read<CartBloc>()
-//                                                         .add(AddToCart(
-//                                                           productId:
-//                                                               item.productId,
-//                                                           quantity: zeroQty,
-//                                                           productType:
-//                                                               item.productType,
-//                                                         ));
-//                                                   }
-//
-//                                                   _updatePriceTotals(); // This must be outside both branches
-//                                                 },
-//
-//                                                 itemAddedIntCard: localQty,
-//                                                 // quantity: localQty, itemAddedIntCard: null,
-//                                               ),
-//                                             ),
-//                                             15.hGap,
-//                                           ],
-//                                         );
-//                                       },
-//                                     ),
-//                                     const SizedBox(height: 1),
-//                                     Padding(
-//                                       padding:
-//                                           EdgeInsets.symmetric(horizontal: 1.w),
-//                                       child: ShippingAddressScreen(
-//                                         redeemText:
-//                                             "Redeem ${localCartItems.mudraSavings ?? 0} Mudras",
-//                                       ),
-//                                     ),
-//                                     0.hGap,
-//                                     Padding(
-//                                       padding: const EdgeInsets.symmetric(
-//                                           horizontal: 12.0),
-//                                       child: Container(
-//                                         height: 60.h,
-//                                         decoration: BoxDecoration(
-//                                           gradient: const LinearGradient(
-//                                             colors: [
-//                                               Color(0xFFAE6F29),
-//                                               Color(0xFFF2CF66),
-//                                               Color(0xFFFFEAAE),
-//                                               Color(0xFFCD9738),
-//                                             ],
-//                                           ),
-//                                           borderRadius:
-//                                               BorderRadius.circular(8),
-//                                         ),
-//                                         padding: const EdgeInsets.all(1.5),
-//                                         child: Container(
-//                                           decoration: BoxDecoration(
-//                                             color: Colors.white,
-//                                             borderRadius:
-//                                                 BorderRadius.circular(8),
-//                                           ),
-//                                           padding: const EdgeInsets.symmetric(
-//                                               horizontal: 12, vertical: 8),
-//                                           child: Row(
-//                                             mainAxisAlignment:
-//                                                 MainAxisAlignment.spaceBetween,
-//                                             children: [
-//                                               Row(
-//                                                 children: [
-//                                                   Image.asset(
-//                                                     AssetsPath.mudrapng,
-//                                                     height: 20,
-//                                                     width: 20,
-//                                                     fit: BoxFit.contain,
-//                                                   ),
-//                                                   const SizedBox(width: 8),
-//                                                   Text(
-//                                                     "Redeem ${localCartItems.mudraSavings ?? 0} Mudras",
-//                                                     style: const TextStyle(
-//                                                         fontSize: 16,
-//                                                         fontWeight:
-//                                                             FontWeight.bold,
-//                                                         color: Colors.black,
-//                                                         fontFamily:
-//                                                             "CabinetGrotesk"),
-//                                                   ),
-//                                                 ],
-//                                               ),
-//                                               GestureDetector(
-//                                                 onTap: () {
-//                                                   setState(() {
-//                                                     isChecked = !isChecked;
-//                                                   });
-//                                                 },
-//                                                 child: SvgPicture.asset(
-//                                                   isChecked
-//                                                       ? SvgIcons.checkicon
-//                                                       : SvgIcons.checkbox2,
-//                                                   height: 24,
-//                                                   width: 24,
-//                                                   color: isChecked
-//                                                       ? Colors.green
-//                                                       : Colors.black,
-//                                                 ),
-//                                               ),
-//                                             ],
-//                                           ),
-//                                         ),
-//                                       ),
-//                                     ),
-//                                     30.hGap,
-//                                     const Padding(
-//                                       padding: EdgeInsets.only(left: 12.0),
-//                                       child: Align(
-//                                         alignment: Alignment.centerLeft,
-//                                         child: Text(
-//                                           'Bill Summary',
-//                                           style: TextStyle(
-//                                               fontSize: 18,
-//                                               fontWeight: FontWeight.w700,
-//                                               color: Colors.black,
-//                                               fontFamily: "CabinetGrotesk"),
-//                                         ),
-//                                       ),
-//                                     ),
-//                                     const SizedBox(height: 12),
-//                                     Padding(
-//                                       padding: const EdgeInsets.only(
-//                                           right: 12, left: 12),
-//                                       child: Column(
-//                                         children: [
-//                                           Row(
-//                                             mainAxisAlignment:
-//                                                 MainAxisAlignment.spaceBetween,
-//                                             children: [
-//                                               const Text(
-//                                                 "Item Total ",
-//                                                 style: TextStyle(
-//                                                   fontSize: 16,
-//                                                   fontWeight: FontWeight.w400,
-//                                                   fontFamily: "Manrope",
-//                                                   color: Colors.black,
-//                                                 ),
-//                                               ),
-//                                               BlocBuilder<PriceupdateBloc,
-//                                                   PriceupdateState>(
-//                                                 builder: (context, state) {
-//                                                   if (state
-//                                                       is UpdateProductPriceState) {
-//                                                     return Text(
-//                                                       ' ₹${state.totalPrice}',
-//                                                       style: const TextStyle(
-//                                                           fontWeight:
-//                                                               FontWeight.bold),
-//                                                     );
-//                                                   }
-//                                                   return const SizedBox();
-//                                                 },
-//                                               ),
-//                                             ],
-//                                           ),
-//                                           10.hGap,
-//                                           Row(
-//                                             mainAxisAlignment:
-//                                                 MainAxisAlignment.spaceBetween,
-//                                             children: [
-//                                               const Text(
-//                                                 "Tax ",
-//                                                 style: TextStyle(
-//                                                   fontSize: 16,
-//                                                   fontWeight: FontWeight.w400,
-//                                                   fontFamily: "Manrope",
-//                                                   color: Color(0xff8C5E26),
-//                                                 ),
-//                                               ),
-//                                               BlocBuilder<PriceupdateBloc,
-//                                                   PriceupdateState>(
-//                                                 builder: (context, state) {
-//                                                   if (state
-//                                                       is UpdateProductPriceState) {
-//                                                     return Text(
-//                                                       ' ₹${state.tax}',
-//                                                       style: const TextStyle(
-//                                                           fontWeight:
-//                                                               FontWeight.bold),
-//                                                     );
-//                                                   }
-//                                                   return const SizedBox();
-//                                                 },
-//                                               ),
-//                                             ],
-//                                           ),
-//                                           10.hGap,
-//                                           const Row(
-//                                             mainAxisAlignment:
-//                                                 MainAxisAlignment.spaceBetween,
-//                                             children: [
-//                                               Text(
-//                                                 "Saving using Daiv  Mudras ",
-//                                                 style: TextStyle(
-//                                                   fontSize: 16,
-//                                                   fontWeight: FontWeight.w400,
-//                                                   fontFamily: "Manrope",
-//                                                   color: Colors.black,
-//                                                 ),
-//                                               ),
-//                                               Text(
-//                                                 "-50",
-//                                                 style: TextStyle(
-//                                                     fontSize: 17,
-//                                                     fontWeight: FontWeight.w600,
-//                                                     color: Color(0xff47B881),
-//                                                     fontFamily:
-//                                                         "CabinetGrotesk"),
-//                                               )
-//                                             ],
-//                                           ),
-//                                           10.hGap,
-//                                           Row(
-//                                             mainAxisAlignment:
-//                                                 MainAxisAlignment.spaceBetween,
-//                                             children: [
-//                                               const Text(
-//                                                 "Total Amount",
-//                                                 style: TextStyle(
-//                                                   fontSize: 16,
-//                                                   fontWeight: FontWeight.w600,
-//                                                   fontFamily: "Manrope",
-//                                                   color: Colors.black,
-//                                                 ),
-//                                               ),
-//                                               BlocBuilder<PriceupdateBloc,
-//                                                   PriceupdateState>(
-//                                                 builder: (context, state) {
-//                                                   if (state
-//                                                       is UpdateProductPriceState) {
-//                                                     return Text(
-//                                                       '₹${(state.totalPrice + state.tax) - (isChecked ? mudraCoin : 0)}',
-//                                                       style: const TextStyle(
-//                                                           fontSize: 19,
-//                                                           fontWeight:
-//                                                               FontWeight.w600,
-//                                                           fontFamily:
-//                                                               "CabinetGrotesk"),
-//                                                     );
-//                                                   }
-//                                                   return const SizedBox();
-//                                                 },
-//                                               ),
-//                                             ],
-//                                           ),
-//                                         ],
-//                                       ),
-//                                     ),
-//                                     130.hGap
-//                                   ],
-//                                 ),
-//                               ),
-//                             ),
-//                           )
-//                         : const Center(
-//                             child: Text("No item FOund"),
-//                           );
-//               },
-//             ),
-//           )),
-//       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-//       floatingActionButton: Container(
-//         color: Colors.transparent,
-//         child: Container(
-//           height: 110.h,
-//           decoration: const BoxDecoration(
-//               borderRadius: BorderRadius.only(
-//                   topRight: Radius.circular(15), topLeft: Radius.circular(15)),
-//               color: Colors.white),
-//           child: Padding(
-//             padding: const EdgeInsets.all(8.0),
-//             child: Center(
-//               child: CommonElevatedButton(
-//                 width: MediaQuery.of(context).size.width,
-//                 onPressed: () {},
-//                 label: 'Proceed to Checkout',
-//               ),
-//             ),
-//           ),
-//         ),
-//       ),
-//     );
-//   }
-// }
-
 class CircularButtonColorChange extends StatefulWidget {
   const CircularButtonColorChange({super.key, this.isSelected});
 
@@ -595,7 +89,6 @@ class _CircularButtonColorChangeState extends State<CircularButtonColorChange> {
   }
 }
 
-// --- CartScreen.dart ---
 class CartScreen extends StatefulWidget {
   const CartScreen({required this.args, super.key});
 
@@ -616,27 +109,14 @@ class _CartScreenState extends State<CartScreen> {
   late CartBloc cartBloc;
   int addressIdPayment = 0;
 
+  // bool isButtonEnable = true;
+  final ValueNotifier<bool> isButtonEnable = ValueNotifier(false);
+
   @override
   void initState() {
     super.initState();
-    _updatePriceTotals();
     cartBloc = BlocProvider.of<CartBloc>(widget.args.context);
-
     cartBloc.add(GetCart());
-  }
-
-  void handleQuantityChange(
-      String key, int productId, String productType, int newQuantity) {
-    setState(() {
-      localQuantities[key] = newQuantity;
-    });
-
-    BlocProvider.of<CartBloc>(context).add(
-      AddToCart(
-          productId: productId,
-          quantity: newQuantity,
-          productType: productType),
-    );
   }
 
   void _updatePriceTotals() {
@@ -661,13 +141,13 @@ class _CartScreenState extends State<CartScreen> {
       create: (context) => PriceupdateBloc(),
       child: PopScope(
         canPop: false,
-        onPopInvoked: (v) => context.pop(true),
+        onPopInvokedWithResult: (v, r) {
+          context.pop(true);
+        },
         child: CustomScaffold(
           appBar: CustomAppBar(
             title: "My Cart",
-            leadingWidget: BackButton(
-              onPressed: () => context.pop(true),
-            ),
+            leadingWidget: BackButton(onPressed: () => context.pop(true)),
           ),
           body: MultiBlocProvider(
             providers: [
@@ -678,42 +158,30 @@ class _CartScreenState extends State<CartScreen> {
               BlocProvider(create: (_) => PriceupdateBloc()),
             ],
             child: BlocListener<CartBloc, CartState>(
-              listener: (context, state) {
-                print("....statacart........$state");
+              listener: (context, state) async {
                 if (state is PaymentSession) {
                   CashFreePaymentService service = CashFreePaymentService();
                   service.startPayment(
-                      orderId: state.data.cashFreeOrderId ?? "",
-                      sessionId: state.data.paymentSessionId ?? "",
-                      onSuccess: (String text) {
-                        print("....payment Failed...su.....");
-                        // if (mounted) {
-                        //   CustomSnackBar(message: text, context: context)
-                        //       .showSuccess();
-                        // }
-
-                        cartBloc.add(VerifyPaymentEvent(
-                            id: state.data.cashFreeOrderId ?? ""));
-                      },
-                      onError: (_, text) {
-                        if (mounted) {
-                          CustomSnackBar(message: text, context: context)
-                              .showError();
-                        }
-                        print("....payment Failed....Error....");
-                      });
+                    orderId: state.data.cashFreeOrderId ?? "",
+                    sessionId: state.data.paymentSessionId ?? "",
+                    onSuccess: (String text) {
+                      cartBloc.add(
+                        VerifyPaymentEvent(
+                          id: state.data.cashFreeOrderId ?? "",
+                        ),
+                      );
+                    },
+                    onError: (_, text) {
+                      if (mounted) {
+                        CustomSnackBar(message: text, context: context)
+                            .showError();
+                      }
+                    },
+                  );
                 }
-                if (state is PaymentErrorState) {
-                  if (mounted) {
-                    CustomSnackBar(message: state.data, context: context)
-                        .showError();
-                  }
 
-                  print(".......aaaa${state.data}");
-                }
                 if (state is PaymentVerificationState) {
                   if (!mounted) return;
-
                   showDialog(
                     context: context,
                     builder: (dialogContext) {
@@ -722,53 +190,33 @@ class _CartScreenState extends State<CartScreen> {
                           Navigator.of(dialogContext).pop();
                         }
                       });
-
                       return CustomSuccessDialog(
                         amount: state.data.orderAmount ?? '',
                         isSuccess: state.data.orderStatus == 'PAID',
                       );
                     },
-                  ).then((val) {
+                  ).then((_) {
                     if (mounted && state.data.orderStatus == 'PAID') {
-                      if (Navigator.of(context).canPop()) {
-                        Navigator.of(context).pop();
-                      }
+                      context.pop();
                     }
                   });
-
-                  // if(mounted) {
-                  //   showDialog(
-                  //     context: context,
-                  //     builder: (context) {
-                  //       Future.delayed(const Duration(seconds: 3), () {
-                  //         if (context.canPop()) {
-                  //           context.pop();
-                  //         }
-                  //       });
-                  //
-                  //       return CustomSuccessDialog(
-                  //         amount: state.data.orderAmount ?? '',
-                  //         isSuccess: state.data.orderStatus == 'PAID',
-                  //       );
-                  //     },
-                  //   ).then((val) {
-                  //     if (state.data.orderStatus == 'PAID') {
-                  //       context.pop();
-                  //     }
-                  //   });
-                  // }
                 }
+
                 if (state is Cart) {
+                  if (state.data.cartItems.isNotEmpty) {
+                    isButtonEnable.value = true;
+                  }
                   if (isCartLoading) {
                     cartItems = List.from(state.data.cartItems);
                     localCartItems = state.data;
                     isCartLoading = false;
-
                     localQuantities.clear();
+
                     for (var item in cartItems) {
                       final key = "${item.productId}-${item.productType}";
                       localQuantities[key] = item.quantity;
                     }
+                    _updatePriceTotals();
                   } else {
                     for (var item in state.data.cartItems) {
                       final key = "${item.productId}-${item.productType}";
@@ -782,121 +230,134 @@ class _CartScreenState extends State<CartScreen> {
                   if (isCartLoading) {
                     return const CartShimmer();
                   }
+
                   if (cartItems.isEmpty) {
+                    isButtonEnable.value = false;
+
                     return const Center(child: Text("No item Found"));
                   }
-                  //return const CartShimmer();
 
                   return SingleChildScrollView(
                     child: Column(
                       children: [
+                        // --- Cart List ---
                         ListView.builder(
-                            itemCount: cartItems.length,
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemBuilder: (context, index) {
-                              final item = cartItems[index];
-                              final key =
-                                  "${item.productId}-${item.productType}";
-                              final localQty =
-                                  localQuantities[key] ?? item.quantity;
+                          itemCount: cartItems.length,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemBuilder: (context, index) {
+                            final item = cartItems[index];
+                            final key = "${item.productId}-${item.productType}";
+                            final localQty =
+                                localQuantities[key] ?? item.quantity;
 
-                              return KeyedSubtree(
-                                key: ValueKey(key),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: MyCartWidget(
-                                      cartImage: item.image,
-                                      cartPrize: item.sellingPrice,
-                                      cartRating: "",
-                                      cartName: item.productName,
-                                      cartDelivery: item.productName,
-                                      cartOffer: item.productName,
-                                      quantity: localQty,
-                                      productType: item.productType,
-                                      productId: item.productId,
-                                      mrp: item.price,
-                                      tax: item.taxPriceForEachUnit.toInt(),
-                                      onTap: () {
-                                        context.push(
-                                          Routes.productDetailsScreen,
-                                          extra: ProductDetailsScreenArgs(
-                                            productId: item.productId,
-                                            productType: item.productType,
-                                            context: context,
-                                          ),
-                                        );
-                                      },
-                                      increment: () {
-                                        print(
-                                            "............${localQuantities[key]!}");
-
-                                        localQuantities[key] = localQty + 1;
-                                        print(
-                                            "............${localQuantities[key]!}");
-                                        setState(() {});
-
-                                        _updatePriceTotals();
-                                        print(
-                                            "............${localQuantities[key]!}");
-                                        context.read<CartBloc>().add(AddToCart(
-                                              productId: item.productId,
-                                              quantity: localQuantities[key]!,
-                                              productType: item.productType,
-                                            ));
-                                      },
-                                      decrement: () {
-                                        _updatePriceTotals();
-                                        if (localQty > 1) {
-                                          setState(() {
-                                            localQuantities[key] = localQty - 1;
-                                          });
-                                          context
-                                              .read<CartBloc>()
-                                              .add(AddToCart(
-                                                productId: item.productId,
-                                                quantity: localQuantities[key]!,
-                                                productType: item.productType,
-                                              ));
-                                        } else {
-                                          // Quantity becomes zero, remove item completely
-                                          setState(() {
-                                            cartItems.removeWhere((e) =>
-                                                e.productId == item.productId &&
-                                                e.productType ==
-                                                    item.productType);
-                                            localQuantities.remove(key);
-                                          });
-                                          context
-                                              .read<CartBloc>()
-                                              .add(AddToCart(
-                                                productId: item.productId,
-                                                quantity: 0,
-                                                productType: item.productType,
-                                              ));
-                                        }
-
-                                        // _updatePriceTotals();
-                                      }
-
-                                      // decrement: () {
-                                      //   if (localQty > 0) {
-                                      //     setState(() {
-                                      //       localQuantities[key] = localQty - 1;
-                                      //     });
-                                      //     context.read<CartBloc>().add(AddToCart(
-                                      //           productId: item.productId,
-                                      //           quantity: localQuantities[key]!,
-                                      //           productType: item.productType,
-                                      //         ));
-                                      //     _updatePriceTotals();
-                                      //   }
-                                      // },
+                            return KeyedSubtree(
+                              key: ValueKey(key),
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: MyCartWidget(
+                                  cartImage: item.image,
+                                  cartPrize: item.sellingPrice,
+                                  cartRating: "",
+                                  cartName: item.productName,
+                                  cartDelivery: item.productName,
+                                  cartOffer: item.productName,
+                                  quantity: localQty,
+                                  productType: item.productType,
+                                  productId: item.productId,
+                                  mrp: item.price,
+                                  tax: item.taxPriceForEachUnit.toInt(),
+                                  onTap: () {
+                                    context.push(
+                                      Routes.productDetailsScreen,
+                                      extra: ProductDetailsScreenArgs(
+                                        productId: item.productId,
+                                        productType: item.productType,
+                                        context: context,
                                       ),
+                                    );
+                                  },
+                                  increment: () {
+                                    final currentQty =
+                                        localQuantities[key] ?? 1;
+
+                                    if (currentQty >= item.availableStock) {
+                                      CustomSnackBar(
+                                        context: context,
+                                        message: "Out Of stock",
+                                      ).showWarning();
+                                      return;
+                                    }
+
+                                    final newQty = currentQty + 1;
+                                    setState(() {
+                                      localQuantities[key] = newQty;
+                                    });
+
+                                    _updatePriceTotals();
+
+                                    context.read<CartBloc>().add(AddToCart(
+                                          productId: item.productId,
+                                          quantity: newQty,
+                                          productType: item.productType,
+                                        ));
+                                  },
+                                  decrement: () {
+                                    final currentQty =
+                                        localQuantities[key] ?? 1;
+
+                                    if (currentQty > 1) {
+                                      // Just decrease the quantity
+                                      final newQty = currentQty - 1;
+                                      setState(() {
+                                        localQuantities[key] = newQty;
+                                      });
+                                      _updatePriceTotals();
+
+                                      context.read<CartBloc>().add(AddToCart(
+                                            productId: item.productId,
+                                            quantity: newQty,
+                                            productType: item.productType,
+                                          ));
+                                    } else {
+                                      // Quantity reaches 0 → remove the item completely
+                                      setState(() {
+                                        cartItems.removeWhere((e) =>
+                                            e.productId == item.productId &&
+                                            e.productType == item.productType);
+                                        localQuantities.remove(key);
+
+                                        // ✅ Disable checkout button when no items remain
+                                        if (cartItems.isEmpty) {
+                                          isButtonEnable.value = false;
+                                        }
+                                      });
+
+                                      _updatePriceTotals();
+
+                                      // Inform backend about removal
+                                      context.read<CartBloc>().add(AddToCart(
+                                            productId: item.productId,
+                                            quantity: 0,
+                                            productType: item.productType,
+                                          ));
+
+                                      // Optional: feedback message
+                                      CustomSnackBar(
+                                        context: context,
+                                        message: "Item removed from cart",
+                                      ).showWarning();
+                                    }
+                                  },
                                 ),
-                              );
-                            }),
+                              ),
+                            );
+                          },
+                        ),
+
                         20.hGap,
+
+                        // --- Address Section ---
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 1.w),
                           child: ShippingAddressScreen(
@@ -904,11 +365,11 @@ class _CartScreenState extends State<CartScreen> {
                                 "Redeem ${localCartItems.mudraSavings ?? 0} Mudras",
                             onAddressFetched: (addressId) {
                               addressIdPayment = int.parse(addressId);
-                              // Example: _selectedAddressId = addressId;
                             },
                           ),
                         ),
-                        0.hGap,
+
+                        // --- Redeem Mudras ---
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12.0),
                           child: Container(
@@ -942,16 +403,16 @@ class _CartScreenState extends State<CartScreen> {
                                         AssetsPath.mudrapng,
                                         height: 20,
                                         width: 20,
-                                        fit: BoxFit.contain,
                                       ),
                                       const SizedBox(width: 8),
                                       Text(
                                         "Redeem ${localCartItems.mudraSavings ?? 0} Mudras",
                                         style: const TextStyle(
-                                            fontSize: 16,
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.black,
-                                            fontFamily: "CabinetGrotesk"),
+                                          fontSize: 16,
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.black,
+                                          fontFamily: "CabinetGrotesk",
+                                        ),
                                       ),
                                     ],
                                   ),
@@ -977,7 +438,10 @@ class _CartScreenState extends State<CartScreen> {
                             ),
                           ),
                         ),
+
                         30.hGap,
+
+                        // --- Bill Summary ---
                         const Padding(
                           padding: EdgeInsets.only(left: 12.0),
                           child: Align(
@@ -992,68 +456,16 @@ class _CartScreenState extends State<CartScreen> {
                             ),
                           ),
                         ),
+
                         const SizedBox(height: 12),
                         Padding(
-                          padding: const EdgeInsets.only(right: 12, left: 12),
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
                           child: Column(
                             children: [
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  const Text(
-                                    "Item Total ",
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w500,
-                                      fontFamily: "Manrope",
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                  BlocBuilder<PriceupdateBloc,
-                                      PriceupdateState>(
-                                    builder: (context, state) {
-                                      if (state is UpdateProductPriceState) {
-                                        return Text(
-                                          ' ₹${state.totalPrice}',
-                                          style: const TextStyle(
-                                              fontWeight: FontWeight.bold),
-                                        );
-                                      }
-                                      return const SizedBox();
-                                    },
-                                  ),
-                                ],
-                              ),
+                              _buildPriceRow(context, "Item Total",
+                                  isTax: false),
                               10.hGap,
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  const Text(
-                                    "Tax ",
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
-                                      fontFamily: "Manrope",
-                                      color: Color(0xff8C5E26),
-                                    ),
-                                  ),
-                                  BlocBuilder<PriceupdateBloc,
-                                      PriceupdateState>(
-                                    builder: (context, state) {
-                                      if (state is UpdateProductPriceState) {
-                                        return Text(
-                                          ' ₹${state.tax}',
-                                          style: const TextStyle(
-                                              fontWeight: FontWeight.bold),
-                                        );
-                                      }
-                                      return const SizedBox();
-                                    },
-                                  ),
-                                ],
-                              ),
+                              _buildPriceRow(context, "Tax", isTax: true),
                               10.hGap,
                               if (isChecked)
                                 Row(
@@ -1061,7 +473,7 @@ class _CartScreenState extends State<CartScreen> {
                                       MainAxisAlignment.spaceBetween,
                                   children: [
                                     const Text(
-                                      "Saving using Daiv Mudras ",
+                                      "Saving using Daiv Mudras",
                                       style: TextStyle(
                                         fontSize: 15,
                                         fontWeight: FontWeight.w400,
@@ -1076,49 +488,47 @@ class _CartScreenState extends State<CartScreen> {
                                           fontWeight: FontWeight.w600,
                                           color: Color(0xff47B881),
                                           fontFamily: "CabinetGrotesk"),
-                                    )
+                                    ),
                                   ],
                                 ),
                               10.hGap,
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  const Text(
-                                    "Total Amount",
-                                    style: TextStyle(
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w600,
-                                      fontFamily: "Manrope",
-                                      color: Colors.black,
-                                    ),
-                                  ),
-                                  BlocBuilder<PriceupdateBloc,
-                                      PriceupdateState>(
-                                    builder: (context, state) {
-                                      double value =
-                                          localCartItems.mudraSavings ?? 0;
-
-                                      print(
-                                          ".....mudra...${localCartItems.mudraSavings}");
-                                      if (state is UpdateProductPriceState) {
-                                        return Text(
-                                          '₹${(state.totalPrice + state.tax) - (isChecked ? value ?? 0 : 0)}',
+                              BlocBuilder<PriceupdateBloc, PriceupdateState>(
+                                builder: (context, state) {
+                                  double value =
+                                      localCartItems.mudraSavings ?? 0;
+                                  if (state is UpdateProductPriceState) {
+                                    return Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        const Text(
+                                          "Total Amount",
+                                          style: TextStyle(
+                                            fontSize: 16,
+                                            fontWeight: FontWeight.w600,
+                                            fontFamily: "Manrope",
+                                            color: Colors.black,
+                                          ),
+                                        ),
+                                        Text(
+                                          '₹${(state.totalPrice) - (isChecked ? value : 0)}',
                                           style: const TextStyle(
-                                              fontSize: 19,
-                                              fontWeight: FontWeight.w600,
-                                              fontFamily: "CabinetGrotesk"),
-                                        );
-                                      }
-                                      return const SizedBox();
-                                    },
-                                  ),
-                                ],
+                                            fontSize: 19,
+                                            fontWeight: FontWeight.w600,
+                                            fontFamily: "CabinetGrotesk",
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  }
+                                  return const SizedBox();
+                                },
                               ),
                             ],
                           ),
                         ),
-                        130.hGap
+
+                        130.hGap,
                       ],
                     ),
                   );
@@ -1126,35 +536,111 @@ class _CartScreenState extends State<CartScreen> {
               ),
             ),
           ),
+
+          // --- Bottom Button ---
           floatingActionButtonLocation:
               FloatingActionButtonLocation.centerDocked,
-          floatingActionButton: Container(
-            color: Colors.transparent,
-            child: Container(
-              height: 110.h,
-              decoration: const BoxDecoration(
+          bottomNavigationBar: ValueListenableBuilder<bool>(
+            valueListenable: isButtonEnable,
+            builder: (context, isEnabled, _) {
+              return Container(
+                height: 110.h,
+                decoration: const BoxDecoration(
                   borderRadius: BorderRadius.only(
-                      topRight: Radius.circular(15),
-                      topLeft: Radius.circular(15)),
-                  color: Colors.white),
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Center(
-                  child: CommonElevatedButton(
-                    width: MediaQuery.of(context).size.width,
-                    onPressed: () {
-                      cartBloc.add(InitiatePayment(
-                          cartId: localCartItems.cartId ?? 0,
-                          addressId: addressIdPayment));
-                    },
-                    label: 'Proceed to Checkout',
+                    topRight: Radius.circular(15),
+                    topLeft: Radius.circular(15),
+                  ),
+                  color: Colors.white,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Center(
+                    child: CommonElevatedButton(
+                      isDisable: !isEnabled,
+                      width: MediaQuery.of(context).size.width,
+                      onPressed: isEnabled
+                          ? () {
+                              cartBloc.add(InitiatePayment(
+                                cartId: localCartItems.cartId ?? 0,
+                                addressId: addressIdPayment,
+                              ));
+                            }
+                          : null,
+                      label: 'Proceed to Checkout',
+                    ),
                   ),
                 ),
-              ),
-            ),
+              );
+            },
           ),
+
+          // bottomNavigationBar: BlocBuilder<CartBloc, CartState>(
+          //   builder: (context, state) {
+          //     if (state is Cart && state.data.cartItems.isEmpty) {
+          //       isButtonEnable = false;
+          //     }
+          //
+          //     return Container(
+          //       color: Colors.transparent,
+          //       child: Container(
+          //         height: 110.h,
+          //         decoration: const BoxDecoration(
+          //           borderRadius: BorderRadius.only(
+          //               topRight: Radius.circular(15),
+          //               topLeft: Radius.circular(15)),
+          //           color: Colors.white,
+          //         ),
+          //         child: Padding(
+          //           padding: const EdgeInsets.all(8.0),
+          //           child: Center(
+          //             child: CommonElevatedButton(
+          //               isDisable: !isButtonEnable,
+          //               width: MediaQuery.of(context).size.width,
+          //               onPressed: () {
+          //                 cartBloc.add(InitiatePayment(
+          //                   cartId: localCartItems.cartId ?? 0,
+          //                   addressId: addressIdPayment,
+          //                 ));
+          //               },
+          //               label: 'Proceed to Checkout',
+          //             ),
+          //           ),
+          //         ),
+          //       ),
+          //     );
+          //   },
+          // ),
         ),
       ),
+    );
+  }
+
+  Widget _buildPriceRow(BuildContext context, String title,
+      {required bool isTax}) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w500,
+            fontFamily: "Manrope",
+            color: Colors.black,
+          ),
+        ),
+        BlocBuilder<PriceupdateBloc, PriceupdateState>(
+          builder: (context, state) {
+            if (state is UpdateProductPriceState) {
+              return Text(
+                '₹${isTax ? state.tax : state.totalPrice}',
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              );
+            }
+            return const SizedBox();
+          },
+        ),
+      ],
     );
   }
 }
@@ -1200,19 +686,36 @@ class MyCartWidget extends StatefulWidget {
 }
 
 class _MyCartWidgetState extends State<MyCartWidget> {
-  int quantity = -1;
+  late int quantity;
+
+  @override
+  void initState() {
+    super.initState();
+    quantity = widget.quantity;
+    updateProductTotalsList();
+  }
+
+  @override
+  void didUpdateWidget(covariant MyCartWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Sync with parent updates
+    if (oldWidget.quantity != widget.quantity) {
+      quantity = widget.quantity;
+      updateProductTotalsList();
+    }
+  }
 
   void updateProductTotalsList() {
     final productTotalPrice = quantity * widget.cartPrize;
     final tax = quantity * widget.tax;
 
-    // Always remove the old entry first
+    // Remove old entry first
     MyCartWidget.productTotalsList.removeWhere((map) =>
         map['productId'] == widget.productId &&
         map['productType'] == widget.productType);
 
-    // Add again only if quantity > 0
-    if (widget.quantity > 0) {
+    // Add updated entry only if quantity > 0
+    if (quantity > 0) {
       MyCartWidget.productTotalsList.add({
         'productId': widget.productId,
         'productType': widget.productType,
@@ -1221,6 +724,7 @@ class _MyCartWidgetState extends State<MyCartWidget> {
       });
     }
 
+    // Calculate totals
     final totalSum = MyCartWidget.productTotalsList.fold<num>(
       0,
       (sum, map) => sum + (map['totalPrice'] as num),
@@ -1230,6 +734,7 @@ class _MyCartWidgetState extends State<MyCartWidget> {
       (sum, map) => sum + (map['totalTax'] as num),
     );
 
+    // Notify Bloc
     BlocProvider.of<PriceupdateBloc>(context).add(
       UpdateProductPrice(
         totalPrice: totalSum.toInt(),
@@ -1239,17 +744,11 @@ class _MyCartWidgetState extends State<MyCartWidget> {
   }
 
   @override
-  void initState() {
-    quantity = widget.quantity;
-    updateProductTotalsList();
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    String off = (((widget.mrp - widget.cartPrize) * 100) / widget.mrp)
+    final off = (((widget.mrp - widget.cartPrize) * 100) / widget.mrp)
         .ceil()
         .toString();
+
     return CustomPaint(
       painter: GradientBorderPainter(),
       child: GestureDetector(
@@ -1262,152 +761,174 @@ class _MyCartWidgetState extends State<MyCartWidget> {
           padding: const EdgeInsets.all(15),
           child: Row(
             children: [
+              // --- Product Image ---
               Container(
                 width: 90.w,
                 height: 90.w,
                 decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(15),
-                    image:
-                        DecorationImage(image: NetworkImage(widget.cartImage))),
+                  borderRadius: BorderRadius.circular(15),
+                  image: DecorationImage(
+                    image: NetworkImage(widget.cartImage),
+                    fit: BoxFit.cover,
+                  ),
+                ),
               ),
               const SizedBox(width: 12),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    widget.cartName.isNotEmpty
-                        ? widget.cartName
-                        : 'Unknown Item',
-                    maxLines: 1,
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w600,
-                      fontSize: 16,
-                      fontFamily: 'CabinetGrotesk',
-                    ),
-                  ),
-                  2.hGap,
-                  Row(children: [
+
+              // --- Product Info ---
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Text(
-                      "₹${widget.cartPrize.toStringAsFixed(2)}",
+                      widget.cartName.isNotEmpty
+                          ? widget.cartName
+                          : 'Unknown Item',
+                      maxLines: 1,
                       style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.black,
-                          fontFamily: "CabinetGrotesk"),
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                        fontFamily: 'CabinetGrotesk',
+                      ),
                     ),
-                    4.wGap,
-                    Text(
-                      "₹${widget.mrp}",
-                      style: const TextStyle(
-                          fontSize: 11,
-                          fontWeight: FontWeight.w500,
-                          color: Color(0xff8D8E9F),
-                          decoration: TextDecoration.lineThrough,
-                          fontFamily: "Manrope"),
+                    2.hGap,
+                    Row(
+                      children: [
+                        Text(
+                          "₹${widget.cartPrize.toStringAsFixed(2)}",
+                          style: const TextStyle(
+                            fontSize: 13,
+                            fontWeight: FontWeight.w700,
+                            color: Colors.black,
+                            fontFamily: "CabinetGrotesk",
+                          ),
+                        ),
+                        4.wGap,
+                        Text(
+                          "₹${widget.mrp}",
+                          style: const TextStyle(
+                            fontSize: 11,
+                            fontWeight: FontWeight.w500,
+                            color: Color(0xff8D8E9F),
+                            decoration: TextDecoration.lineThrough,
+                            fontFamily: "Manrope",
+                          ),
+                        ),
+                        2.wGap,
+                        Text(
+                          "$off% OFF",
+                          style: const TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: Color(0xFFCD9738),
+                            fontFamily: "CabinetGrotesk",
+                          ),
+                        ),
+                      ],
                     ),
-                    2.wGap,
-                    Text(
-                      "$off% OFF",
-                      style: const TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFFCD9738),
-                          fontFamily: "CabinetGrotesk"),
-                    ),
-                  ]),
-                  const Text(
-                    "Delivery By 7 Oct 2025",
-                    style: TextStyle(
+                    const Text(
+                      "Delivery By 7 Oct 2025",
+                      style: TextStyle(
                         fontSize: 12,
                         color: Colors.black,
-                        fontWeight: FontWeight.w600),
-                  ),
-                  10.hGap,
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: widget.quantity > 0
-                            ? () {
-                                setState(() {
-                                  quantity--;
-                                });
-
-                                widget.decrement();
-                                updateProductTotalsList();
-                              }
-                            : null,
-                        child: Container(
-                          width: 29.w,
-                          height: 29.w,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: CustomPaint(
-                            painter: GradientBorderPainter(),
-                            child: Center(
-                              child: SvgPicture.asset(
-                                SvgIcons.minus,
-                                width: 11,
-                                color: widget.quantity > 0
-                                    ? Colors.black
-                                    : Colors.grey,
-                              ),
-                            ),
-                          ),
-                        ),
+                        fontWeight: FontWeight.w600,
                       ),
-                      5.wGap,
-                      SizedBox(
-                        width: 29.w,
-                        height: 29.w,
-                        child: Center(
-                          child: Text(
-                            widget.quantity.toString().padLeft(2, '0'),
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.w700,
-                              color: Colors.black,
-                            ),
-                          ),
-                        ),
-                      ),
-                      5.wGap,
-                      GestureDetector(
-                        onTap: widget.quantity < 5
-                            ? () {
-                                setState(() {
-                                  quantity++;
-                                });
+                    ),
+                    10.hGap,
 
-                                widget.increment();
-                                updateProductTotalsList();
-                              }
-                            : null,
-                        child: Container(
-                          width: 29.w,
-                          height: 29.w,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(12),
-                          ),
-                          child: CustomPaint(
-                            painter: GradientBorderPainter(),
-                            child: const Center(
-                              child: Text(
-                                '+',
-                                style: TextStyle(
-                                  fontSize: 20,
-                                  color: Colors.black,
+                    // --- Quantity Controls ---
+                    Row(
+                      children: [
+                        // Decrement Button
+                        GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              quantity--;
+                            });
+                            widget.decrement();
+                            updateProductTotalsList();
+                          },
+                          child: Container(
+                            width: 29.w,
+                            height: 29.w,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: CustomPaint(
+                              painter: GradientBorderPainter(),
+                              child: Center(
+                                child: SvgPicture.asset(
+                                  SvgIcons.minus,
+                                  width: 11,
+                                  color:
+                                      quantity > 1 ? Colors.black : Colors.grey,
                                 ),
                               ),
                             ),
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
+                        5.wGap,
+
+                        // Quantity Display
+                        SizedBox(
+                          width: 29.w,
+                          height: 29.w,
+                          child: Center(
+                            child: Text(
+                              quantity.toString().padLeft(2, '0'),
+                              style: const TextStyle(
+                                fontSize: 14,
+                                fontWeight: FontWeight.w700,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ),
+                        ),
+                        5.wGap,
+
+                        // Increment Button
+                        GestureDetector(
+                          onTap: quantity < 5
+                              ? () {
+                                  setState(() {
+                                    quantity++;
+                                  });
+                                  widget.increment();
+                                  updateProductTotalsList();
+                                }
+                              : () {
+                                  CustomSnackBar(
+                                    context: context,
+                                    message: "Reached Max Limit",
+                                  ).showWarning();
+                                  return;
+                                },
+                          child: Container(
+                            width: 29.w,
+                            height: 29.w,
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(12),
+                            ),
+                            child: CustomPaint(
+                              painter: GradientBorderPainter(),
+                              child: const Center(
+                                child: Text(
+                                  '+',
+                                  style: TextStyle(
+                                    fontSize: 20,
+                                    color: Colors.black,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

@@ -223,6 +223,7 @@ class AssetsPath {
   static const category4 = "assets/png/category4.png";
   static const myDaivMudraIcon = "assets/png/my_daiv_mudra_icon.png";
   static const battomBannerBackground = "assets/png/bottom_banner_frame.png";
+  static const daivMudra = "assets/png/daiv_mudra.png";
   static const daivMudraHistory = "assets/png/daiv_mudra_history.png";
   static const daivCoinImage = "assets/png/daiv_coins_image.png";
   static const diyaImage = "assets/png/diya_image.png";
