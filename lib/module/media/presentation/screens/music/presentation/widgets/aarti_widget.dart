@@ -7,11 +7,14 @@ import '../../../../../../seva/presentation/widgets/seva_category_widget.dart';
 import '../../data/album_model.dart' as album;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
+import '../../data/artist_model.dart' as artist;
+
 
 class PopularAlbumsWidget extends StatefulWidget {
   final album.AlbumModel albums;
+  final artist.ArtistModel artists;
 
-  const PopularAlbumsWidget({super.key, required this.albums});
+  const PopularAlbumsWidget({super.key, required this.albums,required this.artists});
 
   @override
   State<PopularAlbumsWidget> createState() => _PopularAlbumsWidgetState();

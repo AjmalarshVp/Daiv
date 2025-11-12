@@ -73,7 +73,7 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
       ),
       body: SafeArea(
         child: CustomScrollView(
-           controller: _scrollController,
+          controller: _scrollController,
           slivers: [
             // SliverToBoxAdapter(
             //     child: GreetingHeader(
@@ -300,15 +300,15 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
   }
 
   void videoBottomSheet(
-    BuildContext ctx,
-    BuildContext blocCtx,
-    bool isFav,
-    int id, {
-    bool isTrending = false,
-    bool isRecentlyPlayed = false,
-    bool isAll = false,
-    int categoryId = -1,
-  }) {
+      BuildContext ctx,
+      BuildContext blocCtx,
+      bool isFav,
+      int id, {
+        bool isTrending = false,
+        bool isRecentlyPlayed = false,
+        bool isAll = false,
+        int categoryId = -1,
+      }) {
     final theme = Theme.of(context);
 
     showModalBottomSheet(
@@ -326,13 +326,13 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
               if (state is FavState) {
                 if (state.result) {
                   CustomSnackBar(
-                          context: context,
-                          message: appLocalizations.addedToFavorites)
+                      context: context,
+                      message: appLocalizations.addedToFavorites)
                       .showSuccess();
                 } else {
                   CustomSnackBar(
-                          context: context,
-                          message: appLocalizations.removedFromFavorites)
+                      context: context,
+                      message: appLocalizations.removedFromFavorites)
                       .showSuccess();
                 }
                 if (isAll) {
@@ -361,8 +361,8 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                       onTap: !AuthService.isLoggedIn
                           ? () => showLoginPromptDialog(context)
                           : () {
-                              _bloc.add(DoFavEvent(id: id.toString()));
-                            },
+                        _bloc.add(DoFavEvent(id: id.toString()));
+                      },
                       child: Row(
                         children: [
                           CustomSvgIcons(
@@ -383,8 +383,8 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                                 .extension<TextStyleThemeExtension>()!
                                 .bold16!
                                 .copyWith(
-                                  color: const Color(0xff2C2C39),
-                                ),
+                              color: const Color(0xff2C2C39),
+                            ),
                           )
                         ],
                       ),
@@ -421,8 +421,8 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                                 .extension<TextStyleThemeExtension>()!
                                 .bold16!
                                 .copyWith(
-                                  color: const Color(0xff2C2C39),
-                                ),
+                              color: const Color(0xff2C2C39),
+                            ),
                           )
                         ],
                       ),

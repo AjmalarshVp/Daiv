@@ -116,7 +116,7 @@ class _AlbumsArtistsListScreenState extends State<AlbumsArtistsListScreen> {
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   fontSize: 14,
-                  shadows: [Shadow(color: Colors.black, blurRadius: 2)],
+                  // shadows: [Shadow(color: Colors.black, blurRadius: 2)],
                 ),
               ),
             ),

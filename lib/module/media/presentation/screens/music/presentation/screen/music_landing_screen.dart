@@ -186,7 +186,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 8.0, vertical: 8.0),
-                                      child: PopularAlbumsWidget(albums: albums!),
+                                      child: PopularAlbumsWidget(albums: albums!,artists:artists!),
                                     ),
                                   if (artists != null)
                                     Padding(
