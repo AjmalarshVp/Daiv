@@ -36,9 +36,9 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
   bool isSearchBarPinned = false;
   @override
   void initState() {
-    _bloc = VideoBloc(VideoRepoImpl())..add(GetAllCategory());
-    _bloc.add(GetAllRecentVideo());
-    _bloc.add(GetAllTrendingVideo());
+    _bloc = VideoBloc(VideoRepoImpl())..add(GetAllCategory())
+   ..add(GetAllRecentVideo())
+    ..add(GetAllTrendingVideo());
 
     super.initState();
     // _scrollController.addListener(() {
@@ -96,8 +96,8 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
               delegate: SearchBarDelegate(isPinned: isSearchBarPinned),
             ),
             SliverToBoxAdapter(
-              child: BlocProvider(
-                create: (context) => _bloc,
+              child: BlocProvider.value(
+                value: _bloc,
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
@@ -188,6 +188,27 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                                       isAll: true, categoryId: categoryId),
                                 );
                               }),
+
+                              // List.generate(state.categoryModel.length, (index) {
+                              //   print("state.categoryModel.length: "+state.categoryModel.length.t)
+                              // return  TextWidget(tStyle: TextStyle(color: Colors.black),textContent: state.categoryModel[index].name,);
+                              //   // return VideoCategory(
+                              //   //   showMore: true,
+                              //   //   categoryName: state.categoryModel[index].name,
+                              //   //   id: state.categoryModel[index].id,
+                              //   //   onPop: () {
+                              //   //     _bloc.add(GetAllCategory());
+                              //   //     _bloc.add(GetAllTrendingVideo());
+                              //   //     _bloc.add(GetAllRecentVideo());
+                              //   //   },
+                              //   //   onPressedThreeDot: (index, blocCtx, categoryId) =>
+                              //   //   !AuthService.isLoggedIn
+                              //   //       ? showLoginPromptDialog(context)
+                              //   //       : videoBottomSheet(context, blocCtx,
+                              //   //       index.favourite, index.id,
+                              //   //       isAll: true, categoryId: categoryId),
+                              //   // );
+                              // }),
                             );
                           } else {
                             return const SizedBox.shrink();
