@@ -90,7 +90,7 @@ class Routes {
 
   static const sevaCheckout = '/sevaCheckout';
   static const sevaDetailsPage = '/sevaDetailsPage';
-  static const storeDetailsPage = '/storeDetailsPage';
+  static const productDetailsPage = '/storeDetailsPage';
   static const pujariDetailScreen = '/pujaDetailScreen';
   static const selectPujariScreen = '/selectPujariScreen';
   static const homePujaDetailsScreen = '/ganapatiPuja';

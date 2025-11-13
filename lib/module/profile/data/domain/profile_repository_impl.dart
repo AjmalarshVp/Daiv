@@ -4,9 +4,10 @@ import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
 import 'package:daiv/module/profile/data/model/other_user_profile_model.dart';
+import 'package:daiv/module/profile/data/model/product_order_details.dart';
+import 'package:daiv/module/profile/data/model/puja_order_detail.dart';
 import 'package:daiv/module/profile/data/model/pujari_booked_model.dart';
 import 'package:daiv/module/profile/data/model/total_coins_model.dart';
-import 'package:daiv/module/profile/presentation/screens/seva_details_screen.dart';
 import 'package:dio/dio.dart';
 
 import '../../../../core/network/network_service.dart';
@@ -212,13 +213,37 @@ class ProfileRepository implements IProfileRepository {
   }
 
   @override
-  Future<OrderDetails> fetchOrderDetails(int id) async {
+  Future<OrderDetails> fetchSevaOrderDetails(int id) async {
     final res = await _networkService.get(
         endpoint: ApiEndPoints.fetchSevaOrderDetails(id));
     if (res.error) {
       throw res;
     }
     final data = OrderDetails.fromJson(res.body);
+    return data;
+  }
+
+  @override
+  Future<PujaOrderDetails> fetchPujaOrderDetails(int id) async {
+    final res = await _networkService.get(
+        endpoint: ApiEndPoints.fetchPujaOrderDetails(id));
+    if (res.error) {
+      throw res;
+    }
+    final data = PujaOrderDetails.fromJson(res.body);
+
+    return data;
+  }
+
+  @override
+  Future<ProductOrderDetails> fetchProductOrderDetails(int id) async {
+    final res = await _networkService.get(
+        endpoint: ApiEndPoints.fetchProductOrderDetails(id));
+    if (res.error) {
+      throw res;
+    }
+    final data = ProductOrderDetails.fromJson(res.body);
+
     return data;
   }
 
