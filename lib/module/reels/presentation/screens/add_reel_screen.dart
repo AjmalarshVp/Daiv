@@ -38,7 +38,7 @@ class AddReelScreenState extends State<AddReelScreen> {
   @override
   void initState() {
     super.initState();
-    getCamera();
+    // getCamera();
   }
 
   Future<void> getCamera() async {
@@ -268,7 +268,7 @@ class AddReelScreenState extends State<AddReelScreen> {
                             : SizedBox(
                                 width: 330,
                                 child: CommonElevatedButton(
-                                  onPressed: (){
+                                  onPressed: () {
                                     if (recordedFile == null) {
                                       _toggleRecording();
                                     } else {
@@ -284,8 +284,9 @@ class AddReelScreenState extends State<AddReelScreen> {
                                           extra: EditReelScreenArgs(
                                             recordedFile: reel,
                                             videoPlayerController:
-                                            _videoPlayerController!,
-                                            reelBlocCtx: widget.args.reelBlocCtx,
+                                                _videoPlayerController!,
+                                            reelBlocCtx:
+                                                widget.args.reelBlocCtx,
                                           ),
                                         );
                                       }
