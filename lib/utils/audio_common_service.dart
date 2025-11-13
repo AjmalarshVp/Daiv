@@ -69,7 +69,7 @@ class AudioPlayerService {
       final file = File('${dir.path}/${assetPath.split('/').last}');
       await file.writeAsBytes(data.buffer.asUint8List());
 
-      await _audioPlayer.setAsset(file.path); // Use setAsset for local files
+      await _audioPlayer.setFilePath(file.path); // Use setAsset for local files
       _audioPlayer.play();
     } catch (e) {
       debugPrint('Error playing audio: $e');
@@ -163,6 +163,7 @@ class AudioPlayerService {
           _audioPlayer.durationStream,
           (position, bufferedPosition, duration) => PositionData(
               position, bufferedPosition, duration ?? Duration.zero));
+
   // Get the current playback position
   Stream<Duration> get positionStream => _audioPlayer.positionStream;
 
@@ -184,6 +185,7 @@ class AudioArguments {
   final int index;
   final Function(int index)? onEnd;
   final Function()? onDone;
+
   AudioArguments({
     required this.songsUrl,
     this.index = 0,
