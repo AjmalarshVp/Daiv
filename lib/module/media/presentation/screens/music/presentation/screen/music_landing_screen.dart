@@ -182,7 +182,7 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                                     )
                                         : DailyMixWidget(mixes: dailyMixSongs),
                                   ),
-                                  if (albums != null)
+                                  if (albums != null && artists != null)
                                     Padding(
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 8.0, vertical: 8.0),
