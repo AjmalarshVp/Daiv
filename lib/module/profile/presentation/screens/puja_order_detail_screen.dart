@@ -1,13 +1,54 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
+import 'package:daiv/module/profile/data/model/puja_order_detail.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 
 import '../../../../utils/common_widgets/custom_button.dart';
 
-class PujaOrderDetailScreen extends StatelessWidget {
-  const PujaOrderDetailScreen({super.key});
+class PujaOrderDetailScreen extends StatefulWidget {
+  const PujaOrderDetailScreen({super.key, required this.orderId});
+
+  final int orderId;
+
+  @override
+  State<PujaOrderDetailScreen> createState() => _PujaOrderDetailScreenState();
+}
+
+class _PujaOrderDetailScreenState extends State<PujaOrderDetailScreen> {
+  late ProfileBloc profileBloc;
+
+  @override
+  void initState() {
+    profileBloc = ProfileBloc(profileRepository: ProfileRepository())
+      ..add(GetBookedPujaDetails(id: widget.orderId));
+    super.initState();
+  }
+
+  String _monthName(int month) {
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec'
+    ];
+    return months[month - 1];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -27,49 +68,62 @@ class PujaOrderDetailScreen extends StatelessWidget {
         child: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                // Puja Info Card
-                _buildPujaInfoCard(),
-                20.hGap,
+            child: BlocProvider(
+              create: (context) => profileBloc,
+              child: BlocBuilder<ProfileBloc, ProfileState>(
+                builder: (context, state) {
+                  if (state is BookedPujaDetailState) {
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        // Puja Info Card
+                        _buildPujaInfoCard(state.pujaDetails),
+                        20.hGap,
 
-                // Point of Contact
-                _buildPointOfContact(),
-                20.hGap,
+                        // Point of Contact
+                        _buildPointOfContact(state.pujaDetails),
+                        20.hGap,
 
-                // Order Status
-                _buildOrderStatus(),
-                20.hGap,
+                        // Order Status
+                        _buildOrderStatus(state.pujaDetails),
+                        20.hGap,
 
-                // Shipping Address
-                _buildShippingAddress(),
-                20.hGap,
+                        // Shipping Address
+                        _buildShippingAddress(state.pujaDetails),
+                        20.hGap,
 
-                // User Details
-                _buildUserDetails(),
-                20.hGap,
+                        // User Details
+                        _buildUserDetails(state.pujaDetails),
+                        20.hGap,
 
-                // Call and Booking Button
-                _buildCallAndBookingButton(),
-                16.hGap,
+                        // Call and Booking Button
+                        _buildCallAndBookingButton(),
+                        16.hGap,
 
-                const Center(
-                  child: Text(
-                    'If you Cancel, You will receive Refund in next 10-15 days',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(
-                      fontSize: 12,
-                      color: Color(0xFF2C2C39),
-                    ),
-                  ),
-                ),
-                30.hGap,
+                        const Center(
+                          child: Text(
+                            'If you Cancel, You will receive Refund in next 10-15 days',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Color(0xFF2C2C39),
+                            ),
+                          ),
+                        ),
+                        30.hGap,
 
-                // Download Invoice Button
-                _buildDownloadInvoiceButton(context),
-                30.hGap,
-              ],
+                        // Download Invoice Button
+                        _buildDownloadInvoiceButton(context),
+                        30.hGap,
+                      ],
+                    );
+                  } else {
+                    return const Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  }
+                },
+              ),
             ),
           ),
         ),
@@ -77,8 +131,7 @@ class PujaOrderDetailScreen extends StatelessWidget {
     );
   }
 
-  // Puja Info Card with circular image
-  Widget _buildPujaInfoCard() {
+  Widget _buildPujaInfoCard(PujaOrderDetails data) {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -105,7 +158,7 @@ class PujaOrderDetailScreen extends StatelessWidget {
             ),
             child: ClipOval(
               child: Image.network(
-                'https://via.placeholder.com/80',
+                data.pujaThumbnail ?? '',
                 fit: BoxFit.cover,
                 errorBuilder: (context, error, stackTrace) => const Icon(
                     Icons.temple_hindu,
@@ -121,22 +174,24 @@ class PujaOrderDetailScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Ganpati Puja',
-                  style: TextStyle(
+                Text(
+                  data.pujaTitle ?? '',
+                  style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                     color: Color(0xFF2C2C39),
                   ),
                 ),
                 4.hGap,
-                _buildInfoRow('Total Amount Paid:', '₹1999'),
+                _buildInfoRow('Total Amount Paid:', '₹${data.paidAmount}'),
                 2.hGap,
-                _buildInfoRow('Number of Attendees:', '1'),
+                _buildInfoRow(
+                    'Number of Attendees:', '${data.attendees?.length}'),
                 2.hGap,
-                _buildInfoRow('Puja Date:', '26 Jan, 25, 2026'),
+                _buildInfoRow('Puja Date:',
+                    '${data.pujaStartDate?.day} ${_monthName(data.pujaStartDate?.month ?? 0)} ${data.pujaStartDate?.year}'),
                 2.hGap,
-                _buildInfoRow('Puja Type:', 'Online'),
+                _buildInfoRow('Puja Type:', '${data.pujaType}'),
               ],
             ),
           ),
@@ -170,7 +225,7 @@ class PujaOrderDetailScreen extends StatelessWidget {
   }
 
   // Point of Contact
-  Widget _buildPointOfContact() {
+  Widget _buildPointOfContact(PujaOrderDetails data) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -192,46 +247,23 @@ class PujaOrderDetailScreen extends StatelessWidget {
           ),
           child: Row(
             children: [
-              // Logo
-              // Container(
-              //   width: 50,
-              //   height: 50,
-              //   decoration: BoxDecoration(
-              //     borderRadius: BorderRadius.circular(8),
-              //     gradient: const LinearGradient(
-              //       colors: [Color(0xFF4A90E2), Color(0xFF50C878)],
-              //       begin: Alignment.topLeft,
-              //       end: Alignment.bottomRight,
-              //     ),
-              //   ),
-              //   child: const Center(
-              //     child: Text(
-              //       'PS',
-              //       style: TextStyle(
-              //         fontSize: 20,
-              //         fontWeight: FontWeight.bold,
-              //         color: Colors.white,
-              //       ),
-              //     ),
-              //   ),
-              // ),
               12.wGap,
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'Jain Mandir/Jain Temple / Channel',
-                      style: TextStyle(
+                    Text(
+                      data.pujaTitle ?? '',
+                      style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w400,
                         color: Color(0xFF020101),
                       ),
                     ),
                     4.hGap,
-                    const Text(
-                      'https://www.youtube.com/dasasdaasas',
-                      style: TextStyle(
+                    Text(
+                      data.whatsappLink ?? '',
+                      style: const TextStyle(
                         fontSize: 14,
                         fontWeight: FontWeight.w400,
                         color: Color(0xFF8C5E26),
@@ -241,9 +273,9 @@ class PujaOrderDetailScreen extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                     4.hGap,
-                    const Text(
-                      'For any Questions, Contact Daiv: 9605904357',
-                      style: TextStyle(
+                    Text(
+                      'For any Questions, Contact Daiv: ${data.daivContactNumber}',
+                      style: const TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w400,
                         color: Color(0xFF020101),
@@ -260,7 +292,7 @@ class PujaOrderDetailScreen extends StatelessWidget {
   }
 
   // Order Status
-  Widget _buildOrderStatus() {
+  Widget _buildOrderStatus(PujaOrderDetails data) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -274,10 +306,20 @@ class PujaOrderDetailScreen extends StatelessWidget {
         ),
         16.hGap,
         // _buildStatusItem('Booking Accepted', 'Date:25-01-2025', true, false),
-        _buildStatusItem('Booking Accepted', 'Date:25-01-2025', true, false),
-        _buildStatusItem('Puja Completed', 'Date:25-01-2025', true, false),
-        _buildStatusItem('Prasadam Dispatched', '', false, false),
-        _buildStatusItem('Prasadam Delivered', '', false, true),
+        _buildStatusItem(
+            'Booking Accepted',
+            'Date:${DateFormat("dd-MM-yyyy").format(data.bookingDate ?? DateTime.now())}',
+            data.specialPujaBookingStatues?.first.currentStatus ?? false,
+            false),
+        _buildStatusItem(
+            'Puja Completed',
+            'Date:${DateFormat("dd-MM-yyyy").format(data.bookingDate ?? DateTime.now())}',
+            data.specialPujaBookingStatues?[1].currentStatus ?? false,
+            false),
+        _buildStatusItem('Prasadam Dispatched', '',
+            data.specialPujaBookingStatues?[2].currentStatus ?? false, false),
+        _buildStatusItem('Prasadam Delivered', '',
+            data.specialPujaBookingStatues?[3].currentStatus ?? false, true),
       ],
     );
   }
@@ -346,7 +388,7 @@ class PujaOrderDetailScreen extends StatelessWidget {
   }
 
   // Shipping Address
-  Widget _buildShippingAddress() {
+  Widget _buildShippingAddress(PujaOrderDetails data) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -366,24 +408,17 @@ class PujaOrderDetailScreen extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
             border: Border.all(color: const Color(0xFFACAEC3)),
           ),
-          child: const Column(
+          child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                'A-330/2, Greenfield apartments - Whitefield,',
-                style: TextStyle(
+                data.bookingAddress ?? '',
+                style: const TextStyle(
                   fontSize: 13,
                   color: Colors.black,
                   fontWeight: FontWeight.w500,
                 ),
-              ),
-              Text(
-                'Bengaluru - Karnataka, India - 560066',
-                style: TextStyle(
-                  fontSize: 13,
-                  color: Colors.black,
-                  fontWeight: FontWeight.w500,
-                ),
+                maxLines: 2,
               ),
             ],
           ),
@@ -402,7 +437,7 @@ class PujaOrderDetailScreen extends StatelessWidget {
   }
 
   // User Details
-  Widget _buildUserDetails() {
+  Widget _buildUserDetails(PujaOrderDetails data) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -414,24 +449,14 @@ class PujaOrderDetailScreen extends StatelessWidget {
             color: Colors.black,
           ),
         ),
-        _buildUserCard(
-          '1. Name: Somewhere/Srinivas',
-          '   Gotra: Shivpanna',
-          '   Nakshatra: Anuradha',
-          '   Rashi: Jyestha',
-        ),
-        _buildUserCard(
-          '2. Name: Somewhere/Srinivas',
-          '   Gotra: Shivpanna',
-          '   Nakshatra: Anuradha',
-          '   Rashi: Jyestha',
-        ),
-        _buildUserCard(
-          '3. Name: Somewhere/Srinivas',
-          '   Gotra: Shivpanna',
-          '   Rashi: Jyestha',
-          '   Nakshatra: Anuradha',
-        ),
+        ...List.generate((data.attendees?.length ?? 0), (idx) {
+          return _buildUserCard(
+            '1. Name: ${data.attendees?[idx].name}',
+            '    Gotra: ${data.attendees?[idx].gotra}',
+            '    Nakshatra: ${data.attendees?[idx].nakshatra}',
+            '    Rashi: ${data.attendees?[idx].rashi}',
+          );
+        })
       ],
     );
   }
@@ -440,18 +465,13 @@ class PujaOrderDetailScreen extends StatelessWidget {
       [String? rashi, String? birthPlace]) {
     return Container(
       padding: const EdgeInsets.all(12),
-      // decoration: BoxDecoration(
-      //   color: Colors.white,
-      //   borderRadius: BorderRadius.circular(12),
-      //   border: Border.all(color: const Color(0xFFE0E0E0)),
-      // ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(name,
               style:
                   const TextStyle(fontSize: 13, fontWeight: FontWeight.w500)),
-          4.hGap,
+          2.hGap,
           Text(gotra,
               style: const TextStyle(fontSize: 12, color: Color(0xFF181822))),
           Text(dob,

@@ -41,8 +41,8 @@ class CustomSnackBar {
       SnackBar(
         elevation: 8,
         behavior: SnackBarBehavior.floating,
-        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-        backgroundColor: Colors.black54,
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 80),
+        backgroundColor: const Color(0xffFFFFFF),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(14),
         ),
@@ -57,7 +57,7 @@ class CustomSnackBar {
                 child: Text(
                   message,
                   style: TextStyle(
-                    color: Colors.white,
+                    color: Colors.black,
                     fontFamily: GoogleFonts.redHatDisplay().fontFamily,
                     fontWeight: FontWeight.w500,
                     fontSize: 16,

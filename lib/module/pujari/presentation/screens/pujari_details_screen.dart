@@ -322,12 +322,26 @@ class ProductDetailScreenState extends State<PujariDetailScreen> {
                                               fontWeight: FontWeight.w500,
                                             )),
                                       ])),
+                                  // const Text.rich(TextSpan(
+                                  //     style: TextStyle(
+                                  //       fontSize: 14,
+                                  //       color: Color(0xFF67687C),
+                                  //       fontWeight: FontWeight.w600,
+                                  //     ),
+                                  //     text: 'Both:  ',
+                                  //     children: <InlineSpan>[
+                                  //       TextSpan(
+                                  //           text:
+                                  //           'Purohit can perform the puja either in-person or via live session depending on availability',
+                                  //           style: TextStyle(
+                                  //             fontSize: 14,
+                                  //             color: Color(0xFF67687C),
+                                  //             fontWeight: FontWeight.w500,
+                                  //           )),
+                                  //     ])),
                                   TextFieldWidget(
                                     text: '',
-                                    dropdownItems: state.data.availabilityModes
-                                        .where((mode) =>
-                                            mode.toLowerCase() != 'both')
-                                        .toList(),
+                                    dropdownItems: state.data.availabilityModes,
                                     hintText: 'Online/Offline',
                                     selectedValue: mode,
                                     // headline: fields[index]['headline'],

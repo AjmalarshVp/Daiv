@@ -1,23 +1,17 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/pujari/presentation/widgets/my_cart_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
-import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:go_router/go_router.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../../utils/constants/routes_name.dart';
 import '../../data/domain/profile_repository_impl.dart';
 import '../bloc/edit_profile_bloc.dart';
 import '../bloc/edit_profile_event.dart';
 import '../bloc/edit_profile_state.dart';
 import '../widgets/action_button_widget.dart';
-import '../widgets/billing_card_widget.dart';
-import '../arguments/pujari_order_details_args.dart';
 
 class BookedPujariDetailsPage extends StatefulWidget {
   final int orderId;
@@ -85,20 +79,20 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
                       children: [
                         16.hGap,
                         MyCartWidget(
-                          cartImage: state.sevaDetails.purohitDetails
+                          cartImage: state.pujariDetails.purohitDetails
                                   ?.profilePictureUrl ??
                               '',
                           PujariName:
-                              state.sevaDetails.purohitDetails?.name ?? '',
-                          selectedPrize: '₹${state.sevaDetails.price}',
-                          selectedPreference:
-                              state.sevaDetails.purohitDetails?.samagriStatus ??
-                                  '',
+                              state.pujariDetails.purohitDetails?.name ?? '',
+                          selectedPrize: '₹${state.pujariDetails.price}',
+                          selectedPreference: state.pujariDetails.purohitDetails
+                                  ?.samagriStatus ??
+                              '',
                           scheduleDate:
-                              'Scheduled for ${state.sevaDetails.purohitDetails?.bookingDate?.day} ${_monthName(state.sevaDetails.purohitDetails?.bookingDate?.month ?? 0)} ${state.sevaDetails.purohitDetails?.bookingDate?.year}',
+                              'Scheduled for ${state.pujariDetails.purohitDetails?.bookingDate?.day} ${_monthName(state.pujariDetails.purohitDetails?.bookingDate?.month ?? 0)} ${state.pujariDetails.purohitDetails?.bookingDate?.year}',
                           timeslot:
-                              'Time: ${state.sevaDetails.purohitDetails?.bookingTime}',
-                          mode: state.sevaDetails.purohitDetails?.mode ?? '',
+                              'Time: ${state.pujariDetails.purohitDetails?.bookingTime}',
+                          mode: state.pujariDetails.purohitDetails?.mode ?? '',
                         ),
 
                         24.hGap,
@@ -110,7 +104,8 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
 
                         _buildSectionTitle('Puja Location'),
                         12.hGap,
-                        _buildLocationCard(context,state.sevaDetails.address??'','99999999999'),
+                        _buildLocationCard(context,
+                            state.pujariDetails.address ?? '', '99999999999'),
 
                         24.hGap,
 
@@ -287,7 +282,7 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
     );
   }
 
-  Widget _buildLocationCard(BuildContext context,String address,String num) {
+  Widget _buildLocationCard(BuildContext context, String address, String num) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(16.w),
@@ -309,7 +304,7 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
             ),
           ),
           // 12.hGap,
-           Row(
+          Row(
             children: [
               const Text(
                 'Contact : ',

@@ -19,6 +19,7 @@ import '../../../../utils/common_widgets/custom_border_widget.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
+import '../../../../utils/constants/routes_name.dart';
 import '../../data/model/follower_model.dart';
 import '../widgets/following_card.dart';
 
@@ -385,6 +386,9 @@ class _FollowReportState extends State<FollowReport> {
                                                 profileBloc.add(
                                                     GetAllFollowingEvent());
                                               },
+                                              onTap: () {
+                                                context.push(Routes.otherProfileLandingScreen, extra: follower.followerId);
+                                              },
                                               isFollowWidget: true,
                                               buttonLoading:
                                                   userId == follower.followerId
@@ -585,6 +589,9 @@ class _FollowReportState extends State<FollowReport> {
                                                         ),
                                                       );
                                                     });
+                                              },
+                                              onTap: () {
+                                                context.push(Routes.otherProfileLandingScreen, extra: followingData.followingId);
                                               },
                                               isFollowWidget: false,
                                               buttonLoading: userId ==

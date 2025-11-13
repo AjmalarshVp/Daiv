@@ -4,6 +4,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -21,12 +22,11 @@ import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/text_field_validators.dart';
 import '../../data/domain/profile_repository_impl.dart';
 import '../../data/model/user_profile_post_model.dart';
-import '../widgets/ph_otp_widget.dart';
-import '../widgets/profile_card.dart';
 import '../bloc/edit_profile_bloc.dart';
 import '../bloc/edit_profile_event.dart';
 import '../bloc/edit_profile_state.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import '../widgets/ph_otp_widget.dart';
+import '../widgets/profile_card.dart';
 
 class EditProfilePage extends StatefulWidget {
   @override
@@ -480,7 +480,6 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                                           decorationColor:
                                                               const Color(
                                                                   0xff8C5E26),
-
                                                         ),
                                                   ),
                                           ),
@@ -583,12 +582,11 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                         .extension<TextStyleThemeExtension>()!
                                         .semiBold12!
                                         .copyWith(
-                                            color: const Color(0xff8C5E26),
-                                            decoration:
-                                                TextDecoration.underline,
-                                            decorationColor:
-                                                const Color(0xff8C5E26),
-                                    ),
+                                          color: const Color(0xff8C5E26),
+                                          decoration: TextDecoration.underline,
+                                          decorationColor:
+                                              const Color(0xff8C5E26),
+                                        ),
                                   ),
                                 ),
                               ],
@@ -680,10 +678,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                                     isVerified) {
                                                   return GestureDetector(
                                                     onTap: () {
-                                                      BlocProvider.of<
-                                                                  ProfileBloc>(
-                                                              context)
-                                                          .add(
+                                                      profileBloc.add(
                                                         VerifyEmailEvent(),
                                                       );
                                                     },
@@ -753,7 +748,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
               ),
             ),
             bottomNavigationBar: Padding(
-              padding:EdgeInsets.all(16.w),
+              padding: EdgeInsets.all(16.w),
               child: ValueListenableBuilder(
                 valueListenable: _phoneController,
                 builder: (context, val, _) {

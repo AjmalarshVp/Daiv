@@ -16,6 +16,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_cashfree_pg_sdk/api/cferrorresponse/cferrorresponse.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -28,6 +29,7 @@ import '../../data/donationcard_model.dart';
 import '../widgets/customdonationcard_widget.dart';
 import '../widgets/hundi_widget.dart';
 import '../widgets/paymentdetails_widget.dart';
+import 'package:flutter_cashfree_pg_sdk/api/cferrorresponse/cferrorresponse.dart';
 
 class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({super.key, required this.detailScreenArgs});
@@ -111,17 +113,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             service.startPayment(
                 orderId: state.data.cashFreeOrderId ?? "",
                 sessionId: state.data.paymentSessionId ?? "",
-                onSuccess: (String text) {
-                  print("....payment Failed...su.....");
+                onSuccess: (String orderId) {
+                  print("Payment Success for order: $orderId");
                   if (mounted) {
-                    CustomSnackBar(message: text, context: context)
+                    CustomSnackBar(message: "Payment Successful", context: context)
                         .showSuccess();
                   }
 
                   _sevaBloc.add(VerifyPaymentEventSeva(
                       id: state.data.cashFreeOrderId ?? ""));
                 },
-                onError: (_, text) {
+                onError: (dynamic error , String orderId) {
                   if (mounted) {
                     CustomSnackBar(message: "Payment unsuccessful "+totalPrice.toString()+" "+state.data.totalAmount.toString(), context: context).showError();
                   }
@@ -147,7 +149,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       // }
                     });
                   }
-                  print("....payment Failed....Error....");
+                  print("Payment cancelled - Status: ${error.status}, Message: ${error.message}");
                 });
           }
           if (state is PaymentVerificationSevaState) {
