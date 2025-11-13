@@ -8,11 +8,8 @@ import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
-
-import 'package:daiv/utils/constants/routes_name.dart';
-
 import 'package:daiv/utils/constants/assets_path.dart';
-
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -255,10 +252,10 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                                 //   style: const TextStyle(color: Colors.white),
                                 // ),
                                 // if (!widget.isAdmin)
-                                  Text(
-                                    currLikeCount.toString(),
-                                    style: const TextStyle(color: Colors.white),
-                                  ),
+                                Text(
+                                  currLikeCount.toString(),
+                                  style: const TextStyle(color: Colors.white),
+                                ),
                               ],
                             ),
                           ),
@@ -268,7 +265,8 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                               if (!_isSharing) {
                                 _isSharing = true;
                                 await Share.share(
-                                    appLocalizations.otherReelShare);
+                                    appLocalizations.otherReelShare(
+                                        widget.reelContent.reels.id));
                                 Future.delayed(const Duration(seconds: 1), () {
                                   _isSharing = false;
                                 });

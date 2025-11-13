@@ -136,7 +136,7 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                 Row(
                   children: [
                     Text(
-                      "₹${widget.selectedPrize}",
+                      widget.selectedPrize,
                       style: const TextStyle(
                           color: Colors.black,
                           fontWeight: FontWeight.w700,
@@ -154,12 +154,12 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                   ],
                 ),
                 4.hGap,
-                Text("Scheduled for ${formatDate(widget.scheduleDate)}",
+                Text(widget.scheduleDate,
                     style:
                         style.regular12!.copyWith(fontWeight: FontWeight.w500)),
                 4.hGap,
                 Text(
-                  "Time : ${formatTime(widget.timeslot)}",
+                  widget.timeslot,
                   style: style.regular12!.copyWith(fontWeight: FontWeight.w500),
                 ),
                 4.hGap,

@@ -27,6 +27,12 @@ class MainTabBloc extends Bloc<MainTabEvent, MainBlocState> {
               query = event.data.queryParameters['token'] ?? '';
             }
             break;
+          case 'reelScreen':
+            {
+              path = 'reelScreen';
+              query = event.data.queryParameters['id'] ?? '';
+            }
+            break;
           default:
             {
               path = event.data.path;
@@ -37,7 +43,7 @@ class MainTabBloc extends Bloc<MainTabEvent, MainBlocState> {
           emit(RouteByDeepLinkState(
             path: path,
             extra: query,
-          ));
+          ),);
         }
       }
     }

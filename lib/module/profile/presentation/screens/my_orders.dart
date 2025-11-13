@@ -296,23 +296,22 @@ class MyOrderCard extends StatelessWidget {
                 30.hGap,
                 CustomSvgIcons(
                   onTap: () {
-                    print('data.orderItemType');
-                    print(data.orderItemType);
+                    // print('data.orderItemType');
+                    // print(data.orderItemType);
                     switch (data.orderItemType) {
                       case 'SEVA':
                         context.push(Routes.sevaDetailsPage, extra: data.id);
                         break;
-                      case 'PRODUCT':
-                        context.push(Routes.pujariOrderDetailsScreen);
+                      case 'PUROHIT':
+                        context.push(Routes.bookedPujariDetailsPage,
+                            extra: data.id);
                         break;
                       case 'PRODUCT':
-                        context.push(Routes.storeDetailsPage);
+                        context.push(Routes.productDetailsPage, extra: data.id);
                         break;
                       case 'DAIV_BHARATHI_PUJA':
-                        context.push(
-                          Routes.bookedPujariDetailsPage,
-                          extra: data.id,
-                        );
+                        context.push(Routes.pujariOrderDetailsScreen,
+                            extra: data.id);
 
                         break;
                       default:

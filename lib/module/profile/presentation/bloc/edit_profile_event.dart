@@ -66,13 +66,26 @@ final class GetOtherUserProfileEvent extends ProfileEvent {
 
 class FetchUserOrderList extends ProfileEvent {}
 
-class FetchUserOrderDetails extends ProfileEvent {
+class FetchSevaOrderDetails extends ProfileEvent {
   final int id;
 
-  FetchUserOrderDetails({required this.id});
+  FetchSevaOrderDetails({required this.id});
 }
 
-class GetBookedPujariDetails extends ProfileEvent{
+class FetchProductOrderDetails extends ProfileEvent {
   final int id;
+
+  FetchProductOrderDetails({required this.id});
+}
+
+class GetBookedPujariDetails extends ProfileEvent {
+  final int id;
+
   GetBookedPujariDetails({required this.id});
+}
+
+class GetBookedPujaDetails extends ProfileEvent {
+  final int id;
+
+  GetBookedPujaDetails({required this.id});
 }

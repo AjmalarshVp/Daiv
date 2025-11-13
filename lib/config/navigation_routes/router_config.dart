@@ -90,6 +90,7 @@ import 'package:daiv/module/profile/presentation/screens/mudras_report.dart';
 import 'package:daiv/module/profile/presentation/screens/my_orders.dart';
 import 'package:daiv/module/profile/presentation/screens/other_profile_lp.dart';
 import 'package:daiv/module/profile/presentation/screens/profile_lp.dart';
+import 'package:daiv/module/profile/presentation/screens/seva_details_screen.dart';
 import 'package:daiv/module/pujari/presentation/arguments/my_cart_pujari_args.dart';
 import 'package:daiv/module/pujari/presentation/arguments/puja_details_args.dart';
 import 'package:daiv/module/pujari/presentation/arguments/puja_list_args.dart';
@@ -132,10 +133,10 @@ import 'package:daiv/module/seva/presentation/screens/see_more_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdiety_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/seva_explore_landing_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_preview_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
-import 'package:daiv/module/seva/presentation/screens/seva_explore_landing_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/store/address/presentation/screens/shipping_address_screen.dart';
@@ -175,9 +176,8 @@ import '../../module/media/presentation/screens/videos/presentation/screens/tren
 import '../../module/profile/data/domain/profile_repository_impl.dart';
 import '../../module/profile/presentation/bloc/edit_profile_bloc.dart';
 import '../../module/profile/presentation/screens/booked_pujari_details.dart';
+import '../../module/profile/presentation/screens/product_details_page.dart';
 import '../../module/profile/presentation/screens/puja_order_detail_screen.dart';
-import '../../module/profile/presentation/screens/seva_details_screen.dart';
-import '../../module/profile/presentation/screens/store_details_page.dart';
 import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
 import '../../module/seva/presentation/args/add_seva_details_args.dart';
 import '../../module/seva/presentation/args/ecplore_temple_by_id.dart';
@@ -271,19 +271,24 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.mainTab,
-      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-        child: MainTab(
-          args: state.extra is MainTabArgument
-              ? state.extra as MainTabArgument
-              : MainTabArgument(
-                  index: 0,
-                  url: "",
-                  isLiked: false,
-                  id: 0,
-                  bookId: 0), // safe fallback
-        ),
-      ),
+      pageBuilder: (context, state) {
+        final uri = state.uri;
+
+        return _buildPageWithDefaultTransition(
+          key: state.pageKey,
+          child: MainTab(
+            args: state.extra is MainTabArgument
+                ? state.extra as MainTabArgument
+                : MainTabArgument(
+                    index:
+                        int.tryParse(uri.queryParameters['index'] ?? '0') ?? 0,
+                    url: "",
+                    isLiked: false,
+                    id: 0,
+                    bookId: 0), // safe fallback
+          ),
+        );
+      },
     ),
     GoRoute(
       path: Routes.showCaseCreateTempleScreen,
@@ -690,9 +695,12 @@ final router = GoRouter(
           )),
     ),
     GoRoute(
-      path: Routes.storeDetailsPage,
+      path: Routes.productDetailsPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey, child: const StoreDetailsPage()),
+          key: state.pageKey,
+          child: ProductDetailsPage(
+            orderId: state.extra as int,
+          )),
     ),
 
     GoRoute(
@@ -831,9 +839,9 @@ final router = GoRouter(
         path: Routes.pujariOrderDetailsScreen,
         pageBuilder: (context, state) => _buildPageWithDefaultTransition(
               key: state.pageKey,
-              child: const PujaOrderDetailScreen(
-                  // args: state.extra as PujaOrderDetailScreen,
-                  ),
+              child: PujaOrderDetailScreen(
+                orderId: state.extra as int,
+              ),
             )),
     GoRoute(
         path: Routes.pujariListLandingScreen,
