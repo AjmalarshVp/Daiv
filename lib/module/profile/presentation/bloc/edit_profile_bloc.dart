@@ -26,8 +26,10 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<GetAllFollowingEvent>(_getAllFollowingEvent);
     on<GetOtherUserProfileEvent>(_getOtherUserProfileEvent);
     on<FetchUserOrderList>(_fetchOrderList);
-    on<FetchUserOrderDetails>(_fetchOrderDetails);
+    on<FetchProductOrderDetails>(_fetchOrderDetails);
+    on<FetchSevaOrderDetails>(_fetchSevaOrderDetails);
     on<GetBookedPujariDetails>(_getBookedPujariDetails);
+    on<GetBookedPujaDetails>(_getBookedPujaDetails);
   }
 
   Future<void> _onProfileEvent(
@@ -228,10 +230,21 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
   }
 
   Future<void> _fetchOrderDetails(
-      FetchUserOrderDetails event, Emitter<ProfileState> emit) async {
+      FetchProductOrderDetails event, Emitter<ProfileState> emit) async {
+    emit(ProductDetailsLoading());
+    try {
+      final data = await profileRepository.fetchProductOrderDetails(event.id);
+      emit(ProductDetailsLoaded(details: data));
+    } catch (e) {
+      return;
+    }
+  }
+
+  Future<void> _fetchSevaOrderDetails(
+      FetchSevaOrderDetails event, Emitter<ProfileState> emit) async {
     emit(SevaDetailsLoading());
     try {
-      final data = await profileRepository.fetchOrderDetails(event.id);
+      final data = await profileRepository.fetchSevaOrderDetails(event.id);
       emit(SevaDetailsLoaded(sevaDetails: data));
     } catch (e) {
       return;
@@ -242,11 +255,19 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
       GetBookedPujariDetails event, Emitter<ProfileState> emit) async {
     try {
       final data = await profileRepository.fetchBookedPujariDetails(event.id);
-      emit(BookedPujariDetailState(sevaDetails: data));
+      emit(BookedPujariDetailState(pujariDetails: data));
     } catch (e) {
       return;
     }
   }
 
-
+  Future<void> _getBookedPujaDetails(
+      GetBookedPujaDetails event, Emitter<ProfileState> emit) async {
+    try {
+      final data = await profileRepository.fetchPujaOrderDetails(event.id);
+      emit(BookedPujaDetailState(pujaDetails: data));
+    } catch (e) {
+      return;
+    }
+  }
 }

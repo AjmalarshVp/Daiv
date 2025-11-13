@@ -7,12 +7,14 @@ import 'package:daiv/module/profile/data/model/general_users_model.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
 import 'package:daiv/module/profile/data/model/order_list.dart';
 import 'package:daiv/module/profile/data/model/other_user_profile_model.dart';
+import 'package:daiv/module/profile/data/model/product_order_details.dart';
+import 'package:daiv/module/profile/data/model/puja_order_detail.dart';
 import 'package:daiv/module/profile/data/model/pujari_booked_model.dart';
+import 'package:daiv/module/profile/data/model/seva_details_model.dart';
 import 'package:daiv/module/profile/data/model/total_coins_model.dart';
 import 'package:equatable/equatable.dart';
 
 import '../../data/model/ph_otp_model.dart';
-import '../../data/model/seva_details_model.dart';
 import '../../data/model/user_profile_get_model.dart';
 
 abstract class ProfileState extends Equatable {
@@ -177,16 +179,32 @@ final class GetUserOrderListState extends ProfileState {
   GetUserOrderListState({required this.data});
 }
 
+class ProductDetailsLoaded extends ProfileState {
+  final ProductOrderDetails details;
+
+  ProductDetailsLoaded({required this.details});
+}
+
 class SevaDetailsLoaded extends ProfileState {
   final OrderDetails sevaDetails;
 
   SevaDetailsLoaded({required this.sevaDetails});
 }
-class BookedPujariDetailState extends ProfileState {
-  final PujariBookedModel sevaDetails;
 
-  BookedPujariDetailState({required this.sevaDetails});
+class BookedPujariDetailState extends ProfileState {
+  final PujariBookedModel pujariDetails;
+
+  BookedPujariDetailState({required this.pujariDetails});
+}
+
+class BookedPujaDetailState extends ProfileState {
+  final PujaOrderDetails pujaDetails;
+
+  BookedPujaDetailState({required this.pujaDetails});
 }
 
 class SevaDetailsError extends ProfileState {}
+
 class SevaDetailsLoading extends ProfileState {}
+
+class ProductDetailsLoading extends ProfileState {}
