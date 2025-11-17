@@ -315,6 +315,7 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                     if (state is FavouriteAdded) {
                                       if (state.isAdded) {
                                         widget.favList?.add(state.productId);
+                                        // product.favourite= true;
                                       } else {
                                         widget.favList?.remove(state.productId);
                                       }
@@ -330,10 +331,10 @@ class _ProductGridsWidgetState extends State<ProductGridsWidget> {
                                       FavouriteState>(
                                     builder: (context, state) {
                                       return SvgPicture.asset(
-                                        product.favourite
-                                        // isFav
-                                        // widget.favList!
-                                        //         .contains(product.productId)
+                                         // product.favourite
+                                        //  isFav
+                                        widget.favList!
+                                                .contains(product.productId)
                                             ? SvgIcons.favFilledIcon
                                             : SvgIcons.favIcon,
                                         height: 20,

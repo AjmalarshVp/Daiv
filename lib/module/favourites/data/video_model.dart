@@ -81,13 +81,13 @@ class FavVideo {
   factory FavVideo.fromJson(Map<String, dynamic> json) => FavVideo(
         id: json["id"],
         title: json["title"],
-        description: json["description"],
+        description: json["description"] ?? "",
         categoryName: json["categoryName"],
         categoryId: json["categoryId"],
         videoUrl: json["videoUrl"],
         thumbNailUrl: json["thumbNailUrl"],
         favourite: json["favourite"],
-        durationInSecs: json["durationInSecs"],
+        durationInSecs: json["durationInSecs"] ?? 0,
       );
 
   Map<String, dynamic> toJson() => {

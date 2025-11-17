@@ -133,9 +133,15 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
               CustomSvgIcons(onTap: () {}, icon: SvgIcons.searchIcon),
               10.wGap,
               CustomSvgIcons(
-                onTap: () {
-                  context.push(Routes.eCommFavouriteScreen,
+                onTap: () async{
+              final value  =await  context.push(Routes.eCommFavouriteScreen,
                       extra: FavouriteScreenArgs(context: favouriteContext, bloc: productsBloc));
+              if(value== true){
+                productsBloc.add(GetProductsByCategory(
+                  categoryId: selectedCategory.value.id,
+                  isProduct: isProduct,
+                ));
+              }
                 },
                 icon: SvgIcons.favIcon,
                 color: const Color(0xff67687c),
@@ -444,7 +450,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                           context: context,
                           builder: (_) => StoreFilterScreen(
                             bloc: productsBloc,
-                            categoryId: selectedCategory.value,
+                            categoryId: selectedCategory.value.id,
                             isProduct: isProduct,
                             isCategory: true,
                             filtersValues:selectedFilters,

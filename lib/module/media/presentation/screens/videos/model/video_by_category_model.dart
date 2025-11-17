@@ -82,7 +82,7 @@ class VideoContent {
   factory VideoContent.fromJson(Map<String, dynamic> json) => VideoContent(
         id: json["id"],
         title: json["title"],
-        description: json["description"],
+        description: json["description"] ?? "",
         categoryName: json["categoryName"],
         categoryId: json["categoryId"],
         videoUrl: json["videoUrl"],
