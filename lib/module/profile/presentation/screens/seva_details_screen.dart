@@ -111,21 +111,48 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
                         children: [
                           _statusTile(
                               "Seva Booked",
-                              "Date: 07/10/2024",
-                              statuses.any((test) => test.status == 'RECEIVED'),
+                              statuses[1].date != null
+                                  ? "Date: ${statuses.first.date?.day ?? ''}/${statuses.first.date?.month ?? ''}/${statuses.first.date?.year ?? ''}"
+                                  : "",
+                              statuses.any((test) =>
+                                  test.status == 'RECEIVED' &&
+                                  test.date != null),
                               false),
                           _statusTile(
-                              "Preparation Done",
-                              "On the way",
-                              statuses
-                                  .any((test) => test.status == 'COMPLETED'),
+                              "Seva Accepted",
+                              statuses[1].date != null
+                                  ? "Date: ${statuses[1].date?.day ?? ''}/${statuses[1].date?.month ?? ''}/${statuses[1].date?.year ?? ''}"
+                                  : "",
+                              statuses.any((test) =>
+                                  test.status == 'ACCEPTED' &&
+                                  test.date != null),
                               false),
                           _statusTile(
-                              "Performed",
+                              "Seva Completed",
+                              statuses[1].date != null
+                                  ? "Date: ${statuses[2].date?.day ?? ''}/${statuses[2].date?.month ?? ''}/${statuses[2].date?.year ?? ''}"
+                                  : "",
+                              statuses.any((test) =>
+                                  test.status == 'COMPLETED' &&
+                                  test.date != null),
+                              false),
+                          _statusTile(
+                              "Video sent",
                               "Watch Video",
-                              statuses
-                                  .any((test) => test.status == 'VIDEO_SENT'),
-                              true),
+                              statuses.any((test) =>
+                                  test.status == 'VIDEO_SENT' &&
+                                  test.date != null),
+                              statuses.length == 4),
+                          if (statuses.length != 4)
+                            _statusTile(
+                                "Rejected",
+                                statuses[1].date != null
+                                    ? "Date: ${statuses[4].date?.day ?? ''}/${statuses[4].date?.month ?? ''}/${statuses[4].date?.year ?? ''}"
+                                    : "",
+                                statuses.any((test) =>
+                                    test.status == 'CANCELLED' &&
+                                    test.date != null),
+                                statuses.length == 5),
                         ],
                       ),
                       20.hGap,
@@ -250,7 +277,7 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
             if (!isLast)
               Container(
                 width: 2,
-                height: 80, // adjust for spacing
+                height: 40, // adjust for spacing
                 color: Colors.orange.shade300,
               ),
           ],
