@@ -18,13 +18,13 @@ import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 class VideoCategory extends StatelessWidget {
   const VideoCategory(
       {super.key,
-      required this.categoryName,
-      this.showMore = false,
-      required this.id,
-      required this.onPressedThreeDot,
-      required this.onPop});
+        required this.categoryName,
+        this.showMore = false,
+        required this.id,
+        required this.onPressedThreeDot,
+        required this.onPop});
   final Function(VideoContent index, BuildContext blocContext, int categoryId)
-      onPressedThreeDot;
+  onPressedThreeDot;
   final VoidCallback onPop;
 
   final String categoryName;
@@ -76,17 +76,17 @@ class VideoCategory extends StatelessWidget {
                         GestureDetector(
                           onTap: () => context
                               .push(
-                                Routes.categoryVideo,
-                                extra: CategoryVideoArgument(id: id, name: categoryName),
-                              )
+                            Routes.categoryVideo,
+                            extra: CategoryVideoArgument(id: id, name: categoryName),
+                          )
                               .whenComplete(onPop),
                           child: Container(
                             decoration: const BoxDecoration(
                                 border: Border(
                                     bottom: BorderSide(
-                              color: Color(0xff8C5E26),
-                              width: 1.2,
-                            ))),
+                                      color: Color(0xff8C5E26),
+                                      width: 1.2,
+                                    ))),
                             child: TextWidget(
                               textContent: appLocalization.showMore,
                               tStyle: style.medium14!.copyWith(
@@ -111,15 +111,15 @@ class VideoCategory extends StatelessWidget {
                           onTap: () {
                             context
                                 .push(
-                                  Routes.videoPlayerScreen,
-                                  extra: VideoArguments(
-                                    url: state.model[index].videoUrl,
-                                    title: state.model[index].title,
-                                    isFav: state.model[index].favourite,
-                                    id: state.model[index].id,
-                                    desc: state.model[index].description,
-                                  ),
-                                )
+                              Routes.videoPlayerScreen,
+                              extra: VideoArguments(
+                                url: state.model[index].videoUrl,
+                                title: state.model[index].title,
+                                isFav: state.model[index].favourite,
+                                id: state.model[index].id,
+                                desc: state.model[index].description,
+                              ),
+                            )
                                 .whenComplete(onPop);
                           },
                           child: Column(
@@ -163,7 +163,7 @@ class VideoCategory extends StatelessWidget {
                                 width: 193.w,
                                 child: Row(
                                   mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                  MainAxisAlignment.spaceBetween,
                                   children: [
                                     SizedBox(
                                       height: 37.h,

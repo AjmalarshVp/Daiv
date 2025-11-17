@@ -1,18 +1,14 @@
-
+import 'package:daiv/common_import.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
-import 'package:daiv/utils/extensions/num_extensions.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-
-import 'package:daiv/common_import.dart';
-import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
-
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 class SevaDetailsPage extends StatefulWidget {
   const SevaDetailsPage({super.key, required this.orderId});
@@ -29,7 +25,7 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
   @override
   void initState() {
     profileBloc = ProfileBloc(profileRepository: ProfileRepository())
-      ..add(FetchUserOrderDetails(id: widget.orderId));
+      ..add(FetchSevaOrderDetails(id: widget.orderId));
     super.initState();
   }
 
@@ -43,25 +39,24 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
         appBar: AppBar(
           title: const Text("Order Detail"),
         ),
-        body: BlocBuilder<ProfileBloc, ProfileState>(
-          builder: (context, state) {
-            if (state is SevaDetailsLoading) {
-              return const Center(child: CircularProgressIndicator());
-            } else if (state is SevaDetailsLoaded) {
-              final order = state.sevaDetails;
+        body: SafeArea(
+          child: BlocBuilder<ProfileBloc, ProfileState>(
+            builder: (context, state) {
+              if (state is SevaDetailsLoading) {
+                return const Center(child: CircularProgressIndicator());
+              } else if (state is SevaDetailsLoaded) {
+                final order = state.sevaDetails;
 
-              final temple = order.templeDetails;
-              final statuses = order.bookingStatuses ?? [];
-              final participants = order.sevaParticipants ?? [];
+                final temple = order.templeDetails;
+                final statuses = order.bookingStatuses ?? [];
+                final participants = order.sevaParticipants ?? [];
 
-              return SingleChildScrollView(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(top: 120),
-                      child: Row(
+                return SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SizedBox(
@@ -76,153 +71,183 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
                           ),
                         ],
                       ),
-                    ),
-                    const SizedBox(height: 16),
-                    Text(
-                      temple?.templeName ?? '',
-                      style: style.bold22!.copyWith(
-                        fontFamily: "Headings",
+                      const SizedBox(height: 16),
+                      Text(
+                        temple?.templeName ?? '',
+                        style: style.bold22!.copyWith(
+                          fontFamily: "Headings",
+                        ),
                       ),
-                    ),
-                    10.hGap,
-                    Text(
-                      temple?.sevaName ?? '',
-                      style: style.bold18!.copyWith(
-                        fontFamily: "Headings",
+                      10.hGap,
+                      Text(
+                        temple?.sevaName ?? '',
+                        style: style.bold18!.copyWith(
+                          fontFamily: "Headings",
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 14),
-                    Container(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 6),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
-                            blurRadius: 6,
-                            spreadRadius: 1,
-                            offset: const Offset(0, 3),
-                          ),
-                        ],
+                      const SizedBox(height: 14),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 12, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.1),
+                              blurRadius: 6,
+                              spreadRadius: 1,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
+                        ),
+                        child: Text(
+                          "End of adversities & diseases",
+                          style: style.bold12!,
+                        ),
                       ),
-                      child: Text(
-                        "End of adversities & diseases",
-                        style: style.bold12!,
-                      ),
-                    ),
-                    24.hGap,
-                    Column(
-                      children: [
-                        _statusTile(
-                            "Seva Booked",
-                            "Date: 07/10/2024",
-                            statuses.any((test) => test.status == 'RECEIVED'),
-                            false),
-                        _statusTile(
-                            "Preparation Done",
-                            "On the way",
-                            statuses.any((test) => test.status == 'COMPLETED'),
-                            false),
-                        _statusTile(
-                            "Performed",
-                            "Watch Video",
-                            statuses.any((test) => test.status == 'VIDEO_SENT'),
-                            true),
-                      ],
-                    ),
-                    20.hGap,
-                    Text("Seva Details",
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleMedium
-                            ?.copyWith(fontWeight: FontWeight.bold)),
-                    10.hGap,
-                    Container(
-                      width: double.infinity,
-                      padding: const EdgeInsets.all(12),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(10),
-                        boxShadow: [
-                          BoxShadow(
-                              color: Colors.grey.shade300,
-                              blurRadius: 4,
-                              offset: const Offset(0, 2))
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      24.hGap,
+                      Column(
                         children: [
-                          ...List.generate(
-                            participants.length,
-                            (index) {
-                              return Padding(
-                                padding: const EdgeInsets.only(bottom: 5.0),
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      "${index + 1}. ",
-                                      style: const TextStyle(
-                                          fontSize: 14, height: 1.4),
-                                    ),
-                                    Text(
-                                      "Name: ${participants.first.name}\n"
-                                      "Gotra: ${participants.first.gotra}\n"
-                                      "Rashi: ${participants.first.rashi}\n"
-                                      "Nakshatra: ${participants.first.nakshatra}",
-                                      style: const TextStyle(
-                                          fontSize: 14, height: 1.4),
-                                    ),
-                                  ],
-                                ),
-                              );
-                            },
-                          ),
-                          const Text(
-                            "Contact - 9608904357",
-                            style: TextStyle(fontSize: 14, height: 1.4),
-                          )
+                          _statusTile(
+                              "Seva Booked",
+                              statuses[1].date != null
+                                  ? "Date: ${statuses.first.date?.day ?? ''}/${statuses.first.date?.month ?? ''}/${statuses.first.date?.year ?? ''}"
+                                  : "",
+                              statuses.any((test) =>
+                                  test.status == 'RECEIVED' &&
+                                  test.date != null),
+                              false),
+                          _statusTile(
+                              "Seva Accepted",
+                              statuses[1].date != null
+                                  ? "Date: ${statuses[1].date?.day ?? ''}/${statuses[1].date?.month ?? ''}/${statuses[1].date?.year ?? ''}"
+                                  : "",
+                              statuses.any((test) =>
+                                  test.status == 'ACCEPTED' &&
+                                  test.date != null),
+                              false),
+                          _statusTile(
+                              "Seva Completed",
+                              statuses[1].date != null
+                                  ? "Date: ${statuses[2].date?.day ?? ''}/${statuses[2].date?.month ?? ''}/${statuses[2].date?.year ?? ''}"
+                                  : "",
+                              statuses.any((test) =>
+                                  test.status == 'COMPLETED' &&
+                                  test.date != null),
+                              false),
+                          _statusTile(
+                              "Video sent",
+                              "Watch Video",
+                              statuses.any((test) =>
+                                  test.status == 'VIDEO_SENT' &&
+                                  test.date != null),
+                              statuses.length == 4),
+                          if (statuses.length != 4)
+                            _statusTile(
+                                "Rejected",
+                                statuses[1].date != null
+                                    ? "Date: ${statuses[4].date?.day ?? ''}/${statuses[4].date?.month ?? ''}/${statuses[4].date?.year ?? ''}"
+                                    : "",
+                                statuses.any((test) =>
+                                    test.status == 'CANCELLED' &&
+                                    test.date != null),
+                                statuses.length == 5),
                         ],
                       ),
-                    ),
-                    20.hGap,
-                    Text("Billing",
-                        style: Theme.of(context)
-                            .textTheme
-                            .titleMedium
-                            ?.copyWith(fontWeight: FontWeight.w600)),
-                    10.hGap,
-                    Card(
-                      margin: EdgeInsets.zero,
-                      child: Padding(
+                      20.hGap,
+                      Text("Seva Details",
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleMedium
+                              ?.copyWith(fontWeight: FontWeight.bold)),
+                      10.hGap,
+                      Container(
+                        width: double.infinity,
                         padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(10),
+                          boxShadow: [
+                            BoxShadow(
+                                color: Colors.grey.shade300,
+                                blurRadius: 4,
+                                offset: const Offset(0, 2))
+                          ],
+                        ),
                         child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _billingRow("Item Total", order.itemTotal),
-                            _billingRow("Tax", order.tax),
-                            _billingRow(
-                                "Saving using Mudras", -order.mudraSavings!),
-                            _billingRow("Platform Fee", order.platformFee),
-                            const Divider(),
-                            _billingRow("Total Amount", order.totalAmount,
-                                bold: true),
+                            ...List.generate(
+                              participants.length,
+                              (index) {
+                                return Padding(
+                                  padding: const EdgeInsets.only(bottom: 5.0),
+                                  child: Row(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        "${index + 1}. ",
+                                        style: const TextStyle(
+                                            fontSize: 14, height: 1.4),
+                                      ),
+                                      Text(
+                                        "Name: ${participants.first.name}\n"
+                                        "Gotra: ${participants.first.gotra}\n"
+                                        "Rashi: ${participants.first.rashi}\n"
+                                        "Nakshatra: ${participants.first.nakshatra}",
+                                        style: const TextStyle(
+                                            fontSize: 14, height: 1.4),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                            const Text(
+                              "Contact - 9608904357",
+                              style: TextStyle(fontSize: 14, height: 1.4),
+                            )
                           ],
                         ),
                       ),
-                    ),
-                    20.hGap,
-                    CommonElevatedButton(label: 'Download Receipt'),
-                  ],
-                ),
-              );
-            } else if (state is SevaDetailsError) {
-              return const Center(child: Text("Error: ${"error"}"));
-            }
-            return const SizedBox();
-          },
+                      20.hGap,
+                      Text("Billing",
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleMedium
+                              ?.copyWith(fontWeight: FontWeight.w600)),
+                      10.hGap,
+                      Card(
+                        margin: EdgeInsets.zero,
+                        child: Padding(
+                          padding: const EdgeInsets.all(12),
+                          child: Column(
+                            children: [
+                              _billingRow("Item Total", order.itemTotal),
+                              _billingRow("Tax", order.tax),
+                              _billingRow(
+                                  "Saving using Mudras", -order.mudraSavings!),
+                              _billingRow("Platform Fee", order.platformFee),
+                              const Divider(),
+                              _billingRow("Total Amount", order.totalAmount,
+                                  bold: true),
+                            ],
+                          ),
+                        ),
+                      ),
+                      20.hGap,
+                      CommonElevatedButton(label: 'Download Receipt'),
+                    ],
+                  ),
+                );
+              } else if (state is SevaDetailsError) {
+                return const Center(child: Text("Error: ${"error"}"));
+              }
+              return const SizedBox();
+            },
+          ),
         ),
       ),
     );
@@ -252,7 +277,7 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
             if (!isLast)
               Container(
                 width: 2,
-                height: 80, // adjust for spacing
+                height: 40, // adjust for spacing
                 color: Colors.orange.shade300,
               ),
           ],

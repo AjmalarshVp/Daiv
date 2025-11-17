@@ -96,7 +96,7 @@ class _MusicListState extends State<MusicList> {
                     },
                     child: Container(
                       width: 343.w,
-                      height: 67.h,
+                      height: 70.h,
                       padding: const EdgeInsets.all(8.0),
                       margin: const EdgeInsets.symmetric(vertical: 6.0),
                       decoration: BoxDecoration(

@@ -92,50 +92,52 @@ class _EditReelScreenState extends State<EditReelScreen> {
               CustomProgressDialog.show(context, "Uploading...");
             }
             if (state is ReelAdded) {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(
-                  backgroundColor: Colors.white,
-                  content: Container(
-                    height: 70,
-                    padding: const EdgeInsets.all(10),
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(12),
-                        topRight: Radius.circular(12),
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        CustomSvgIcons(
-                          width: 24.0,
-                          height: 24.0,
-                          icon: SvgIcons.checkicon,
-                        ),
-                        const SizedBox(width: 10),
-                        const Text(
-                          'Uploaded Successfully!',
-                          style: TextStyle(
-                            fontSize: 20.0,
-                            color: Colors.black,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                  duration: const Duration(seconds: 2),
-                ),
-              );
-
+              context.pop();
               // Trigger additional actions
               BlocProvider.of<ReelBloc>(widget.args.reelBlocCtx)
                   .add(GetMyReels(isMyProfile: true));
+              CustomSnackBar(context: context, message: 'Uploaded Successfully!',)
+                  .showSuccess();
+              // ScaffoldMessenger.of(context).showSnackBar(
+              //   SnackBar(
+              //     backgroundColor: Colors.white,
+              //     content: Container(
+              //       height: 70,
+              //       padding: const EdgeInsets.all(10),
+              //       decoration: const BoxDecoration(
+              //         color: Colors.white,
+              //         borderRadius: BorderRadius.only(
+              //           topLeft: Radius.circular(12),
+              //           topRight: Radius.circular(12),
+              //         ),
+              //       ),
+              //       child: Row(
+              //         mainAxisAlignment: MainAxisAlignment.center,
+              //         children: [
+              //           CustomSvgIcons(
+              //             width: 24.0,
+              //             height: 24.0,
+              //             icon: SvgIcons.checkicon,
+              //           ),
+              //           const SizedBox(width: 10),
+              //           const Text(
+              //             'Uploaded Successfully!',
+              //             style: TextStyle(
+              //               fontSize: 20.0,
+              //               color: Colors.black,
+              //             ),
+              //           ),
+              //         ],
+              //       ),
+              //     ),
+              //     duration: const Duration(seconds: 2),
+              //   ),
+              // );
 
-              // Navigate back by popping multiple routes
-              context.pop();
-              context.pop();
-              context.pop();
+
+
+
+               context.pop();
               context.pop();
             }
 
@@ -564,15 +566,17 @@ class _EditReelScreenState extends State<EditReelScreen> {
               ),
               7.hGap,
               CommonElevatedButton(
-                label: 'Upload',
+                label: 'Uploads',
                 shadow: true,
                 onPressed: () {
+
                   if (_formKey.currentState!.validate()) {
                     _bloc.add(AddReel(
                         description: captionController.text,
                         reelsVideo: widget.args.recordedFile,
                         duration: widget.args.videoPlayerController.value
                             .duration.inSeconds));
+                    context.pop();
                   }
                 },
               ),

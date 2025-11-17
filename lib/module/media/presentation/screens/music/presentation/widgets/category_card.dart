@@ -26,7 +26,6 @@ class _CategoryGridState extends State<CategoryGrid> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
       child: SizedBox(
-        height: 90,
         child: GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),

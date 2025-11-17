@@ -242,7 +242,7 @@ class _MyReelsPlayerState extends State<MyReelsPlayer> {
                               _isSharing = true;
                             });
                             await Share.share(
-                                appLocalizations.reelShareTemplates);
+                                appLocalizations.reelShareTemplates(widget.reelContent.id));
                             setState(() {
                               _isSharing = false;
                             });

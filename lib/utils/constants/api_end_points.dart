@@ -37,7 +37,7 @@ class ApiEndPoints {
   static const postQuizAnswer = "quiz/question/answer";
   static const addReels = "reels/upload";
   static const getMyReels = "reels/all";
-  static const musicCategory = "song/category/all/user";//"song/category/all";
+  static const musicCategory = "song/category/all/user"; //"song/category/all";
   static const musicCategoryById = "song/category/songs";
   static const createPlayList = "song/playlist/create";
   static const getAllPlayList = "song/all/playlist";
@@ -169,7 +169,7 @@ class ApiEndPoints {
   static const getAllMainDeities = 'temple/main-deity/list';
   static const toggleFollow = 'follower/toggle';
   static const getFollowers = 'follower/followers';
-  static const getFollowing = 'follower/by-following-id';
+  static const getFollowing = 'follower/following';
   static const interactWithReel = 'reels/interact';
   static const communityPostSearch = 'community/post/search';
   static const homeBanner = 'home/banners/user/all';
@@ -207,6 +207,12 @@ class ApiEndPoints {
 
   static String fetchSevaOrderDetails(int id) =>
       'temple/user/order/seva/order/$id';
+
+  static String fetchProductOrderDetails(int id) =>
+      'e-commerce/order/user/order/$id';
+
+  static String fetchPujaOrderDetails(int id) => 'specialPuja/user/booking/$id';
+
   static String fetchBookedPujariDetails(int id) =>
       'purohit/booking/booking/details/$id';
 }

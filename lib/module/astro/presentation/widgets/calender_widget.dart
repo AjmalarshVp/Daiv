@@ -92,6 +92,8 @@ class _CalenderWidgetState extends State<CalenderWidget> {
                     firstDay: DateTime(2020),
                     lastDay: DateTime(2030),
                     focusedDay: _focusedDay,
+                    calendarFormat: CalendarFormat.month,
+                    sixWeekMonthsEnforced: true,
                     selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
                     onDaySelected: (selectedDay, focusedDay) {
                       setState(() {

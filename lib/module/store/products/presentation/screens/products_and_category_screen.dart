@@ -455,7 +455,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                           context: context,
                           builder: (_) => StoreFilterScreen(
                             bloc: productsBloc,
-                            categoryId: selectedCategory.value,
+                            categoryId: selectedCategory.value.id,
                             isProduct: isProduct,
                             isCategory: true,
                             filtersValues: selectedFilters,
