@@ -43,7 +43,7 @@ class ProductDetailsScreen extends StatefulWidget {
 }
 
 class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
-  final ValueNotifier<bool?> favourite = ValueNotifier(null);
+  final ValueNotifier<bool?> favourite = ValueNotifier(false);
 
   BuildContext? favouriteContext;
 
@@ -95,8 +95,14 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     ).showWarning();
   }
 
+  late ProductDetailsBloc detailsBloc;
+
   @override
   void initState() {
+    detailsBloc = ProductDetailsBloc(productDetailsApi: ProductDetailsApiImpl())
+      ..add(GetProductDetails(
+          productId: widget.args.productId,
+          productType: widget.args.productType));
     super.initState();
   }
 
@@ -107,12 +113,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
     return MultiBlocProvider(
       providers: [
-        BlocProvider(
-            create: (BuildContext context) =>
-                ProductDetailsBloc(productDetailsApi: ProductDetailsApiImpl())
-                  ..add(GetProductDetails(
-                      productId: widget.args.productId,
-                      productType: widget.args.productType))),
+        BlocProvider(create: (BuildContext context) => detailsBloc),
         BlocProvider(
             create: (BuildContext context) =>
                 FavouriteBloc(favouriteApi: FavouriteApiImpl())),
@@ -156,11 +157,22 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   20.wGap,
                   CustomSvgIcons(
                     onTap: () {
-                      context.push(Routes.eCommFavouriteScreen,
-                          extra: FavouriteScreenArgs(
-                            context: favouriteContext,
-                            bloc: productsBloc,
-                          ));
+                      context
+                          .push(Routes.eCommFavouriteScreen,
+                              extra: FavouriteScreenArgs(
+                                context: favouriteContext,
+                                bloc: productsBloc,
+                              ))
+                          .then(
+                        (value) {
+                          detailsBloc.close(); // dispose old bloc
+                          detailsBloc = ProductDetailsBloc(
+                              productDetailsApi: ProductDetailsApiImpl())
+                            ..add(GetProductDetails(
+                                productId: widget.args.productId,
+                                productType: widget.args.productType));
+                        },
+                      );
                     },
                     icon: SvgIcons.favIcon,
                     color: const Color(0xff67687c),
@@ -196,9 +208,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
                 if (state is ProductDetails) {
                   ProductDetailsModel details = state.details;
-                  if (favourite.value == null) {
-                    favourite.value = details.favourite ?? false;
-                  }
+                  // if (favourite.value == null) {
+
+                  favourite.value = details.favourite ?? false;
+                  // }
                   // isFav = details.favourite ?? false;
                   bool showOff = details.sellingPrice! < details.mrp!;
                   quantity.value =
@@ -935,6 +948,11 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 builder: (context, state) {
               if (state is ProductDetails) {
                 favourite.value ??= state.details.favourite;
+
+                print("........ favourite.value${favourite.value}");
+                print("........ favourite.value${favourite.value}");
+                print("........ favourite.value${favourite.value}");
+                print("........ favourite.value${favourite.value}");
                 return Container(
                   height: 94.h,
                   padding:

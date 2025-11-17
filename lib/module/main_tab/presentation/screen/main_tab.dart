@@ -253,6 +253,18 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                 }
               },
             ),
+            BlocListener<HomeBloc, HomeState>(
+              listener: (context, state) {
+                if (state is BannerHomeState) {
+                  isLoading = false;
+                  banner = state.banner;
+                }
+                if (state is HomeErrorState) {
+                  isLoading = false;
+                  banner = [];
+                }
+              },
+            ),
             BlocListener<CreateTempleBloc, CreateTempleState>(
               listener: (context, state) async {
                 if (state is GetDeityState) {
@@ -280,86 +292,64 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                   purohitCategories = state.purohitCategories;
                 }
               },
-            )
+            ),
+            BlocListener<HomeBloc, HomeState>(
+              listener: (context, state) {
+                if (state is BannerHomeState) {
+                  isLoading = false;
+                  banner = state.banner;
+                }
+                if (state is HomeErrorState) {
+                  isLoading = false;
+                  banner = [];
+                }
+              },
+            ),
+            BlocListener<SevaBloc, SevaState>(
+              listener: (context, state) {
+                if (state is ExploreTempleDataFetchedState) {
+                  isSevaLoading = false;
+                  // exploreTemples = null;
+                  exploreTemples = state.templeExplores;
+                }
+                if (state is AllDeitiesFetchedState) {
+                  // allDeityResponse = null;
+                  // allDeityResponse = state.allDeities;
+                }
+
+                // findLanguage();
+              },
+            ),
+            BlocListener<AstroBloc, AstroState>(listener: (context, state) {
+              if (state is AstroPanchangLoadedState) {
+                panchangData = state.panchang;
+                isPanchnagDataLoading = true;
+                panchangList.add(panchangData!.tithi);
+                panchangList.add(panchangData!.nakshatra);
+                panchangList.add(panchangData!.paksha);
+                panchangList.add(panchangData!.yoga);
+              }
+            }),
           ],
           child: TabBarView(
             physics: const NeverScrollableScrollPhysics(),
             // swipe navigation handling is not supported
             controller: _motionTabBarController,
             children: [
-              MultiBlocListener(
-                listeners: [
-                  BlocListener<HomeBloc, HomeState>(
-                    listener: (context, state) {
-                      if (state is BannerHomeState) {
-                        isLoading = false;
-                        banner = state.banner;
-                      }
-                      if (state is HomeErrorState) {
-                        isLoading = false;
-                        banner = [];
-                      }
-                    },
-                  ),
-                  BlocListener<SevaBloc, SevaState>(
-                    listener: (context, state) {
-                      if (state is ExploreTempleDataFetchedState) {
-                        isSevaLoading = false;
-                        // exploreTemples = null;
-                        exploreTemples = state.templeExplores;
-                      }
-                      if (state is AllDeitiesFetchedState) {
-                        // allDeityResponse = null;
-                        // allDeityResponse = state.allDeities;
-                      }
-
-                      // findLanguage();
-                    },
-                  ),
-                  BlocListener<AstroBloc, AstroState>(
-                      listener: (context, state) {
-                    if (state is AstroPanchangLoadedState) {
-                      panchangData = state.panchang;
-                      isPanchnagDataLoading = true;
-                      panchangList.add(panchangData!.tithi);
-                      panchangList.add(panchangData!.nakshatra);
-                      panchangList.add(panchangData!.paksha);
-                      panchangList.add(panchangData!.yoga);
-                    }
-                  }),
-                  BlocListener<HomeBloc, HomeState>(
-                    listener: (context, state) {
-                      if (state is BannerHomeState) {
-                        isLoading = false;
-                        banner = state.banner;
-                      }
-                      if (state is HomeErrorState) {
-                        isLoading = false;
-                        banner = [];
-                      }
-                    },
-                  ),
-                ],
-                child: BlocBuilder<AstroBloc, AstroState>(
-                    builder: (context, state) {
-                  return BlocBuilder<HomeBloc, HomeState>(
-                    builder: (context, state) {
-                      return BlocBuilder<SevaBloc, SevaState>(
-                        builder: (context, state) {
-                          return HomeScreen(
-                            banner: banner,
-                            isLoadingBanner: isLoading,
-                            exploreTemple: exploreTemples,
-                            sevaLoading: isSevaLoading,
-                            panchangData: panchangData,
-                            isPanchnagDataLoading: isPanchnagDataLoading,
-                          );
-                        },
-                      );
-                    },
-                  );
-                }),
-              ),
+              BlocBuilder<AstroBloc, AstroState>(builder: (context, state) {
+                return BlocBuilder<HomeBloc, HomeState>(
+                  builder: (context, state) {
+                    return HomeScreen(
+                      banner: banner,
+                      isLoadingBanner: isLoading,
+                      exploreTemple: exploreTemples,
+                      sevaLoading: isSevaLoading,
+                      panchangData: panchangData,
+                      isPanchnagDataLoading: isPanchnagDataLoading,
+                    );
+                  },
+                );
+              }),
               AstroLandingScreen(
                 panchangData: panchangData,
               ),

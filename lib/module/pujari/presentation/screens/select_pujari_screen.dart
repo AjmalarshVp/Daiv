@@ -229,7 +229,19 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
           ),
           _buildActionButton("Filter", SvgIcons.filterIcon, () {
             _showCustomBottomSheet(context, MediaQuery.of(context).size.height,
-                const PujariFilterWidget(), false);
+                PujariFilterWidget(
+              onApply: (filters) {
+                _bloc = PujariBloc(PujariRepoImpl())
+                  ..add(
+                    GetFilteredPujari(
+                        caste: widget.args.caste,
+                        mode: widget.args.mode,
+                        state: widget.args.state,
+                        date: widget.args.date,
+                        subCategoryId: widget.args.subCategory),
+                  );
+              },
+            ), false);
           }),
         ],
       ),

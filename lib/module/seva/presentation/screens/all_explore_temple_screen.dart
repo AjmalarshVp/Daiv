@@ -449,3 +449,112 @@ class SearchBarDelegate extends SliverPersistentHeaderDelegate {
   bool shouldRebuild(covariant SliverPersistentHeaderDelegate oldDelegate) =>
       false;
 }
+
+class TempleCardWidget extends StatelessWidget {
+  final SevaContent temple;
+  final int index;
+  final bool isFavorite;
+  final num? loadingTempleId;
+  final bool isFavLoading;
+  final Function(int, SevaContent) onFavoriteToggle;
+
+  const TempleCardWidget({
+    super.key,
+    required this.temple,
+    required this.index,
+    required this.isFavorite,
+    required this.onFavoriteToggle,
+    required this.isFavLoading,
+    required this.loadingTempleId,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).extension<TextStyleThemeExtension>()!;
+
+    return GestureDetector(
+      onTap: !AuthService.isLoggedIn
+          ? () => showLoginPromptDialog(context)
+          : () => context
+              .push(Routes.singleExploreTempleScreen, extra: temple)
+              .then((_) =>
+                  context.read<SevaBloc>().add(GetAllExploreTempleEvent())),
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 10),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(16),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.grey.withOpacity(0.25),
+              blurRadius: 5,
+              spreadRadius: 2,
+              offset: const Offset(0, 3),
+            ),
+          ],
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.network(
+                    temple.templeThumbnailUrl ?? '',
+                    width: double.infinity,
+                    height: 190,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) =>
+                        const Icon(Icons.error_outlined),
+                  ),
+                ),
+              ],
+            ),
+            10.hGap,
+            Text(
+              temple.templeName ?? '',
+              style: style.bold16?.copyWith(
+                fontFamily: "CabinetGrotesk",
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            6.hGap,
+            if (temple.mainDeityName?.isNotEmpty ?? false)
+              Text(
+                temple.mainDeityName ?? '',
+                style: const TextStyle(
+                  fontSize: 14,
+                  color: Colors.black87,
+                  fontWeight: FontWeight.w400,
+                ),
+              ),
+            6.hGap,
+            Row(
+              children: [
+                CustomSvgIcons(icon: SvgIcons.location_icon),
+                6.wGap,
+                Expanded(
+                  child: Text(
+                    temple.address ?? '',
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      color: Colors.black54,
+                    ),
+                  ),
+                ),
+                Icon(
+                  Icons.arrow_forward_ios_rounded,
+                  color: const Color(0xff020101).withOpacity(0.4),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

@@ -4,7 +4,7 @@ class BookingPooja {
   final int purohitId;
   final int selectedPujaId;
   final String purohitSamagriStatus;
-  final String bookingAddress;
+  final int bookingAddress;
   final String samagriDetails;
   final String pujaDescription;
   final String specialInstructions;
