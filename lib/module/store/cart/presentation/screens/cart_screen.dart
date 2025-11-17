@@ -146,6 +146,7 @@ class _CartScreenState extends State<CartScreen> {
         },
         child: CustomScaffold(
           appBar: CustomAppBar(
+            backGroundColor: Colors.white70,
             title: "My Cart",
             leadingWidget: BackButton(onPressed: () => context.pop(true)),
           ),

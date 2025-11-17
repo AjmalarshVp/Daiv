@@ -1060,19 +1060,25 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   //       productType:
                                   //           state.details.productType ?? ""),
                                   // );
-                                  context.push(Routes.cartScreen,
-                                      extra: CartScreenArgs(context: context));
+                                  // context.push(Routes.cartScreen,
+                                  //     extra: CartScreenArgs(context: context));
 
-                                  // if (existsInCart) {
-                                  //   context.push(Routes.cartScreen,
-                                  //       extra: CartScreenArgs(context: context));
-                                  // } else {
-                                  //   BlocProvider.of<CartBloc>(context).add(
-                                  //     AddToCart(
-                                  //         productId: widget.args.productId,
-                                  //         quantity: 1),
-                                  //   );
-                                  // }
+                                  if (existsInCart) {
+                                    context.push(Routes.cartScreen,
+                                        extra:
+                                            CartScreenArgs(context: context));
+                                  } else {
+                                    BlocProvider.of<CartBloc>(context).add(
+                                      AddToCart(
+                                          productId: state.details.id ?? 0,
+                                          quantity: quantity.value,
+                                          productType:
+                                              state.details.productType ?? ""),
+                                    );
+                                    context.push(Routes.cartScreen,
+                                        extra:
+                                            CartScreenArgs(context: context));
+                                  }
                                 },
                               ),
                             ),
