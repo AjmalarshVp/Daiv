@@ -280,17 +280,19 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                   Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     children: [
-                                      Text(
-                                        details.name ?? "",
-                                        style: const TextStyle(
-                                            fontSize: 22,
-                                            fontWeight: FontWeight.w600,
-                                            color: Colors.black,
-                                            fontFamily: "CabinetGrotesk"),
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
+                                      Expanded(
+                                        child: Text(
+                                          details.name ?? "",
+                                          style: const TextStyle(
+                                              fontSize: 22,
+                                              fontWeight: FontWeight.w600,
+                                              color: Colors.black,
+                                              fontFamily: "CabinetGrotesk"),
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                        ),
                                       ),
-                                      const Spacer(),
+                                      const SizedBox(width: 8),
                                       BlocListener<FavouriteBloc,
                                           FavouriteState>(
                                         listener: (context, state) {
