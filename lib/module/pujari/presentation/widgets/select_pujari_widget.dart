@@ -1,6 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:daiv/module/pujari/data/model/filtered_pujari_model.dart';
 import 'package:daiv/module/pujari/presentation/arguments/my_cart_pujari_args.dart';
 import 'package:daiv/module/pujari/presentation/arguments/select_pujari_args.dart';
+import 'package:daiv/module/pujari/presentation/screens/pujari_profile_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
@@ -10,14 +13,9 @@ import 'package:daiv/utils/dummy.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:daiv/module/pujari/presentation/screens/pujari_profile_screen.dart';
-import 'dart:math' as math;
-
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../store_module/presentation/widget/similar_product_widget.dart';
 import '../../data/model/booking_model.dart';
 import '../../domain/pujari_repo_impl.dart';
 import '../bloc/pujari_bloc.dart';
@@ -192,7 +190,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  "Experience :${widget.experiance}",
+                                  "Experience :${widget.experiance} Years",
                                   style: const TextStyle(
                                       fontSize: 14,
                                       color: Colors.grey,
