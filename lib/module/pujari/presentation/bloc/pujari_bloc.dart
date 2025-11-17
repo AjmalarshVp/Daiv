@@ -71,6 +71,11 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
     model.addField('subCategoryId', event.subCategoryId);
     model.addField('size', 100);
 
+    print("..........calling...........");
+    print("..........calling...........");
+    print("..........calling...........");
+    print("..........calling...........");
+
     List<PujariContent> data = await repository.getFilteredPujari(model);
     emit(FilteredPujariState(data: data));
   }

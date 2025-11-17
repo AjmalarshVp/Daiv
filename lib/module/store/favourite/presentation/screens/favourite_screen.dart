@@ -22,11 +22,12 @@ class FavouriteScreen extends StatefulWidget {
 }
 
 class _FavouriteScreenState extends State<FavouriteScreen> {
+  late FavouriteBloc favouriteBloc;
 
-  FavouriteBloc favouriteBloc  =FavouriteBloc(favouriteApi: FavouriteApiImpl());
   @override
   void initState() {
-    favouriteBloc  =FavouriteBloc(favouriteApi: FavouriteApiImpl());
+    favouriteBloc = FavouriteBloc(favouriteApi: FavouriteApiImpl())
+      ..add(GetFavourites());
     super.initState();
   }
 
@@ -37,9 +38,8 @@ class _FavouriteScreenState extends State<FavouriteScreen> {
         BlocProvider.value(
             value: BlocProvider.of<CartBloc>(widget.args.context!)),
         BlocProvider(
-            create: (BuildContext context) =>
-                favouriteBloc
-                  ..add(GetFavourites()))
+          create: (BuildContext context) => favouriteBloc,
+        ),
       ],
       child: CustomScaffold(
         appBar: CustomAppBar(title: "Favourites", onBackPressed: (){
@@ -78,8 +78,7 @@ class _FavouriteScreenState extends State<FavouriteScreen> {
                         .toList(),
                     context: widget.args.context!,
                     onFavUpdated: () {
-                      favouriteBloc
-                        .add(GetFavourites());
+                      favouriteBloc.add(GetFavourites());
                       // widget.args.bloc.add(GetProductsByCategory(
                       //   categoryId: selectedCategory.value.id,
                       //   isProduct: true,

@@ -6,6 +6,7 @@ import 'package:daiv/module/global_search/data/search_music_model.dart';
 
 import '../../../core/network/network_service.dart';
 import '../../../utils/constants/api_end_points.dart';
+import '../../seva/data/explore_temple_model.dart';
 import 'isearch_repository.dart';
 
 class SearchRepository implements ISearchRepository {
@@ -65,5 +66,19 @@ class SearchRepository implements ISearchRepository {
       return [];
     }
     return SearchCommunityModel.fromJson(res.body).content;
+  }
+
+  @override
+  Future<List<SevaContent>?> getSevaContent(String text) async {
+    final res = await networkService.get(
+      endpoint: ApiEndPoints.sevaListSearch,
+      queryParameters: {
+        'searchTerm': text,
+      },
+    );
+    if (res.error) {
+      return [];
+    }
+    return TempleExploreModel.fromJson(res.body).content;
   }
 }

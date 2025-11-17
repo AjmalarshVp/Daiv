@@ -9,7 +9,7 @@ class ScreenCardShimmer extends StatelessWidget {
     final size = MediaQuery.of(context).size;
 
     return SizedBox(
-      height: 260,
+      height: 245,
       child: ListView.builder(
         itemCount: 10,
         scrollDirection: Axis.horizontal,
@@ -18,7 +18,7 @@ class ScreenCardShimmer extends StatelessWidget {
             borderRadius: BorderRadius.circular(12),
           ),
           child: Container(
-            width: 175,
+            width: 155,
             padding: const EdgeInsets.all(8),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

@@ -195,7 +195,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           10.hGap,
                           widget.isLoadingBanner
                               ? const BannerShimmer()
-                              : widget.banner.isNotEmpty
+                              :
+                          widget.banner.isNotEmpty
                                   ? Padding(
                                       padding: EdgeInsets.only(
                                           right: 10.w, left: 10.w, bottom: 5.h),

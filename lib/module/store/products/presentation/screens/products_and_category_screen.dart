@@ -133,15 +133,19 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
               CustomSvgIcons(onTap: () {}, icon: SvgIcons.searchIcon),
               10.wGap,
               CustomSvgIcons(
-                onTap: () async{
-              final value  =await  context.push(Routes.eCommFavouriteScreen,
-                      extra: FavouriteScreenArgs(context: favouriteContext, bloc: productsBloc));
-              if(value== true){
-                productsBloc.add(GetProductsByCategory(
-                  categoryId: selectedCategory.value.id,
-                  isProduct: isProduct,
-                ));
-              }
+                onTap: () {
+                  context
+                      .push(Routes.eCommFavouriteScreen,
+                          extra: FavouriteScreenArgs(
+                              context: favouriteContext, bloc: productsBloc))
+                      .then(
+                    (value) {
+                      productsBloc.add(GetProductsByCategory(
+                        categoryId: selectedCategory.value.id,
+                        isProduct: isProduct,
+                      ));
+                    },
+                  );
                 },
                 icon: SvgIcons.favIcon,
                 color: const Color(0xff67687c),
@@ -444,8 +448,9 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                       }),
                       Container(
                           height: 30, width: 2, color: Colors.grey.shade300),
-                      _buildActionButton("Filter", SvgIcons.filterIcon, ()async {
-                      final result = await   showModalBottomSheet(
+                      _buildActionButton("Filter", SvgIcons.filterIcon,
+                          () async {
+                        final result = await showModalBottomSheet(
                           isScrollControlled: true,
                           context: context,
                           builder: (_) => StoreFilterScreen(
@@ -453,20 +458,19 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
                             categoryId: selectedCategory.value.id,
                             isProduct: isProduct,
                             isCategory: true,
-                            filtersValues:selectedFilters,
+                            filtersValues: selectedFilters,
                           ),
                         );
-                      if (result != null && result["filters"] != null) {
-                        selectedFilters = result["filters"];
-                        // productsBloc.add(GetProductsByCategory(
-                        //   categoryId: selectedCategory.value,
-                        //   isProduct: isProduct,
-                        //   sortBy: sortingKey[index],
-                        //   filters: selectedFilters,
-                        // ));
-                      }
+                        if (result != null && result["filters"] != null) {
+                          selectedFilters = result["filters"];
+                          // productsBloc.add(GetProductsByCategory(
+                          //   categoryId: selectedCategory.value,
+                          //   isProduct: isProduct,
+                          //   sortBy: sortingKey[index],
+                          //   filters: selectedFilters,
+                          // ));
+                        }
                       }),
-
                     ],
                   ),
                 );
