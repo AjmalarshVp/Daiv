@@ -196,6 +196,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                                       const Color(0xff8C5E26),
                                                   decoration:
                                                       TextDecoration.underline,
+                                                  fontWeight: FontWeight.bold
                                                 ),
                                               ),
                                             ),
