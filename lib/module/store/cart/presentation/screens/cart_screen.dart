@@ -827,15 +827,15 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                         ),
                       ],
                     ),
-                    const Text(
-                      "Delivery By 7 Oct 2025",
-                      style: TextStyle(
-                        fontSize: 12,
-                        color: Colors.black,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    10.hGap,
+                    // const Text(
+                    //   "Delivery By 7 Oct 2025",
+                    //   style: TextStyle(
+                    //     fontSize: 12,
+                    //     color: Colors.black,
+                    //     fontWeight: FontWeight.w600,
+                    //   ),
+                    // ),
+                    18.hGap,
 
                     // --- Quantity Controls ---
                     Row(
