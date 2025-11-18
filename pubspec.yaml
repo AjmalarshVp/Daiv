@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 
-version: 1.0.2+2
+version: 2.0.0+2
 
 environment:
   sdk: ^3.5.3
@@ -32,6 +32,7 @@ dependencies:
   flutter:
     sdk: flutter
   shimmer: ^3.0.0
+
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -91,6 +92,8 @@ dependencies:
   flutter_cashfree_pg_sdk: ^2.2.8+46
   video_thumbnail: ^0.5.6
   visibility_detector: ^0.4.0+2
+  pdf: ^3.11.3
+  printing: ^5.14.2
 
 #  expandable: ^5.0.1
 
@@ -119,6 +122,8 @@ dev_dependencies:
 # The following section is specific to Flutter packages.
 flutter:
 
+
+
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
   # the material Icons class.
@@ -138,6 +143,10 @@ flutter:
     - assets/video/
     - assets/icon/
     - assets/video/daiv_splash.mp4
+#    - assets/fonts/NotoSans-Regular.ttf
+
+
+
 
   fonts:
     - family: CabinetGrotesk

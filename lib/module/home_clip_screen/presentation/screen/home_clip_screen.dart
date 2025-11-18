@@ -229,7 +229,7 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
                       url: widget.data[dataIndex].videoUrl ?? "",
                       id: widget.data[dataIndex].id,
                       isLiked: widget.data[dataIndex].isLiked ?? false,
-                      count: 222,
+                      count: widget.data[dataIndex].likeCount ?? 0,
                       bookId: widget.data[dataIndex].pujaId,
                     ));
               },

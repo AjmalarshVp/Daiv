@@ -96,6 +96,11 @@ class PujariRepoImpl extends PujariRepo {
 
   @override
   Future<List<PujariContent>> getFilteredPujari(FilterJsonModel data) async {
+
+    print(".......calling..........");
+    print(".......calling..........");
+    print(".......calling..........");
+    print(".......calling..........${data}");
     try {
       NetworkResponseModel responseModel = await service.get(
           endpoint: ApiEndPoints.getFilteredPujari,

@@ -71,8 +71,9 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
       child: CustomScaffold(
         backgroundColor: const Color(0xfff4d5cf),
         appBar: CustomAppBar(
-          title: 'My Cart',
-          backGroundColor: Colors.transparent,
+
+          title: 'My Cart ',
+          backGroundColor: Colors.white70,
         ),
         body: MultiBlocProvider(
           providers: [
@@ -642,7 +643,7 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                                 purohitSamagriStatus:
                                     widget.args.getPujariCart.samagriStatus ??
                                         "",
-                                bookingAddress: '',
+                                bookingAddress: selectedId,
                                 samagriDetails: '',
                                 pujaDescription: '',
                                 specialInstructions: '',

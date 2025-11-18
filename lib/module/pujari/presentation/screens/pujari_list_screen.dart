@@ -77,6 +77,7 @@ class PujariListLandingScreenState extends State<PujariListLandingScreen> {
                               );
                             },
                             onButtonTap: () {},
+                            price: state.data[index].startingPrice.toDouble(),
                           );
                         });
                   } else {

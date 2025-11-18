@@ -63,6 +63,10 @@ class SevaListScreenState extends State<SevaListScreen> {
           }
         },
         builder: (context, state) {
+          print(".......itemType.........${widget.itemType}");
+          print(".......itemType.........${widget.itemType}");
+          print(".......itemType.........${widget.itemType}");
+          print(".......itemType.........${widget.itemType}");
           return CustomScaffold(
             backgroundColor: Colors.white,
             appBar: CustomAppBar(
@@ -122,6 +126,7 @@ class SevaListScreenState extends State<SevaListScreen> {
                             final seva = filteredSevaList[index];
                             return SevaModuleWidget(
                               item: seva,
+                              isState: widget.itemType.toUpperCase() == "STATE",
                               selectedItemId: selectedItemId,
                               onSelectionChange: (selectedId) {
                                 setState(() {
