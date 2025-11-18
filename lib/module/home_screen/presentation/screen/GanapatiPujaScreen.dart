@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../../../../core/cash_free_pg/cash_free_pg_service.dart';
 import '../../../../utils/common_widgets/custom_snack_bar.dart';
@@ -148,15 +149,17 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
       ],
       child: CustomScaffold(
         appBar: CustomAppBar(
+          searchIcon: true,
+          favIcon: true,
           title: widget.args.title ?? "",
-          action: [
-            CustomSvgIcons(icon: SvgIcons.searchIcon),
-            10.wGap,
-            CustomSvgIcons(icon: SvgIcons.heart),
-            10.wGap,
-            CustomSvgIcons(icon: SvgIcons.cart_icon),
-            15.wGap,
-          ],
+          // action: [
+          //   CustomSvgIcons(icon: SvgIcons.searchIcon,),
+          //   10.wGap,
+          //   CustomSvgIcons(icon: SvgIcons.heart),
+          //   10.wGap,
+          //   CustomSvgIcons(icon: SvgIcons.cart_icon),
+          //   15.wGap,
+          // ],
         ),
         body: SafeArea(
           child: SingleChildScrollView(
@@ -297,7 +300,10 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
                           Padding(
                             padding: const EdgeInsets.only(top: 8),
                             child: GestureDetector(
-                              onTap: () => debugPrint("Share button tapped"),
+                              onTap: () async {
+                                await Share.share(
+                                    "Join me for the Pooja on the Daiv app! 🙏 Let's seek the divine blessings of Deity together. Book your spot for this sacred online ritual now!\n\nhttps://daiv-pro.web.app");
+                              },
                               child: CustomSvgIcons(
                                 height: 24.h,
                                 width: 24.w,

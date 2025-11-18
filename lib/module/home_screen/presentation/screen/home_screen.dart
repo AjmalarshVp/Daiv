@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:daiv/common_import.dart';
+import 'package:daiv/core/fcm/fcm_token.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
 import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
@@ -75,6 +76,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void initState() {
+    FcmToken().sendFcm();
     exploreTemples = widget.exploreTemple;
     homeClipBloc = HomeClipBloc(HomeClipRepository())..add(GetHomeScreenClip());
     _scrollController.addListener(() {

@@ -106,19 +106,22 @@ class _HelpCenterScreenState extends State<HelpCenterScreen> {
                           cardName: appLocalizations.raiseAnIssue,
                         ),
                       ),
+                       4.hGap,
+                      // GestureDetector(
+                      //   onTap: () => context.push(Routes.orderRelatedIssues),
+                      //   child: const HelpCenterCard(
+                      //     cardName: 'Order Related Issues',
+                      //     // Order Related Issues,
+                      //   ),
+                      // ),
                       24.hGap,
-                      GestureDetector(
-                        onTap: () => context.push(Routes.orderRelatedIssues),
-                        child: const HelpCenterCard(
-                          cardName: 'Order Related Issues',
-                          // Order Related Issues,
-                        ),
-                      ),
-                      24.hGap,
-                      TextWidget(
-                        textContent: appLocalizations.faqs,
-                        tStyle: style.bold16!.copyWith(
-                          color: const Color(0xff363B4B),
+                      Padding(
+                        padding: const EdgeInsets.only(left: 10),
+                        child: TextWidget(
+                          textContent: appLocalizations.faqs,
+                          tStyle: style.bold16!.copyWith(
+                            color: const Color(0xff363B4B),
+                          ),
                         ),
                       ),
                       24.hGap,
