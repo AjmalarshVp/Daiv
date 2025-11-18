@@ -140,17 +140,17 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
               // ),
             ],
           ),
-          const SizedBox(height: 2),
-          Text(
-            widget.place,
-            style: const TextStyle(
-              fontSize: 16,
-              color: Color(0xFF020101),
-              fontWeight: FontWeight.bold,
-              fontFamily: 'CabinetGrotesk',
-            ),
-          ),
-          const SizedBox(height: 4),
+          // const SizedBox(height: 2),
+          // Text(
+          //   widget.place,
+          //   style: const TextStyle(
+          //     fontSize: 16,
+          //     color: Color(0xFF020101),
+          //     fontWeight: FontWeight.bold,
+          //     fontFamily: 'CabinetGrotesk',
+          //   ),
+          // ),
+          const SizedBox(height: 5),
           Row(
             mainAxisAlignment: MainAxisAlignment.start,
             children: [

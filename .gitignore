@@ -43,3 +43,13 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+# Android NDK / CMake build cache
+android/app/.cxx/
+
+# Flutter junk files
+build/
+.packages
+
+# IDE files
+.vscode/
+

@@ -11,3 +11,17 @@ GeneratedPluginRegistrant.java
 #key.properties
 #**/*.keystore
 #**/*.jks
+# Android NDK / CMake build cache
+android/app/.cxx/
+
+# Flutter junk files
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.dart_tool/
+.packages
+
+# IDE files
+.idea/
+.vscode/
+*.iml
