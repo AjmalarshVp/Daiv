@@ -169,7 +169,7 @@ class ApiEndPoints {
   static const getAllMainDeities = 'temple/main-deity/list';
   static const toggleFollow = 'follower/toggle';
   static const getFollowers = 'follower/followers';
-  static const getFollowing = 'follower/by-following-id';
+  static const getFollowing = 'follower/following';
   static const interactWithReel = 'reels/interact';
   static const communityPostSearch = 'community/post/search';
   static const homeBanner = 'home/banners/user/all';
@@ -182,6 +182,7 @@ class ApiEndPoints {
   static const fetchTimeSLot = "temple/seva/available/slots/";
   static const bookSeva = "temple/user/order/seva";
   static String getOrderDetails = 'e-commerce/order/create';
+  static String sevaListSearch = 'temple/search';
 
   static String bookDonation(int id) => 'temple/user/order/donate/$id';
 

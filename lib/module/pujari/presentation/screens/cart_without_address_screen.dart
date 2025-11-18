@@ -107,7 +107,7 @@ class _CartWithoutAddressScreenState extends State<CartWithoutAddressScreen> {
                   ),
                 ),
               ),
-              SizedBox(height: 12),
+              const SizedBox(height: 12),
               ListView.builder(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),

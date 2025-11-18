@@ -2,8 +2,6 @@ import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
 import 'package:daiv/module/store/cart/presentation/widgets/cart_icon.dart';
 import 'package:daiv/module/store/favourite/domain/repositories/favourite_api_impl.dart';
 import 'package:daiv/module/store/favourite/presentation/bloc/favourite_bloc.dart';
-
-// import 'package:daiv/module/store/favourite/presentation/widgets/favourite_grids_widget.dart';
 import 'package:daiv/module/store/products/presentation/widgets/product_grids_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -11,8 +9,7 @@ import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
-import '../../../products/presentation/bloc/products/products_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'arguments/favourite_screen_args.dart';
 
 class FavouriteScreen extends StatefulWidget {
@@ -25,8 +22,12 @@ class FavouriteScreen extends StatefulWidget {
 }
 
 class _FavouriteScreenState extends State<FavouriteScreen> {
+  late FavouriteBloc favouriteBloc;
+
   @override
   void initState() {
+    favouriteBloc = FavouriteBloc(favouriteApi: FavouriteApiImpl())
+      ..add(GetFavourites());
     super.initState();
   }
 
@@ -37,12 +38,13 @@ class _FavouriteScreenState extends State<FavouriteScreen> {
         BlocProvider.value(
             value: BlocProvider.of<CartBloc>(widget.args.context!)),
         BlocProvider(
-            create: (BuildContext context) =>
-                FavouriteBloc(favouriteApi: FavouriteApiImpl())
-                  ..add(GetFavourites()))
+          create: (BuildContext context) => favouriteBloc,
+        ),
       ],
       child: CustomScaffold(
-        appBar: CustomAppBar(title: "Favourites", action: [
+        appBar: CustomAppBar(title: "Favourites", onBackPressed: (){
+          context.pop(true);
+        },action: [
           CustomSvgIcons(
             onTap: () {},
             icon: SvgIcons.searchIcon,
@@ -76,9 +78,10 @@ class _FavouriteScreenState extends State<FavouriteScreen> {
                         .toList(),
                     context: widget.args.context!,
                     onFavUpdated: () {
+                      favouriteBloc.add(GetFavourites());
                       // widget.args.bloc.add(GetProductsByCategory(
                       //   categoryId: selectedCategory.value.id,
-                      //   isProduct: isProduct,
+                      //   isProduct: true,
                       // ));
                     },
                   ),

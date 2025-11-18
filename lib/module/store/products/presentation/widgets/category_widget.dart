@@ -86,7 +86,7 @@ class CategoryWidget extends StatelessWidget {
                     color: Colors.black,
                     fontWeight: FontWeight.w600,
                   ),
-                  // overflow: TextOverflow.fade, // Ensures that the text doesn't overflow
+                   overflow: TextOverflow.ellipsis, // Ensures that the text doesn't overflow
                   maxLines: 1,
                 ),
               ),

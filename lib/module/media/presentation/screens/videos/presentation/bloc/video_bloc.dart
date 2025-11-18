@@ -27,11 +27,17 @@ class VideoBloc extends Bloc<VideoEvent, VideoState> {
     List<VideoCategoryModel> categoryModel = await repository.getAllCategory();
 
     emit(AllCategoryState(categoryModel: categoryModel));
+    categoryModel.forEach((element){
+      print("Category Model:"+element.id.toString());
+      print("Category Model:"+element.name.toString());
+      print("Category Model:"+element.noOfVideos.toString());
+    });
+
   }
 
   _getCategoryVideo(GetCategoryVideo event, Emitter<VideoState> emit) async {
     List<VideoContent> model = await repository.getVideoByCategoryId(event.id);
-    print("List Of Videos 1111:"+model.length.toString());
+    // print("List Of Videos 1111:"+model.length.toString());
     emit(CategoryVideos(model: model));
   }
 

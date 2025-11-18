@@ -956,7 +956,7 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
               profilePicturePath: '',
               fullName: 'Daiv',
               following: false,
-              likeCount: 120,
+              likeCount: widget.count ?? 0,
               id: widget.id ?? 0,
               description: '',
               duration: '',

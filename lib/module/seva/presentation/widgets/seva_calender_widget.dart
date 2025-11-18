@@ -592,16 +592,18 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
               20.hGap,
 
               // DONE BUTTON
-              SizedBox(
-                width: 343.w,
-                height: 56.h,
-                child: CommonElevatedButton(
-                  label: 'Done',
-                  onPressed: () {
-                    if (_selectedDay != null && selectedSlot != null) {
-                      // Use _selectedDay & selectedSlot
-                      print('Date: $_selectedDay, Slot: $selectedSlot');
-                    }
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 16.0),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 56.h,
+                  child: CommonElevatedButton(
+                    label: 'Done',
+                    onPressed: () {
+                      if (_selectedDay != null && selectedSlot != null) {
+                        // Use _selectedDay & selectedSlot
+                        print('Date: $_selectedDay, Slot: $selectedSlot');
+                      }
 
                     context.push(Routes.newDetailsScreen,
                         extra: SevaAddDetailsArgs(

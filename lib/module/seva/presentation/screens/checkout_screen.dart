@@ -125,7 +125,29 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 },
                 onError: (dynamic error , String orderId) {
                   if (mounted) {
-                    CustomSnackBar(message: "Payment Cancelled", context: context,).showError();
+                    CustomSnackBar(message: "Payment unsuccessful "+totalPrice.toString()+" "+state.data.totalAmount.toString(), context: context).showError();
+                  }
+                  if (mounted) {
+                    showDialog(
+                      context: context,
+                      builder: (context) {
+                        Future.delayed(const Duration(seconds: 3), () {
+                          if (context.canPop()) {
+                            context.pop();
+                          }
+                        });
+
+                        return CustomSuccessDialog(
+                          amount:totalAmount.toString(),
+                          isSuccess: false,
+                        );
+                      },
+                    ).then((val) {
+                      // if (state.data.orderStatus == 'PAID') {
+                      context.pop();
+                      context.pop();
+                      // }
+                    });
                   }
                   print("Payment cancelled - Status: ${error.status}, Message: ${error.message}");
                 });
@@ -153,6 +175,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 }
               });
             }
+          }
+          if(state is PaymentErrorStateSeva){
+
           }
           if (state is GetSevaCartState) {
             isCartLoading = false;

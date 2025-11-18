@@ -61,9 +61,9 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
     super.initState();
     assignFilters();
     // dev.log("_priceRange end :"+_priceRange.end.toString());
-    categoryOptions.forEach((key, value) {
-      categorySelection[key] = List.generate(value.length, (index) => false);
-    });
+    // categoryOptions.forEach((key, value) {
+    //   categorySelection[key] = List.generate(value.length, (index) => false);
+    // });
   }
 
   assignFilters() {
@@ -76,7 +76,31 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
             double.parse((widget.filtersValues?["Price"]?["highRange"] ?? "")
                 .toString()));
       }
+      // Initialize selection map
+      categoryOptions.forEach((key, value) {
+        categorySelection[key] = List.generate(value.length, (index) => false);
+
+        // 🟢 Check for Category or Discounts matches
+        if (widget.filtersValues?[key] != null &&
+            widget.filtersValues?[key] is List &&
+            widget.filtersValues![key].isNotEmpty) {
+
+          // Convert selected filters list to List<String>
+          List<String> selectedValues =
+          List<String>.from(widget.filtersValues![key]);
+
+          // Compare with available options
+          for (int i = 0; i < value.length; i++) {
+            String optionName = value[i]['name'] ?? '';
+            if (selectedValues.contains(optionName)) {
+              categorySelection[key]![i] = true;
+            }
+          }
+        }
+      });
     }
+
+    print("widget.filtersValues?=="+(widget.filtersValues?["Category"]).toString());
   }
 
   void applyFilters(BuildContext context) {
@@ -108,7 +132,7 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
 
       print(".........widget.categoryId..${widget.categoryId}");
       widget.bloc.add(GetProductsByCategory(
-          categoryId: widget.categoryId,
+          categoryId: widget.categoryId ?? 0,
           isProduct: widget.isProduct ? true : false,
           queryParameters: queryParameters));
     } else {

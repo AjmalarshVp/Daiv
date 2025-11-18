@@ -75,6 +75,7 @@ class HomeScreeReelData {
   String? thumbnatilUrl;
   String? videoUrl;
   bool? isLiked;
+  int? likeCount;
 
   HomeScreeReelData(
       {this.id,
@@ -82,17 +83,18 @@ class HomeScreeReelData {
       this.thumbnatilUrl,
       this.videoUrl,
       this.isLiked,
-      this.pujaId});
+      this.pujaId,
+      this.likeCount});
 
   factory HomeScreeReelData.fromJson(Map<String, dynamic> json) =>
       HomeScreeReelData(
-        id: json["id"],
-        pujaId: json["pujaId"],
-        title: json["title"],
-        thumbnatilUrl: json["thumbnatilUrl"],
-        videoUrl: json["videoUrl"],
-        isLiked: json["isLiked"],
-      );
+          id: json["id"],
+          pujaId: json["pujaId"],
+          title: json["title"],
+          thumbnatilUrl: json["thumbnatilUrl"],
+          videoUrl: json["videoUrl"],
+          isLiked: json["isLiked"],
+          likeCount: json["likeCount"]);
 
   Map<String, dynamic> toJson() => {
         "id": id,

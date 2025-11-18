@@ -4,6 +4,7 @@ import 'package:daiv/module/media/presentation/screens/music/presentation/argume
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/music_list.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
 
 class MusicListScreen extends StatefulWidget {
   final MusicListArgs args;
@@ -28,10 +29,13 @@ class _MusicListScreenState extends State<MusicListScreen> {
         ),
         backGroundColor: Colors.white,
       ),
-      body: MusicList(
+      body: widget.args.songs.isNotEmpty?MusicList(
         categoryName: "",
         musicData: widget.args.songs,
         showArtistName: widget.args.showArtistName,
+      ): Center(
+        child: TextWidget(textContent: "No Music Avaliable",
+        tStyle: style.regular16!.copyWith(color: Colors.black)),
       ),
     );
   }
