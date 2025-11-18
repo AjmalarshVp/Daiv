@@ -1,7 +1,9 @@
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
+import 'package:daiv/module/tax_invoice/product_tax_screen.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -55,37 +57,51 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            width: 120,
-                            height: 120,
-                            child: Image.network(
-                              productDetails?.first.image ?? "",
-                              width: 190,
-                              height: 90,
-                              fit: BoxFit.cover,
+                      ...List.generate(productDetails?.length ?? 0, (indx) {
+                        return Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              width: 120,
+                              height: 120,
+                              child: Image.network(
+                                productDetails?[indx].image ?? "",
+                                width: 190,
+                                height: 90,
+                                fit: BoxFit.cover,
+                              ),
                             ),
-                          ),
-                          const SizedBox(width: 12),
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(productDetails?.first.productName ?? '',
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .titleMedium
-                                      ?.copyWith(fontWeight: FontWeight.bold)),
-                              const SizedBox(height: 4),
-                              Text('temple?.templeName ' ?? "",
-                                  style: Theme.of(context).textTheme.bodySmall),
-                              const SizedBox(height: 6),
-                              Text("Order ID: '{temple?.sevaOrderId' ?? " "}"),
-                            ],
-                          )
-                        ],
-                      ),
+                            const SizedBox(width: 12),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(productDetails?[indx].productName ?? '',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .titleMedium
+                                        ?.copyWith(
+                                            fontWeight: FontWeight.bold)),
+                                5.hGap,
+                                Text(
+                                    'Quantity: ${productDetails?[indx].quantity}',
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall),
+                                5.hGap,
+                                Text('Rating: ${productDetails?[indx].rating}',
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall),
+                                5.hGap,
+                                Text('Rate: ${productDetails?[indx].price}',
+                                    style:
+                                        Theme.of(context).textTheme.bodySmall),
+                                5.hGap,
+                                Text(
+                                    "Order ID: '${productDetails?[indx].orderId ?? ""}"),
+                              ],
+                            )
+                          ],
+                        );
+                      }),
                       const SizedBox(height: 16),
                       Text(
                           "Date: ${DateFormat("dd MMMM yyyy").format(state.details.orderDate ?? DateTime.now())}"),
@@ -257,7 +273,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                             shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(10)),
                             backgroundColor: Colors.deepOrange),
-                        onPressed: () {},
+                        onPressed: () async {
+                          final pdf = await generateProductPdf(state.details);
+                          await saveProductPdfToDownloads(pdf);
+                        },
                         child: const Text(
                           "Download Receipt",
                           style: TextStyle(color: Colors.white),
@@ -267,7 +286,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                   ),
                 );
               } else if (state is SevaDetailsError) {
-                return Center(child: Text("Error: ${"error"}"));
+                return const Center(child: Text("Error: ${"error"}"));
               }
               return const SizedBox();
             },

@@ -2,13 +2,13 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 
 class BillingCardWidget extends StatelessWidget {
-  final int pujariPrice;
+  final double pujariPrice;
   final int pujaItems;
-  final int tax;
-  final int couponDiscount;
-  final int mudraSavings;
-  final int platformFee;
-  final int totalAmount;
+  final double tax;
+  final double couponDiscount;
+  final double mudraSavings;
+  final double platformFee;
+  final double totalAmount;
 
   const BillingCardWidget({
     super.key,

@@ -593,7 +593,8 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
 
               // DONE BUTTON
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 16.0),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 18.0, vertical: 16.0),
                 child: SizedBox(
                   width: double.infinity,
                   height: 56.h,
@@ -605,15 +606,16 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
                         print('Date: $_selectedDay, Slot: $selectedSlot');
                       }
 
-                    context.push(Routes.newDetailsScreen,
-                        extra: SevaAddDetailsArgs(
-                          id: widget.args.sevaId,
-                          seva: widget.args.seva,
-                          date: _selectedDay.toString() ?? "",
-                          timeSlot: selectedSlot ?? '',
-                          sevaContent: widget.args.sevaContent,
-                        ));
-                  },
+                      context.push(Routes.newDetailsScreen,
+                          extra: SevaAddDetailsArgs(
+                            id: widget.args.sevaId,
+                            seva: widget.args.seva,
+                            date: _selectedDay.toString() ?? "",
+                            timeSlot: selectedSlot ?? '',
+                            sevaContent: widget.args.sevaContent,
+                          ));
+                    },
+                  ),
                 ),
               ),
               110.hGap,
