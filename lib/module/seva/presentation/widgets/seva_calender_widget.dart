@@ -1,6 +1,5 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
-import 'package:daiv/module/seva/data/details_args_screen.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/args/add_seva_details_args.dart';
 import 'package:daiv/module/seva/presentation/args/time_slot_args.dart';
@@ -16,7 +15,6 @@ import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
 import '../../data/time_slot_model.dart';
-import 'expansion_widget.dart';
 
 //
 // class SevaCalenderWidget extends StatefulWidget {
@@ -386,13 +384,14 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
 
         final formattedSlots = slot.timings.map<String>((t) {
           // Parse the time strings (assumes format like "09:00:00")
-          DateTime start = DateFormat("HH:mm").parse(t.startTime.substring(0, 5));
+          DateTime start =
+              DateFormat("HH:mm").parse(t.startTime.substring(0, 5));
           DateTime end = DateFormat("HH:mm").parse(t.endTime.substring(0, 5));
 
           // Convert to 12-hour format with AM/PM
-          String startFormatted = DateFormat("hh:mm a").format(start).toLowerCase();
+          String startFormatted =
+              DateFormat("hh:mm a").format(start).toLowerCase();
           String endFormatted = DateFormat("hh:mm a").format(end).toLowerCase();
-
 
           return '$startFormatted - $endFormatted';
         }).toList();
@@ -503,7 +502,7 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
                     ]),
               ),
 
-              24.hGap,
+              20.hGap,
 
               // CALENDAR
               Padding(
@@ -540,9 +539,11 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
                       });
                     },
                     enabledDayPredicate: (day) {
-                      final isValidWeekday = _enabledWeekdays.contains(day.weekday);
+                      final isValidWeekday =
+                          _enabledWeekdays.contains(day.weekday);
                       final isFutureOrToday = !day.isBefore(
-                        DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day),
+                        DateTime(DateTime.now().year, DateTime.now().month,
+                            DateTime.now().day),
                       );
                       return isValidWeekday && isFutureOrToday;
                     },
@@ -588,7 +589,7 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
                 ),
               ),
 
-              24.hGap,
+              20.hGap,
 
               // DONE BUTTON
               SizedBox(
@@ -607,12 +608,13 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
                           id: widget.args.sevaId,
                           seva: widget.args.seva,
                           date: _selectedDay.toString() ?? "",
-                          timeSlot: selectedSlot?? '',
+                          timeSlot: selectedSlot ?? '',
                           sevaContent: widget.args.sevaContent,
                         ));
                   },
                 ),
               ),
+              110.hGap,
             ],
           ),
         ),

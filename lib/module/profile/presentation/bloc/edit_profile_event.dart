@@ -89,3 +89,9 @@ class GetBookedPujaDetails extends ProfileEvent {
 
   GetBookedPujaDetails({required this.id});
 }
+
+class CancelPuja extends ProfileEvent {
+  final int id;
+
+  CancelPuja({required this.id});
+}

@@ -1,8 +1,10 @@
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../common_import.dart';
@@ -204,7 +206,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 16),
                               ),
-                              onPressed: () {},
+                              onPressed: () {
+                                context.push(Routes.reportIssueScreen);
+                              },
                               child: const Text(
                                 "Chat with us",
                                 style: TextStyle(
