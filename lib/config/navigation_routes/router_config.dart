@@ -197,7 +197,7 @@ final router = GoRouter(
   initialLocation: Routes.root,
   routes: [
     GoRoute(
-        path: Routes.root, builder: (context, state) => const SevaInvoice()),
+        path: Routes.root, builder: (context, state) => const SplashScreen()),
     GoRoute(
       path: Routes.walkThroughScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
