@@ -185,12 +185,13 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                           Padding(
                             padding: EdgeInsets.all(15.w),
                             child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 GradientBorderContainer(
                                   padding: EdgeInsets.zero,
-                                  width: MediaQuery.of(context).size.width / 2 -
-                                      30.w,
+                                  width: MediaQuery.of(context).size.width /1.8,
+                                  //     / width: MediaQuery.of(context).size.width / 2 -
+                                  //     30.w,
                                   height: 60.h,
                                   borderRadius: 10,
                                   gradientColors: const [
@@ -207,29 +208,29 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                   ),
                                 ),
 
-                                GradientBorderContainer(
-                                  padding: EdgeInsets.zero,
-                                  height: 60.h,
-                                  borderRadius: 10,
-                                  width: MediaQuery.of(context).size.width / 2 -
-                                      30.w,
-                                  gradientColors: const [
-                                    Color(0xFFFFEAAE),
-                                    Color(0xFFCD9738)
-                                  ],
-                                  child: StoreLandingWidget2(
-                                    imagePath: categories[1]['image']!,
-                                    categoryText: categories[1]['text']!,
-                                    onCategorySelected: () {
-                                      context.push(
-                                          Routes.productsAndCategoryScreen,
-                                          extra: ProductsCategoryScreenArgs(
-                                            context: context,
-                                          ));
-                                    },
-                                    isPujari: true,
-                                  ),
-                                ),
+                                // GradientBorderContainer(
+                                //   padding: EdgeInsets.zero,
+                                //   height: 60.h,
+                                //   borderRadius: 10,
+                                //   width: MediaQuery.of(context).size.width / 2 -
+                                //       30.w,
+                                //   gradientColors: const [
+                                //     Color(0xFFFFEAAE),
+                                //     Color(0xFFCD9738)
+                                //   ],
+                                //   child: StoreLandingWidget2(
+                                //     imagePath: categories[1]['image']!,
+                                //     categoryText: categories[1]['text']!,
+                                //     onCategorySelected: () {
+                                //       context.push(
+                                //           Routes.productsAndCategoryScreen,
+                                //           extra: ProductsCategoryScreenArgs(
+                                //             context: context,
+                                //           ));
+                                //     },
+                                //     isPujari: true,
+                                //   ),
+                                // ),
 
                                 // StoreLandingWidget(
                                 //   imagePath: categories[2]['image']!,
@@ -497,97 +498,97 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                             },
                           ),
                           20.hGap,
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 8.w),
-                            child: CommonSeeMoreListTile(
-                              txt: "Explore puja samagri",
-                              // appLocalization.exploreTemple,
-                              seeMoreText: "Explore",
-                              isSeeMore: true,
-                              onTap: () {
-                                context.push(Routes.productsAndCategoryScreen,
-                                    extra: ProductsCategoryScreenArgs(
-                                        context: context));
-                              },
-                            ),
-                          ),
-                          15.hGap,
-                          BlocBuilder<BannerBloc, BannerState>(
-                            builder: (context, state) {
-                              return SizedBox(
-                                height: 250.h,
-                                child: widget.isStoreLoading
-                                    ? StoreLandingShimmer(
-                                        itemCount: 5,
-                                      )
-                                    : widget.productCategories != null &&
-                                            widget.productCategories!.isNotEmpty
-                                        ? Padding(
-                                            padding: EdgeInsets.only(left: 8.w),
-                                            child: ListView.builder(
-                                              itemCount: widget
-                                                      .productCategories
-                                                      ?.length ??
-                                                  0,
-                                              scrollDirection: Axis.horizontal,
-                                              itemBuilder: (context, index) {
-                                                return SamajiriCardWidget(
-                                                  imageUrl: widget
-                                                          .productCategories![
-                                                              index]
-                                                          .iconUrl ??
-                                                      "",
-                                                  title: widget
-                                                          .productCategories![
-                                                              index]
-                                                          .name ??
-                                                      "",
-                                                  onTap: () {
-                                                    context.push(
-                                                        Routes
-                                                            .productsAndCategoryScreen,
-                                                        extra: ProductsCategoryScreenArgs(
-                                                            context: context,
-                                                            id: widget
-                                                                    .productCategories![
-                                                                        index]
-                                                                    .id ??
-                                                                0,
-                                                            productType: widget
-                                                                    .productCategories![
-                                                                        index]
-                                                                    .productType ??
-                                                                ""));
-                                                    // context.push(
-                                                    //     Routes
-                                                    //         .productDetailsScreen,
-                                                    //     extra: ProductDetailsScreenArgs(
-                                                    //         productId: widget
-                                                    //                 .productCategories![
-                                                    //                     index]
-                                                    //                 .id ??
-                                                    //             0,
-                                                    //         context: context,
-                                                    //         productType: widget
-                                                    //                 .productCategories![
-                                                    //                     index]
-                                                    //                 .productType ??
-                                                    //             ""));
-                                                  },
-                                                  price: widget
-                                                          .productCategories![
-                                                              index]
-                                                          .startingPrice
-                                                          .toString() ??
-                                                      "",
-                                                );
-                                              },
-                                            ),
-                                          )
-                                        : SizedBox(),
-                              );
-                            },
-                          ),
+                          // Padding(
+                          //   padding: EdgeInsets.symmetric(horizontal: 8.w),
+                          //   child: CommonSeeMoreListTile(
+                          //     txt: "Explore puja samagri",
+                          //     // appLocalization.exploreTemple,
+                          //     seeMoreText: "Explore",
+                          //     isSeeMore: true,
+                          //     onTap: () {
+                          //       context.push(Routes.productsAndCategoryScreen,
+                          //           extra: ProductsCategoryScreenArgs(
+                          //               context: context));
+                          //     },
+                          //   ),
+                          // ),
+                          // 15.hGap,
+                          // BlocBuilder<BannerBloc, BannerState>(
+                          //   builder: (context, state) {
+                          //     return SizedBox(
+                          //       height: 250.h,
+                          //       child: widget.isStoreLoading
+                          //           ? StoreLandingShimmer(
+                          //               itemCount: 5,
+                          //             )
+                          //           : widget.productCategories != null &&
+                          //                   widget.productCategories!.isNotEmpty
+                          //               ? Padding(
+                          //                   padding: EdgeInsets.only(left: 8.w),
+                          //                   child: ListView.builder(
+                          //                     itemCount: widget
+                          //                             .productCategories
+                          //                             ?.length ??
+                          //                         0,
+                          //                     scrollDirection: Axis.horizontal,
+                          //                     itemBuilder: (context, index) {
+                          //                       return SamajiriCardWidget(
+                          //                         imageUrl: widget
+                          //                                 .productCategories![
+                          //                                     index]
+                          //                                 .iconUrl ??
+                          //                             "",
+                          //                         title: widget
+                          //                                 .productCategories![
+                          //                                     index]
+                          //                                 .name ??
+                          //                             "",
+                          //                         onTap: () {
+                          //                           context.push(
+                          //                               Routes
+                          //                                   .productsAndCategoryScreen,
+                          //                               extra: ProductsCategoryScreenArgs(
+                          //                                   context: context,
+                          //                                   id: widget
+                          //                                           .productCategories![
+                          //                                               index]
+                          //                                           .id ??
+                          //                                       0,
+                          //                                   productType: widget
+                          //                                           .productCategories![
+                          //                                               index]
+                          //                                           .productType ??
+                          //                                       ""));
+                          //                           // context.push(
+                          //                           //     Routes
+                          //                           //         .productDetailsScreen,
+                          //                           //     extra: ProductDetailsScreenArgs(
+                          //                           //         productId: widget
+                          //                           //                 .productCategories![
+                          //                           //                     index]
+                          //                           //                 .id ??
+                          //                           //             0,
+                          //                           //         context: context,
+                          //                           //         productType: widget
+                          //                           //                 .productCategories![
+                          //                           //                     index]
+                          //                           //                 .productType ??
+                          //                           //             ""));
+                          //                         },
+                          //                         price: widget
+                          //                                 .productCategories![
+                          //                                     index]
+                          //                                 .startingPrice
+                          //                                 .toString() ??
+                          //                             "",
+                          //                       );
+                          //                     },
+                          //                   ),
+                          //                 )
+                          //               : SizedBox(),
+                          //     );
+                          //   },
+                          // ),
 
                           50.hGap,
                           // BlocProvider(
