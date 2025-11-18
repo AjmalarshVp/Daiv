@@ -92,12 +92,16 @@ class _EditReelScreenState extends State<EditReelScreen> {
               CustomProgressDialog.show(context, "Uploading...");
             }
             if (state is ReelAdded) {
+
               context.pop();
               // Trigger additional actions
-              BlocProvider.of<ReelBloc>(widget.args.reelBlocCtx)
-                  .add(GetMyReels(isMyProfile: true));
               CustomSnackBar(context: context, message: 'Uploaded Successfully!',)
                   .showSuccess();
+              context.pop();
+              context.pop();
+              BlocProvider.of<ReelBloc>(widget.args.reelBlocCtx)
+                  .add(GetMyReels(isMyProfile: true));
+
               // ScaffoldMessenger.of(context).showSnackBar(
               //   SnackBar(
               //     backgroundColor: Colors.white,
@@ -137,8 +141,10 @@ class _EditReelScreenState extends State<EditReelScreen> {
 
 
 
-               context.pop();
-              context.pop();
+
+              // if(context.canPop()){
+              //   context.pop();
+              // }
             }
 
             if (state is Error) {
@@ -566,7 +572,7 @@ class _EditReelScreenState extends State<EditReelScreen> {
               ),
               7.hGap,
               CommonElevatedButton(
-                label: 'Uploads',
+                label: 'Upload',
                 shadow: true,
                 onPressed: () {
 
