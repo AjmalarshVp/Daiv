@@ -8,12 +8,14 @@ class PujariCardWidget extends StatelessWidget {
       required this.assets,
       required this.title,
       required this.onTap,
-      required this.onButtonTap});
+      required this.onButtonTap,
+      required this.price});
 
   final Function onTap;
   final Function onButtonTap;
   final String assets;
   final String title;
+  final double price;
 
   @override
   Widget build(BuildContext context) {
@@ -72,8 +74,8 @@ class PujariCardWidget extends StatelessWidget {
                           maxLines: 1,
                           style: style.bold14,
                         ),
-                        Text("Starts from Rs  899/-",
-                            style: TextStyle(
+                        Text("Starts from Rs  $price/-",
+                            style: const TextStyle(
                               fontSize: 12,
                               color: Color(0xFFB3B3B3),
                             )),

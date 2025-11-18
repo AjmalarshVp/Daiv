@@ -224,7 +224,8 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                       context.push(
                                           Routes.productsAndCategoryScreen,
                                           extra: ProductsCategoryScreenArgs(
-                                              context: context));
+                                            context: context,
+                                          ));
                                     },
                                     isPujari: true,
                                   ),
@@ -544,19 +545,34 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                                   onTap: () {
                                                     context.push(
                                                         Routes
-                                                            .productDetailsScreen,
-                                                        extra: ProductDetailsScreenArgs(
-                                                            productId: widget
+                                                            .productsAndCategoryScreen,
+                                                        extra: ProductsCategoryScreenArgs(
+                                                            context: context,
+                                                            id: widget
                                                                     .productCategories![
                                                                         index]
                                                                     .id ??
                                                                 0,
-                                                            context: context,
                                                             productType: widget
                                                                     .productCategories![
                                                                         index]
                                                                     .productType ??
                                                                 ""));
+                                                    // context.push(
+                                                    //     Routes
+                                                    //         .productDetailsScreen,
+                                                    //     extra: ProductDetailsScreenArgs(
+                                                    //         productId: widget
+                                                    //                 .productCategories![
+                                                    //                     index]
+                                                    //                 .id ??
+                                                    //             0,
+                                                    //         context: context,
+                                                    //         productType: widget
+                                                    //                 .productCategories![
+                                                    //                     index]
+                                                    //                 .productType ??
+                                                    //             ""));
                                                   },
                                                   price: widget
                                                           .productCategories![
