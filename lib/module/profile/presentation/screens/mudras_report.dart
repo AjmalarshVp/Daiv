@@ -2,9 +2,9 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/data/model/mudras_history_model.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
@@ -13,7 +13,6 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../widgets/mudra_card.dart';
 import '../widgets/mudra_historyCard.dart';
 
 // Define PrizeHistory model
@@ -73,10 +72,10 @@ class MudrasReporteState extends State<MudrasReport> {
             child: SingleChildScrollView(
               child: BlocProvider(
                 create: (context) =>
-                ProfileBloc(profileRepository: ProfileRepository())
-                  ..add(
-                    GetAllMudrasHistoryEvent(),
-                  ),
+                    ProfileBloc(profileRepository: ProfileRepository())
+                      ..add(
+                        GetAllMudrasHistoryEvent(),
+                      ),
                 child: BlocConsumer<ProfileBloc, ProfileState>(
                   listener: (context, state) {
                     if (state is MudrasHistoryFetchedState) {
@@ -119,7 +118,7 @@ class MudrasReporteState extends State<MudrasReport> {
                             ),
                             20.wGap,
                             TextWidget(
-                              textContent:'My Daiv Mudras:${totalCoins}',
+                              textContent: 'My Daiv Mudras:${totalCoins}',
                               tStyle: style.bold16!.copyWith(
                                 color: Colors.black,
                                 fontWeight: FontWeight.bold,
@@ -160,7 +159,7 @@ class MudrasReporteState extends State<MudrasReport> {
                               final prize = historyData!.content[index];
                               return PrizeHistoryContainer(
                                 prizeName: prize.pointAwardedFor ?? '',
-                                creditDebit:  appLocalization.credit ,
+                                creditDebit: appLocalization.credit,
                                 amount: prize.points?.toDouble() ?? 0,
                               );
                             },
@@ -172,7 +171,7 @@ class MudrasReporteState extends State<MudrasReport> {
                             child: Padding(
                               padding: const EdgeInsets.all(8.0),
                               child: Text(
-                                appLocalization.noHistoryAvailable ,
+                                appLocalization.noHistoryAvailable,
                               ),
                             ),
                           )

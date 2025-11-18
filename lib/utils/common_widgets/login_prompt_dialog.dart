@@ -6,6 +6,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 void showLoginPromptDialog(BuildContext context) {
   showDialog(
@@ -170,14 +171,22 @@ class _LoginPromptContent2 extends StatelessWidget {
               CommonElevatedButton(
                 label: "Join",
                 height: 50,
-                onPressed: () {
-                  context.pop();
-                  context.pop();
+                onPressed: () async {
+                  // context.pop();
+                  // context.pop();
+                  // context.pop();
+                  final Uri url = Uri.parse(
+                      'https://api.whatsapp.com/send?phone=918951264763');
+
+                  if (!await launchUrl(url)) {
+                    throw Exception('Could not launch $url');
+                  }
                 },
               ),
               const SizedBox(height: 10),
               TextButton(
                 onPressed: () {
+                  context.pop();
                   context.pop();
                   context.pop();
                 },

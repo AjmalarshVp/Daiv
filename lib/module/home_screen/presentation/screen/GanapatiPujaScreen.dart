@@ -11,19 +11,19 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/cash_free_pg/cash_free_pg_service.dart';
 import '../../../../utils/common_widgets/custom_snack_bar.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
-import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/common_widgets/login_prompt_dialog.dart';
+import '../../../../utils/shimmer/booking_Puja_Screen_shimmer.dart';
 import '../../../pujari/presentation/widgets/custom_success_dialog_widget.dart';
-import '../../../store/address/data/model/address_model.dart';
 import '../../domain/home_repository.dart';
+import '../args/daiv_bharathi_pooja_args.dart';
 import '../args/puja_details_args.dart';
 import '../bloc/home_bloc.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class GanapatiPujaScreen extends StatefulWidget {
   final PujaDetailsArgs args;
@@ -221,9 +221,9 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
               child: BlocBuilder<HomeBloc, HomeState>(
                 builder: (context, state) {
                   if (isLoading) {
-                    return const Center(child: CircularProgressIndicator());
+                    return const GanapatiPujaShimmer();
                   }
-
+                  //return const GanapatiPujaShimmer();
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -457,268 +457,6 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
                         ],
                       ),
                       10.hGap,
-                      // BlocBuilder<AddressBloc, AddressState>(
-                      //   builder: (context, state) {
-                      //     if (state is ShippingAddressState) {
-                      //       Address? defaultAddress;
-                      //
-                      //       if (state.addresses?.addresses?.isNotEmpty ?? false) {
-                      //         defaultAddress = state.addresses!.addresses!.firstWhere(
-                      //               (e) => e.isDefault,
-                      //           orElse: () => state.addresses!.addresses!.first, // always returns Address
-                      //         );
-                      //       } else {
-                      //         defaultAddress = null; // no addresses
-                      //       }
-                      //
-                      //
-                      //       if (defaultAddress == null) {
-                      //         return const SizedBox(); // No default address
-                      //       }
-                      //
-                      //       final data = defaultAddress;
-                      //
-                      //       return Column(
-                      //         children: [
-                      //           GestureDetector(
-                      //             onTap: () {
-                      //               // handle tap on default address
-                      //             },
-                      //             child: Container(
-                      //               decoration: BoxDecoration(
-                      //                 color: Colors.transparent,
-                      //                 borderRadius: BorderRadius.circular(12),
-                      //               ),
-                      //               // width: MediaQuery.of(context).size.width - 40,
-                      //               padding: const EdgeInsets.all(0),
-                      //               child: Column(
-                      //                 crossAxisAlignment:
-                      //                     CrossAxisAlignment.start,
-                      //                 children: [
-                      //                   Row(
-                      //                     children: [
-                      //                       TextWidget(
-                      //                         textContent: data.name,
-                      //                         tStyle: style.bold14!,
-                      //                       ),
-                      //                       7.wGap,
-                      //                       const Spacer(),
-                      //                       GestureDetector(
-                      //                         onTap: () => context
-                      //                             .push(
-                      //                               Routes
-                      //                                   .ecommAddressLandingScreen,
-                      //                               extra: data,
-                      //                             )
-                      //                             .then((val) => _addressBloc
-                      //                                 .add(GetAllAddress())),
-                      //
-                      //                         // context
-                      //                         //     .push(
-                      //                         //       Routes.addAddressScreen,
-                      //                         //       extra: data,
-                      //                         //     )
-                      //                         //     .then((val) => _addressBloc
-                      //                         //         .add(GetAllAddress())),
-                      //                         child: CustomSvgIcons(
-                      //                             icon: SvgIcons.editIcon),
-                      //                       ),
-                      //                     ],
-                      //                   ),
-                      //                   5.hGap,
-                      //                   TextWidget(
-                      //                     textContent:
-                      //                         '${data.addressLine1}, ${data.addressLine2} ${data.pinCode}',
-                      //                     tStyle: style.medium14Black!
-                      //                         .copyWith(color: Colors.black),
-                      //                     tAlign: TextAlign.left,
-                      //                     overFlow: TextOverflow.ellipsis,
-                      //                   ),
-                      //                   5.hGap,
-                      //                   TextWidget(
-                      //                     textContent: data.addressLine2,
-                      //                     tStyle: style.medium14!,
-                      //                   ),
-                      //                   // Align(
-                      //                   //   alignment: Alignment.centerRight,
-                      //                   //   child: GestureDetector(
-                      //                   //     onTap: () {
-                      //                   //       // _bloc.add(DeleteAddress(id: data.addressId.toString()));
-                      //                   //     },
-                      //                   //     child: CustomSvgIcons(
-                      //                   //         icon: SvgIcons.deleteIcon),
-                      //                   //   ),
-                      //                   // ),
-                      //                 ],
-                      //               ),
-                      //             ),
-                      //           ),
-                      //         ],
-                      //       );
-                      //     } else {
-                      //       return const CircularProgressIndicator();
-                      //     }
-                      //   },
-                      // ),
-
-                      // BlocBuilder<AddressBloc, AddressState>(
-                      //   builder: (context, state) {
-                      //     if (state is ShippingAddressState) {
-                      //       return SizedBox(
-                      //         height: 100.h,
-                      //         child: ListView.separated(
-                      //           itemCount: state.addresses.addresses.length,
-                      //           itemBuilder: (context, index) {
-                      //             final data = state.addresses.addresses[index];
-                      //             if (data.isDefault) {
-                      //               return GestureDetector(
-                      //                 onTap: () {
-                      //                   // _isSwitched.value = index;
-                      //                 },
-                      //                 child: Row(
-                      //                   crossAxisAlignment:
-                      //                       CrossAxisAlignment.start,
-                      //                   children: [
-                      //                     Container(
-                      //                       decoration: BoxDecoration(
-                      //                           color: Colors.transparent,
-                      //                           borderRadius:
-                      //                               BorderRadius.circular(12)),
-                      //                       width: MediaQuery.of(context)
-                      //                               .size
-                      //                               .width -
-                      //                           40,
-                      //                       child: Padding(
-                      //                         padding:
-                      //                             const EdgeInsets.all(8.0),
-                      //                         child: Column(
-                      //                           mainAxisAlignment:
-                      //                               MainAxisAlignment.start,
-                      //                           crossAxisAlignment:
-                      //                               CrossAxisAlignment.start,
-                      //                           children: [
-                      //                             Row(
-                      //                               children: [
-                      //                                 TextWidget(
-                      //                                   textContent: data.name,
-                      //                                   tStyle: style.bold14!,
-                      //                                 ),
-                      //                                 7.wGap,
-                      //                                 // Visibility(
-                      //                                 //   visible: data.isDefault,
-                      //                                 //   child: Container(
-                      //                                 //     padding:
-                      //                                 //         const EdgeInsets.all(5),
-                      //                                 //     decoration: BoxDecoration(
-                      //                                 //       color: const Color(
-                      //                                 //           0xFFE4E4E4),
-                      //                                 //       borderRadius:
-                      //                                 //           BorderRadius.circular(
-                      //                                 //               8),
-                      //                                 //     ),
-                      //                                 //     child: TextWidget(
-                      //                                 //       textContent:
-                      //                                 //           appLocalization
-                      //                                 //               .byDefault,
-                      //                                 //       tStyle: style.regular14!,
-                      //                                 //     ),
-                      //                                 //   ),
-                      //                                 // ),
-                      //                                 const Spacer(),
-                      //                                 Align(
-                      //                                   alignment: Alignment
-                      //                                       .centerRight,
-                      //                                   child: GestureDetector(
-                      //                                     onTap: () => context
-                      //                                         .push(
-                      //                                           Routes
-                      //                                               .addAddressScreen,
-                      //                                           extra: state
-                      //                                                   .addresses
-                      //                                                   .addresses[
-                      //                                               index],
-                      //                                         )
-                      //                                         .then((val) =>
-                      //                                             _addressBloc.add(
-                      //                                                 GetAllAddress())),
-                      //                                     child: CustomSvgIcons(
-                      //                                       icon: SvgIcons
-                      //                                           .editIcon,
-                      //                                     ),
-                      //                                   ),
-                      //                                 ),
-                      //                                 // if (data.isDefault)
-                      //                                 //   TextWidget(
-                      //                                 //     textContent: "Default",
-                      //                                 //     tStyle: style
-                      //                                 //         .semiBold12GrayPrimary!
-                      //                                 //         .copyWith(
-                      //                                 //             color:
-                      //                                 //                 Colors.red),
-                      //                                 //   ),
-                      //                               ],
-                      //                             ),
-                      //                             5.hGap,
-                      //                             SizedBox(
-                      //                               width:
-                      //                                   MediaQuery.of(context)
-                      //                                           .size
-                      //                                           .width -
-                      //                                       40,
-                      //                               child: TextWidget(
-                      //                                 textContent:
-                      //                                     '${data.addressLine1}, ${data.addressLine2} ${data.pinCode}',
-                      //                                 tStyle: style
-                      //                                     .medium14Black!
-                      //                                     .copyWith(
-                      //                                   color: Colors.black,
-                      //                                 ),
-                      //                                 tAlign: TextAlign.left,
-                      //                                 overFlow:
-                      //                                     TextOverflow.ellipsis,
-                      //                               ),
-                      //                             ),
-                      //                             5.hGap,
-                      //                             TextWidget(
-                      //                               textContent:
-                      //                                   data.addressLine2,
-                      //                               tStyle: style.medium14!,
-                      //                             ),
-                      //                             Align(
-                      //                               alignment:
-                      //                                   Alignment.centerRight,
-                      //                               child: GestureDetector(
-                      //                                 onTap: () {
-                      //                                   // _bloc.add(DeleteAddress(
-                      //                                   //     id: data.addressId
-                      //                                   //         .toString()));
-                      //                                 },
-                      //                                 child: CustomSvgIcons(
-                      //                                   icon:
-                      //                                       SvgIcons.deleteIcon,
-                      //                                 ),
-                      //                               ),
-                      //                             ),
-                      //                           ],
-                      //                         ),
-                      //                       ),
-                      //                     )
-                      //                   ],
-                      //                 ),
-                      //               );
-                      //             }
-                      //           },
-                      //           separatorBuilder:
-                      //               (BuildContext context, int index) {
-                      //             return 20.hGap;
-                      //           },
-                      //         ),
-                      //       );
-                      //     } else {
-                      //       return const CircularProgressIndicator();
-                      //     }
-                      //   },
-                      // ),
 
                       const SizedBox(height: 12),
                       const Text(
@@ -905,9 +643,22 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
                           );
                         },
                       ),
-                      const SizedBox(height: 134),
+                      10.hGap,
+                      if (data.pujaInstructions != null)
+                        const Text(
+                          "Puja Instructions",
+                          style: TextStyle(
+                              fontSize: 18, fontWeight: FontWeight.w600),
+                        ),
 
-                      // Book Button
+                      if (data.pujaInstructions != null)
+                        Text(
+                          data.pujaInstructions ?? "",
+                          style: const TextStyle(
+                              fontSize: 18, fontWeight: FontWeight.w600),
+                        ),
+
+                      const SizedBox(height: 134),
                     ],
                   );
                 },
@@ -927,10 +678,14 @@ class _GanapatiPujaScreenState extends State<GanapatiPujaScreen> {
                 isDisable: !isEnabled,
                 onPressed: isEnabled
                     ? () {
-                        _homeBloc.add(BookPoojaEvent(
-                          pujaType: shulk == 1 ? "INDIVIDUAL" : "FAMILY",
-                          pujaId: widget.args.id,
-                        ));
+                        context.push(Routes.addDaivPoojaDetails,
+                            extra: DaivBharathiPoojaArgs(
+                              id: widget.args.id,
+                              isFamilyPooja: shulk == 1 ? false : true,
+                              count: shulk == 1
+                                  ? 1
+                                  : data.familyMemberCount?.toInt() ?? 1,
+                            ));
                       }
                     : null,
                 label: "Book",

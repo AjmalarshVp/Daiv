@@ -1,22 +1,21 @@
+import 'dart:math' as math;
+
 import 'package:daiv/module/pujari/data/model/filtered_pujari_model.dart';
 import 'package:daiv/module/pujari/presentation/arguments/my_cart_pujari_args.dart';
 import 'package:daiv/module/pujari/presentation/arguments/select_pujari_args.dart';
+import 'package:daiv/module/pujari/presentation/screens/pujari_profile_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/dummy.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:daiv/module/pujari/presentation/screens/pujari_profile_screen.dart';
-import 'dart:math' as math;
-
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
-import '../../../store_module/presentation/widget/similar_product_widget.dart';
 import '../../data/model/booking_model.dart';
 import '../../domain/pujari_repo_impl.dart';
 import '../bloc/pujari_bloc.dart';
@@ -36,8 +35,10 @@ class SelectPujariWidget extends StatefulWidget {
   final PujariBloc bloc;
   final VoidCallback favTap;
   final bool isFavourite;
+  final List<Lineage> lineage;
 
   const SelectPujariWidget({
+    required this.lineage,
     required this.imagePath,
     required this.categoryText,
     required this.productName,
@@ -82,8 +83,13 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
       create: (context) => _bloc,
       child: BlocListener<PujariBloc, PujariState>(
         listener: (context, state) {
-          print("..........state.....$state");
+          if (state is BookingPujariErrorState) {
+            context.pop();
+            CustomSnackBar(context: context, message: state.error).showError();
+          }
           if (state is GetCartItemsCart) {
+            print("..........${widget.mode}");
+            print("..........${widget.mode}");
             context.pop();
             context.push(
               Routes.myCartPujariScreen,
@@ -94,6 +100,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                 selectedPreference: selectedPreference,
                 getPujariCart: state.data,
                 dateTime: isoDateTime,
+                isOnline: widget.mode == "OFFLINE",
               ),
             );
           }
@@ -183,7 +190,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                                 ),
                                 const SizedBox(height: 2),
                                 Text(
-                                  "Experience :${widget.experiance}",
+                                  "Experience :${widget.experiance} Years",
                                   style: const TextStyle(
                                       fontSize: 14,
                                       color: Colors.grey,
@@ -270,6 +277,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                 collapsed: const SizedBox(),
                 expanded: PujariProfileScreen(
                   args: SelectPujariArgs(
+                    lineage: widget.lineage,
                     pujariName: widget.productName,
                     experiance: widget.experiance,
                     place: widget.place,
@@ -380,6 +388,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                     width: MediaQuery.of(context).size.width - 50.w,
                     height: 55,
                     child: CommonElevatedButton(
+                      isDisable: selectedPreference == "",
                       onPressed: () {
                         _bloc.add(AddToPujariCart(
                             requestModel: BookingRequest(

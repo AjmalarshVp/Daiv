@@ -1,5 +1,5 @@
+import 'package:daiv/module/pujari/data/model/filtered_pujari_model.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -16,11 +16,13 @@ class PujariProfileWidget extends StatefulWidget {
   final List<String> texts;
   final List<String> rituals;
   final List<String> languages;
+  final List<Lineage> lineage;
   final String about;
 
   const PujariProfileWidget(
       {Key? key,
       required this.productName,
+      required this.lineage,
       required this.experiance,
       required this.place,
       required this.aboutText,
@@ -140,12 +142,12 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
           ),
           const SizedBox(height: 2),
           Text(
-            widget.experiance,
+            widget.place,
             style: const TextStyle(
-              fontSize: 11,
-              color: Color(0xFF67687C),
-              fontWeight: FontWeight.w500,
-              fontFamily: 'Manrope',
+              fontSize: 16,
+              color: Color(0xFF020101),
+              fontWeight: FontWeight.bold,
+              fontFamily: 'CabinetGrotesk',
             ),
           ),
           const SizedBox(height: 4),
@@ -172,15 +174,15 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
             ],
           ),
           const SizedBox(height: 4),
-          Text(
-            widget.place,
-            style: const TextStyle(
-              fontSize: 14,
-              color: Colors.black,
-              fontWeight: FontWeight.w500,
-              fontFamily: 'CabinetGrotesk',
-            ),
-          ),
+          // Text(
+          //   widget.place,
+          //   style: const TextStyle(
+          //     fontSize: 14,
+          //     color: Colors.black,
+          //     fontWeight: FontWeight.w500,
+          //     fontFamily: 'CabinetGrotesk',
+          //   ),
+          // ),
           const SizedBox(height: 6),
           Text(
             widget.about,
@@ -303,6 +305,31 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
               padding: const EdgeInsets.only(bottom: 12),
               child: Text(
                 text,
+                style: const TextStyle(
+                  fontFamily: 'CabinetGrotesk',
+                  fontWeight: FontWeight.w500,
+                  fontSize: 14,
+                  color: Color(0xFF67687C),
+                ),
+              ),
+            );
+          }),
+          const SizedBox(height: 12),
+          const Text(
+            'Lineage or Traditional',
+            style: TextStyle(
+              fontFamily: 'Cabinet Grotesk',
+              fontWeight: FontWeight.w500,
+              fontSize: 14,
+            ),
+          ),
+          const SizedBox(height: 8),
+
+          ...List.generate(widget.lineage.length, (ind){
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: Text(
+                widget.lineage[ind].lineAgeOrTradition??'',
                 style: const TextStyle(
                   fontFamily: 'CabinetGrotesk',
                   fontWeight: FontWeight.w500,

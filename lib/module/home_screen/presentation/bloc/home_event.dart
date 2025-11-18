@@ -18,8 +18,14 @@ class GetPujaDetailsById extends HomeEvent {
 class BookPoojaEvent extends HomeEvent {
   final String pujaType;
   final int pujaId;
+  List<DaivCheckoutModel> addresses;
+  final int addressId;
 
-  BookPoojaEvent({required this.pujaType, required this.pujaId});
+  BookPoojaEvent(
+      {required this.pujaType,
+      required this.pujaId,
+      required this.addresses,
+      required this.addressId});
 }
 
 class VerifyPaymentHomePujaEvent extends HomeEvent {

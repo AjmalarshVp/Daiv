@@ -23,8 +23,8 @@ import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-bar.dart';
 import 'package:daiv/module/main_tab/presentation/widgets/motion-tab-controller.dart';
 import 'package:daiv/module/media/presentation/screens/media_lp.dart';
 import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
 import 'package:daiv/module/pujari/presentation/bloc/pujari_bloc.dart';
 import 'package:daiv/module/pujari/presentation/bloc/pujari_bloc.dart';
 import 'package:daiv/module/reels/presentation/screens/reels_landing_page.dart';
@@ -40,6 +40,7 @@ import 'package:daiv/module/temple/presentation/usecase/hive_helper.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/enums.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -245,11 +246,25 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                   while (context.canPop()) {
                     context.pop();
                   }
-                  if (state.extra == '') {
+                  if(state.path == 'reelScreen'){
+                    _motionTabBarController.animateTo(2);
+                  } else if (state.extra == '') {
                     context.push(state.path);
-                  } else {
+                  }  else {
                     context.push(state.path, extra: state.extra);
                   }
+                }
+              },
+            ),
+            BlocListener<HomeBloc, HomeState>(
+              listener: (context, state) {
+                if (state is BannerHomeState) {
+                  isLoading = false;
+                  banner = state.banner;
+                }
+                if (state is HomeErrorState) {
+                  isLoading = false;
+                  banner = [];
                 }
               },
             ),
@@ -280,86 +295,64 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                   purohitCategories = state.purohitCategories;
                 }
               },
-            )
+            ),
+            BlocListener<HomeBloc, HomeState>(
+              listener: (context, state) {
+                if (state is BannerHomeState) {
+                  isLoading = false;
+                  banner = state.banner;
+                }
+                if (state is HomeErrorState) {
+                  isLoading = false;
+                  banner = [];
+                }
+              },
+            ),
+            BlocListener<SevaBloc, SevaState>(
+              listener: (context, state) {
+                if (state is ExploreTempleDataFetchedState) {
+                  isSevaLoading = false;
+                  // exploreTemples = null;
+                  exploreTemples = state.templeExplores;
+                }
+                if (state is AllDeitiesFetchedState) {
+                  // allDeityResponse = null;
+                  // allDeityResponse = state.allDeities;
+                }
+
+                // findLanguage();
+              },
+            ),
+            BlocListener<AstroBloc, AstroState>(listener: (context, state) {
+              if (state is AstroPanchangLoadedState) {
+                panchangData = state.panchang;
+                isPanchnagDataLoading = true;
+                panchangList.add(panchangData!.tithi);
+                panchangList.add(panchangData!.nakshatra);
+                panchangList.add(panchangData!.paksha);
+                panchangList.add(panchangData!.yoga);
+              }
+            }),
           ],
           child: TabBarView(
             physics: const NeverScrollableScrollPhysics(),
             // swipe navigation handling is not supported
             controller: _motionTabBarController,
             children: [
-              MultiBlocListener(
-                listeners: [
-                  BlocListener<HomeBloc, HomeState>(
-                    listener: (context, state) {
-                      if (state is BannerHomeState) {
-                        isLoading = false;
-                        banner = state.banner;
-                      }
-                      if (state is HomeErrorState) {
-                        isLoading = false;
-                        banner = [];
-                      }
-                    },
-                  ),
-                  BlocListener<SevaBloc, SevaState>(
-                    listener: (context, state) {
-                      if (state is ExploreTempleDataFetchedState) {
-                        isSevaLoading = false;
-                        // exploreTemples = null;
-                        exploreTemples = state.templeExplores;
-                      }
-                      if (state is AllDeitiesFetchedState) {
-                        // allDeityResponse = null;
-                        // allDeityResponse = state.allDeities;
-                      }
-
-                      // findLanguage();
-                    },
-                  ),
-                  BlocListener<AstroBloc, AstroState>(
-                      listener: (context, state) {
-                    if (state is AstroPanchangLoadedState) {
-                      panchangData = state.panchang;
-                      isPanchnagDataLoading = true;
-                      panchangList.add(panchangData!.tithi);
-                      panchangList.add(panchangData!.nakshatra);
-                      panchangList.add(panchangData!.paksha);
-                      panchangList.add(panchangData!.yoga);
-                    }
-                  }),
-                  BlocListener<HomeBloc, HomeState>(
-                    listener: (context, state) {
-                      if (state is BannerHomeState) {
-                        isLoading = false;
-                        banner = state.banner;
-                      }
-                      if (state is HomeErrorState) {
-                        isLoading = false;
-                        banner = [];
-                      }
-                    },
-                  ),
-                ],
-                child: BlocBuilder<AstroBloc, AstroState>(
-                    builder: (context, state) {
-                  return BlocBuilder<HomeBloc, HomeState>(
-                    builder: (context, state) {
-                      return BlocBuilder<SevaBloc, SevaState>(
-                        builder: (context, state) {
-                          return HomeScreen(
-                            banner: banner,
-                            isLoadingBanner: isLoading,
-                            exploreTemple: exploreTemples,
-                            sevaLoading: isSevaLoading,
-                            panchangData: panchangData,
-                            isPanchnagDataLoading: isPanchnagDataLoading,
-                          );
-                        },
-                      );
-                    },
-                  );
-                }),
-              ),
+              BlocBuilder<AstroBloc, AstroState>(builder: (context, state) {
+                return BlocBuilder<HomeBloc, HomeState>(
+                  builder: (context, state) {
+                    return HomeScreen(
+                      banner: banner,
+                      isLoadingBanner: isLoading,
+                      exploreTemple: exploreTemples,
+                      sevaLoading: isSevaLoading,
+                      panchangData: panchangData,
+                      isPanchnagDataLoading: isPanchnagDataLoading,
+                    );
+                  },
+                );
+              }),
               AstroLandingScreen(
                 panchangData: panchangData,
               ),
@@ -368,6 +361,7 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
                 id: widget.args?.id ?? 0,
                 isLiked: widget.args?.isLiked ?? false,
                 count: widget.args?.count ?? 0,
+                bookId: widget.args?.bookId ?? 0,
               ),
               MediaLandingPage(
                 panchangData: panchangData,

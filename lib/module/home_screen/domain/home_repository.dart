@@ -6,6 +6,7 @@ import 'package:daiv/module/home_screen/data/home_puja_details_model.dart';
 import 'package:daiv/module/home_screen/data/home_puja_list.dart';
 import 'package:daiv/module/home_screen/data/home_screen_reel.dart';
 import 'package:daiv/module/home_screen/domain/ihome_repository.dart';
+import 'package:daiv/module/home_screen/presentation/screen/add_daiv_details_screen.dart';
 import 'package:daiv/module/language/domain/use_case.dart';
 import 'package:daiv/module/store/cart/data/model/order_model.dart';
 import 'package:daiv/module/store/cart/data/model/payment_verify_model.dart';
@@ -18,10 +19,9 @@ final class HomeRepository implements IHomeRepository {
   Future<List<HomeBanner>> getBanner() async {
     String lang = await LanguageUseCase().checkIfThereAnyLocale();
 
-    final res = await _networkService
-        .get(endpoint: ApiEndPoints.homeBanner, queryParameters: {
-      'languageCode': lang,
-    });
+    final res = await _networkService.get(
+        endpoint: ApiEndPoints.homeBanner,
+        queryParameters: {'languageCode': lang, "screenName": "HOME"});
     if (res.error) {
       throw res;
     }
@@ -86,10 +86,15 @@ final class HomeRepository implements IHomeRepository {
   }
 
   @override
-  Future<HomePujaBookModel> bookPuja(int id, String pujaType) async {
-    final res = await _networkService.post(
-        endpoint: ApiEndPoints.bookHomePuja(id),
-        queryParameters: {"pujaType": pujaType});
+  Future<HomePujaBookModel> bookPuja(int id, String pujaType,
+      List<DaivCheckoutModel> addresses, int addressId) async {
+    final res = await _networkService
+        .post(endpoint: ApiEndPoints.bookHomePuja(id), data: {
+      "pujaType": pujaType,
+      "pujaParticipants": addresses.map((e) => e.toJson()).toList(),
+      "addressId": addressId,
+      // "phoneNumber": "8122857384"
+    });
     if (res.error) {
       throw res;
     }

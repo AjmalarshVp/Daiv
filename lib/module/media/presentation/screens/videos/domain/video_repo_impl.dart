@@ -47,7 +47,7 @@ class VideoRepoImpl extends VideoRepo {
           // : ApiEndPoints.getCategoryVideos(id),
           queryParameters: {
             "categoryId": id,
-            'page': 0,
+            // 'page': 0,
             'size': 1000,
             'languageCode': lang,
           });
@@ -55,8 +55,12 @@ class VideoRepoImpl extends VideoRepo {
       if (responseModel.error) {
         throw responseModel;
       }
-      VideoByCategoryModel videoByCategoryModel =
-          VideoByCategoryModel.fromJson(responseModel.body);
+      // VideoByCategoryModel videoByCategoryModel =
+      //     VideoByCategoryModel.fromJson(responseModel.body);
+      // return videoByCategoryModel.content;
+      final videoByCategoryModel =
+      VideoByCategoryModel.fromJson(responseModel.body);
+
       return videoByCategoryModel.content;
     } catch (e) {
       return [];

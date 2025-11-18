@@ -35,10 +35,15 @@ final class MusicListState extends SearchState {
   MusicListState({required this.music});
 }
 
-final class CommunityPostsListState extends SearchState{
+final class CommunityPostsListState extends SearchState {
   final List<CommunityPost> communityPosts;
 
   CommunityPostsListState({required this.communityPosts});
 }
 
-final class SearchingState extends SearchState{}
+final class SevaListState extends SearchState {
+  final List<SevaContent> sevaList;
+  SevaListState({required this.sevaList});
+}
+
+final class SearchingState extends SearchState {}

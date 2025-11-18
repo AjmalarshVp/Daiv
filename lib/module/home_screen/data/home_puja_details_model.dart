@@ -15,6 +15,7 @@ class HomePujaDetailsModel {
   String? pujaTitle;
   String? pujaDescription;
   String? pujaAdditionalInfo;
+  String? pujaInstructions;
   num? individualPrice;
   num? familyPrice;
   num? familyMemberCount;
@@ -29,6 +30,7 @@ class HomePujaDetailsModel {
     this.id,
     this.pujaTitle,
     this.pujaDescription,
+    this.pujaInstructions,
     this.pujaAdditionalInfo,
     this.individualPrice,
     this.familyPrice,
@@ -46,6 +48,7 @@ class HomePujaDetailsModel {
         id: json["id"],
         pujaTitle: json["pujaTitle"],
         pujaDescription: json["pujaDescription"],
+        pujaInstructions: json["pujaInstructions"],
         pujaAdditionalInfo: json["pujaAdditionalInfo"],
         individualPrice: json["individualPrice"],
         familyPrice: json["familyPrice"],
@@ -67,6 +70,7 @@ class HomePujaDetailsModel {
         "id": id,
         "pujaTitle": pujaTitle,
         "pujaDescription": pujaDescription,
+        "pujaInstructions": pujaInstructions,
         "pujaAdditionalInfo": pujaAdditionalInfo,
         "individualPrice": individualPrice,
         "familyPrice": familyPrice,

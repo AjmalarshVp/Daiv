@@ -6,14 +6,15 @@ import 'package:daiv/module/pujari/presentation/widgets/select_pujari_widget.dar
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../utils/common_widgets/custom_svg_icons.dart'
     show CustomSvgIcons, SvgIcons;
+import '../../../../utils/shimmer/select_pujari_screen_shimmer.dart';
 import '../../data/model/filtered_pujari_model.dart';
-import '../widgets/custom_success_dialog_widget.dart';
 import '../widgets/pujari_filter_widget.dart';
 
 class SelectPujariScreen extends StatefulWidget {
@@ -64,11 +65,14 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: const EdgeInsets.only(top: 8, left: 8, right: 8),
+            padding: EdgeInsets.symmetric(
+              vertical: 10.h,
+              horizontal: 8.w,
+            ),
             child: BlocProvider(
               create: (context) => _bloc,
               child: SizedBox(
-                height: MediaQuery.of(context).size.height,
+                height: 780.h,
                 child: BlocListener<PujariBloc, PujariState>(
                   listener: (context, state) {
                     if (state is FilteredPujariState) {
@@ -82,7 +86,11 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
                   },
                   child: BlocBuilder<PujariBloc, PujariState>(
                     builder: (context, state) {
-                      return data.isEmpty && !isLoading
+                      if (isLoading) {
+                        return const SelectPujariShimmer(); // ← SHIMMER FOR LOADING
+                      }
+                      //return const SelectPujariShimmer();
+                      return data.isEmpty
                           ? Column(
                               mainAxisAlignment: MainAxisAlignment.center,
                               children: [
@@ -90,7 +98,7 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
                                   textContent: 'No results found',
                                   tStyle: Theme.of(context)
                                       .extension<TextStyleThemeExtension>()!
-                                      .medium20!,
+                                      .regular18!,
                                 )
                               ],
                             )
@@ -99,6 +107,7 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
                               itemBuilder: (context, index) {
                                 final pujari = data[index];
                                 return SelectPujariWidget(
+                                    lineage: pujari.lineages ?? [],
                                     imagePath: pujari.profilePictureUrl ?? "",
                                     categoryText: pujari.raingCount.toString(),
                                     productName: pujari.purohitName ?? "",
@@ -220,8 +229,19 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
           ),
           _buildActionButton("Filter", SvgIcons.filterIcon, () {
             _showCustomBottomSheet(context, MediaQuery.of(context).size.height,
-                const PujariFilterWidget(), false);
-
+                PujariFilterWidget(
+              onApply: (filters) {
+                _bloc = PujariBloc(PujariRepoImpl())
+                  ..add(
+                    GetFilteredPujari(
+                        caste: widget.args.caste,
+                        mode: widget.args.mode,
+                        state: widget.args.state,
+                        date: widget.args.date,
+                        subCategoryId: widget.args.subCategory),
+                  );
+              },
+            ), false);
           }),
         ],
       ),

@@ -1,0 +1,2 @@
+/Users/vishwajeetbharti/vectorstack/daiv_app/android/app/.cxx/RelWithDebInfo/6n1o2h1v/armeabi-v7a/CMakeFiles/edit_cache.dir
+/Users/vishwajeetbharti/vectorstack/daiv_app/android/app/.cxx/RelWithDebInfo/6n1o2h1v/armeabi-v7a/CMakeFiles/rebuild_cache.dir

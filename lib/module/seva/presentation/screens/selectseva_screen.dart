@@ -66,54 +66,74 @@ class SevaListScreenState extends State<SevaListScreen> {
           return CustomScaffold(
             backgroundColor: Colors.white,
             appBar: CustomAppBar(
-              title: appLocalization.selectSeva,
+              title: widget.itemType.isNotEmpty
+                  ? '${widget.itemType[0].toUpperCase()}${widget.itemType.substring(1).toLowerCase()}'
+                  : '',
             ),
             body: SafeArea(
               child: Column(
                 children: [
+                  // 🔍 Search bar
                   SearchWidget(
                     searchController: searchController,
                     onSearch: (query) {
                       if (state is SevaDataFetchedState) {
                         setState(() {
-                          filteredSevaList =
-                              state.sevaRes.content!.where((seva) {
-                            return seva.name!
-                                .toLowerCase()
-                                .contains(query.toLowerCase());
-                          }).toList();
-                          // filteredSevaList =
-                          //     state.sevaRes.content.where((seva) {
-                          //   return seva.itemName!
-                          //       .toLowerCase()
-                          //       .contains(query.toLowerCase());
-                          // }).toList();
+                          filteredSevaList = state.sevaRes.content!
+                              .where((seva) => seva.name!
+                                  .toLowerCase()
+                                  .contains(query.toLowerCase()))
+                              .toList();
                         });
                       }
                     },
                   ),
-                  if (filteredSevaList.isNotEmpty)
-                    Expanded(
-                      child: ListView.builder(
-                        itemCount: filteredSevaList.length,
-                        itemBuilder: (context, index) {
-                          final seva = filteredSevaList[index];
-                          return SevaModuleWidget(
-                            item: seva,
-                            selectedItemId: selectedItemId,
-                            onSelectionChange: (selectedId) {
-                              setState(() {
-                                selectedItemId = selectedId;
-                              });
-                            },
-                          );
-                        },
-                      ),
-                    )
-                  else
-                    const Center(child: CircularProgressIndicator()),
 
-                  // 110.hGap,
+                  const SizedBox(height: 10),
+
+                  // 🧩 List / Loading / Empty States
+                  Expanded(
+                    child: Builder(
+                      builder: (context) {
+                        // 🔹 Case 1: still loading (before data fetched)
+                        if (state is! SevaDataFetchedState) {
+                          return const Center(
+                              child: CircularProgressIndicator());
+                        }
+
+                        // 🔹 Case 2: empty (after fetch, but no results)
+                        if (filteredSevaList.isEmpty) {
+                          return const Center(
+                            child: Text(
+                              "No data found",
+                              style: TextStyle(
+                                fontSize: 16,
+                                color: Colors.grey,
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ),
+                          );
+                        }
+
+                        // 🔹 Case 3: data available
+                        return ListView.builder(
+                          itemCount: filteredSevaList.length,
+                          itemBuilder: (context, index) {
+                            final seva = filteredSevaList[index];
+                            return SevaModuleWidget(
+                              item: seva,
+                              selectedItemId: selectedItemId,
+                              onSelectionChange: (selectedId) {
+                                setState(() {
+                                  selectedItemId = selectedId;
+                                });
+                              },
+                            );
+                          },
+                        );
+                      },
+                    ),
+                  ),
                 ],
               ),
             ),

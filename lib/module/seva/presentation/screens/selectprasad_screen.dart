@@ -71,7 +71,7 @@ class DeitiesListScreenState extends State<DeitiesListScreen> {
           return CustomScaffold(
             backgroundColor: Colors.white,
             appBar: CustomAppBar(
-              title: appLocalization.selectPrasadham,
+              title: appLocalization.deity,
             ),
             body: SafeArea(
               child: Column(

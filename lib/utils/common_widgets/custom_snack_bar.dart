@@ -1,142 +1,74 @@
+
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class CustomSnackBar {
-  CustomSnackBar({required this.context, required this.message});
+  CustomSnackBar({
+    required this.context,
+    required this.message,
+  });
 
   final BuildContext context;
   final String message;
 
-  void showSuccess() {
-    ScaffoldMessenger.of(context).removeCurrentSnackBar();
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: IntrinsicHeight(
-          child: Row(
-            children: [
-              Container(
-                width: 8,
-                color: Colors.green,
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              const Icon(
-                Icons.check_circle_outline_sharp,
-                color: Colors.green,
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              Flexible(
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 10, bottom: 10),
-                  child: Text(
-                    message,
-                    style: const TextStyle(color: Colors.black),
-                    textAlign: TextAlign.start,
-                  ),
-                ),
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-            ],
-          ),
-        ),
-        padding: const EdgeInsets.only(left: 0, right: 0),
-        backgroundColor: Colors.white,
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 2),
-      ),
+  Future<void> showSuccess() async {
+    _showSnackBar(
+      icon: Icons.check_circle_outline_rounded,
+      iconColor: Colors.greenAccent,
     );
   }
 
   void showWarning() {
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: IntrinsicHeight(
-          child: Row(
-            children: [
-              Container(
-                width: 8,
-                color: Colors.brown,
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              const Icon(
-                Icons.warning_rounded,
-                color: Colors.brown,
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              Flexible(
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 10, bottom: 10),
-                  child: Text(
-                    message,
-                    style: const TextStyle(color: Colors.brown),
-                    textAlign: TextAlign.start,
-                  ),
-                ),
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-            ],
-          ),
-        ),
-        padding: const EdgeInsets.only(left: 0, right: 0),
-        backgroundColor: Colors.white,
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 3),
-      ),
+    _showSnackBar(
+      icon: Icons.warning_amber_rounded,
+      iconColor: Colors.amberAccent,
     );
   }
 
   void showError() {
+    _showSnackBar(
+      icon: Icons.cancel_outlined,
+      iconColor: Colors.redAccent,
+    );
+  }
+
+  void _showSnackBar({
+    required IconData icon,
+    required Color iconColor,
+  }) {
+    ScaffoldMessenger.of(context).removeCurrentSnackBar();
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: IntrinsicHeight(
+        elevation: 8,
+        behavior: SnackBarBehavior.floating,
+        margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 80),
+        backgroundColor: const Color(0xffFFFFFF),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(14),
+        ),
+        duration: const Duration(milliseconds: 2500),
+        content: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           child: Row(
             children: [
-              Container(
-                width: 8,
-                color: Colors.red,
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              const Icon(
-                Icons.cancel_outlined,
-                color: Colors.red,
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              Flexible(
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 10, bottom: 10),
-                  child: Text(
-                    message,
-                    style: const TextStyle(
-                      color: Colors.black,
-                    ),
-                    textAlign: TextAlign.start,
+              Icon(icon, color: iconColor, size: 24),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  message,
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontFamily: GoogleFonts.redHatDisplay().fontFamily,
+                    fontWeight: FontWeight.w500,
+                    fontSize: 16,
                   ),
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
                 ),
-              ),
-              const SizedBox(
-                width: 10,
               ),
             ],
           ),
         ),
-        padding: const EdgeInsets.only(left: 0, right: 0),
-        backgroundColor: Colors.white,
-        behavior: SnackBarBehavior.floating,
-        duration: const Duration(seconds: 3),
       ),
     );
   }

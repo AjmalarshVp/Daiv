@@ -36,21 +36,21 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
   bool isSearchBarPinned = false;
   @override
   void initState() {
-    _bloc = VideoBloc(VideoRepoImpl())..add(GetAllCategory());
-    _bloc.add(GetAllRecentVideo());
-    _bloc.add(GetAllTrendingVideo());
+    _bloc = VideoBloc(VideoRepoImpl())..add(GetAllCategory())
+   ..add(GetAllRecentVideo())
+    ..add(GetAllTrendingVideo());
 
     super.initState();
-    _scrollController.addListener(() {
-      if (_scrollController.offset > 60 && !isSearchBarPinned) {
-        setState(() => isSearchBarPinned = true);
-      } else if (_scrollController.offset <= 60 && isSearchBarPinned) {
-        setState(() => isSearchBarPinned = false);
-      }
-      // else {
-      //   setState(() => isSearchBarPinned = false);
-      // }
-    });
+    // _scrollController.addListener(() {
+    //   if (_scrollController.offset > 60 && !isSearchBarPinned) {
+    //     setState(() => isSearchBarPinned = true);
+    //   } else if (_scrollController.offset <= 60 && isSearchBarPinned) {
+    //     setState(() => isSearchBarPinned = false);
+    //   }
+    //   // else {
+    //   //   setState(() => isSearchBarPinned = false);
+    //   // }
+    // });
   }
 
   @override
@@ -96,8 +96,8 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
               delegate: SearchBarDelegate(isPinned: isSearchBarPinned),
             ),
             SliverToBoxAdapter(
-              child: BlocProvider(
-                create: (context) => _bloc,
+              child: BlocProvider.value(
+                value: _bloc,
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
@@ -188,6 +188,27 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                                       isAll: true, categoryId: categoryId),
                                 );
                               }),
+
+                              // List.generate(state.categoryModel.length, (index) {
+                              //   print("state.categoryModel.length: "+state.categoryModel.length.t)
+                              // return  TextWidget(tStyle: TextStyle(color: Colors.black),textContent: state.categoryModel[index].name,);
+                              //   // return VideoCategory(
+                              //   //   showMore: true,
+                              //   //   categoryName: state.categoryModel[index].name,
+                              //   //   id: state.categoryModel[index].id,
+                              //   //   onPop: () {
+                              //   //     _bloc.add(GetAllCategory());
+                              //   //     _bloc.add(GetAllTrendingVideo());
+                              //   //     _bloc.add(GetAllRecentVideo());
+                              //   //   },
+                              //   //   onPressedThreeDot: (index, blocCtx, categoryId) =>
+                              //   //   !AuthService.isLoggedIn
+                              //   //       ? showLoginPromptDialog(context)
+                              //   //       : videoBottomSheet(context, blocCtx,
+                              //   //       index.favourite, index.id,
+                              //   //       isAll: true, categoryId: categoryId),
+                              //   // );
+                              // }),
                             );
                           } else {
                             return const SizedBox.shrink();
@@ -300,15 +321,15 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
   }
 
   void videoBottomSheet(
-    BuildContext ctx,
-    BuildContext blocCtx,
-    bool isFav,
-    int id, {
-    bool isTrending = false,
-    bool isRecentlyPlayed = false,
-    bool isAll = false,
-    int categoryId = -1,
-  }) {
+      BuildContext ctx,
+      BuildContext blocCtx,
+      bool isFav,
+      int id, {
+        bool isTrending = false,
+        bool isRecentlyPlayed = false,
+        bool isAll = false,
+        int categoryId = -1,
+      }) {
     final theme = Theme.of(context);
 
     showModalBottomSheet(
@@ -326,13 +347,13 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
               if (state is FavState) {
                 if (state.result) {
                   CustomSnackBar(
-                          context: context,
-                          message: appLocalizations.addedToFavorites)
+                      context: context,
+                      message: appLocalizations.addedToFavorites)
                       .showSuccess();
                 } else {
                   CustomSnackBar(
-                          context: context,
-                          message: appLocalizations.removedFromFavorites)
+                      context: context,
+                      message: appLocalizations.removedFromFavorites)
                       .showSuccess();
                 }
                 if (isAll) {
@@ -361,8 +382,8 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                       onTap: !AuthService.isLoggedIn
                           ? () => showLoginPromptDialog(context)
                           : () {
-                              _bloc.add(DoFavEvent(id: id.toString()));
-                            },
+                        _bloc.add(DoFavEvent(id: id.toString()));
+                      },
                       child: Row(
                         children: [
                           CustomSvgIcons(
@@ -383,8 +404,8 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                                 .extension<TextStyleThemeExtension>()!
                                 .bold16!
                                 .copyWith(
-                                  color: const Color(0xff2C2C39),
-                                ),
+                              color: const Color(0xff2C2C39),
+                            ),
                           )
                         ],
                       ),
@@ -421,8 +442,8 @@ class _VideoLandingPageState extends State<VideoLandingPage> {
                                 .extension<TextStyleThemeExtension>()!
                                 .bold16!
                                 .copyWith(
-                                  color: const Color(0xff2C2C39),
-                                ),
+                              color: const Color(0xff2C2C39),
+                            ),
                           )
                         ],
                       ),

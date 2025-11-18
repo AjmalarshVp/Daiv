@@ -71,19 +71,34 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
     model.addField('subCategoryId', event.subCategoryId);
     model.addField('size', 100);
 
+    print("..........calling...........");
+    print("..........calling...........");
+    print("..........calling...........");
+    print("..........calling...........");
+
     List<PujariContent> data = await repository.getFilteredPujari(model);
     emit(FilteredPujariState(data: data));
   }
 
   _addToPujariCart(AddToPujariCart event, Emitter<PujariState> emit) async {
-    emit(BookingLoading());
-    GetPujariCart data = await repository.addToPujariCart(event.requestModel);
-    emit(GetCartItemsCart(data: data));
+    try {
+      emit(BookingLoading());
+      GetPujariCart data = await repository.addToPujariCart(event.requestModel);
+      emit(GetCartItemsCart(data: data));
+    } catch (e) {
+      emit(BookingPujariErrorState(error: e.toString()));
+    }
   }
 
   _bookingPuja(BookingPujaEvent event, Emitter<PujariState> emit) async {
-    final GetPujariCart data = await repository.bookingPooja(event.bookingPuja);
-    emit(BookingPujaSuccessState(data: data));
+    try {
+      final GetPujariCart data =
+          await repository.bookingPooja(event.bookingPuja);
+      emit(BookingPujaSuccessState(data: data));
+    } on NetworkResponseModel catch (e) {
+      print("......error");
+      emit(BookingPujariErrorState(error: e.message));
+    }
   }
 
   _favOnTap(PujariFavOnTap event, Emitter<PujariState> emit) async {

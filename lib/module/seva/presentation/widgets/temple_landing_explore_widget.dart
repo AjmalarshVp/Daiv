@@ -1,9 +1,8 @@
+import 'package:daiv/common_import.dart';
+import 'package:daiv/module/seva/data/temple_explore_model.dart';
 import 'package:daiv/module/seva_filter/presentation/screen/widgets/sort_filter_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
-import 'package:daiv/common_import.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
-import 'package:daiv/module/seva/data/temple_explore_model.dart';
 
 class TempleExploreLandingWidget extends StatelessWidget {
   final List<Temple> temples;
@@ -111,7 +110,7 @@ class TempleExploreLandingWidget extends StatelessWidget {
                                 children: [
                                   Text(
                                     temple.name,
-                                    style: TextStyle(
+                                    style: const TextStyle(
                                       fontSize: 16,
                                       fontWeight: FontWeight.bold,
                                       color: Color(0xFF363B4B),
@@ -122,17 +121,17 @@ class TempleExploreLandingWidget extends StatelessWidget {
                                     children: [
                                       Text(
                                         " ${temple.deity}",
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           fontSize: 14,
                                           color: Colors.black,
                                         ),
                                       ),
-                                      SizedBox(width: 10),
+                                      const SizedBox(width: 10),
                                       Row(
                                         children: [
                                           CustomSvgIcons(
                                               icon: SvgIcons.starIcon),
-                                          SizedBox(width: 5),
+                                          const SizedBox(width: 5),
                                           Text(
                                             "${temple.rating} Ratings",
                                             style: TextStyle(
@@ -144,15 +143,15 @@ class TempleExploreLandingWidget extends StatelessWidget {
                                       ),
                                     ],
                                   ),
-                                  SizedBox(height: 5),
+                                  const SizedBox(height: 5),
                                   Row(
                                     children: [
                                       CustomSvgIcons(
                                           icon: SvgIcons.location_icon),
-                                      SizedBox(width: 5),
+                                      const SizedBox(width: 5),
                                       Text(
                                         temple.location,
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           fontSize: 14,
                                           color: Colors.black,
                                         ),
@@ -167,7 +166,7 @@ class TempleExploreLandingWidget extends StatelessWidget {
           ),
         ]),
       ),
-       bottomNavigationBar: const FilterAndSortingWidget(),
+      bottomNavigationBar: const FilterAndSortingWidget(),
     );
   }
 }

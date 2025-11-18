@@ -6,11 +6,8 @@ import 'package:daiv/module/astro/data/models/rashi_model.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_bloc.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_event.dart';
 import 'package:daiv/module/astro/presentation/bloc/astro_state.dart';
-import 'package:daiv/module/astro/presentation/widgets/panchang_text_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/daily_dive.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
-import 'package:daiv/utils/common_widgets/custom_button.dart';
-import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/login_prompt_dialog.dart';
 import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
@@ -19,6 +16,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/network/network_service.dart';
 import '../../../../utils/common_widgets/custom_border_widget.dart';
@@ -198,6 +196,7 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                                                       const Color(0xff8C5E26),
                                                   decoration:
                                                       TextDecoration.underline,
+                                                  fontWeight: FontWeight.bold
                                                 ),
                                               ),
                                             ),
@@ -674,14 +673,14 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     ),
                   );
                 }),
-
+            10.hGap,
             Padding(
               padding: const EdgeInsets.only(
                 left: 15,
                 right: 10,
               ),
               child: CommonSeeMoreListTile(
-                txt: "Know your day",
+                txt: "Daily Divine Guidance",
                 // appLocalization.exploreTemple,
                 seeMoreText: appLocalization.showMore,
                 isSeeMore: false,
@@ -735,15 +734,21 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                     bg: AssetsPath.daily_right_bottom,
                     isTopIcon: true,
                     isRightSide: true,
-                    onTap: () => !AuthService.isLoggedIn
-                        ? showLoginPromptDialog(context)
-                        : null,
+                    onTap: !AuthService.isLoggedIn
+                        ? () => showLoginPromptDialog(context)
+                        : () async {
+                            final Uri url = Uri.parse(
+                                'https://api.whatsapp.com/send?phone=918951264763');
+
+                            if (!await launchUrl(url)) {
+                              throw Exception('Could not launch $url');
+                            }
+                          },
                   ),
                 ],
               ),
             ),
             30.hGap,
-
             // Row(
             //   children: [
             //     Container(

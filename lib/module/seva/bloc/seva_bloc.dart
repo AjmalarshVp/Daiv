@@ -431,6 +431,7 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
   _verifyPaymentEvent(VerifyPaymentEventSeva event, emit) async {
     try {
       VerifyPaymentModel res = await repository.verifyPayment(event.id);
+      print("Verfify payment: "+res.toString());
       emit(PaymentVerificationSevaState(data: res));
     } catch (e) {
       emit(PaymentErrorStateSeva(data: e.toString()));

@@ -39,7 +39,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool favIcon;
   final bool cartIcon;
   final Widget? titleWidget;
-
+ 
   CustomAppBar({
     super.key,
     required this.title,
@@ -98,12 +98,15 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                 : centerTitle
                     ? Theme.of(context)
                         .extension<TextStyleThemeExtension>()!
-                        .regular18!
+                        .medium15!
                         .copyWith(color: Colors.black)
                     : Theme.of(context)
                         .extension<TextStyleThemeExtension>()!
-                        .regular18!
-                        .copyWith(color: Colors.black),
+                        .medium15!
+                        .copyWith(
+                          color: Colors.black,
+                fontWeight: FontWeight.w700
+                        ),
           ),
       actions: action ??
           [
@@ -113,9 +116,9 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
                   15.wGap,
                   CustomSvgIcons(
                     icon: SvgIcons.searchIcon,
-                    onTap:!AuthService.isLoggedIn
+                    onTap: !AuthService.isLoggedIn
                         ? () => showLoginPromptDialog(context)
-                        :  () => context.push(Routes.globalSearchScreen),
+                        : () => context.push(Routes.globalSearchScreen),
                   ),
                 ],
               ),

@@ -24,36 +24,27 @@ class CustomTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
+        RichText(
+          text: TextSpan(
+            text: label,
+            style: const TextStyle(
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+              color: Colors.black,
+            ),
+            children: [
+              if (isRequired)
+                const TextSpan(
+                  text: '*',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+            ],
           ),
         ),
-        // RichText(
-        //   text: TextSpan(
-        //     text: label,
-        //     style: const TextStyle(
-        //       fontSize: 15,
-        //       fontWeight: FontWeight.w600,
-        //       color: Colors.black,
-        //
-        //     ),
-        //     children: [
-        //       if (isRequired)
-        //         TextSpan(
-        //           text: '*',
-        //           style: TextStyle(
-        //             color: Colors.black,
-        //             fontWeight: FontWeight.w500,
-        //           ),
-        //         ),
-        //     ],
-        //   ),
-        // ),
-        SizedBox(height: 8),
+        const SizedBox(height: 8),
         TextFormField(
           controller: controller,
           keyboardType: keyboardType,
@@ -122,7 +113,7 @@ class _PhoneNumberFieldState extends State<PhoneNumberField> {
             ),
             children: [
               if (widget.isRequired)
-                TextSpan(
+                const TextSpan(
                   text: '*',
                   style: TextStyle(
                     color: Colors.black,

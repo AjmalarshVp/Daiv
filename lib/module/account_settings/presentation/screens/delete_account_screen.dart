@@ -2,7 +2,6 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
@@ -154,8 +153,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                           if (_selectedReasonId != null &&
                               _selectedReasonId == _otherReasonId)
                             Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 65.0),
+                              padding: const EdgeInsets.only(left: 14),
                               child: TextWidget(
                                 textContent: appLocalization.reason,
                                 tStyle: style.bold16!
@@ -166,8 +164,7 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                           if (_selectedReasonId != null &&
                               _selectedReasonId == _otherReasonId)
                             Padding(
-                              padding:
-                                  const EdgeInsets.only(left: 65.0, right: 20),
+                              padding: const EdgeInsets.only(left: 14),
                               child: SizedBox(
                                 height: 125.h,
                                 width: MediaQuery.sizeOf(context).width,
@@ -178,6 +175,9 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
                                   maxLines: 8,
                                   textInputAction: TextInputAction.done,
                                   decoration: InputDecoration(
+                                    fillColor: const Color(0xffFFFFFF),
+                                    // Added
+                                    filled: true,
                                     enabledBorder: OutlineInputBorder(
                                       borderRadius: BorderRadius.circular(8),
                                       borderSide:

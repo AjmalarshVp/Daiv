@@ -53,10 +53,13 @@ import 'package:daiv/module/global_search/presentation/screens/global_search_scr
 import 'package:daiv/module/help_center/presentation/screens/help_center_screen.dart';
 import 'package:daiv/module/help_center/presentation/screens/order_related_issues.dart';
 import 'package:daiv/module/help_center/presentation/screens/raised_issue.dart';
-import 'package:daiv/module/help_center/presentation/screens/report_an_issue.dart';
+import 'package:daiv/module/help_center/presentation/screens/report_an_issue.dart'
+    show ReportAnIssueScreen;
 import 'package:daiv/module/help_center/presentation/screens/seva_raised_issue.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
+import 'package:daiv/module/home_screen/presentation/args/daiv_bharathi_pooja_args.dart';
 import 'package:daiv/module/home_screen/presentation/args/puja_details_args.dart';
+import 'package:daiv/module/home_screen/presentation/screen/add_daiv_details_screen.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/language/presentation/screens/language_selection_screen.dart';
 import 'package:daiv/module/language/presentation/screens/splash_language_screen.dart';
@@ -87,6 +90,7 @@ import 'package:daiv/module/profile/presentation/screens/mudras_report.dart';
 import 'package:daiv/module/profile/presentation/screens/my_orders.dart';
 import 'package:daiv/module/profile/presentation/screens/other_profile_lp.dart';
 import 'package:daiv/module/profile/presentation/screens/profile_lp.dart';
+import 'package:daiv/module/profile/presentation/screens/seva_details_screen.dart';
 import 'package:daiv/module/pujari/presentation/arguments/my_cart_pujari_args.dart';
 import 'package:daiv/module/pujari/presentation/arguments/puja_details_args.dart';
 import 'package:daiv/module/pujari/presentation/arguments/puja_list_args.dart';
@@ -129,10 +133,10 @@ import 'package:daiv/module/seva/presentation/screens/see_more_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectdiety_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectprasad_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
+import 'package:daiv/module/seva/presentation/screens/seva_explore_landing_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_preview_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
-import 'package:daiv/module/seva/presentation/screens/single_explore_temple_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/store/address/presentation/screens/shipping_address_screen.dart';
@@ -168,11 +172,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../module/help_center/presentation/screens/report_an_issue.dart';
 import '../../module/home_screen/presentation/screen/GanapatiPujaScreen.dart';
 import '../../module/media/presentation/screens/videos/presentation/screens/trending_vedio.dart';
 import '../../module/profile/data/domain/profile_repository_impl.dart';
-import '../../module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import '../../module/profile/presentation/screens/seva_details_screen.dart';
+import '../../module/profile/presentation/bloc/edit_profile_bloc.dart';
+import '../../module/profile/presentation/screens/booked_pujari_details.dart';
+import '../../module/profile/presentation/screens/product_details_page.dart';
+import '../../module/profile/presentation/screens/puja_order_detail_screen.dart';
 import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
 import '../../module/seva/presentation/args/add_seva_details_args.dart';
 import '../../module/seva/presentation/args/ecplore_temple_by_id.dart';
@@ -267,15 +274,24 @@ final router = GoRouter(
     ),
     GoRoute(
       path: Routes.mainTab,
-      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-        child: MainTab(
-          args: state.extra is MainTabArgument
-              ? state.extra as MainTabArgument
-              : MainTabArgument(
-                  index: 0, url: "", isLiked: false, id: 0), // safe fallback
-        ),
-      ),
+      pageBuilder: (context, state) {
+        final uri = state.uri;
+
+        return _buildPageWithDefaultTransition(
+          key: state.pageKey,
+          child: MainTab(
+            args: state.extra is MainTabArgument
+                ? state.extra as MainTabArgument
+                : MainTabArgument(
+                    index:
+                        int.tryParse(uri.queryParameters['index'] ?? '0') ?? 0,
+                    url: "",
+                    isLiked: false,
+                    id: 0,
+                    bookId: 0), // safe fallback
+          ),
+        );
+      },
     ),
     GoRoute(
       path: Routes.showCaseCreateTempleScreen,
@@ -605,7 +621,7 @@ final router = GoRouter(
     GoRoute(
       path: Routes.reportIssueScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey, child: const SevaDetailsPage()),
+          key: state.pageKey, child: const ReportAnIssueScreen()),
     ),
     GoRoute(
         path: Routes.communityLandingPage,
@@ -672,6 +688,22 @@ final router = GoRouter(
       path: Routes.myOrdersScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
           key: state.pageKey, child: const MyOrders()),
+    ),
+    GoRoute(
+      path: Routes.sevaDetailsPage,
+      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+          key: state.pageKey,
+          child: SevaDetailsPage(
+            orderId: state.extra as int,
+          )),
+    ),
+    GoRoute(
+      path: Routes.productDetailsPage,
+      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+          key: state.pageKey,
+          child: ProductDetailsPage(
+            orderId: state.extra as int,
+          )),
     ),
 
     GoRoute(
@@ -799,11 +831,19 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
-        path: Routes.pujaDetailScreen,
+        path: Routes.pujariDetailScreen,
         pageBuilder: (context, state) => _buildPageWithDefaultTransition(
               key: state.pageKey,
-              child: PujaDetailScreen(
+              child: PujariDetailScreen(
                 args: state.extra as PoojaDetailArgs,
+              ),
+            )),
+    GoRoute(
+        path: Routes.pujariOrderDetailsScreen,
+        pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+              key: state.pageKey,
+              child: PujaOrderDetailScreen(
+                orderId: state.extra as int,
               ),
             )),
     GoRoute(
@@ -842,6 +882,15 @@ final router = GoRouter(
       ),
     ),
     GoRoute(
+      path: Routes.bookedPujariDetailsPage,
+      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+        key: state.pageKey,
+        child: BookedPujariDetailsPage(
+          orderId: state.extra as int,
+        ),
+      ),
+    ),
+    GoRoute(
       path: Routes.pujariProfileScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
         key: state.pageKey,
@@ -850,6 +899,15 @@ final router = GoRouter(
         ),
       ),
     ),
+    // GoRoute(
+    //   path: Routes.pujariOrderDetailsScreen,
+    //   pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+    //     key: state.pageKey,
+    //     child: PujariOrderDetailsScreen(
+    //       args: state.extra as PujariOrderDetailsArgs,
+    //     ),
+    //   ),
+    // ),
     GoRoute(
       path: Routes.pujariAddAddressScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
@@ -1119,6 +1177,14 @@ final router = GoRouter(
       path: Routes.deitiesListScreen,
       builder: (context, state) {
         return DeitiesListScreen();
+      },
+    ),
+    GoRoute(
+      path: Routes.addDaivPoojaDetails,
+      builder: (context, state) {
+        return DaivBharathiDetailsWidget(
+          args: state.extra as DaivBharathiPoojaArgs,
+        );
       },
     ),
   ],

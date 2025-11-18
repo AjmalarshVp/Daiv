@@ -1,10 +1,9 @@
-import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
 import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/data/model/following_model.dart';
 import 'package:daiv/module/profile/data/model/general_users_model.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_bottom_sheet.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
@@ -20,6 +19,7 @@ import '../../../../utils/common_widgets/custom_border_widget.dart';
 import '../../../../utils/common_widgets/custom_scaffold.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
+import '../../../../utils/constants/routes_name.dart';
 import '../../data/model/follower_model.dart';
 import '../widgets/following_card.dart';
 
@@ -82,6 +82,7 @@ class _FollowReportState extends State<FollowReport> {
       });
     }
   }
+
   void showCustomBottomSheet({
     required BuildContext context,
     required String message,
@@ -92,7 +93,7 @@ class _FollowReportState extends State<FollowReport> {
     Future.delayed(
       const Duration(seconds: 1),
     ).then(
-          (onValue) => context.pop(),
+      (onValue) => context.pop(),
     );
 
     showModalBottomSheet(
@@ -385,6 +386,9 @@ class _FollowReportState extends State<FollowReport> {
                                                 profileBloc.add(
                                                     GetAllFollowingEvent());
                                               },
+                                              onTap: () {
+                                                context.push(Routes.otherProfileLandingScreen, extra: follower.followerId);
+                                              },
                                               isFollowWidget: true,
                                               buttonLoading:
                                                   userId == follower.followerId
@@ -440,14 +444,25 @@ class _FollowReportState extends State<FollowReport> {
                                                               ),
                                                             ),
                                                             10.hGap,
-                                                            CircleAvatar(
-                                                              backgroundImage:
-                                                                  NetworkImage(
-                                                                followingData
-                                                                    .followingUrl!,
-                                                              ),
-                                                              radius: 28,
-                                                            ),
+                                                            followingData
+                                                                        .followingUrl ==
+                                                                    null
+                                                                ? const CircleAvatar(
+                                                                    radius: 23,
+                                                                    backgroundImage:
+                                                                        AssetImage(
+                                                                            AssetsPath.daivLogo),
+                                                                  )
+                                                                : CircleAvatar(
+                                                                    radius: 20,
+                                                                    backgroundImage:
+                                                                        NetworkImage(followingData.followingUrl ??
+                                                                            ""),
+                                                                    onBackgroundImageError: (_,
+                                                                            __) =>
+                                                                        const Icon(
+                                                                            Icons.error),
+                                                                  ),
                                                             12.hGap,
                                                             Row(
                                                               mainAxisAlignment:
@@ -498,12 +513,16 @@ class _FollowReportState extends State<FollowReport> {
                                                                       Navigator.pop(
                                                                           context);
                                                                       showCustomBottomSheet(
-                                                                        context: context,
+                                                                        context:
+                                                                            context,
                                                                         message:
-                                                                        '${appLocalization.unfollowed} @${followingData.followingName ??""}',
-                                                                        description: '',
-                                                                        icon: Icons.check_circle_outline,
-                                                                        iconColor: Colors.green,
+                                                                            '${appLocalization.unfollowed} @${followingData.followingName ?? ""}',
+                                                                        description:
+                                                                            '',
+                                                                        icon: Icons
+                                                                            .check_circle_outline,
+                                                                        iconColor:
+                                                                            Colors.green,
                                                                       );
                                                                     },
                                                                     child:
@@ -514,12 +533,19 @@ class _FollowReportState extends State<FollowReport> {
                                                                         Color(
                                                                             0xFFCD9738),
                                                                       ],
-                                                                      borderRadius: 8,
-                                                                      width: 327.w,
-                                                                      height: 56.h,
-                                                                      child: Text(
-                                                                        appLocalization.unFollow,
-                                                                        style: style.bold18?.copyWith(
+                                                                      borderRadius:
+                                                                          8,
+                                                                      width:
+                                                                          327.w,
+                                                                      height:
+                                                                          56.h,
+                                                                      child:
+                                                                          Text(
+                                                                        appLocalization
+                                                                            .unFollow,
+                                                                        style: style
+                                                                            .bold18
+                                                                            ?.copyWith(
                                                                           fontWeight:
                                                                               FontWeight.w600,
                                                                         ),
@@ -563,6 +589,9 @@ class _FollowReportState extends State<FollowReport> {
                                                         ),
                                                       );
                                                     });
+                                              },
+                                              onTap: () {
+                                                context.push(Routes.otherProfileLandingScreen, extra: followingData.followingId);
                                               },
                                               isFollowWidget: false,
                                               buttonLoading: userId ==

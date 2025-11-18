@@ -10,6 +10,9 @@ import 'package:daiv/module/global_search/presentation/widgets/community_card.da
 import 'package:daiv/module/global_search/presentation/widgets/filter_by_category.dart';
 import 'package:daiv/module/global_search/presentation/widgets/music_card.dart';
 import 'package:daiv/module/global_search/presentation/widgets/seva_card.dart';
+import 'package:daiv/module/seva/data/explore_temple_model.dart'
+    show SevaContent;
+import 'package:daiv/module/seva/presentation/screens/all_explore_temple_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
@@ -17,7 +20,12 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../../utils/common_widgets/custom_text_widget.dart';
+import '../../../../utils/constants/routes_name.dart';
+import '../../../seva/presentation/args/ecplore_temple_by_id.dart';
+import '../../../seva/presentation/widgets/seva_category_widget.dart';
 import '../widgets/books_card.dart';
 import '../widgets/coming_soon.dart';
 
@@ -36,11 +44,13 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
   List<BookSearch> bookResponseList = [];
   List<SearchMusicModel> music = [];
   List<CommunityPost> communityPosts = [];
+  List<SevaContent> sevaContent = [];
   bool isLoading = false;
   bool isMusicEmpty = false;
   bool isVideosEmpty = false;
   bool isBooksEmpty = false;
   bool isCommunityPostsEmpty = false;
+  bool sevaContentEmpty = false;
 
   @override
   Widget build(BuildContext context) {
@@ -151,6 +161,11 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                   isCommunityPostsEmpty = communityPosts.isEmpty;
                   isLoading = false;
                 }
+                if (state is SevaListState) {
+                  sevaContent = state.sevaList;
+                  sevaContentEmpty = sevaContent.isEmpty;
+                  isLoading = false;
+                }
               },
               builder: (context, state) {
                 return Padding(
@@ -220,7 +235,8 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                               if (isMusicEmpty &&
                                   isBooksEmpty &&
                                   isVideosEmpty &&
-                                  isCommunityPostsEmpty)
+                                  isCommunityPostsEmpty &&
+                                  sevaContentEmpty)
                                 Center(
                                   child: Text(appLocalization.noResultsFound),
                                 )
@@ -229,7 +245,57 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                                   builder: (context, state) {
                                     if (state is! SetFilterState) {
                                       return Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.start,
                                         children: [
+                                          if (sevaContent.isNotEmpty)
+                                            Padding(
+                                              padding: EdgeInsets.only(
+                                                  left: 1.w, right: 0.w),
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                children: [
+                                                  CommonSeeMoreListTile(
+                                                    txt:
+                                                        "Temples providing searched Donation",
+                                                    seeMoreText: appLocalization
+                                                        .showMore,
+                                                    isSeeMore: true,
+                                                    onTap: () {
+                                                      context.push(
+                                                        Routes
+                                                            .allExploreTempleScreen,
+                                                        extra:
+                                                            ExploreTempleById(
+                                                                id: null,
+                                                                type: null),
+                                                      );
+                                                    },
+                                                  ),
+                                                  ListView.builder(
+                                                    padding: EdgeInsets.zero,
+                                                    shrinkWrap: true,
+                                                    physics:
+                                                        const NeverScrollableScrollPhysics(),
+                                                    itemCount:
+                                                        sevaContent.length,
+                                                    itemBuilder:
+                                                        (context, index) =>
+                                                            TempleCardWidget(
+                                                      temple:
+                                                          sevaContent[index],
+                                                      index: 1,
+                                                      isFavorite: false,
+                                                      onFavoriteToggle:
+                                                          (int, SevaContent) {},
+                                                      isFavLoading: false,
+                                                      loadingTempleId: null,
+                                                    ),
+                                                  ),
+                                                ],
+                                              ),
+                                            ),
                                           if (videoResponseList.isNotEmpty)
                                             SevaCard(
                                                 response: videoResponseList),

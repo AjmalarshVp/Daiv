@@ -35,7 +35,11 @@ class _StoreSortFilterWidgetState extends State<FilterWidget> {
         ),
         _buildActionButton("Filter", SvgIcons.filterIcon, () {
           _showCustomBottomSheet(context, MediaQuery.of(context).size.height,
-              const PujariFilterWidget(), false);
+              PujariFilterWidget(
+            onApply: (filters) {
+              print("Filters from child: $filters");
+            },
+          ), false);
         }),
       ],
     );

@@ -329,6 +329,42 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
       ..add(FetchTimeSlotEvent(templeId: widget.args.sevaId.toInt()));
   }
 
+  // void updateSlotData(TimeSlotModel timeSlotModel) {
+  //   _enabledWeekdays.clear();
+  //   _dayToSlotMap.clear();
+  //
+  //   for (final slot in timeSlotModel.availableSlot ?? []) {
+  //     final day = slot.day?.toUpperCase() ?? '';
+  //     final weekday = {
+  //       'MONDAY': DateTime.monday,
+  //       'TUESDAY': DateTime.tuesday,
+  //       'WEDNESDAY': DateTime.wednesday,
+  //       'THURSDAY': DateTime.thursday,
+  //       'FRIDAY': DateTime.friday,
+  //       'SATURDAY': DateTime.saturday,
+  //       'SUNDAY': DateTime.sunday,
+  //     }[day];
+  //
+  //     if (weekday != null) {
+  //       _enabledWeekdays.add(weekday);
+  //       final formattedSlots = slot.timings
+  //           .map<String>((t) =>
+  //               '${t.startTime.substring(0, 5)} - ${t.endTime.substring(0, 5)}')
+  //           .toList();
+  //       _dayToSlotMap[weekday] = formattedSlots;
+  //     }
+  //   }
+  //
+  //   // Default day slot
+  //   final currentWeekday = DateTime.now().weekday;
+  //   if (_enabledWeekdays.contains(currentWeekday)) {
+  //     _allSlots = _dayToSlotMap[currentWeekday] ?? [];
+  //     selectedSlot = _allSlots.isNotEmpty ? _allSlots.first : null;
+  //   }
+  //
+  //   setState(() {});
+  // }
+
   void updateSlotData(TimeSlotModel timeSlotModel) {
     _enabledWeekdays.clear();
     _dayToSlotMap.clear();
@@ -347,10 +383,20 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
 
       if (weekday != null) {
         _enabledWeekdays.add(weekday);
-        final formattedSlots = slot.timings
-            .map<String>((t) =>
-                '${t.startTime.substring(0, 5)} - ${t.endTime.substring(0, 5)}')
-            .toList();
+
+        final formattedSlots = slot.timings.map<String>((t) {
+          // Parse the time strings (assumes format like "09:00:00")
+          DateTime start = DateFormat("HH:mm").parse(t.startTime.substring(0, 5));
+          DateTime end = DateFormat("HH:mm").parse(t.endTime.substring(0, 5));
+
+          // Convert to 12-hour format with AM/PM
+          String startFormatted = DateFormat("hh:mm a").format(start).toLowerCase();
+          String endFormatted = DateFormat("hh:mm a").format(end).toLowerCase();
+
+
+          return '$startFormatted - $endFormatted';
+        }).toList();
+
         _dayToSlotMap[weekday] = formattedSlots;
       }
     }
@@ -493,8 +539,15 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
                             _allSlots.isNotEmpty ? _allSlots.first : null;
                       });
                     },
-                    enabledDayPredicate: (day) =>
-                        _enabledWeekdays.contains(day.weekday),
+                    enabledDayPredicate: (day) {
+                      final isValidWeekday = _enabledWeekdays.contains(day.weekday);
+                      final isFutureOrToday = !day.isBefore(
+                        DateTime(DateTime.now().year, DateTime.now().month, DateTime.now().day),
+                      );
+                      return isValidWeekday && isFutureOrToday;
+                    },
+                    // enabledDayPredicate: (day) =>
+                    //     _enabledWeekdays.contains(day.weekday),
                     calendarStyle: CalendarStyle(
                       defaultTextStyle:
                           const TextStyle(color: Colors.black, fontSize: 16),
@@ -538,26 +591,29 @@ class _SevaCalenderWidgetState extends State<SevaCalenderWidget> {
               24.hGap,
 
               // DONE BUTTON
-              SizedBox(
-                width: 343.w,
-                height: 56.h,
-                child: CommonElevatedButton(
-                  label: 'Done',
-                  onPressed: () {
-                    if (_selectedDay != null && selectedSlot != null) {
-                      // Use _selectedDay & selectedSlot
-                      print('Date: $_selectedDay, Slot: $selectedSlot');
-                    }
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 18.0, vertical: 16.0),
+                child: SizedBox(
+                  width: double.infinity,
+                  height: 56.h,
+                  child: CommonElevatedButton(
+                    label: 'Done',
+                    onPressed: () {
+                      if (_selectedDay != null && selectedSlot != null) {
+                        // Use _selectedDay & selectedSlot
+                        print('Date: $_selectedDay, Slot: $selectedSlot');
+                      }
 
-                    context.push(Routes.newDetailsScreen,
-                        extra: SevaAddDetailsArgs(
-                          id: widget.args.sevaId,
-                          seva: widget.args.seva,
-                          date: _selectedDay.toString() ?? "",
-                          timeSlot: selectedSlot?? '',
-                          sevaContent: widget.args.sevaContent,
-                        ));
-                  },
+                      context.push(Routes.newDetailsScreen,
+                          extra: SevaAddDetailsArgs(
+                            id: widget.args.sevaId,
+                            seva: widget.args.seva,
+                            date: _selectedDay.toString() ?? "",
+                            timeSlot: selectedSlot?? '',
+                            sevaContent: widget.args.sevaContent,
+                          ));
+                    },
+                  ),
                 ),
               ),
             ],

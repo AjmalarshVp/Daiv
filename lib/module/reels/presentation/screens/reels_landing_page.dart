@@ -906,13 +906,15 @@ class ReelsLandingPage extends StatefulWidget {
   final bool? isLiked;
   final int? id;
   final int? count;
+  final int? bookId;
 
   const ReelsLandingPage(
       {super.key,
       this.initialReelUrl,
       this.id = 0,
       this.isLiked = false,
-      this.count = 0});
+      this.count = 0,
+      this.bookId = 0});
 
   @override
   State<ReelsLandingPage> createState() => _ReelsLandingPageState();
@@ -954,13 +956,14 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
               profilePicturePath: '',
               fullName: 'Daiv',
               following: false,
-              likeCount: 120,
+              likeCount: widget.count ?? 0,
               id: widget.id ?? 0,
               description: '',
               duration: '',
               createdAt: DateTime.now(),
               updatedAt: DateTime.now(),
-              isAdmin: true),
+              isAdmin: true,
+              pujaId: widget.bookId ?? 0),
           userReelInteraction: UserReelInteraction(
             liked: true,
             id: widget.id ?? 0,
@@ -1069,35 +1072,48 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
       child: CustomScaffold(
         backgroundColor: Colors.black,
         extendBody: false,
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          leading: SizedBox(),
-          title: Row(
-            children: [
-              10.wGap,
-              Text(appLocalization.clips,
-                  style: style.bold16?.copyWith(color: Colors.white)),
-              const Spacer(),
-              if (reels.isNotEmpty)
-                GestureDetector(
-                  onTap: !AuthService.isLoggedIn
-                      ? () => showLoginPromptDialog(context)
-                      : () {
-                          final ctrl = _controllers[currentIndex];
-                          if (ctrl != null && ctrl.value.isPlaying) {
-                            ctrl.pause();
-                          }
-                          context.push(
-                            Routes.addReelScreen,
-                            extra: AddReelScreenArgs(reelBlocCtx: context),
-                          );
-                        },
-                  child: const Icon(Icons.camera_alt_outlined,
-                      color: Colors.white, size: 25),
-                ),
-            ],
-          ),
-        ),
+        // appBar: AppBar(
+        //   backgroundColor: Colors.transparent,
+        //   leading: SizedBox(),
+        //   title: Container(
+        //     width: MediaQuery.of(context).size.width,
+        //     decoration: BoxDecoration(
+        //       boxShadow: [
+        //         BoxShadow(
+        //           blurRadius: 20,
+        //           spreadRadius: 3,
+        //           color: Colors.transparent.withOpacity(0.3),
+        //           offset: const Offset(0, 0),
+        //         ),
+        //       ],
+        //     ),
+        //     child: Row(
+        //       children: [
+        //         10.wGap,
+        //         Text(appLocalization.clips,
+        //             style: style.bold16?.copyWith(color: Colors.white)),
+        //         const Spacer(),
+        //         if (reels.isNotEmpty)
+        //           GestureDetector(
+        //             onTap: !AuthService.isLoggedIn
+        //                 ? () => showLoginPromptDialog(context)
+        //                 : () {
+        //                     final ctrl = _controllers[currentIndex];
+        //                     if (ctrl != null && ctrl.value.isPlaying) {
+        //                       ctrl.pause();
+        //                     }
+        //                     context.push(
+        //                       Routes.addReelScreen,
+        //                       extra: AddReelScreenArgs(reelBlocCtx: context),
+        //                     );
+        //                   },
+        //             child: const Icon(Icons.camera_alt_outlined,
+        //                 color: Colors.white, size: 25),
+        //           ),
+        //       ],
+        //     ),
+        //   ),
+        // ),
         body: isLoading && reels.isEmpty
             ? const Center(child: VideoCardShimmer())
             : PageView.builder(
@@ -1151,16 +1167,76 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
                           index: idx,
                           reelContent: reels[idx],
                           player: (_) {},
-                          onLike: (id, liked, count) {
-                            setState(() {
+                          onLike: (int id, bool isLiked, int count) {
+                            if (isLiked) {
                               favData[idx] =
-                                  FavData(isLiked: liked, reelsCount: count);
-                            });
+                                  FavData(isLiked: true, reelsCount: count);
+                            } else {
+                              favData[idx] =
+                                  FavData(isLiked: false, reelsCount: count);
+                            }
                           },
+                          // onLike: (id, liked, count) {
+                          //   setState(() {
+                          //     favData[idx] =
+                          //         FavData(isLiked: liked, reelsCount: count);
+                          //   });
+                          // },
                           favData: [],
                           isLiked: favData[idx].isLiked,
                           reelsCount: favData[idx].reelsCount,
                           isAdmin: reels[idx].reels.isAdmin ?? false,
+                        ),
+
+                        Positioned(
+                          top: 40,
+                          child: Container(
+                            width: MediaQuery.of(context).size.width,
+                            decoration: BoxDecoration(
+                              boxShadow: [
+                                BoxShadow(
+                                  blurRadius: 100,
+                                  spreadRadius: 1,
+                                  color: Colors.transparent.withOpacity(0.3),
+                                  offset: const Offset(0, 0),
+                                ),
+                              ],
+                            ),
+                            child: Padding(
+                              padding: const EdgeInsets.all(12.0),
+                              child: Row(
+                                children: [
+                                  10.wGap,
+                                  Text(appLocalization.clips,
+                                      style: style.bold16
+                                          ?.copyWith(color: Colors.white)),
+                                  const Spacer(),
+                                  if (reels.isNotEmpty)
+                                    GestureDetector(
+                                      onTap: !AuthService.isLoggedIn
+                                          ? () => showLoginPromptDialog(context)
+                                          : () {
+                                              final ctrl =
+                                                  _controllers[currentIndex];
+                                              if (ctrl != null &&
+                                                  ctrl.value.isPlaying) {
+                                                ctrl.pause();
+                                              }
+                                              context.push(
+                                                Routes.addReelScreen,
+                                                extra: AddReelScreenArgs(
+                                                    reelBlocCtx: context),
+                                              );
+                                            },
+                                      child: const Icon(
+                                          Icons.camera_alt_outlined,
+                                          color: Colors.white,
+                                          size: 25),
+                                    ),
+                                ],
+                              ),
+                            ),
+                          ),
                         ),
                       ],
                     ),

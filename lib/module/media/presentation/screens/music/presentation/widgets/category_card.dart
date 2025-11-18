@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 class CategoryGrid extends StatefulWidget {
   final List<MusicCategory> categories;
-  final Function(int) onCategorySelected;
+  final Function(int,int) onCategorySelected;
   int? selectedId;
 
   CategoryGrid({
@@ -26,7 +26,6 @@ class _CategoryGridState extends State<CategoryGrid> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 2.0),
       child: SizedBox(
-        height: 80,
         child: GridView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -39,18 +38,19 @@ class _CategoryGridState extends State<CategoryGrid> {
           itemCount: widget.categories.length,
           itemBuilder: (context, index) {
             final category = widget.categories[index];
-            final isSelected = widget.selectedId == widget.categories[index].id;
+            final isSelected = widget.selectedId == index;
 
             return GestureDetector(
               onTap: () {
                 setState(() {
-                  if (selectedCategoryIndex == index) {
-                    selectedCategoryIndex = null; // Deselect
-                  } else {
+                  // if (selectedCategoryIndex == index) {
+                  //   selectedCategoryIndex = null; // Deselect
+                  // } else {
                     selectedCategoryIndex = index; // Select the category
                     widget.onCategorySelected(category.id ??
-                        0); // Update parent with selected category name
-                  }
+                        0, index); // Update parent with selected category name
+                  // }
+                // });
                 });
               },
               child: CategoryCard(

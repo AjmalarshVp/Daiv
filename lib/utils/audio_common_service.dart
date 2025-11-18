@@ -1,9 +1,12 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:daiv/module/media/presentation/screens/music/data/music_model.dart';
 import 'package:daiv/module/media/presentation/screens/music/presentation/widgets/player_widget.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:just_audio/just_audio.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:rxdart/rxdart.dart';
 
 class AudioPlayerService {
@@ -61,7 +64,12 @@ class AudioPlayerService {
 
   Future<void> playTune(String assetPath) async {
     try {
-      await _audioPlayer.setAsset(assetPath); // Use setAsset for local files
+      final data = await rootBundle.load(assetPath);
+      final dir = await getTemporaryDirectory();
+      final file = File('${dir.path}/${assetPath.split('/').last}');
+      await file.writeAsBytes(data.buffer.asUint8List());
+
+      await _audioPlayer.setFilePath(file.path); // Use setAsset for local files
       _audioPlayer.play();
     } catch (e) {
       debugPrint('Error playing audio: $e');
@@ -155,6 +163,7 @@ class AudioPlayerService {
           _audioPlayer.durationStream,
           (position, bufferedPosition, duration) => PositionData(
               position, bufferedPosition, duration ?? Duration.zero));
+
   // Get the current playback position
   Stream<Duration> get positionStream => _audioPlayer.positionStream;
 
@@ -176,6 +185,7 @@ class AudioArguments {
   final int index;
   final Function(int index)? onEnd;
   final Function()? onDone;
+
   AudioArguments({
     required this.songsUrl,
     this.index = 0,

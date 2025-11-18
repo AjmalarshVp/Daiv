@@ -7,7 +7,8 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PujariFilterWidget extends StatefulWidget {
-  const PujariFilterWidget({super.key});
+  final Function(Map<String, dynamic>)? onApply;
+  const PujariFilterWidget({super.key,required this.onApply});
 
   @override
   State<PujariFilterWidget> createState() => _PujariFilterWidgetState();

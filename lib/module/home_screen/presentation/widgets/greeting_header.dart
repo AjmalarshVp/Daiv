@@ -7,9 +7,9 @@
 // import 'package:daiv/module/notification_all/domain/notification_repo_impl.dart';
 // import 'package:daiv/module/notification_all/presentation/bloc/notification_bloc.dart';
 // import 'package:daiv/module/profile/data/model/user_profile_get_model.dart';
-// import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-// import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
-// import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+// import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
+// import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
+// import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 // import 'package:daiv/module/profile/presentation/widgets/profile_card.dart';
 // import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
 // import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
@@ -346,9 +346,9 @@ import 'package:daiv/module/astro/presentation/widgets/calender_widget.dart';
 import 'package:daiv/module/notification_all/domain/notification_repo_impl.dart';
 import 'package:daiv/module/notification_all/presentation/bloc/notification_bloc.dart';
 import 'package:daiv/module/profile/data/model/user_profile_get_model.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/module/profile/presentation/widgets/profile_card.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api_impl.dart';
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
@@ -360,6 +360,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:intl/intl.dart';
 
 class GreetingHeader extends StatefulWidget {
   final String? userName;
@@ -468,6 +469,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
 
   @override
   Widget build(BuildContext context) {
+    final currentDate = DateFormat('dd').format(DateTime.now()); // e.g. '28'
     final appLocalization = AppLocalizations.of(context)!;
 
     String getGreeting(BuildContext context) {
@@ -559,7 +561,7 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                                         ? const SizedBox()
                                         : Expanded(
                                             child: Text(
-                                              userData?.fullName ?? "User",
+                                               userData?.fullName ?? "User",
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .titleMedium
@@ -624,6 +626,49 @@ class _GreetingHeaderState extends State<GreetingHeader> {
           Row(
             children: [
               15.wGap,
+              if (widget.showCalender!)
+                Padding(
+                  padding: EdgeInsets.only(right: 15.w),
+                  child: Stack(
+                    children: [
+                      CustomSvgIcons(
+                        icon: SvgIcons.calendar2,
+                      ),
+                      Positioned(
+                         bottom: 3,
+                        left: 0,
+                        right: 0,
+                        child: GestureDetector(
+                          onTap: (){
+                            showModalBottomSheet(
+                              context: context,
+                              shape: const RoundedRectangleBorder(
+                                borderRadius:
+                                BorderRadius.vertical(top: Radius.circular(16)),
+                              ),
+                              isScrollControlled: true,
+                              builder: (context) {
+                                return CalenderWidget(
+                                  panchangData: widget.panchangData,
+                                );
+                              },
+                            );
+                          },
+                          child: Center(
+                            child: Text(
+                              currentDate,
+                              style: const TextStyle(
+                                fontSize: 8,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
               BlocProvider(
                 create: (context) => NotificationBloc(NotificationRepoImpl()),
                 child: BlocBuilder<NotificationBloc, NotificationState>(
@@ -642,28 +687,6 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                 ),
               ),
               15.wGap,
-              if (widget.showCalender!)
-                Padding(
-                  padding: EdgeInsets.only(right: 15.w),
-                  child: CustomSvgIcons(
-                    icon: SvgIcons.calendar2,
-                    onTap: () {
-                      showModalBottomSheet(
-                        context: context,
-                        shape: const RoundedRectangleBorder(
-                          borderRadius:
-                              BorderRadius.vertical(top: Radius.circular(16)),
-                        ),
-                        isScrollControlled: true,
-                        builder: (context) {
-                          return CalenderWidget(
-                            panchangData: widget.panchangData,
-                          );
-                        },
-                      );
-                    },
-                  ),
-                ),
               if (!widget.showCalender!)
                 BlocProvider(
                   create: (context) =>

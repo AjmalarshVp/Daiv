@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class BannersModel {
   final List<BannerModel> banners;
   final int pageNumber;
@@ -45,4 +47,66 @@ class BannerModel {
         subCategoryId: json["subCategoryId"],
         image: json["image"],
       );
+}
+
+CommonBanner commonBannerFromJson(String str) =>
+    CommonBanner.fromJson(json.decode(str));
+
+String commonBannerToJson(CommonBanner data) => json.encode(data.toJson());
+
+class CommonBanner {
+  List<CBanner> banners;
+
+  CommonBanner({
+    required this.banners,
+  });
+
+  factory CommonBanner.fromJson(Map<String, dynamic> json) => CommonBanner(
+        banners:
+            List<CBanner>.from(json["banners"].map((x) => CBanner.fromJson(x))),
+      );
+
+  Map<String, dynamic> toJson() => {
+        "banners": List<dynamic>.from(banners.map((x) => x.toJson())),
+      };
+}
+
+class CBanner {
+  int? id;
+  String? bannerUrl;
+  String? redirectUrl;
+  String? internalCategory;
+  int? referenceId;
+  bool? internal;
+  bool? redirectAvailable;
+
+  CBanner({
+    this.id,
+    this.bannerUrl,
+    this.redirectUrl,
+    this.internalCategory,
+    this.referenceId,
+    this.internal,
+    this.redirectAvailable,
+  });
+
+  factory CBanner.fromJson(Map<String, dynamic> json) => CBanner(
+        id: json["id"],
+        bannerUrl: json["bannerUrl"],
+        redirectUrl: json["redirectUrl"],
+        internalCategory: json["internalCategory"],
+        referenceId: json["referenceId"],
+        internal: json["internal"],
+        redirectAvailable: json["redirectAvailable"],
+      );
+
+  Map<String, dynamic> toJson() => {
+        "id": id,
+        "bannerUrl": bannerUrl,
+        "redirectUrl": redirectUrl,
+        "internalCategory": internalCategory,
+        "referenceId": referenceId,
+        "internal": internal,
+        "redirectAvailable": redirectAvailable,
+      };
 }

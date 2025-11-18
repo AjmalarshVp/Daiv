@@ -9,13 +9,16 @@ import 'package:daiv/module/seva/presentation/widgets/border_gradient_button.dar
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
+
+import '../../../../utils/common_widgets/custom_svg_icons.dart';
+import '../widget/expandable_text.dart';
 
 class CommunityInfoScreen extends StatefulWidget {
   const CommunityInfoScreen({super.key, required this.community});
@@ -30,6 +33,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
   List<String> templeImages = [];
   bool isJoined = false;
   bool isMute = false;
+  bool _isSharing = false;
 
   @override
   void initState() {
@@ -98,7 +102,7 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                     height: 60.h,
                     child: BorderGradientButton(
                       txt: appLocalization.leaveChannel,
-                      onTap:onLeave!,
+                      onTap: onLeave!,
                       width: 327.w,
                     ),
                   ),
@@ -148,8 +152,17 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
             onBackPressed: () {
               context.pop(isJoined);
             },
-
-            notificationIcon: true,
+            addNewAction: [
+              CustomSvgIcons(
+                icon: SvgIcons.shareIcon, // Make sure you have a share icon
+                onTap: () {
+                  // Add your share functionality here
+                  _shareCommunity();
+                },
+              ),
+              15.wGap,
+            ],
+            // notificationIcon: true,
           ),
           body: Padding(
             padding: const EdgeInsets.only(top: 80.0),
@@ -177,57 +190,66 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          '${widget.community.followerCount} ${appLocalizations.members}',
+                          '${widget.community.followerCount} ${appLocalizations
+                              .members}',
                           style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                       ],
                     ),
                   ),
-                  const SizedBox(height: 16),
+                  const SizedBox(height: 24),
                   Visibility(
-                    visible: widget.community.mythology?.isNotEmpty ?? false,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          appLocalizations.description,
-                          style: style.bold16?.copyWith(
-                            fontFamily: "CabinetGrotesk",
-                            fontWeight: FontWeight.w700,
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text(
-                          widget.community.mythology ?? '',
-                          style: const TextStyle(
-                            fontSize: 16,
-                            fontWeight: FontWeight.w400,
-                            fontFamily: 'Manrope',
-                          ),
-                          textAlign: TextAlign.justify,
-                        ),
-                        const SizedBox(height: 16),
-                      ],
-                    ),
-                  ),
-                  Visibility(
-                    visible: widget.community.templeHistory?.isNotEmpty ?? false,
+                    visible:
+                    widget.community.templeHistory?.isNotEmpty ?? false,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           appLocalizations.historyOfTemple,
                           style: style.bold16?.copyWith(
-                            fontFamily: "CabinetGrotesk",
-                            fontWeight: FontWeight.w700,
-                          ),
+                              fontFamily: "CabinetGrotesk",
+                              fontWeight: FontWeight.w700,
+                              fontSize: 20),
                         ),
                         const SizedBox(height: 8),
-                        Text(
-                          widget.community.templeHistory ?? '',
+                        ExpandableText(
+                          text: widget.community.templeHistory ?? '',
                           style: const TextStyle(fontSize: 16, height: 1.5),
                           textAlign: TextAlign.justify,
+                          maxLines: 3,
+                          readMoreText: 'Read More',
+                          readLessText: 'Show Less',
+                          linkColor: const Color(0xFFCD9738),
                         ),
+                        const SizedBox(height: 16),
+                      ],
+                    ),
+                  ),
+                  Visibility(
+                    visible: widget.community.mythology?.isNotEmpty ?? false,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          appLocalizations.mythologyCaps,
+                          style: style.bold16?.copyWith(
+                              fontFamily: "CabinetGrotesk",
+                              fontWeight: FontWeight.w700,
+                              fontSize: 20),
+                        ),
+                        const SizedBox(height: 8),
+                        ExpandableText(
+                            text: widget.community.mythology ?? '',
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w400,
+                              fontFamily: 'Manrope',
+                            ),
+                            textAlign: TextAlign.justify,
+                            maxLines: 3,
+                            readMoreText: 'Read More',
+                            readLessText: 'Show Less',
+                            linkColor: const Color(0xFFCD9738)),
                         const SizedBox(height: 16),
                       ],
                     ),
@@ -235,14 +257,17 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                   Text(
                     appLocalizations.media,
                     style: style.bold16?.copyWith(
-                      fontFamily: "CabinetGrotesk",
-                      fontWeight: FontWeight.w700,
-                    ),
+                        fontFamily: "CabinetGrotesk",
+                        fontWeight: FontWeight.w700,
+                        fontSize: 16),
                   ),
+                  const SizedBox(height: 12),
                   GridView.builder(
+                    padding: EdgeInsets.zero,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate:
+                    const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 3,
                       crossAxisSpacing: 8,
                       mainAxisSpacing: 8,
@@ -275,12 +300,14 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                       );
                     },
                   ),
-                  SizedBox(height: 12,),
+                  const SizedBox(
+                    height: 24,
+                  ),
                   Container(
                     width: 364.w,
                     height: 57.h,
                     decoration: BoxDecoration(
-                      border: Border.all(width: 1,color: Colors.grey),
+                      border: Border.all(width: 1, color: Colors.grey),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Padding(
@@ -296,22 +323,24 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
                             ),
                           ),
                           Switch(
-                            value: isMute, // Use the state variable
+                            value: isMute,
+                            // Use the state variable
                             onChanged: (val) {
                               setState(() {
                                 isMute = val;
                               });
                             },
-                            activeColor: Colors.white,
-                            inactiveTrackColor:const Color(0xFFFFEAAE),
-                            inactiveThumbColor: Colors.white,
+                            activeColor: const Color(0xFFffffff),
+                            activeTrackColor:
+                            const Color(0xFFCD9738).withOpacity(0.5),
+                            inactiveThumbColor: const Color(0xFFCD9738),
+                            inactiveTrackColor: Colors.grey.shade300,
                           ),
                         ],
                       ),
                     ),
                   ),
                   const SizedBox(height: 100),
-
                 ],
               ),
             ),
@@ -360,5 +389,37 @@ class _CommunityInfoScreenState extends State<CommunityInfoScreen> {
         ),
       ),
     );
+  }
+
+  Future<void> _shareCommunity() async {
+    if (_isSharing) return;
+
+    _isSharing = true;
+
+    try {
+      final shareText = 'Check out ${widget.community
+          .templeName} community on Daiv App!\n\n'
+          'Temple: ${widget.community.templeName}\n'
+          'Members: ${widget.community.followerCount}\n'
+          'Join the community to stay connected!';
+
+      await Share.share(shareText);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Unable to share'),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      }
+    } finally {
+      // Reset the flag after sharing is complete - EXACT SAME PATTERN
+      if (mounted) {
+        setState(() {
+          _isSharing = false;
+        });
+      }
+    }
   }
 }

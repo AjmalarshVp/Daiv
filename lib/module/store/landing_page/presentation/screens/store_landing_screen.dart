@@ -5,8 +5,8 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/home_screen/data/banner_model.dart';
 import 'package:daiv/module/home_screen/presentation/screen/home_screen.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/greeting_header.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_bloc.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/module/pujari/presentation/arguments/puja_details_args.dart'
     show PoojaDetailArgs;
 import 'package:daiv/module/pujari/presentation/arguments/puja_list_args.dart'
@@ -69,7 +69,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
   final ScrollController _scrollController = ScrollController();
   bool isSearchBarPinned = false;
   bool isLoadingBanner = true;
-  List<HomeBanner> banner = [];
+  List<CBanner> banner = [];
   int _currentBannerIndex = 0;
 
   // List<ProductCategory>? productCategories = [];
@@ -139,11 +139,16 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                 create: (context) =>
                     BannerBloc(storeLandingApi: StoreLandingApiImpl())
                       ..add(GetSamaGri())
-                      ..add(GetPurohit()),
+                      ..add(GetPurohit())
+                      ..add(GetBanner(screenName: 'STORE')),
               ),
             ],
             child: BlocListener<BannerBloc, BannerState>(
               listener: (context, state) {
+                if (state is Banners) {
+                  isLoadingBanner = false;
+                  banner = state.banners;
+                }
                 // print("..........$state.......state");
                 // if (state is SamaGriList) {
                 //   isSamaGriLoading = false;
@@ -237,100 +242,156 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                               ],
                             ),
                           ),
+                          BlocBuilder<BannerBloc, BannerState>(
+                            builder: (context, state) {
+                              return isLoadingBanner
+                                  ? SizedBox(
+                                      // height:
+                                      //     MediaQuery.of(context).size.height *
+                                      //         0.2,
+                                      // child: Center(
+                                      //     child: CircularProgressIndicator(
+                                      //   color: Theme.of(context).primaryColor,
+                                      // )),
+                                      )
+                                  : banner.isNotEmpty
+                                      ? Padding(
+                                          padding: EdgeInsets.only(
+                                              right: 10.w,
+                                              left: 10.w,
+                                              bottom: 5.h),
+                                          child: FlutterCarousel.builder(
+                                            itemCount: banner.length,
+                                            itemBuilder: (BuildContext context,
+                                                int itemIndex,
+                                                int pageViewIndex) {
+                                              return GestureDetector(
+                                                onTap: banner[itemIndex]
+                                                                .redirectUrl !=
+                                                            null &&
+                                                        banner[itemIndex]
+                                                            .redirectUrl!
+                                                            .isNotEmpty
+                                                    ? () {
+                                                        final Uri _url =
+                                                            Uri.parse(banner[
+                                                                        itemIndex]
+                                                                    .redirectUrl ??
+                                                                "");
+                                                        _launchUrl(_url);
+                                                      }
+                                                    : banner[itemIndex]
+                                                                    .internal !=
+                                                                null &&
+                                                            banner[itemIndex]
+                                                                .internal!
+                                                        ? () {
+                                                            context.push(
+                                                                Routes
+                                                                    .productDetailsScreen,
+                                                                extra:
+                                                                    ProductDetailsScreenArgs(
+                                                                  productId:
+                                                                      banner[itemIndex]
+                                                                              .referenceId ??
+                                                                          0,
+                                                                  context:
+                                                                      context,
+                                                                  productType:
+                                                                      banner[itemIndex]
+                                                                              .internalCategory ??
+                                                                          "",
+                                                                ));
+                                                          }
+                                                        : () {},
+                                                child: Padding(
+                                                  padding:
+                                                      EdgeInsets.all(4.0.w),
+                                                  child: Container(
+                                                    height:
+                                                        MediaQuery.of(context)
+                                                                .size
+                                                                .height *
+                                                            0.2,
+                                                    decoration: BoxDecoration(
+                                                        // color: Colors.red,
+                                                        borderRadius:
+                                                            BorderRadius
+                                                                .circular(15),
+                                                        image: DecorationImage(
+                                                            image: NetworkImage(
+                                                              banner[itemIndex]
+                                                                      .bannerUrl ??
+                                                                  "",
+                                                            ),
+                                                            fit: BoxFit.fill)),
+                                                  ),
+                                                ),
+                                              );
+                                            },
+                                            options: FlutterCarouselOptions(
+                                              onPageChanged: (index, reason) {
+                                                setState(() {
+                                                  _currentBannerIndex = index;
+                                                });
+                                              },
+                                              showIndicator: false,
+                                              autoPlay: true,
+                                              viewportFraction: 1,
+                                              floatingIndicator: false,
+                                              // showIndicator: false,
+                                              indicatorMargin: 10,
+                                              height: MediaQuery.of(context)
+                                                      .size
+                                                      .height *
+                                                  0.178,
+                                              slideIndicator:
+                                                  CircularSlideIndicator(
+                                                slideIndicatorOptions:
+                                                    SlideIndicatorOptions(
+                                                  indicatorRadius: 4,
+                                                  itemSpacing: 13,
+                                                  currentIndicatorColor:
+                                                      Theme.of(context)
+                                                          .primaryColor,
+                                                  indicatorBackgroundColor:
+                                                      Theme.of(context)
+                                                          .primaryColor
+                                                          .withOpacity(0.5),
+                                                  enableAnimation: true,
+                                                ),
+                                              ),
+                                            ),
+                                          ),
+                                        )
+                                      : const SizedBox();
+                            },
+                          ),
 
-                          ///this for banner (developer:AJmal)
-                          // isLoadingBanner
-                          //     ? SizedBox(
-                          //         height:
-                          //             MediaQuery.of(context).size.height * 0.2,
-                          //         child: Center(
-                          //             child: CircularProgressIndicator(
-                          //           color: Theme.of(context).primaryColor,
-                          //         )),
-                          //       )
-                          //     : banner.isNotEmpty
-                          //         ? Padding(
-                          //             padding: EdgeInsets.only(
-                          //                 right: 10.w, left: 10.w, bottom: 5.h),
-                          //             child: FlutterCarousel.builder(
-                          //               itemCount: banner.length,
-                          //               itemBuilder: (BuildContext context,
-                          //                   int itemIndex, int pageViewIndex) {
-                          //                 return GestureDetector(
-                          //                   onTap: banner[itemIndex]
-                          //                                   .redirectUrl !=
-                          //                               null &&
-                          //                           banner[itemIndex]
-                          //                               .redirectUrl!
-                          //                               .isNotEmpty
-                          //                       ? () {
-                          //                           final Uri _url = Uri.parse(
-                          //                               banner[itemIndex]
-                          //                                       .redirectUrl ??
-                          //                                   "");
-                          //                           _launchUrl(_url);
-                          //                         }
-                          //                       : () {},
-                          //                   child: Padding(
-                          //                     padding: EdgeInsets.all(4.0.w),
-                          //                     child: Container(
-                          //                       height: MediaQuery.of(context)
-                          //                               .size
-                          //                               .height *
-                          //                           0.2,
-                          //                       decoration: BoxDecoration(
-                          //                           // color: Colors.red,
-                          //                           borderRadius:
-                          //                               BorderRadius.circular(
-                          //                                   15),
-                          //                           image: DecorationImage(
-                          //                               image: NetworkImage(
-                          //                                 banner[itemIndex]
-                          //                                         .bannerUrl ??
-                          //                                     "",
-                          //                               ),
-                          //                               fit: BoxFit.fill)),
-                          //                     ),
-                          //                   ),
-                          //                 );
-                          //               },
-                          //               options: FlutterCarouselOptions(
-                          //                 onPageChanged: (index, reason) {
-                          //                   setState(() {
-                          //                     _currentBannerIndex = index;
-                          //                   });
-                          //                 },
-                          //                 showIndicator: false,
-                          //                 autoPlay: true,
-                          //                 viewportFraction: 1,
-                          //                 floatingIndicator: false,
-                          //                 // showIndicator: false,
-                          //                 indicatorMargin: 10,
-                          //                 height: MediaQuery.of(context)
-                          //                         .size
-                          //                         .height *
-                          //                     0.178,
-                          //                 slideIndicator:
-                          //                     CircularSlideIndicator(
-                          //                   slideIndicatorOptions:
-                          //                       SlideIndicatorOptions(
-                          //                     indicatorRadius: 4,
-                          //                     itemSpacing: 13,
-                          //                     currentIndicatorColor:
-                          //                         Theme.of(context)
-                          //                             .primaryColor,
-                          //                     indicatorBackgroundColor:
-                          //                         Theme.of(context)
-                          //                             .primaryColor
-                          //                             .withOpacity(0.5),
-                          //                     enableAnimation: true,
-                          //                   ),
-                          //                 ),
-                          //               ),
-                          //             ),
-                          //           )
-                          //         : const SizedBox(),
-                          // 20.hGap,
+                          SizedBox(
+                            height: 15.h,
+                            child: Center(
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: List.generate(
+                                  banner.length,
+                                  (index) => AnimatedContainer(
+                                    duration: const Duration(milliseconds: 300),
+                                    margin: const EdgeInsets.symmetric(
+                                        horizontal: 4),
+                                    width: _currentBannerIndex == index ? 9 : 6,
+                                    height:
+                                        _currentBannerIndex == index ? 9 : 6,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: _currentBannerIndex == index
+                                            ? Color(0xffAE6F29)
+                                            : Colors.grey.shade500),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
 
                           /// till here
                           10.hGap,
@@ -357,7 +418,9 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                               return SizedBox(
                                 height: 250.h,
                                 child: widget.isPujariLoading
-                                    ? StoreLandingShimmer(itemCount: 5,)
+                                    ? StoreLandingShimmer(
+                                        itemCount: 5,
+                                      )
                                     : widget.purohitCategories != null &&
                                             widget.purohitCategories!.isNotEmpty
                                         ? Padding(
@@ -382,7 +445,7 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                                       "",
                                                   onTap: () {
                                                     context.push(
-                                                      Routes.pujaDetailScreen,
+                                                      Routes.pujariDetailScreen,
                                                       extra: PoojaDetailArgs(
                                                         pujaType: widget
                                                                 .purohitCategories![
@@ -430,7 +493,6 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                                           )
                                         : SizedBox(),
                               );
-
                             },
                           ),
                           20.hGap,
@@ -452,10 +514,11 @@ class StoreLandingScreenState extends State<StoreLandingScreen> {
                           BlocBuilder<BannerBloc, BannerState>(
                             builder: (context, state) {
                               return SizedBox(
-
                                 height: 250.h,
                                 child: widget.isStoreLoading
-                                    ? StoreLandingShimmer(itemCount: 5,)
+                                    ? StoreLandingShimmer(
+                                        itemCount: 5,
+                                      )
                                     : widget.productCategories != null &&
                                             widget.productCategories!.isNotEmpty
                                         ? Padding(

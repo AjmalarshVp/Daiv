@@ -1,5 +1,4 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/astro/presentation/screens/talk_to_astrologer_screen.dart';
 import 'package:daiv/utils/common_widgets/common_border.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -96,7 +95,7 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                 ),
               ),
               child: Padding(
-                  padding: EdgeInsets.all(1.5),
+                  padding: const EdgeInsets.all(1.5),
                   child: CircleAvatar(
                     radius: 55.w,
                     backgroundImage: NetworkImage(widget.cartImage),
@@ -116,7 +115,7 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                   // ),
                   ),
             ),
-            SizedBox(width: 12),
+            const SizedBox(width: 12),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -127,21 +126,21 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                       widget.PujariName.isNotEmpty ? widget.PujariName : '₹0',
                       style: const TextStyle(
                           fontWeight: FontWeight.w600,
-                          fontSize: 20,
+                          fontSize: 14,
                           fontFamily: 'CabinetGrotesk',
                           overflow: TextOverflow.ellipsis),
                     ),
                   ],
                 ),
-                SizedBox(height: 0),
+                const SizedBox(height: 0),
                 Row(
                   children: [
                     Text(
                       widget.selectedPrize,
                       style: const TextStyle(
                           color: Colors.black,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 14,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 16,
                           overflow: TextOverflow.ellipsis),
                     ),
                     8.wGap,
@@ -155,14 +154,19 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                   ],
                 ),
                 4.hGap,
-                Text(widget.scheduleDate, style: style.regular14),
+                Text(widget.scheduleDate,
+                    style:
+                        style.regular12!.copyWith(fontWeight: FontWeight.w500)),
                 4.hGap,
                 Text(
                   widget.timeslot,
-                  style: style.regular14,
+                  style: style.regular12!.copyWith(fontWeight: FontWeight.w500),
                 ),
                 4.hGap,
-                Text(widget.mode, style: style.regular14),
+                Text(
+                  capitalizeFirstLetter(widget.mode),
+                  style: style.regular12!.copyWith(fontWeight: FontWeight.w500),
+                ),
                 4.hGap,
                 Container(
                   padding:
@@ -193,4 +197,40 @@ class _MyCartWidgetState extends State<MyCartWidget> {
       ),
     );
   }
+}
+
+String formatDate(String dateString) {
+  final date = DateTime.parse(dateString);
+  const months = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'May',
+    'Jun',
+    'Jul',
+    'Aug',
+    'Sep',
+    'Oct',
+    'Nov',
+    'Dec'
+  ];
+
+  return '${date.day} ${months[date.month - 1]} ${date.year}';
+}
+
+String formatTime(String timeString) {
+  final parts = timeString.split(':');
+  int hour = int.parse(parts[0]);
+  final minute = parts.length > 1 ? parts[1] : '00';
+  final amPm = hour >= 12 ? 'PM' : 'AM';
+  hour = hour % 12;
+  if (hour == 0) hour = 12;
+
+  return '$hour:$minute $amPm';
+}
+
+String capitalizeFirstLetter(String input) {
+  if (input.isEmpty) return '';
+  return input[0].toUpperCase() + input.substring(1).toLowerCase();
 }

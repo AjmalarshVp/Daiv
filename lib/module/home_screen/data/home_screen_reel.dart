@@ -1,7 +1,3 @@
-// To parse this JSON data, do
-//
-//     final homeScreenReel = homeScreenReelFromJson(jsonString);
-
 import 'dart:convert';
 
 HomeScreenReel homeScreenReelFromJson(String str) =>
@@ -74,27 +70,31 @@ class HomeScreenReel {
 
 class HomeScreeReelData {
   int? id;
+  int? pujaId;
   String? title;
   String? thumbnatilUrl;
   String? videoUrl;
   bool? isLiked;
+  int? likeCount;
 
-  HomeScreeReelData({
-    this.id,
-    this.title,
-    this.thumbnatilUrl,
-    this.videoUrl,
-    this.isLiked,
-  });
+  HomeScreeReelData(
+      {this.id,
+      this.title,
+      this.thumbnatilUrl,
+      this.videoUrl,
+      this.isLiked,
+      this.pujaId,
+      this.likeCount});
 
   factory HomeScreeReelData.fromJson(Map<String, dynamic> json) =>
       HomeScreeReelData(
-        id: json["id"],
-        title: json["title"],
-        thumbnatilUrl: json["thumbnatilUrl"],
-        videoUrl: json["videoUrl"],
-        isLiked: json["isLiked"],
-      );
+          id: json["id"],
+          pujaId: json["pujaId"],
+          title: json["title"],
+          thumbnatilUrl: json["thumbnatilUrl"],
+          videoUrl: json["videoUrl"],
+          isLiked: json["isLiked"],
+          likeCount: json["likeCount"]);
 
   Map<String, dynamic> toJson() => {
         "id": id,
@@ -102,6 +102,7 @@ class HomeScreeReelData {
         "thumbnatilUrl": thumbnatilUrl,
         "videoUrl": videoUrl,
         "isLiked": isLiked,
+        "pujaId": pujaId
       };
 }
 

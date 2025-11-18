@@ -1,21 +1,16 @@
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/custom_colors.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/core/local_storage/secure_storage.dart';
-import 'package:daiv/module/language/domain/use_case.dart';
 import 'package:daiv/module/language/presentation/bloc/change_language_bloc.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
-import 'package:daiv/utils/constants/enums.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class SplashLanguageScreen extends StatefulWidget {
   const SplashLanguageScreen({super.key});
@@ -96,16 +91,20 @@ class _SplashLanguageScreenState extends State<SplashLanguageScreen> {
               child: Column(
                 children: [
                   50.hGap,
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Text(
-                      appLocalizations.pleaseSelectLanguage,
-                      style: themeData
-                          .extension<TextStyleThemeExtension>()!
-                          .medium18!
-                          .copyWith(
-                            color: Colors.black,
-                          ),
+                  Padding(
+                    padding: const EdgeInsets.all(4.0),
+                    child: Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        appLocalizations.pleaseSelectLanguage,
+                        style: themeData
+                            .extension<TextStyleThemeExtension>()!
+                            .medium18!
+                            .copyWith(
+                              color: Colors.black,
+                              fontWeight: FontWeight.bold,
+                            ),
+                      ),
                     ),
                   ),
                   40.hGap,

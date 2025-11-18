@@ -88,7 +88,8 @@ class _ProductsScreenState extends State<ProductsScreen>
             CustomSvgIcons(
               onTap: () {
                 context.push(Routes.eCommFavouriteScreen,
-                    extra: FavouriteScreenArgs(context: favouriteContext));
+                    extra: FavouriteScreenArgs(
+                        context: favouriteContext, bloc: productsBloc));
               },
               icon: SvgIcons.favIcon,
               color: const Color(0xff67687c),

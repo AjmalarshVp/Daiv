@@ -72,7 +72,11 @@ class PujariCardWidget extends StatelessWidget {
                           maxLines: 1,
                           style: style.bold14,
                         ),
-                        Text(title, style: style.regular12),
+                        Text("Starts from Rs  899/-",
+                            style: TextStyle(
+                              fontSize: 12,
+                              color: Color(0xFFB3B3B3),
+                            )),
                       ],
                     ),
                   ),

@@ -3,33 +3,28 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
 import 'package:daiv/module/profile/data/model/other_user_profile_model.dart';
-import 'package:daiv/module/profile/data/model/user_profile_get_model.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_event.dart';
-import 'package:daiv/module/profile/presentation/screens/bloc/edit_profile_state.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
+import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/module/reels/domain/repositories/reel_repository_impl.dart';
 import 'package:daiv/module/reels/presentation/bloc/reel_bloc.dart';
 import 'package:daiv/module/reels/presentation/screens/arguments/add_reel_screen_args.dart';
 import 'package:daiv/module/reels/presentation/screens/arguments/my_reels_screen_args.dart';
-import 'package:daiv/module/seva/presentation/widgets/prasadam_dropdown_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
-import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-import 'package:share_plus/share_plus.dart';
 
 import '../../../../utils/constants/routes_name.dart';
 import '../../data/domain/profile_repository_impl.dart';
+import '../bloc/edit_profile_bloc.dart';
 import '../widgets/follow_count.dart';
 import '../widgets/hamburger_menu.dart';
 import '../widgets/mYposts.dart';
 import '../widgets/profile_card.dart';
-import 'bloc/edit_profile_bloc.dart';
 
 class OtherProfileLandingPage extends StatefulWidget {
   final int userId;
@@ -104,9 +99,6 @@ class _OtherProfileLandingPageState extends State<OtherProfileLandingPage> {
             // }
           },
           builder: (context, state) {
-            print('-------------sanjay-----------');
-            print('-------------${state}-----------');
-            print(profileData);
             return Container(
               // decoration: const BoxDecoration(
               //   image: DecorationImage(
@@ -154,31 +146,32 @@ class _OtherProfileLandingPageState extends State<OtherProfileLandingPage> {
                                 ),
                               ),
                               25.wGap,
-
-                              profileData!.isFollowing!?UnicornOutlineButton(
-                                strokeWidth: 2,
-                                radius: 8,
-                                gradient: const LinearGradient(
-                                  colors: [
-                                    Color(0xffF2CF66),
-                                    Color(0xffFFEAAE),
-                                    Color(0xffCD9738)
-                                  ],
-                                ),
-                                onPressed: () => {},
-                                child: const Text('Following',
-                                    style: TextStyle(
-                                      fontSize: 15,
-                                      fontWeight: FontWeight.w600,
-                                    )),
-                              ):SizedBox(
-                                width: 84,
-                                height: 32,
-                                child: GradientButton(
-                                  buttonText: 'Follow',
-                                  onPressed: () {},
-                                ),
-                              ),
+                              profileData!.isFollowing!
+                                  ? UnicornOutlineButton(
+                                      strokeWidth: 2,
+                                      radius: 8,
+                                      gradient: const LinearGradient(
+                                        colors: [
+                                          Color(0xffF2CF66),
+                                          Color(0xffFFEAAE),
+                                          Color(0xffCD9738)
+                                        ],
+                                      ),
+                                      onPressed: () => {},
+                                      child: const Text('Following',
+                                          style: TextStyle(
+                                            fontSize: 15,
+                                            fontWeight: FontWeight.w600,
+                                          )),
+                                    )
+                                  : SizedBox(
+                                      width: 84,
+                                      height: 32,
+                                      child: GradientButton(
+                                        buttonText: 'Follow',
+                                        onPressed: () {},
+                                      ),
+                                    ),
                             ],
                           ),
                         )

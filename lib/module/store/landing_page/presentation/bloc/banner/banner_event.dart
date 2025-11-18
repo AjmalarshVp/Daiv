@@ -4,6 +4,12 @@ sealed class BannerEvent {
   const BannerEvent();
 }
 
-class GetBanner extends BannerEvent {}
+class GetBanner extends BannerEvent {
+  final String screenName;
+
+  GetBanner({required this.screenName});
+}
+
 class GetSamaGri extends BannerEvent {}
+
 class GetPurohit extends BannerEvent {}
