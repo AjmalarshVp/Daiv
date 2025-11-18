@@ -256,7 +256,7 @@
   "updated": "Updated",
   "profileUpdatedSuccessfully": "Your profile updated successfully.",
   "failedToUpdateProfile": "Failed to update profile.",
-  "successfully": "successfully",
+  "successfullyCaps": "Successful",
   "followers": "Followers",
   "following": "Following",
   "generalUsers": "General Users",
