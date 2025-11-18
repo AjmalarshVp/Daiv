@@ -38,7 +38,7 @@ class AddReelScreenState extends State<AddReelScreen> {
   @override
   void initState() {
     super.initState();
-    // getCamera();
+     getCamera();
   }
 
   Future<void> getCamera() async {
