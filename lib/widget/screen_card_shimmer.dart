@@ -69,7 +69,7 @@ class ScreenCardShimmer extends StatelessWidget {
                           highlightColor: Colors.grey.shade100,
                           child: Container(
                             height: 10,
-                            width: size.width / 4,
+                            width: size.width / 5.4,
                             color: Colors.grey.shade300,
                           ),
                         ),

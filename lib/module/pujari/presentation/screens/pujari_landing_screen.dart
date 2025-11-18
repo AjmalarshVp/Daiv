@@ -173,6 +173,8 @@ class PujariLandingScreenState extends State<PujariLandingScreen> {
                                               );
                                             },
                                             onButtonTap: () {},
+                                            price:
+                                                subData[indexJ].startingPrice,
                                           );
                                         },
                                         separatorBuilder:

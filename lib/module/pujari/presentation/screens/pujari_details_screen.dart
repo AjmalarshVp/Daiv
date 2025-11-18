@@ -414,14 +414,15 @@ class ProductDetailScreenState extends State<PujariDetailScreen> {
   final ValueNotifier<bool> isFormValid = ValueNotifier<bool>(false);
 
   Future<void> _pickDateTime(BuildContext context) async {
-    DateTime tomorrow = DateTime.now().add(const Duration(days: 1));
+    DateTime today = DateTime.now();
 
-    // ⛔ User can ONLY select future dates starting from tomorrow
+    // ✔ Allow today and future dates
     DateTime? pickedDate = await showDatePicker(
       context: context,
       helpText: "Choose Date",
-      initialDate: tomorrow,
-      firstDate: tomorrow,
+      initialDate: today,
+      firstDate: today,
+      // allow current date
       lastDate: DateTime(2100),
       builder: (context, _) {
         return Theme(
@@ -433,7 +434,7 @@ class ProductDetailScreenState extends State<PujariDetailScreen> {
             ),
             textButtonTheme: TextButtonThemeData(
               style: TextButton.styleFrom(
-                foregroundColor: const Color(0xffAE6F29),
+                foregroundColor: Color(0xffAE6F29),
               ),
             ),
           ),
@@ -471,7 +472,7 @@ class ProductDetailScreenState extends State<PujariDetailScreen> {
               ),
               textButtonTheme: TextButtonThemeData(
                 style: TextButton.styleFrom(
-                  foregroundColor: const Color(0xffAE6F29),
+                  foregroundColor: Color(0xffAE6F29),
                 ),
               ),
             ),

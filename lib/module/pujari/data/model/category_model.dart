@@ -46,17 +46,19 @@ class SubCategory {
   int subCategoryId;
   String subCategoryName;
   String imageUrl;
+  double startingPrice;
 
-  SubCategory({
-    required this.subCategoryId,
-    required this.subCategoryName,
-    required this.imageUrl,
-  });
+  SubCategory(
+      {required this.subCategoryId,
+      required this.subCategoryName,
+      required this.imageUrl,
+      required this.startingPrice});
 
   factory SubCategory.fromJson(Map<String, dynamic> json) => SubCategory(
         subCategoryId: json["subCategoryId"],
         subCategoryName: json["subCategoryName"],
         imageUrl: json["imageUrl"],
+        startingPrice: json["startingPrice"],
       );
 
   Map<String, dynamic> toJson() => {

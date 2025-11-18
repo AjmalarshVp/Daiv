@@ -47,6 +47,8 @@ class _PanchangWidgetState extends State<PanchangWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final currentDate = DateFormat('dd').format(DateTime.now()); // e.g. '28'
+
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     final appLocalization = AppLocalizations.of(context)!;
@@ -59,28 +61,53 @@ class _PanchangWidgetState extends State<PanchangWidget> {
         notificationIcon: true,
         addNewAction: [
           20.wGap,
-          CustomSvgIcons(
-            icon: SvgIcons.calendar2,
-            onTap: () {
-              showModalBottomSheet(
-                context: context,
-                shape: const RoundedRectangleBorder(
-                  borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+          Padding(
+            padding: EdgeInsets.only(right: 15.w),
+            child: Stack(
+              children: [
+                CustomSvgIcons(
+                  icon: SvgIcons.calendar2,
                 ),
-                isScrollControlled: true,
-                // Optional: use if calendar needs full height
-                builder: (context) {
-                  return Padding(
-                    padding: const EdgeInsets.only(
-                        // bottom: MediaQuery.of(context).viewInsets.bottom,
+                Positioned(
+                  bottom: 3,
+                  left: 0,
+                  right: 0,
+                  child: GestureDetector(
+                    onTap: () {
+                      showModalBottomSheet(
+                        context: context,
+                        shape: const RoundedRectangleBorder(
+                          borderRadius:
+                              BorderRadius.vertical(top: Radius.circular(16)),
                         ),
-                    child: CalenderWidget(
-                      panchangData: widget.panchangData,
+                        isScrollControlled: true,
+                        // Optional: use if calendar needs full height
+                        builder: (context) {
+                          return Padding(
+                            padding: const EdgeInsets.only(
+                                // bottom: MediaQuery.of(context).viewInsets.bottom,
+                                ),
+                            child: CalenderWidget(
+                              panchangData: widget.panchangData,
+                            ),
+                          );
+                        },
+                      );
+                    },
+                    child: Center(
+                      child: Text(
+                        currentDate,
+                        style: const TextStyle(
+                          fontSize: 8,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.black,
+                        ),
+                      ),
                     ),
-                  );
-                },
-              );
-            },
+                  ),
+                ),
+              ],
+            ),
           ),
         ],
       ),
@@ -140,6 +167,10 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                       itemCount: contentList.length,
                                       itemBuilder: (context, index) {
                                         final event = contentList[index];
+                                        final currentDate = DateFormat('dd')
+                                            .format(
+                                                DateTime.now()); // e.g. '28'
+
                                         DateTime date = DateTime.parse(
                                                 event.date)
                                             .toLocal(); // Convert to local time
@@ -173,11 +204,48 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                                           MainAxisAlignment
                                                               .center,
                                                       children: [
-                                                        CustomSvgIcons(
-                                                          icon: SvgIcons
-                                                              .calendar2,
-                                                          color: Colors.white,
+                                                        // CustomSvgIcons(
+                                                        //   icon: SvgIcons
+                                                        //       .calendar2,
+                                                        //   color: Colors.white,
+                                                        // ),
+
+                                                        Padding(
+                                                          padding:
+                                                              EdgeInsets.only(
+                                                                  right: 0.w),
+                                                          child: Stack(
+                                                            children: [
+                                                              CustomSvgIcons(
+                                                                icon: SvgIcons
+                                                                    .calendar2,
+                                                                color: Colors
+                                                                    .white,
+                                                              ),
+                                                              Positioned(
+                                                                bottom: 3,
+                                                                left: 0,
+                                                                right: 0,
+                                                                child: Center(
+                                                                  child: Text(
+                                                                    currentDate,
+                                                                    style:
+                                                                        const TextStyle(
+                                                                      fontSize:
+                                                                          8,
+                                                                      fontWeight:
+                                                                          FontWeight
+                                                                              .bold,
+                                                                      color: Colors
+                                                                          .white,
+                                                                    ),
+                                                                  ),
+                                                                ),
+                                                              ),
+                                                            ],
+                                                          ),
                                                         ),
+
                                                         5.hGap,
                                                         Row(
                                                           mainAxisAlignment:
@@ -198,7 +266,8 @@ class _PanchangWidgetState extends State<PanchangWidget> {
                                                                   color: Colors
                                                                       .white),
                                                             ),
-                                                            SizedBox(width: 5),
+                                                            const SizedBox(
+                                                                width: 5),
                                                             Text(
                                                               DateFormat('MMM')
                                                                   .format(date),

@@ -4,6 +4,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/shimmer/custom_shimmer_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 import '../../data/get_deiti_id.dart';
 import '../../data/get_temple_by_id.dart';
@@ -12,13 +13,14 @@ class SevaModuleWidget extends StatelessWidget {
   final GetTempleByIdContent item;
   final String selectedItemId;
   final ValueChanged<String> onSelectionChange;
+  final bool isState;
 
-  const SevaModuleWidget({
-    super.key,
-    required this.item,
-    required this.selectedItemId,
-    required this.onSelectionChange,
-  });
+  const SevaModuleWidget(
+      {super.key,
+      required this.item,
+      required this.selectedItemId,
+      required this.onSelectionChange,
+      this.isState = false});
 
   @override
   Widget build(BuildContext context) {
@@ -36,21 +38,23 @@ class SevaModuleWidget extends StatelessWidget {
           children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                item.imageUrl ?? '',
-                width: 40,
-                height: 40,
-                fit: BoxFit.cover,
-                errorBuilder: (_, __, ___) {
-                  return Center(
-                      child: ShimmerBodyWidget(
-                          shimmerWidget: Container(
-                    color: Colors.red,
-                    height: 30,
-                    width: 30,
-                  )));
-                },
-              ),
+              child: isState
+                  ? SvgPicture.network(item.imageUrl)
+                  : Image.network(
+                      item.imageUrl ?? '',
+                      width: 40,
+                      height: 40,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, __, ___) {
+                        return Center(
+                            child: ShimmerBodyWidget(
+                                shimmerWidget: Container(
+                          color: Colors.red,
+                          height: 30,
+                          width: 30,
+                        )));
+                      },
+                    ),
             ),
             const SizedBox(width: 15),
             Expanded(
@@ -94,8 +98,6 @@ class SevaDeityWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-
-
     return Container(
       height: 55,
       margin: EdgeInsets.symmetric(vertical: 5.w, horizontal: 16),
