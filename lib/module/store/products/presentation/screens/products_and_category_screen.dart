@@ -601,6 +601,7 @@ import 'package:daiv/module/store/products/domain/repositories/product_api_impl.
 import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/module/store/products/presentation/widgets/category_widget.dart';
 import 'package:daiv/module/store/products/presentation/widgets/product_grids_widget.dart';
+import 'package:daiv/module/store/sort_and_filter/domain/repositories/sort_and_filter_api_impl.dart';
 import 'package:daiv/module/store/sort_and_filter/presentation/bloc/sort_and_filter/sort_and_filter_bloc.dart';
 import 'package:daiv/module/store/sort_and_filter/presentation/widgets/store_sort_filter_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
@@ -692,7 +693,7 @@ class _ProductsAndCategoryScreenState extends State<ProductsAndCategoryScreen>
         BlocProvider(create: (_) => categoryBloc),
         BlocProvider(create: (_) => _bannerBloc),
         BlocProvider(create: (_) => productsBloc),
-        BlocProvider(create: (_) => SortAndFilterBloc()),
+        BlocProvider(create: (_) => SortAndFilterBloc(sortAndFilterApi: SortAndFilterApiImpl())),
         BlocProvider(
             create: (_) => FavouriteBloc(favouriteApi: FavouriteApiImpl())),
       ],
