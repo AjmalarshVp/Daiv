@@ -89,7 +89,7 @@ class _MyOrdersState extends State<MyOrders> {
                             children: [
                               _buildTabButton(
                                   appLocalization.all, 'All', style),
-                              _buildTabButton(appLocalization.successfully,
+                              _buildTabButton(appLocalization.successfullyCaps,
                                   'Successful', style),
                               _buildTabButton(
                                   appLocalization.pending, 'Pending', style),
