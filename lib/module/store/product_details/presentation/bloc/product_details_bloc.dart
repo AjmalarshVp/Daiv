@@ -33,11 +33,6 @@ class ProductDetailsBloc
               .ceil()
               .toString();
 
-      print(".........response..........fav........${response.favourite}");
-      print(".........response..........fav........${response.favourite}");
-      print(".........response..........fav........${response.favourite}");
-      print(".........response..........fav........${response.favourite}");
-      print(".........response..........fav........${response.favourite}");
       emit(DetailsLoading());
       emit(ProductDetails(
           details: response,

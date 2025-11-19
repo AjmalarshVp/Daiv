@@ -108,7 +108,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    print("HELLO THIS IS PRODUXCT TYPE: ${widget.args.productType}");
     final themeData = Theme.of(context);
 
     return MultiBlocProvider(
@@ -166,24 +165,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                               ))
                           .then(
                         (value) {
-                          print(".........calling.........");
-                          print(".........calling.........");
-                          print(".........calling.........");
-                          print(".........calling.........");
-
                           detailsBloc.add(
                             GetProductDetails(
                               productId: widget.args.productId,
                               productType: widget.args.productType,
                             ),
                           );
-
-                          // detailsBloc.close(); // dispose old bloc
-                          // detailsBloc = ProductDetailsBloc(
-                          //     productDetailsApi: ProductDetailsApiImpl())
-                          //   ..add(GetProductDetails(
-                          //       productId: widget.args.productId,
-                          //       productType: widget.args.productType));
                         },
                       );
                     },
@@ -217,25 +204,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
               },
               child: BlocBuilder<ProductDetailsBloc, ProductDetailsState>(
                   builder: (context, state) {
-                print("..............Flutterstate.......$state");
-                print("..............state.......$state");
-                print("..............state.......$state");
                 favouriteContext = context;
 
                 if (state is ProductDetails) {
-                  print(
-                      "....state.details.favourite.....${state.details.favourite}");
-                  print(".........${state.details.favourite}");
-                  print(".........${state.details.favourite}");
-                  print(".........${state.details.favourite}");
-
-                  print("......fromApi");
-                  print("......fromApi");
-                  print("......fromApi");
-                  print(state.isFav);
-                  print(state.isFav);
-                  print(state.isFav);
-                  print(state.isFav);
                   ProductDetailsModel details = state.details;
                   // if (favourite.value == null) {
 
