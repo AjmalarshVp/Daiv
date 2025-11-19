@@ -30,7 +30,7 @@ class HamburgerMenu {
     //   {'label': 'Logout'},
     // ];
     final buttonData1 = [
-      // {'label': appLocalization.myOrder, 'icon': SvgIcons.myorders},
+      {'label': appLocalization.myOrder, 'icon': SvgIcons.myorders},
       {'label': appLocalization.saved, 'icon': SvgIcons.heart},
       {'label': appLocalization.communityChannels, 'icon': SvgIcons.languages},
       {'label': appLocalization.languages, 'icon': SvgIcons.languageIcon},
