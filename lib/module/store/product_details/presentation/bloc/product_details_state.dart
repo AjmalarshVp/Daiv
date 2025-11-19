@@ -12,12 +12,14 @@ class ProductDetails extends ProductDetailsState {
   final bool showOff;
   final String off;
   final List<String> images;
+  final bool isFav;
 
   ProductDetails(
       {required this.details,
       required this.showOff,
       required this.off,
-      required this.images});
+      required this.images,
+      required this.isFav});
 }
 
 class ProductDetailsError extends ProductDetailsState {
@@ -25,3 +27,4 @@ class ProductDetailsError extends ProductDetailsState {
 
   ProductDetailsError({required this.errorMessage});
 }
+class DetailsLoading extends ProductDetailsState {}
