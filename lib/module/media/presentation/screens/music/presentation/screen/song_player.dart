@@ -92,7 +92,7 @@ class _SongPlayerState extends State<SongPlayer>
     return CustomScaffold(
       appBar: CustomAppBar(
         title: appLocalizations.nowPlaying,
-        favIcon: true,
+        favIcon: false,
         notificationIcon: true,
         searchIcon: true,
       ),
