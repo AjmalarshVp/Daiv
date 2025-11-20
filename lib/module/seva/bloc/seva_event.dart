@@ -204,3 +204,4 @@ class VerifyPaymentEventSeva extends SevaEvent {
   VerifyPaymentEventSeva({required this.id});
 }
 
+class GetUserDonations extends SevaEvent {}
