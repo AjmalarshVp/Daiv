@@ -241,7 +241,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
 
                   favourite.value = details.favourite ?? false;
                   // }
-                  // isFav = details.favourite ?? false;
                   bool showOff = details.sellingPrice! < details.mrp!;
                   quantity.value =
                       details.quantity == 0 ? 1 : details.quantity ?? 1;

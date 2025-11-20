@@ -95,3 +95,9 @@ class CancelPuja extends ProfileEvent {
 
   CancelPuja({required this.id});
 }
+
+class EmailVerified extends ProfileEvent {
+  final String value;
+
+  EmailVerified({required this.value});
+}
