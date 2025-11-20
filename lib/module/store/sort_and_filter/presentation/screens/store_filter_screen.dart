@@ -7,7 +7,10 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+
+import '../../data/model/filter_categories_model.dart';
 
 class StoreFilterScreen extends StatefulWidget {
   final ProductsBloc bloc;
@@ -37,7 +40,10 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
   List<String> categories = ["Price", "Category", "Discounts"];
   int selectedCategoryIndex = 0;
 
-  // Map<String, List<Map<String, String>>> categoryOptions = {
+  // Store dynamic categories from API
+  List<Categories> apiCategories = [];
+
+   Map<String, List<Map<String, String>>> categoryOptions = {
   //   /*"Category": [
   //     {"name": "Daily Puja Kit"},
   //     {"name": "Idols Combo Kit"},
@@ -45,14 +51,15 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
   //     {"name": "Puja Utensils"},
   //     {"name": "Flowers Kit"},
   //   ],*/
-  //   "Discounts": [
-  //     {"name": "50% & above "},
-  //     {"name": "40% & above "},
-  //     {"name": "30% & above "},
-  //     {"name": "20% & above "},
-  //     {"name": "10% & above "},
-  //   ],
-  // };
+    "Discounts": [
+      {"name": "50% & above "},
+      {"name": "40% & above "},
+      {"name": "30% & above "},
+      {"name": "20% & above "},
+      {"name": "10% & above "},
+    ],
+   };
+ List<String> selectedSubCategories = [];
 
   Map<String, List<bool>> categorySelection = {};
   Map<String, dynamic> selectedFilters = {};
@@ -81,28 +88,31 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
             double.parse((widget.filtersValues?["Price"]?["highRange"] ?? "")
                 .toString()));
       }
+      if (widget.filtersValues?["SubCategories"] != null) {
+            selectedSubCategories = widget.filtersValues!["SubCategories"];
+      }
       // Initialize selection map
-      // categoryOptions.forEach((key, value) {
-      //   categorySelection[key] = List.generate(value.length, (index) => false);
-      //
-      //   // 🟢 Check for Category or Discounts matches
-      //   if (widget.filtersValues?[key] != null &&
-      //       widget.filtersValues?[key] is List &&
-      //       widget.filtersValues![key].isNotEmpty) {
-      //
-      //     // Convert selected filters list to List<String>
-      //     List<String> selectedValues =
-      //     List<String>.from(widget.filtersValues![key]);
-      //
-      //     // Compare with available options
-      //     for (int i = 0; i < value.length; i++) {
-      //       String optionName = value[i]['name'] ?? '';
-      //       if (selectedValues.contains(optionName)) {
-      //         categorySelection[key]![i] = true;
-      //       }
-      //     }
-      //   }
-      // });
+      categoryOptions.forEach((key, value) {
+        categorySelection[key] = List.generate(value.length, (index) => false);
+
+        //  Check for Category or Discounts matches
+        if (widget.filtersValues?[key] != null &&
+            widget.filtersValues?[key] is List &&
+            widget.filtersValues![key].isNotEmpty) {
+
+          // Convert selected filters list to List<String>
+          List<String> selectedValues =
+          List<String>.from(widget.filtersValues![key]);
+
+          // Compare with available options
+          for (int i = 0; i < value.length; i++) {
+            String optionName = value[i]['name'] ?? '';
+            if (selectedValues.contains(optionName)) {
+              categorySelection[key]![i] = true;
+            }
+          }
+        }
+      });
     }
 
     print("widget.filtersValues?=="+(widget.filtersValues?["Category"]).toString());
@@ -115,16 +125,17 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
       "highRange": _priceRange.end.toInt(),
     };
 
-    // categoryOptions.forEach((category, options) {
-    //   List<String> selectedOptions = [];
-    //   for (int i = 0; i < options.length; i++) {
-    //     if (categorySelection[category]![i]) {
-    //       selectedOptions.add(options[i]['name']!);
-    //     }
-    //   }
-    //   selectedFilters[category] = selectedOptions;
-    // });
-
+    categoryOptions.forEach((category, options) {
+      List<String> selectedOptions = [];
+      for (int i = 0; i < options.length; i++) {
+        if (categorySelection[category]![i]) {
+          selectedOptions.add(options[i]['name']!);
+        }
+      }
+      selectedFilters[category] = selectedOptions;
+    });
+    // Collect selected subcategories
+    selectedFilters["SubCategories"] = selectedSubCategories;
     if (widget.isCategory) {
       final queryParameters = {
         "productType": widget.isProduct ? "PRODUCT" : "PUJA_KIT",
@@ -133,6 +144,9 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
         "discounts": selectedFilters["Discounts"]
             .map((d) => d.replaceAll(RegExp(r'[^0-9]'), '')) // extract numbers
             .join(","),
+        if (selectedSubCategories.isNotEmpty)
+          "subCategoryIds":
+          selectedSubCategories.map((id) => id.toString()).toList(),
       };
 
       print(".........widget.categoryId..${widget.categoryId}");
@@ -149,6 +163,9 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
         "discounts": selectedFilters["Discounts"]
             .map((d) => d.replaceAll(RegExp(r'[^0-9]'), '')) // extract numbers
             .join(","),
+        if (selectedSubCategories.isNotEmpty)
+          "subCategoryIds":
+          selectedSubCategories.map((id) => id.toString()).toList(),
       };
       widget.bloc.add(GetProductsBySubCategory(
           subCategoryId: widget.subcategoryId ?? 0,
@@ -158,6 +175,10 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
     dev.log("_priceRange start :" + _priceRange.start.toString());
     dev.log("_priceRange end :" + _priceRange.end.toString());
     context.pop({"filters": selectedFilters});
+  }
+
+  void _updateCategoryOptions(List<Categories> categories) {
+      apiCategories = categories;
   }
 
   @override
@@ -346,6 +367,229 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
                       //     ),
                       //   ),
                       // Bottom buttons
+
+                      // Category and Discounts List
+                      if (categories[selectedCategoryIndex] != "Price")
+                        Expanded(
+                          child: categories[selectedCategoryIndex] == "Category"
+                              ? BlocBuilder<SortAndFilterBloc, SortAndFilterState>(
+                            bloc: sortAndFilterBloc,
+                            builder: (context, state) {
+                              if(state is FilterSubCategories){
+                                _updateCategoryOptions(state.categories);
+                              }
+                              if (apiCategories.isEmpty) {
+                                return const Center(
+                                  child: CircularProgressIndicator(
+                                    color: Color(0xffcd9738),
+                                  ),
+                                );
+                              }
+
+                              return ListView.builder(
+                                padding: const EdgeInsets.symmetric(vertical: 8.0),
+                                itemCount: apiCategories.length,
+                                itemBuilder: (context, categoryIndex) {
+                                  var category = apiCategories[categoryIndex];
+                                  int categoryId = category.categoryId!;
+
+                                  return ExpansionTile(
+                                    tilePadding: const EdgeInsets.symmetric(
+                                        horizontal: 16.0, vertical: 4.0),
+                                    title: Text(
+                                      category.categoryName ?? '',
+                                      style: const TextStyle(
+                                        fontSize: 16,
+                                        fontWeight: FontWeight.w600,
+                                        color: Colors.black,
+                                      ),
+                                    ),
+                                    iconColor: const Color(0xffcd9738),
+                                    collapsedIconColor: Colors.black54,
+                                    children: [
+                                      Container(
+                                        margin: const EdgeInsets.symmetric(horizontal: 8),
+                                        decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius: BorderRadius.circular(8),
+                                        ),
+                                        child: Column(
+                                          children: category.subCategories?.map((subCategory) {
+                                            int subCategoryId = subCategory.subCategoryId!;
+                                            bool isSelected =
+                                            selectedSubCategories.contains(subCategoryId.toString());
+
+                                            return InkWell(
+                                              onTap: () {
+                                                setState(() {
+                                                  if (isSelected) {
+                                                    selectedSubCategories.remove(subCategoryId.toString());
+                                                  } else {
+                                                    selectedSubCategories.add(subCategoryId.toString());
+                                                  }
+                                                });
+                                              },
+                                              child: Padding(
+                                                padding:
+                                                const EdgeInsets.symmetric(vertical: 3.0, horizontal: 8.0),
+                                                child: Row(
+                                                  children: [
+                                                    Checkbox(
+                                                      activeColor: const Color(0xffcd9738),
+                                                      checkColor: Colors.white,
+                                                      shape: RoundedRectangleBorder(
+                                                        borderRadius: BorderRadius.circular(5),
+                                                      ),
+                                                      value: isSelected,
+                                                      onChanged: (bool? value) {
+                                                        setState(() {
+                                                          if (value == true) {
+                                                            selectedSubCategories.add(subCategoryId.toString());
+                                                          } else {
+                                                            selectedSubCategories.remove(subCategoryId.toString());
+                                                          }
+                                                        });
+                                                      },
+                                                    ),
+                                                    const SizedBox(width: 5),
+                                                    Expanded(
+                                                      child: Text(
+                                                        subCategory.subCategoryName ?? '',
+                                                        style: const TextStyle(
+                                                          fontSize: 15,
+                                                          fontWeight: FontWeight.w400,
+                                                          color: Colors.black87,
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ),
+                                            );
+                                          }).toList() ??
+                                              [],
+                                        ),
+                                      ),
+                                    ],
+
+                                    // children: category.subCategories?.map((subCategory) {
+                                    //   int subCategoryId = subCategory.subCategoryId!;
+                                    //   // bool isSelected = selectedSubCategories[categoryId]
+                                    //   //     ?.contains(subCategoryId) ??
+                                    //   //     false;
+                                    //   bool isSelected =
+                                    //       selectedSubCategories.contains(subCategoryId.toString()) ?? false;
+                                    //
+                                    //   return InkWell(
+                                    //     onTap: () {
+                                    //       setState(() {
+                                    //         if (isSelected) {
+                                    //           selectedSubCategories
+                                    //               .remove(subCategoryId.toString());
+                                    //         } else {
+                                    //           selectedSubCategories
+                                    //               .add(subCategoryId.toString());
+                                    //         }
+                                    //       });
+                                    //     },
+                                    //     child: Container(
+                                    //    decoration: BoxDecoration(color: Colors.white,borderRadius: BorderRadius.circular(8)),
+                                    //       margin: const EdgeInsets.only(
+                                    //           left: 16.0, right: 8.0, top: 0.0, bottom: 0.0),
+                                    //       // padding: const EdgeInsets.all(8.0),
+                                    //       child: Row(
+                                    //         children: [
+                                    //           Checkbox(
+                                    //             activeColor: const Color(0xffcd9738),
+                                    //             checkColor: Colors.white,
+                                    //             shape: RoundedRectangleBorder(
+                                    //               borderRadius: BorderRadius.circular(5),
+                                    //             ),
+                                    //             value: isSelected,
+                                    //             onChanged: (bool? value) {
+                                    //               setState(() {
+                                    //                 if (value == true) {
+                                    //                   selectedSubCategories
+                                    //                       .add(subCategoryId.toString());
+                                    //                 } else {
+                                    //                   selectedSubCategories
+                                    //                       .remove(subCategoryId.toString());
+                                    //                 }
+                                    //               });
+                                    //             },
+                                    //           ),
+                                    //           const SizedBox(width: 5),
+                                    //           Expanded(
+                                    //             child: Text(
+                                    //               subCategory.subCategoryName ?? '',
+                                    //               style: const TextStyle(
+                                    //                 fontSize: 15,
+                                    //                 fontWeight: FontWeight.w400,
+                                    //                 color: Colors.black87,
+                                    //               ),
+                                    //             ),
+                                    //           ),
+                                    //         ],
+                                    //       ),
+                                    //     ),
+                                    //   );
+                                    // }).toList() ?? [],
+                                  );
+                                },
+                              );
+                            },
+                          )
+                              : ListView.builder(
+                            padding: const EdgeInsets.symmetric(vertical: 8.0),
+                            itemCount: categoryOptions["Discounts"]!.length,
+                            itemBuilder: (context, index) {
+                              var option = categoryOptions["Discounts"]![index];
+
+                              return InkWell(
+                                onTap: () {
+                                  setState(() {
+                                    categorySelection["Discounts"]![index] =
+                                    !categorySelection["Discounts"]![index];
+                                  });
+                                },
+                                child: Container(
+                                  margin: const EdgeInsets.symmetric(
+                                      vertical: 4.0, horizontal: 8.0),
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Row(
+                                    children: [
+                                      Checkbox(
+                                        activeColor: const Color(0xffcd9738),
+                                        checkColor: Colors.white,
+                                        shape: RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.circular(5),
+                                        ),
+                                        value: categorySelection["Discounts"]![index],
+                                        onChanged: (bool? value) {
+                                          setState(() {
+                                            categorySelection["Discounts"]![index] =
+                                            value!;
+                                          });
+                                        },
+                                      ),
+                                      const SizedBox(width: 5),
+                                      Expanded(
+                                        child: Text(
+                                          option['name']!,
+                                          style: const TextStyle(
+                                            fontSize: 18,
+                                            fontWeight: FontWeight.w500,
+                                            color: Colors.black,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
                     ],
                   ),
                 ),
