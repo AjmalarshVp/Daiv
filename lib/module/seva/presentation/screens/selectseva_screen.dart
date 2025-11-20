@@ -1,8 +1,8 @@
 import 'package:daiv/config/navigation_routes/router_config.dart';
-import 'package:daiv/module/seva/arguments/seva_arguments.dart';
+import 'package:daiv/module/seva/presentation/args/seva_arguments.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
-import 'package:daiv/module/seva/data/seva_model.dart';
-import 'package:daiv/module/seva/data/temple_explore_args.dart';
+import 'package:daiv/module/seva/data/models/seva_model.dart';
+import 'package:daiv/module/seva/data/args/temple_explore_args.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/args/ecplore_temple_by_id.dart'
     show ExploreTempleById;
@@ -18,7 +18,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-import '../../data/get_temple_by_id.dart';
+import '../../data/models/get_temple_by_id.dart';
 
 class SevaListScreen extends StatefulWidget {
   final String itemType;

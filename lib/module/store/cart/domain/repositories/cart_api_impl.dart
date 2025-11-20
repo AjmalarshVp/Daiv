@@ -7,7 +7,7 @@ import 'package:daiv/module/store/cart/data/model/payment_verify_model.dart';
 import 'package:daiv/module/store/cart/domain/repositories/cart_api.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 
-import '../../../../seva/data/verify_payment_model.dart';
+import '../../../../seva/data/models/verify_payment_model.dart';
 
 class CartApiImpl extends CartApi {
   final NetworkService networkService = NetworkService();

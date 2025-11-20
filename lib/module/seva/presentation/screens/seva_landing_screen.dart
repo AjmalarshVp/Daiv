@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/core/local_storage/secure_storage.dart';
@@ -7,10 +5,9 @@ import 'package:daiv/core/network/auth_service.dart';
 import 'package:daiv/module/astro/data/models/astro_panchang_model.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/greeting_header.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
-import 'package:daiv/module/seva/data/all_deity_model.dart';
-import 'package:daiv/module/seva/data/explore_temple_model.dart';
+import 'package:daiv/module/seva/data/models/all_deity_model.dart';
+import 'package:daiv/module/seva/data/models/explore_temple_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
-import 'package:daiv/module/seva/presentation/screens/dummy_temple/d_temple_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_widgets.dart';
@@ -34,7 +31,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../store/landing_page/data/model/banners_model.dart';
 import '../../../store/landing_page/domain/repository/store_landing_page_api_impl.dart';
 import '../args/ecplore_temple_by_id.dart';
-import 'dummy_temple/dummy_json.dart';
 
 // String jsonData = '''
 //   {
@@ -140,8 +136,6 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
     });
   }
 
-  TempleData templeData = TempleData.fromJson(json.decode(jsonDummyTemple));
-
   findLanguage() async {
     language = await SecureStorage().read(
       key: SecureStorageEnum.selectedLocale.name,
@@ -166,7 +160,6 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
     final appLocalization = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    final List<String> images = [];
     return MultiBlocProvider(
       providers: [
         BlocProvider<SevaBloc>(

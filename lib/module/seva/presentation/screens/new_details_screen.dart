@@ -1,6 +1,6 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
-import 'package:daiv/module/seva/data/details_args_screen.dart';
-import 'package:daiv/module/seva/data/new_details_screen_args.dart';
+import 'package:daiv/module/seva/data/args/details_args_screen.dart';
+import 'package:daiv/module/seva/data/args/new_details_screen_args.dart';
 import 'package:daiv/module/seva/presentation/args/add_seva_details_args.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';

@@ -1,5 +1,5 @@
-import 'package:daiv/module/seva/data/seva_cart.dart';
-import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
+import 'package:daiv/module/seva/data/models/seva_cart.dart';
+import 'package:daiv/module/seva/data/models/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';

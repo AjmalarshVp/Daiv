@@ -1,5 +1,5 @@
 import 'package:daiv/common_import.dart';
-import 'package:daiv/module/seva/data/all_deity_model.dart';
+import 'package:daiv/module/seva/data/models/all_deity_model.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:go_router/go_router.dart';

@@ -1,11 +1,11 @@
-import 'package:daiv/module/seva/data/available_temple_item_model.dart';
+import 'package:daiv/module/seva/data/models/available_temple_item_model.dart';
 
-class SevaTempleScreenArgs {
+class DonationTempleScreenArgs {
   final Content temple;
   final String itemType;
   final String itemId;
 
-  SevaTempleScreenArgs({
+  DonationTempleScreenArgs({
     required this.temple,
     required this.itemType,
     required this.itemId,

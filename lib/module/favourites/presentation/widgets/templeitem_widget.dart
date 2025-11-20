@@ -6,7 +6,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../seva/data/explore_temple_model.dart';
+import '../../../seva/data/models/explore_temple_model.dart';
 
 class TempleItemWidget extends StatefulWidget {
   final List<FavTemple> templeItem;

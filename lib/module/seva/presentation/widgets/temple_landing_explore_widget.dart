@@ -1,5 +1,5 @@
 import 'package:daiv/common_import.dart';
-import 'package:daiv/module/seva/data/temple_explore_model.dart';
+import 'package:daiv/module/seva/data/models/temple_explore_model.dart';
 import 'package:daiv/module/seva_filter/presentation/screen/widgets/sort_filter_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';

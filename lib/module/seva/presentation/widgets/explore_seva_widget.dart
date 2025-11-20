@@ -1,5 +1,5 @@
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
-import 'package:daiv/module/seva/data/donation_model.dart';
+import 'package:daiv/module/seva/data/models/donation_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/assets_path.dart';

@@ -1,8 +1,8 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
-import 'package:daiv/module/seva/data/new_details_screen_args.dart';
-import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
-import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
+import 'package:daiv/module/seva/data/args/new_details_screen_args.dart';
+import 'package:daiv/module/seva/data/args/seva_temple_screen_args.dart';
+import 'package:daiv/module/seva/data/models/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/dottedline_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_border_widget.dart';

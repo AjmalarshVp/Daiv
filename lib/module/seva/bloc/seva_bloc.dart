@@ -1,18 +1,18 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:daiv/module/seva/data/all_deity_model.dart';
-import 'package:daiv/module/seva/data/available_temple_item_model.dart';
-import 'package:daiv/module/seva/data/book_seva_model.dart';
-import 'package:daiv/module/seva/data/donation_model.dart';
-import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
-import 'package:daiv/module/seva/data/explore_temple_model.dart';
-import 'package:daiv/module/seva/data/seva_model.dart' as seva;
-import 'package:daiv/module/seva/data/temple_data_by_diety_model.dart';
-import 'package:daiv/module/seva/data/temple_with_donations_model.dart';
-import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
-import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
-import 'package:daiv/module/seva/data/time_slot_model.dart';
+import 'package:daiv/module/seva/data/models/all_deity_model.dart';
+import 'package:daiv/module/seva/data/models/available_temple_item_model.dart';
+import 'package:daiv/module/seva/data/models/book_seva_model.dart';
+import 'package:daiv/module/seva/data/models/donation_model.dart';
+import 'package:daiv/module/seva/data/models/explore_temple_data_with_all_item_model.dart';
+import 'package:daiv/module/seva/data/models/explore_temple_model.dart';
+import 'package:daiv/module/seva/data/models/seva_model.dart' as seva;
+import 'package:daiv/module/seva/data/models/temple_data_by_diety_model.dart';
+import 'package:daiv/module/seva/data/models/temple_with_donations_model.dart';
+import 'package:daiv/module/seva/data/models/temple_with_prasadhams_model.dart';
+import 'package:daiv/module/seva/data/models/temple_with_sevas_model.dart';
+import 'package:daiv/module/seva/data/models/time_slot_model.dart';
 import 'package:daiv/module/seva/domain/i_seva_repository.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/new_details_widget.dart';
@@ -20,11 +20,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../store/cart/data/model/order_model.dart';
 import '../../store/cart/data/model/payment_verify_model.dart';
-import '../data/get_deiti_id.dart';
-import '../data/get_temple_by_id.dart';
-import '../data/seva_cart.dart';
-import '../data/single_temple_community_info_model.dart';
-import '../data/verify_payment_model.dart';
+import '../data/models/get_deiti_id.dart';
+import '../data/models/get_temple_by_id.dart';
+import '../data/models/seva_cart.dart';
+import '../data/models/single_temple_community_info_model.dart';
+import '../data/models/verify_payment_model.dart';
 
 part 'seva_event.dart';
 

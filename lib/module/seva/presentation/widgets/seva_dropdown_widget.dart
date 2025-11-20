@@ -1,11 +1,11 @@
 // import 'package:daiv/module/seva/bloc/seva_bloc.dart';
-// import 'package:daiv/module/seva/data/donation_model.dart';
+// import 'package:daiv/module/seva/data/models/donation_model.dart';
 // import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 // import 'package:flutter_bloc/flutter_bloc.dart';
 //
 // import '../../../../common_import.dart';
 // import '../../../home_screen/presentation/widgets/create_temple.dart';
-// import '../../data/book_seva_dropdown.dart';
+// import '../../data/models/book_seva_dropdown.dart';
 //
 // class SevaDropdownWidget extends StatefulWidget {
 //   final DropdownOption option;

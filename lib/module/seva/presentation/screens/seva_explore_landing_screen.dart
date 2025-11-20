@@ -2,13 +2,13 @@ import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/community_screen/domain/community_repository_impl.dart';
 import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
-import 'package:daiv/module/seva/data/details_args_screen.dart';
-import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart'
+import 'package:daiv/module/seva/data/args/details_args_screen.dart';
+import 'package:daiv/module/seva/data/models/explore_temple_data_with_all_item_model.dart'
     as temple;
-import 'package:daiv/module/seva/data/explore_temple_data_with_all_item_model.dart';
-import 'package:daiv/module/seva/data/explore_temple_model.dart' as temp;
-import 'package:daiv/module/seva/data/explore_temple_model.dart';
-import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
+import 'package:daiv/module/seva/data/models/explore_temple_data_with_all_item_model.dart';
+import 'package:daiv/module/seva/data/models/explore_temple_model.dart' as temp;
+import 'package:daiv/module/seva/data/models/explore_temple_model.dart';
+import 'package:daiv/module/seva/data/models/temple_with_sevas_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/args/time_slot_args.dart';
 import 'package:daiv/module/seva/presentation/widgets/donation_items_widget.dart';

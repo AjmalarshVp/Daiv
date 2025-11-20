@@ -3,7 +3,7 @@
 // // import 'package:daiv/module/seva/presentation/widgets/prasadam_dropdown_widget.dart';
 // // import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 // // import '../../../../common_import.dart';
-// // import '../../data/book_seva_dropdown.dart';
+// // import '../../data/models/book_seva_dropdown.dart';
 // // import 'delivery_widget.dart';
 // // import 'explore_seva_widget.dart';
 // //
@@ -302,7 +302,7 @@
 // import 'package:daiv/module/seva/presentation/widgets/prasadam_dropdown_widget.dart';
 // import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 // import '../../../../common_import.dart';
-// import '../../data/book_seva_dropdown.dart';
+// import '../../data/models/book_seva_dropdown.dart';
 // import 'delivery_widget.dart';
 // import 'explore_seva_widget.dart';
 //

@@ -1,4 +1,4 @@
-import 'package:daiv/module/seva/data/available_temple_item_model.dart';
+import 'package:daiv/module/seva/data/models/available_temple_item_model.dart';
 
 class PrasadhamTempleScreenArgs {
   final Content temple;

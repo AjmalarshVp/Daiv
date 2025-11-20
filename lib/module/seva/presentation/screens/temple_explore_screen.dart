@@ -1,9 +1,9 @@
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
-import 'package:daiv/module/seva/data/available_temple_item_model.dart';
-import 'package:daiv/module/seva/data/donation_temple_screen_args.dart';
-import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
-import 'package:daiv/module/seva/data/seva_temple_screen_args.dart';
-import 'package:daiv/module/seva/data/temple_explore_args.dart';
+import 'package:daiv/module/seva/data/models/available_temple_item_model.dart';
+import 'package:daiv/module/seva/data/args/donation_temple_screen_args.dart';
+import 'package:daiv/module/seva/data/args/prasadham_temple_screen_args.dart';
+import 'package:daiv/module/seva/data/args/seva_temple_screen_args.dart';
+import 'package:daiv/module/seva/data/args/temple_explore_args.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';

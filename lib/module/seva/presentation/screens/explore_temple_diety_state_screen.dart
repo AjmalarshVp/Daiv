@@ -1,6 +1,6 @@
 import 'package:daiv/config/navigation_routes/router_config.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
-import 'package:daiv/module/seva/data/temple_data_by_diety_model.dart';
+import 'package:daiv/module/seva/data/models/temple_data_by_diety_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
@@ -10,7 +10,7 @@ import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:daiv/module/seva/data/explore_temple_model.dart' as model;
+import 'package:daiv/module/seva/data/models/explore_temple_model.dart' as model;
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class ExploreTempleDietyStateScreen extends StatefulWidget {

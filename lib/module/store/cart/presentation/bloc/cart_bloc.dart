@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:daiv/core/network/network_response_model.dart';
-import 'package:daiv/module/seva/data/verify_payment_model.dart';
+import 'package:daiv/module/seva/data/models/verify_payment_model.dart';
 import 'package:daiv/module/store/cart/data/model/add_to_cart_model.dart';
 import 'package:daiv/module/store/cart/data/model/cart_model.dart';
 import 'package:daiv/module/store/cart/data/model/order_model.dart';

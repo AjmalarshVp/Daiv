@@ -1,4 +1,4 @@
-import 'package:daiv/module/seva/data/seva_model.dart';
+import 'package:daiv/module/seva/data/models/seva_model.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:daiv/utils/shimmer/custom_shimmer_widget.dart';
@@ -6,8 +6,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../data/get_deiti_id.dart';
-import '../../data/get_temple_by_id.dart';
+import '../../data/models/get_deiti_id.dart';
+import '../../data/models/get_temple_by_id.dart';
 
 class SevaModuleWidget extends StatelessWidget {
   final GetTempleByIdContent item;

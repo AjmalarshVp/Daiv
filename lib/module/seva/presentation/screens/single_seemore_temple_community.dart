@@ -14,7 +14,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../community_screen/data/temple_image_view_screen_args.dart';
-import '../../data/single_temple_community_info_model.dart';
+import '../../data/models/single_temple_community_info_model.dart';
 import '../../domain/seva_repository_impl.dart';
 
 class SeemoreSingelTempleCommunity extends StatefulWidget {

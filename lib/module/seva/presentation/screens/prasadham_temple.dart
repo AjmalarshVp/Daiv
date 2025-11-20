@@ -1,9 +1,9 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/account_settings/presentation/screens/account_settings_screen.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
-import 'package:daiv/module/seva/data/new_details_screen_args.dart';
-import 'package:daiv/module/seva/data/prasadham_temple_screen_args.dart';
-import 'package:daiv/module/seva/data/temple_with_prasadhams_model.dart';
+import 'package:daiv/module/seva/data/args/new_details_screen_args.dart';
+import 'package:daiv/module/seva/data/args/prasadham_temple_screen_args.dart';
+import 'package:daiv/module/seva/data/models/temple_with_prasadhams_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_details_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_widgets.dart';
@@ -18,7 +18,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:daiv/module/seva/data/seva_model.dart';
+import 'package:daiv/module/seva/data/models/seva_model.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 import '../../../../utils/common_widgets/custom_border_widget.dart';

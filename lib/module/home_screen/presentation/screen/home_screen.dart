@@ -15,7 +15,7 @@ import 'package:daiv/module/home_screen/presentation/widgets/bottom_banner.dart'
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/ganesh_puja_card.dart';
 import 'package:daiv/module/seva/bloc/seva_bloc.dart';
-import 'package:daiv/module/seva/data/explore_temple_model.dart';
+import 'package:daiv/module/seva/data/models/explore_temple_model.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';

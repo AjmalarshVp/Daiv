@@ -10,7 +10,7 @@ import 'package:daiv/module/global_search/presentation/widgets/community_card.da
 import 'package:daiv/module/global_search/presentation/widgets/filter_by_category.dart';
 import 'package:daiv/module/global_search/presentation/widgets/music_card.dart';
 import 'package:daiv/module/global_search/presentation/widgets/seva_card.dart';
-import 'package:daiv/module/seva/data/explore_temple_model.dart'
+import 'package:daiv/module/seva/data/models/explore_temple_model.dart'
     show SevaContent;
 import 'package:daiv/module/seva/presentation/screens/all_explore_temple_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';

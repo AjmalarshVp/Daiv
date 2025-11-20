@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../data/donationcard_model.dart';
+import '../../data/models/donationcard_model.dart';
 
 class PaymentDetailsWidget extends StatelessWidget {
   final List<DonationCardModel> donations;

@@ -1,8 +1,8 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:daiv/module/favourites/presentation/widgets/productitem_widget.dart';
 import 'package:daiv/module/home_screen/presentation/widgets/create_temple.dart';
-import 'package:daiv/module/seva/data/details_args_screen.dart';
-import 'package:daiv/module/seva/data/new_details_screen_args.dart';
+import 'package:daiv/module/seva/data/args/details_args_screen.dart';
+import 'package:daiv/module/seva/data/args/new_details_screen_args.dart';
 import 'package:daiv/module/seva/presentation/args/add_seva_details_args.dart';
 import 'package:daiv/module/seva/presentation/screens/checkout_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';

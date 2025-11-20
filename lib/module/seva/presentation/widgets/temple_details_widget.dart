@@ -1,11 +1,11 @@
-import 'package:daiv/module/seva/data/temple_with_sevas_model.dart';
+import 'package:daiv/module/seva/data/models/temple_with_sevas_model.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../../../utils/constants/routes_name.dart';
-import '../../data/temple_details.dart';
-import 'package:daiv/module/seva/data/available_temple_item_model.dart';
+import '../../data/models/temple_details.dart';
+import 'package:daiv/module/seva/data/models/available_temple_item_model.dart';
 
 class TempleDetailsWidget extends StatelessWidget {
   final TempleWithSevasModel temple;

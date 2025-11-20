@@ -14,7 +14,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:table_calendar/table_calendar.dart';
 
-import '../../data/time_slot_model.dart';
+import '../../data/models/time_slot_model.dart';
 
 //
 // class SevaCalenderWidget extends StatefulWidget {

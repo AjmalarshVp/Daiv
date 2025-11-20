@@ -1,6 +1,6 @@
 import 'package:daiv/config/navigation_routes/router_config.dart';
-import 'package:daiv/module/seva/data/all_deity_model.dart' as deity;
-import 'package:daiv/module/seva/data/seva_model.dart';
+import 'package:daiv/module/seva/data/models/all_deity_model.dart' as deity;
+import 'package:daiv/module/seva/data/models/seva_model.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
