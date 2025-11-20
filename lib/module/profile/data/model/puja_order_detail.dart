@@ -6,6 +6,7 @@ class PujaOrderDetails {
   String? availabilityMode;
   String? pujaType;
   int? noOfMembers;
+  bool cancelled;
 
   DateTime? pujaStartDate;
   DateTime? pujaEndDate;
@@ -36,6 +37,7 @@ class PujaOrderDetails {
     this.specialPujaBookingStatues,
     this.bookingAddress,
     this.attendees,
+    required this.cancelled,
   });
 
   factory PujaOrderDetails.fromJson(Map<String, dynamic> json) =>
@@ -43,6 +45,7 @@ class PujaOrderDetails {
         bookingId: json["bookingId"],
         pujaParentId: json["pujaParentId"],
         pujaTitle: json["pujaTitle"],
+        cancelled: json["cancelled"],
         pujaThumbnail: json["pujaThumbnail"],
         availabilityMode: json["availabilityMode"],
         pujaType: json["pujaType"],
@@ -73,6 +76,7 @@ class PujaOrderDetails {
 
   Map<String, dynamic> toJson() => {
         "bookingId": bookingId,
+        "cancelled": cancelled,
         "pujaParentId": pujaParentId,
         "pujaTitle": pujaTitle,
         "pujaThumbnail": pujaThumbnail,

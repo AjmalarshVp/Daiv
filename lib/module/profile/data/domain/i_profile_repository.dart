@@ -53,4 +53,6 @@ abstract class IProfileRepository {
   Future<ProductOrderDetails> fetchProductOrderDetails(int id);
 
   Future<PujariBookedModel> fetchBookedPujariDetails(int id);
+
+  Future<bool> cancelPuja(int id);
 }

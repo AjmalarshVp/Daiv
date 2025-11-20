@@ -11,7 +11,7 @@ part 'product_details_state.dart';
 class ProductDetailsBloc
     extends Bloc<ProductDetailsEvent, ProductDetailsState> {
   final ProductDetailsApi productDetailsApi;
-  late final ProductDetailsModel response;
+  late ProductDetailsModel response;
 
   ProductDetailsBloc({required this.productDetailsApi})
       : super(InitialState()) {
@@ -33,8 +33,18 @@ class ProductDetailsBloc
               .ceil()
               .toString();
 
+      print(".........response..........fav........${response.favourite}");
+      print(".........response..........fav........${response.favourite}");
+      print(".........response..........fav........${response.favourite}");
+      print(".........response..........fav........${response.favourite}");
+      print(".........response..........fav........${response.favourite}");
+      emit(DetailsLoading());
       emit(ProductDetails(
-          details: response, showOff: showOff, off: off, images: images));
+          details: response,
+          showOff: showOff,
+          off: off,
+          images: images,
+          isFav: response.favourite ?? false));
     } on NetworkResponseModel catch (e) {
       emit(ProductDetailsError(errorMessage: e.message));
     }

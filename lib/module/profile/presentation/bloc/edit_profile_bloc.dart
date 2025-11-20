@@ -30,6 +30,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<FetchSevaOrderDetails>(_fetchSevaOrderDetails);
     on<GetBookedPujariDetails>(_getBookedPujariDetails);
     on<GetBookedPujaDetails>(_getBookedPujaDetails);
+    on<CancelPuja>(_cancelPuja);
   }
 
   Future<void> _onProfileEvent(
@@ -266,6 +267,15 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     try {
       final data = await profileRepository.fetchPujaOrderDetails(event.id);
       emit(BookedPujaDetailState(pujaDetails: data));
+    } catch (e) {
+      return;
+    }
+  }
+
+  Future<void> _cancelPuja(CancelPuja event, Emitter<ProfileState> emit) async {
+    try {
+      final data = await profileRepository.cancelPuja(event.id);
+      emit(CancelBookedPujaState(pujaStatus: data));
     } catch (e) {
       return;
     }

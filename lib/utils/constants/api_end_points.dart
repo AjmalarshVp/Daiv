@@ -216,4 +216,6 @@ class ApiEndPoints {
 
   static String fetchBookedPujariDetails(int id) =>
       'purohit/booking/booking/details/$id';
+
+  static String cancelPuja(int id) => 'specialPuja/user/refund/$id';
 }

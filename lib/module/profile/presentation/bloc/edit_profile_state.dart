@@ -203,6 +203,12 @@ class BookedPujaDetailState extends ProfileState {
   BookedPujaDetailState({required this.pujaDetails});
 }
 
+class CancelBookedPujaState extends ProfileState {
+  final bool pujaStatus;
+
+  CancelBookedPujaState({required this.pujaStatus});
+}
+
 class SevaDetailsError extends ProfileState {}
 
 class SevaDetailsLoading extends ProfileState {}

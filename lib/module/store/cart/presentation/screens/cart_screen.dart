@@ -174,7 +174,8 @@ class _CartScreenState extends State<CartScreen> {
                     },
                     onError: (_, text) {
                       if (mounted) {
-                        CustomSnackBar(message: text, context: context)
+                        CustomSnackBar(
+                                message: 'Payment Cancelled', context: context)
                             .showError();
                       }
                     },

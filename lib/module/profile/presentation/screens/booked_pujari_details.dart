@@ -5,13 +5,16 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../../../../utils/common_widgets/custom_button.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../data/domain/profile_repository_impl.dart';
 import '../bloc/edit_profile_bloc.dart';
 import '../bloc/edit_profile_event.dart';
 import '../bloc/edit_profile_state.dart';
 import '../widgets/action_button_widget.dart';
+import '../widgets/billing_card_widget.dart';
 
 class BookedPujariDetailsPage extends StatefulWidget {
   final int orderId;
@@ -74,6 +77,7 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
               child: BlocBuilder<ProfileBloc, ProfileState>(
                 builder: (context, state) {
                   if (state is BookedPujariDetailState) {
+                    print('${state.pujariDetails.contactNumber}');
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -104,8 +108,12 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
 
                         _buildSectionTitle('Puja Location'),
                         12.hGap,
-                        _buildLocationCard(context,
-                            state.pujariDetails.address ?? '', '99999999999'),
+                        _buildLocationCard(
+                            context,
+                            state.pujariDetails.address ?? '',
+                            state.pujariDetails.contactNumber ?? '',
+                            state.pujariDetails.purohitDetails?.mode ?? "",
+                            state.pujariDetails.meetingLink ?? ''),
 
                         24.hGap,
 
@@ -133,81 +141,32 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
                         ),
 
                         24.hGap,
-                        //
-                        //   // Billing Section
-                        //   _buildSectionTitle('Billing'),
-                        //   12.hGap,
-                        //   BillingCardWidget(
-                        //     pujariPrice: args.price,
-                        //     pujaItems: args.tax,
-                        //     tax: args.platformFee,
-                        //     couponDiscount: args.mudraSavings,
-                        //     mudraSavings: args.mudraSavings,
-                        //     platformFee: args.platformFee,
-                        //     totalAmount: args.totalAmount,
-                        //   ),
-                        //   // _buildBillingCard(),
-                        //
-                        //   24.hGap,
-                        //
-                        //   // Download Receipt Button
-                        //   CommonElevatedButton(
-                        //     width: MediaQuery.of(context).size.width,
-                        //     onPressed: () {
-                        //       // Handle download receipt
-                        //       context.push(
-                        //         Routes.pujariOrderDetailsScreen,
-                        //         extra: PujariOrderDetailsArgs(
-                        //           bannerImage:
-                        //               'https://images.unsplash.com/photo-1582735689369-4fe89db7114c?w=600',
-                        //           bannerDate: '16 Oct 2024',
-                        //           templeName: 'Shri Ayyappa Swamy Temple',
-                        //           sevaName: 'Darshanam Seva',
-                        //           endOfAdharshan: 'End of adharshan & darshans',
-                        //           sevaStatus: SevaStatus(
-                        //             sevaBooked: StatusItem(
-                        //               title: 'Seva Booked',
-                        //               date: 'Date: 16 Oct 2024',
-                        //               isCompleted: true,
-                        //             ),
-                        //             preparationDone: StatusItem(
-                        //               title: 'Preparation Done',
-                        //               date: 'Date: 16 Oct 2024',
-                        //               isCompleted: true,
-                        //             ),
-                        //             performed: StatusItem(
-                        //               title: 'Performed',
-                        //               date: null,
-                        //               isCompleted: false,
-                        //               hasVideo: false,
-                        //             ),
-                        //           ),
-                        //           yajamanaDetails: [
-                        //             YajamanaDetail(
-                        //                 label: 'Name', value: 'Chitra, Akila, NA'),
-                        //             YajamanaDetail(
-                        //                 label: 'Nakshatra', value: 'Ashwini, NA'),
-                        //             YajamanaDetail(
-                        //                 label: 'Name', value: 'Chitra, Leo, NA'),
-                        //             YajamanaDetail(
-                        //                 label: 'Name', value: 'Chitra, Leo, NA'),
-                        //           ],
-                        //           contact: '9012805357',
-                        //           billingDetails: BillingDetails(
-                        //             itemTotal: 1400,
-                        //             tax: 100,
-                        //             couponDiscount: 50,
-                        //             savingUsingMudra: 50,
-                        //             platformFee: 20,
-                        //             totalAmount: 1870,
-                        //           ),
-                        //         ),
-                        //       );
-                        //     },
-                        //     label: 'Download Receipt',
-                        //   ),
-                        //
-                        //   24.hGap,
+
+                        // Billing Section
+                        _buildSectionTitle('Billing'),
+                        12.hGap,
+                        BillingCardWidget(
+                          pujariPrice: state.pujariDetails.price ?? 0.0,
+                          pujaItems: 0,
+                          tax: state.pujariDetails.tax ?? 0.0,
+                          couponDiscount:
+                              state.pujariDetails.couponDiscount ?? 0.0,
+                          mudraSavings: state.pujariDetails.mudraSavings ?? 0.0,
+                          platformFee: state.pujariDetails.platformFee ?? 0.0,
+                          totalAmount: state.pujariDetails.totalAmount ?? 0.0,
+                        ),
+                        // _buildBillingCard(),
+
+                        24.hGap,
+
+                        // Download Receipt Button
+                        CommonElevatedButton(
+                          width: MediaQuery.of(context).size.width,
+                          onPressed: () {},
+                          label: 'Download Receipt',
+                        ),
+
+                        24.hGap,
                       ],
                     );
                   } else {
@@ -282,7 +241,8 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
     );
   }
 
-  Widget _buildLocationCard(BuildContext context, String address, String num) {
+  Widget _buildLocationCard(BuildContext context, String address, String num,
+      String mode, String link) {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.all(16.w),
@@ -294,13 +254,23 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            address,
-            style: const TextStyle(
-              fontSize: 14,
-              fontWeight: FontWeight.w400,
-              fontFamily: "Manrope",
-              color: Colors.black,
+          GestureDetector(
+            onTap: () async {
+              if (mode != 'ONLINE') {
+                final url = Uri.parse(link);
+                if (await canLaunchUrl(url)) {
+                  await launchUrl(url, mode: LaunchMode.externalApplication);
+                }
+              }
+            },
+            child: Text(
+              (mode != 'ONLINE') ? address : link,
+              style: const TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w400,
+                fontFamily: "Manrope",
+                color: Colors.black,
+              ),
             ),
           ),
           // 12.hGap,

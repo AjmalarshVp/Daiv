@@ -258,4 +258,15 @@ class ProfileRepository implements IProfileRepository {
 
     return data;
   }
+
+  @override
+  Future<bool> cancelPuja(int id) async {
+    final res =
+        await _networkService.post(endpoint: ApiEndPoints.cancelPuja(id));
+    if (res.error) {
+      throw res;
+    }
+
+    return res.body;
+  }
 }
