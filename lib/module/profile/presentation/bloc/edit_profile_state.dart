@@ -214,3 +214,5 @@ class SevaDetailsError extends ProfileState {}
 class SevaDetailsLoading extends ProfileState {}
 
 class ProductDetailsLoading extends ProfileState {}
+class EmailVerifiedState extends ProfileState {
+}

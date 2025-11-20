@@ -31,6 +31,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<GetBookedPujariDetails>(_getBookedPujariDetails);
     on<GetBookedPujaDetails>(_getBookedPujaDetails);
     on<CancelPuja>(_cancelPuja);
+    on<EmailVerified>(emailVerified);
   }
 
   Future<void> _onProfileEvent(
@@ -279,5 +280,12 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     } catch (e) {
       return;
     }
+  }
+
+  Future<void> emailVerified(
+      EmailVerified event, Emitter<ProfileState> emit) async {
+    final res = await profileRepository.emailVerified(event.value);
+
+    emit(EmailVerifiedState());
   }
 }

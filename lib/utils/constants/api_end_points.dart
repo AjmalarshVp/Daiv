@@ -183,6 +183,7 @@ class ApiEndPoints {
   static const bookSeva = "temple/user/order/seva";
   static String getOrderDetails = 'e-commerce/order/create';
   static String sevaListSearch = 'temple/search';
+  static String verifyEmail = 'auth/email/verified';
 
   static String bookDonation(int id) => 'temple/user/order/donate/$id';
 
@@ -217,4 +218,5 @@ class ApiEndPoints {
       'purohit/booking/booking/details/$id';
 
   static String cancelPuja(int id) => 'specialPuja/user/refund/$id';
+
 }
