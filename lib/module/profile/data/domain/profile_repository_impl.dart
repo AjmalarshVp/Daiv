@@ -130,6 +130,25 @@ class ProfileRepository implements IProfileRepository {
   }
 
   @override
+  Future<bool> emailVerified(String value) async {
+    print("......Value....$value");
+    print("..........$value");
+    print("..........$value");
+    try {
+      final response = await _networkService
+          .put(endpoint: ApiEndPoints.verifyEmail, data: {"verifyCode": value});
+
+      if (response.error) {
+        throw response;
+      } else {
+        return true;
+      }
+    } catch (e) {
+      return false;
+    }
+  }
+
+  @override
   Future<TotalCoinsModel> getTotalCoins() async {
     final res = await _networkService.get(
       endpoint: ApiEndPoints.getTotalCoins,
