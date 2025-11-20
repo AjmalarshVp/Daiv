@@ -98,6 +98,7 @@ class ApiEndPoints {
   static const eCommDeleteFavourite = "e-commerce/favourites/delete";
   static const eCommProductDetails = "e-commerce/product/details";
   static const eCommCategories = "e-commerce/product/category";
+  static const eCommGetSubCategories = "e-commerce/product/category/categories/dropdown";
 
   static String eCommSubCategories(int categoryId) =>
       'e-commerce/product/category/$categoryId/sub-categories';

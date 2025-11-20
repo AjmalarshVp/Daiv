@@ -24,3 +24,7 @@ class GetFilters extends SortAndFilterEvent {
 class ClearFilters extends SortAndFilterEvent {
   ClearFilters();
 }
+
+class GetFilterCategories extends SortAndFilterEvent {
+  GetFilterCategories();
+}

@@ -26,6 +26,11 @@ class Filters extends SortAndFilterState {
   List<Object> get props => [count];
 }
 
+class FilterSubCategories extends SortAndFilterState{
+  final List<Categories> categories;
+  FilterSubCategories({required this.categories});
+}
+
 class FilterError extends SortAndFilterState {
   final String errorMessage;
 
