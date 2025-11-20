@@ -210,3 +210,11 @@ class PaymentVerificationSevaState extends SevaState {
   @override
   List<Object> get props => [Random().nextDouble()];
 }
+
+
+class UserDonationsLoaded extends SevaState {
+  final List<Donations> donations;
+
+  UserDonationsLoaded({required this.donations});
+}
+class UserDonationsLoading extends SevaState {}

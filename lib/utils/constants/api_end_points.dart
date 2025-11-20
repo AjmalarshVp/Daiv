@@ -128,6 +128,7 @@ class ApiEndPoints {
   static const getSevaByItem = 'temple/get/seva/templates';
   static const getDonationByItem = 'temple/get/donation/templates';
   static const getStateByItem = 'temple/get/states';
+  static const getAllUserDonations = "temple/user/order/my/donations";
 
   static const eCommerceBanner = 'e-commerce/banner';
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
