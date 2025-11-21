@@ -1,2 +1,0 @@
-/Users/vishwajeetbharti/vectorstack/daiv_app/android/app/.cxx/RelWithDebInfo/6n1o2h1v/x86_64/CMakeFiles/edit_cache.dir
-/Users/vishwajeetbharti/vectorstack/daiv_app/android/app/.cxx/RelWithDebInfo/6n1o2h1v/x86_64/CMakeFiles/rebuild_cache.dir

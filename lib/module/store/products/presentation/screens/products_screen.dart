@@ -10,6 +10,7 @@ import 'package:daiv/module/store/products/domain/repositories/product_api_impl.
 import 'package:daiv/module/store/products/presentation/bloc/products/products_bloc.dart';
 import 'package:daiv/module/store/products/presentation/screens/arguments/products_screen_args.dart';
 import 'package:daiv/module/store/products/presentation/widgets/product_grids_widget.dart';
+import 'package:daiv/module/store/sort_and_filter/domain/repositories/sort_and_filter_api_impl.dart';
 import 'package:daiv/module/store/sort_and_filter/presentation/bloc/sort_and_filter/sort_and_filter_bloc.dart';
 import 'package:daiv/module/store/sort_and_filter/presentation/screens/store_filter_screen.dart';
 import 'package:daiv/module/store/sort_and_filter/presentation/widgets/store_sort_filter_widget.dart';
@@ -104,7 +105,7 @@ class _ProductsScreenState extends State<ProductsScreen>
             BlocProvider(
               create: (BuildContext context) => productsBloc,
             ),
-            BlocProvider(create: (BuildContext context) => SortAndFilterBloc()),
+            BlocProvider(create: (BuildContext context) => SortAndFilterBloc(sortAndFilterApi: SortAndFilterApiImpl())),
             BlocProvider(
                 create: (BuildContext context) =>
                     FavouriteBloc(favouriteApi: FavouriteApiImpl())),
