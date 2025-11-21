@@ -671,44 +671,101 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                           ),
                                           const Spacer(),
                                           ValueListenableBuilder(
-                                              valueListenable: emailVerified,
-                                              builder:
-                                                  (context, isVerified, _) {
-                                                if (effect1.value == 1 &&
-                                                    isVerified) {
-                                                  return GestureDetector(
-                                                    onTap: () {
-                                                      profileBloc.add(
-                                                        VerifyEmailEvent(),
-                                                      );
-                                                    },
-                                                    child: Padding(
-                                                      padding:
-                                                          const EdgeInsets.only(
-                                                              right: 8.0),
-                                                      child: TextWidget(
-                                                        textContent:
-                                                            appLocalization
-                                                                .verify,
-                                                        tStyle: themeData
-                                                            .extension<
-                                                                TextStyleThemeExtension>()!
-                                                            .semiBold12!
-                                                            .copyWith(
-                                                                color: const Color(
+                                            valueListenable: emailVerified,
+                                            builder: (context, isVerified, _) {
+                                              // NOT VERIFIED → Show Verify button
+                                              if (isVerified) {
+                                                return GestureDetector(
+                                                  onTap: () {
+                                                    profileBloc.add(
+                                                        VerifyEmailEvent());
+                                                  },
+                                                  child: Padding(
+                                                    padding:
+                                                        const EdgeInsets.only(
+                                                            right: 8.0),
+                                                    child: TextWidget(
+                                                      textContent:
+                                                          appLocalization
+                                                              .verify,
+                                                      tStyle: themeData
+                                                          .extension<
+                                                              TextStyleThemeExtension>()!
+                                                          .semiBold12!
+                                                          .copyWith(
+                                                            color: const Color(
+                                                                0xff8C5E26),
+                                                            decoration:
+                                                                TextDecoration
+                                                                    .underline,
+                                                            decorationColor:
+                                                                const Color(
                                                                     0xff8C5E26),
-                                                                decoration:
-                                                                    TextDecoration
-                                                                        .underline,
-                                                                decorationColor:
-                                                                    const Color(
-                                                                        0xff8C5E26)),
-                                                      ),
+                                                          ),
                                                     ),
-                                                  );
-                                                }
-                                                return const SizedBox(width: 5);
-                                              })
+                                                  ),
+                                                );
+                                              }
+
+                                              // VERIFIED → Show Verified label
+                                              return Padding(
+                                                padding: const EdgeInsets.only(
+                                                    right: 8.0),
+                                                child: TextWidget(
+                                                  textContent: "Verified",
+                                                  // Make sure this key exists
+                                                  tStyle: themeData
+                                                      .extension<
+                                                          TextStyleThemeExtension>()!
+                                                      .semiBold12!
+                                                      .copyWith(
+                                                        color: const Color(
+                                                            0xff8C5E26),
+                                                      ),
+                                                ),
+                                              );
+                                            },
+                                          )
+
+                                          // ValueListenableBuilder(
+                                          //     valueListenable: emailVerified,
+                                          //     builder:
+                                          //         (context, isVerified, _) {
+                                          //       if (effect1.value == 1 &&
+                                          //           isVerified) {
+                                          //         return GestureDetector(
+                                          //           onTap: () {
+                                          //             profileBloc.add(
+                                          //               VerifyEmailEvent(),
+                                          //             );
+                                          //           },
+                                          //           child: Padding(
+                                          //             padding:
+                                          //                 const EdgeInsets.only(
+                                          //                     right: 8.0),
+                                          //             child: TextWidget(
+                                          //               textContent:
+                                          //                   appLocalization
+                                          //                       .verify,
+                                          //               tStyle: themeData
+                                          //                   .extension<
+                                          //                       TextStyleThemeExtension>()!
+                                          //                   .semiBold12!
+                                          //                   .copyWith(
+                                          //                       color: const Color(
+                                          //                           0xff8C5E26),
+                                          //                       decoration:
+                                          //                           TextDecoration
+                                          //                               .underline,
+                                          //                       decorationColor:
+                                          //                           const Color(
+                                          //                               0xff8C5E26)),
+                                          //             ),
+                                          //           ),
+                                          //         );
+                                          //       }
+                                          //       return const SizedBox(width: 5);
+                                          //     })
                                         ],
                                       ),
                                     ],

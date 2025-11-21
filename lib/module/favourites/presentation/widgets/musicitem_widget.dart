@@ -69,13 +69,17 @@ class MusicItemWidget extends StatelessWidget {
             final musicItem = musicItems[index];
             return GestureDetector(
               onTap: () {
-                context.push(
-                  Routes.songPlayerScreen,
-                  extra: SongPLayerArguments(
-                    index: index,
-                    songs: musicItems,
-                  ),
-                );
+                context
+                    .push(
+                      Routes.songPlayerScreen,
+                      extra: SongPLayerArguments(
+                        index: index,
+                        songs: musicItems,
+                      ),
+                    )
+                    .whenComplete(
+                      () => onBack.call(),
+                    );
               },
               child: Padding(
                 padding: EdgeInsets.only(bottom: 8.h),

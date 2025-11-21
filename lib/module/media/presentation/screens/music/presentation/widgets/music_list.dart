@@ -60,10 +60,7 @@ class _MusicListState extends State<MusicList> {
 
   @override
   Widget build(BuildContext context) {
-    print("..First..........${widget.musicData.length}");
-    print('sanjay---------');
-    print(widget.musicData);
-    print(widget.musicData[0].songImage.filePath);
+
     final appLocalizations = AppLocalizations.of(context)!;
     return BlocProvider.value(
       value: musicBloc,
