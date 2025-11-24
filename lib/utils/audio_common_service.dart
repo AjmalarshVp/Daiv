@@ -131,6 +131,9 @@ class AudioPlayerService {
   Future<void> nextSong() async {
     if (_audioPlayer.hasNext) {
       await _audioPlayer.seekToNext();
+      if(!_audioPlayer.playing){
+        _audioPlayer.play();
+      }
     }
   }
 
@@ -138,6 +141,9 @@ class AudioPlayerService {
   Future<void> prevSong() async {
     if (_audioPlayer.hasPrevious) {
       await _audioPlayer.seekToPrevious();
+      if(!_audioPlayer.playing){
+        _audioPlayer.play();
+      }
     }
   }
 
