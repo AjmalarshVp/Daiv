@@ -310,7 +310,7 @@ class _SingleExploreTempleScreenState extends State<SingleExploreTempleScreen>
                               CustomSvgIcons(icon: SvgIcons.location_icon),
                               12.wGap,
                               Expanded(
-                                child: Row(
+                                child: Wrap(
                                   children: [
                                     Text(
                                       widget.temple.address ?? '',
