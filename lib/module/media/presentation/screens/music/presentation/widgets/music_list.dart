@@ -60,10 +60,7 @@ class _MusicListState extends State<MusicList> {
 
   @override
   Widget build(BuildContext context) {
-    print("..First..........$isFavList");
-    print('sanjay---------');
-    print(widget.musicData);
-    print(widget.musicData[0].songImage.filePath);
+
     final appLocalizations = AppLocalizations.of(context)!;
     return BlocProvider.value(
       value: musicBloc,
@@ -71,7 +68,7 @@ class _MusicListState extends State<MusicList> {
         child: Column(
           mainAxisSize: MainAxisSize.min, // <- Important!
           children: [
-            Padding(
+          widget.musicData !=[]?  Padding(
               padding: const EdgeInsets.all(16.0),
               child: ListView.builder(
                 shrinkWrap: true, // <- Important!
@@ -81,7 +78,7 @@ class _MusicListState extends State<MusicList> {
                 itemBuilder: (context, index) {
                   final music = widget.musicData[index];
                   final album = artist.Content;
-                  return GestureDetector(
+                  return  GestureDetector(
                     onTap: () {
                       print("try to playing song");
                       print('--------music data------');
@@ -232,10 +229,10 @@ class _MusicListState extends State<MusicList> {
                         ],
                       ),
                     ),
-                  );
+                  ) ;
                 },
               ),
-            ),
+            ):SizedBox(),
           ],
         ),
       ),

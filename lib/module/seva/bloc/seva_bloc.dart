@@ -22,6 +22,7 @@ import '../../store/cart/data/model/order_model.dart';
 import '../../store/cart/data/model/payment_verify_model.dart';
 import '../data/get_deiti_id.dart';
 import '../data/get_temple_by_id.dart';
+import '../data/my_donations_model.dart';
 import '../data/seva_cart.dart';
 import '../data/single_temple_community_info_model.dart';
 import '../data/verify_payment_model.dart';
@@ -42,7 +43,7 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
     on<GetSevaByTempleEvent>(_getSevaByTempleEvent);
     on<GetAllDietyEvent>(_getAllPrasadhamEvent);
     on<GetPrasadhamByTempleEvent>(_getPrasadhamByTempleEvent);
-    // on<GetAllDonationsEvent>(_getAllDonationsEvent);
+    on<GetUserDonations>(_getAllDonationsEvent);
     on<OrderSevaEvent>(_orderSevaEvent);
     on<OrderPrasadhamEvent>(_orderPrasadhamEvent);
     on<GetDonationByTempleEvent>(_getDonationByTempleEvent);
@@ -435,6 +436,17 @@ class SevaBloc extends Bloc<SevaEvent, SevaState> {
       emit(PaymentVerificationSevaState(data: res));
     } catch (e) {
       emit(PaymentErrorStateSeva(data: e.toString()));
+    }
+  }
+
+  _getAllDonationsEvent(GetUserDonations event,emit)async{
+    try {
+      emit(UserDonationsLoading());
+      MyDonationModel res = await repository.getAllUserDonation();
+      print("Verfify payment: "+res.toString());
+       emit(UserDonationsLoaded(donations:res.content ?? []));
+    } catch (e) {
+       emit(PaymentErrorStateSeva(data: e.toString()));
     }
   }
 }

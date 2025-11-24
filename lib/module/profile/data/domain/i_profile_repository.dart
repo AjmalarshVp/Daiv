@@ -55,4 +55,5 @@ abstract class IProfileRepository {
   Future<PujariBookedModel> fetchBookedPujariDetails(int id);
 
   Future<bool> cancelPuja(int id);
+  Future<void> emailVerified(String value);
 }

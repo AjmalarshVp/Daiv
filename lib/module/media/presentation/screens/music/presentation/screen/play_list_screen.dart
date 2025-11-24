@@ -12,6 +12,7 @@ import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/common_widgets/custom_text_widget.dart';
+import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -183,12 +184,16 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                                             padding: const EdgeInsets.all(10.0),
                                             child: Container(
                                               width: 343.h,
-                                              height:67.w,
+                                              height: 67.w,
                                               // padding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 12.0.h),
                                               decoration: BoxDecoration(
                                                 color: Colors.white,
-                                                borderRadius: BorderRadius.circular(12),
-                                                border: Border.all(width:1,color: Colors.grey.shade300),
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                                border: Border.all(
+                                                    width: 1,
+                                                    color:
+                                                        Colors.grey.shade300),
                                                 // boxShadow: [
                                                 //   BoxShadow(
                                                 //     color: Colors.grey.withOpacity(0.3),
@@ -199,24 +204,51 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                                                 // ],
                                               ),
                                               child: Padding(
-                                                padding:
-                                                     EdgeInsets.all(10.0.w),
+                                                padding: EdgeInsets.all(10.0.w),
                                                 child: Row(
                                                   children: [
-                                                    Container(
-                                                      height: 51.h,
-                                                      width: 51.h,
-                                                      decoration:  BoxDecoration(
-                                                          borderRadius: BorderRadius.circular(8),
-                                                          image: DecorationImage(
-                                                              image: NetworkImage(
-                                                                  playlist[
-                                                                  index]
-                                                                      .songs![index].songImage?.filePath ??   "https://www.savisingingactor.com/wp-content/uploads/2014/08/musicnotes-thumb-400x400-335656.jpg"),
-                                                              fit: BoxFit
-                                                                  .fill)
-                                                      ),
-                                                    ),
+                                                    (playlist[index].songs !=
+                                                                null &&
+                                                            playlist[index]
+                                                                .songs!
+                                                                .isNotEmpty &&
+                                                            playlist[index]
+                                                                    .songs!
+                                                                    .first
+                                                                    .songImage
+                                                                    ?.filePath !=
+                                                                null)
+                                                        ? Container(
+                                                            height: 51.h,
+                                                            width: 51.h,
+                                                            decoration:
+                                                                BoxDecoration(
+                                                                    borderRadius:
+                                                                        BorderRadius
+                                                                            .circular(
+                                                                                8),
+                                                                    image:
+                                                                        DecorationImage(
+                                                                      image: (playlist[index].songs != null &&
+                                                                              playlist[index].songs!.isNotEmpty &&
+                                                                              playlist[index].songs!.first.songImage?.filePath != null)
+                                                                          ? NetworkImage(
+                                                                              playlist[index].songs!.first.songImage!.filePath!,
+                                                                            )
+                                                                          : const AssetImage(AssetsPath.music_image) as ImageProvider,
+                                                                      fit: BoxFit
+                                                                          .fill,
+                                                                    )),
+                                                          )
+                                                        : Container(
+                                                            height: 51.h,
+                                                            width: 51.h,
+                                                            child:
+                                                                CustomSvgIcons(
+                                                              icon: SvgIcons
+                                                                  .musicIcon,
+                                                              height: 30,
+                                                            )),
                                                     10.wGap,
                                                     Column(
                                                       crossAxisAlignment:
@@ -293,7 +325,7 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                 children: [
                   TextWidget(
                     textContent: appLocalizations.giveYourPlaylistName,
-                    tStyle: TextStyle(fontSize: 15),
+                    tStyle: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),
                   ),
                   Container(
                     height: 60.h,

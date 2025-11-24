@@ -243,14 +243,16 @@ class MainTabState extends State<MainTab> with TickerProviderStateMixin {
             BlocListener<MainTabBloc, MainBlocState>(
               listener: (context, state) {
                 if (state is RouteByDeepLinkState) {
+                  print("........${state.extra}");
+                  print("........${state.path}");
                   while (context.canPop()) {
                     context.pop();
                   }
-                  if(state.path == 'reelScreen'){
+                  if (state.path == 'reelScreen') {
                     _motionTabBarController.animateTo(2);
                   } else if (state.extra == '') {
                     context.push(state.path);
-                  }  else {
+                  } else {
                     context.push(state.path, extra: state.extra);
                   }
                 }

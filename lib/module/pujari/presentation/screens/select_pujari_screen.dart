@@ -174,77 +174,77 @@ class SelectPujariScreenState extends State<SelectPujariScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
-          _buildActionButton("Sort", SvgIcons.sortingIcon, () {
-            _showCustomBottomSheet(
-                context,
-                MediaQuery.of(context).size.height / 2 - 60,
-                ListView.builder(
-                  itemCount: sortingValue.length,
-                  itemBuilder: (context, index) => ListTile(
-                    leading: Container(
-                      height: 20,
-                      width: 20,
-                      decoration: BoxDecoration(
-                        border: Border.all(color: const Color(0xffcd9738)),
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        selectedIndex == index ? Icons.circle : null,
-                        color: const Color(0xffcd9738),
-                        size: 15,
-                      ),
-                    ),
-                    title: Text(sortingValue[index]),
-                    onTap: () {
-                      _bloc = PujariBloc(PujariRepoImpl())
-                        ..add(
-                          GetFilteredPujari(
-                              caste: widget.args.caste,
-                              mode: widget.args.mode,
-                              state: widget.args.state,
-                              date: widget.args.date,
-                              subCategoryId: widget.args.subCategory),
-                        );
-
-                      setState(() {
-                        selectedIndex = index;
-                      });
-                      context.pop();
-                      print("..1......$selectedIndex");
-                    },
-                  ),
-                ),
-                // PujariSortWidget(
-                //   selectedIndex: selectedIndex,
-                // ),
-                true);
-          }),
-          Container(
-            height: 30,
-            width: 2,
-            color: Colors.grey.shade300,
-          ),
-          _buildActionButton("Filter", SvgIcons.filterIcon, () {
-            _showCustomBottomSheet(context, MediaQuery.of(context).size.height,
-                PujariFilterWidget(
-              onApply: (filters) {
-                _bloc = PujariBloc(PujariRepoImpl())
-                  ..add(
-                    GetFilteredPujari(
-                        caste: widget.args.caste,
-                        mode: widget.args.mode,
-                        state: widget.args.state,
-                        date: widget.args.date,
-                        subCategoryId: widget.args.subCategory),
-                  );
-              },
-            ), false);
-          }),
-        ],
-      ),
+      // bottomNavigationBar: Row(
+      //   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      //   children: [
+      //     _buildActionButton("Sort", SvgIcons.sortingIcon, () {
+      //       _showCustomBottomSheet(
+      //           context,
+      //           MediaQuery.of(context).size.height / 2 - 60,
+      //           ListView.builder(
+      //             itemCount: sortingValue.length,
+      //             itemBuilder: (context, index) => ListTile(
+      //               leading: Container(
+      //                 height: 20,
+      //                 width: 20,
+      //                 decoration: BoxDecoration(
+      //                   border: Border.all(color: const Color(0xffcd9738)),
+      //                   shape: BoxShape.circle,
+      //                 ),
+      //                 child: Icon(
+      //                   selectedIndex == index ? Icons.circle : null,
+      //                   color: const Color(0xffcd9738),
+      //                   size: 15,
+      //                 ),
+      //               ),
+      //               title: Text(sortingValue[index]),
+      //               onTap: () {
+      //                 _bloc = PujariBloc(PujariRepoImpl())
+      //                   ..add(
+      //                     GetFilteredPujari(
+      //                         caste: widget.args.caste,
+      //                         mode: widget.args.mode,
+      //                         state: widget.args.state,
+      //                         date: widget.args.date,
+      //                         subCategoryId: widget.args.subCategory),
+      //                   );
+      //
+      //                 setState(() {
+      //                   selectedIndex = index;
+      //                 });
+      //                 context.pop();
+      //                 print("..1......$selectedIndex");
+      //               },
+      //             ),
+      //           ),
+      //           // PujariSortWidget(
+      //           //   selectedIndex: selectedIndex,
+      //           // ),
+      //           true);
+      //     }),
+      //     Container(
+      //       height: 30,
+      //       width: 2,
+      //       color: Colors.grey.shade300,
+      //     ),
+      //     _buildActionButton("Filter", SvgIcons.filterIcon, () {
+      //       _showCustomBottomSheet(context, MediaQuery.of(context).size.height,
+      //           PujariFilterWidget(
+      //         onApply: (filters) {
+      //           _bloc = PujariBloc(PujariRepoImpl())
+      //             ..add(
+      //               GetFilteredPujari(
+      //                   caste: widget.args.caste,
+      //                   mode: widget.args.mode,
+      //                   state: widget.args.state,
+      //                   date: widget.args.date,
+      //                   subCategoryId: widget.args.subCategory),
+      //             );
+      //         },
+      //       ), false);
+      //     }),
+      //   ],
+      // ),
       // const FilterWidget(),
     );
   }

@@ -39,6 +39,33 @@ class _SongPlayerState extends State<SongPlayer>
   void initState() {
     super.initState();
 
+    // _controller = AnimationController(
+    //   duration: const Duration(seconds: 3),
+    //   vsync: this,
+    // );
+    //
+    // _controller.repeat();
+    //
+    // // Initialize index with default value
+    // index = ValueNotifier<int>(
+    //     widget.songs.index ?? 0); // Ensure default value if index is null
+    //
+    // // Wait for asynchronous tasks like playing the song
+    // for (var song in widget.songs.songs) {
+    //   songUrls.add(song.songAudio?.filePath ?? "");
+    // }
+    //
+    // _service
+    //     .playAudio(AudioArguments(
+    //         songsUrl: songUrls,
+    //         index: widget.songs.index,
+    //         onEnd: (int num) {
+    //           index.value = num;
+    //         }))
+    //     .then((val) {
+    //   // Update the state that the song is playing
+    //   isPlaying.value = true;
+    // }).catchError((error) {});
     _controller = AnimationController(
       duration: const Duration(seconds: 3),
       vsync: this,
@@ -46,9 +73,8 @@ class _SongPlayerState extends State<SongPlayer>
 
     _controller.repeat();
 
-    // Initialize index with default value
-    index = ValueNotifier<int>(
-        widget.songs.index ?? 0); // Ensure default value if index is null
+    // 1. Initialise the local index ValueNotifier to listen to the service's index controller
+    index = _service.intStreamController;
 
     // Wait for asynchronous tasks like playing the song
     for (var song in widget.songs.songs) {
@@ -56,12 +82,9 @@ class _SongPlayerState extends State<SongPlayer>
     }
 
     _service
-        .playAudio(AudioArguments(
-            songsUrl: songUrls,
-            index: widget.songs.index,
-            onEnd: (int num) {
-              index.value = num;
-            }))
+        .playAudio(
+      // 2. Removed the onEnd callback from AudioArguments
+        AudioArguments(songsUrl: songUrls, index: widget.songs.index))
         .then((val) {
       // Update the state that the song is playing
       isPlaying.value = true;
@@ -70,7 +93,7 @@ class _SongPlayerState extends State<SongPlayer>
 
   @override
   void dispose() {
-    _controller.dispose();
+     _controller.dispose();
     _service.stopAudio();
     super.dispose();
   }
@@ -92,7 +115,7 @@ class _SongPlayerState extends State<SongPlayer>
     return CustomScaffold(
       appBar: CustomAppBar(
         title: appLocalizations.nowPlaying,
-        favIcon: true,
+        favIcon: false,
         notificationIcon: true,
         searchIcon: true,
       ),
@@ -230,9 +253,12 @@ class _SongPlayerState extends State<SongPlayer>
                                           icon: SvgIcons.shuffleIcon,
                                           color: val ? Colors.red : null,
                                           onTap: () {
-                                            isShufflePlaying.value =
-                                                !isShufflePlaying.value;
-                                            _service.shuffleAudio();
+                                            // isShufflePlaying.value =
+                                            //     !isShufflePlaying.value;
+                                            // _service.shuffleAudio();
+                                            isShufflePlaying.value = !isShufflePlaying.value;
+                                            // Updated to pass the boolean state
+                                            _service.shuffleAudio(isShufflePlaying.value);
                                           },
                                         );
                                       }),
@@ -241,27 +267,32 @@ class _SongPlayerState extends State<SongPlayer>
                                     width: 20.w,
                                     icon: SvgIcons.backWardIcon,
                                     onTap: () {
-                                      if (index.value > 0) {
-                                        index.value = index.value - 1;
-
-                                        _service.prevSong().then((val) {
-                                          isPlaying.value = true;
-                                        });
-                                      } else {
-                                        _service
-                                            .playAudio(
-                                              AudioArguments(
-                                                songsUrl: songUrls,
-                                                index: index.value,
-                                                onEnd: (int num) {
-                                                  index.value = num;
-                                                },
-                                              ),
-                                            )
-                                            .then(
-                                              (v) => isPlaying.value = true,
-                                            );
-                                      }
+                                      // Call the service's prevSong which uses the native seekToPrevious
+                                      _service.prevSong().then((val) {
+                                        // No need to manually update index or check bounds here
+                                        isPlaying.value = true;
+                                      });
+                                      // if (index.value > 0) {
+                                      //   index.value = index.value - 1;
+                                      //
+                                      //   _service.prevSong().then((val) {
+                                      //     isPlaying.value = true;
+                                      //   });
+                                      // } else {
+                                      //   _service
+                                      //       .playAudio(
+                                      //         AudioArguments(
+                                      //           songsUrl: songUrls,
+                                      //           index: index.value,
+                                      //           onEnd: (int num) {
+                                      //             index.value = num;
+                                      //           },
+                                      //         ),
+                                      //       )
+                                      //       .then(
+                                      //         (v) => isPlaying.value = true,
+                                      //       );
+                                      // }
                                     },
                                   ),
                                   ValueListenableBuilder(
@@ -311,32 +342,38 @@ class _SongPlayerState extends State<SongPlayer>
                                       height: 20.h,
                                       width: 20.w,
                                       icon: SvgIcons.forwardIcon,
-                                      onTap: index.value + 1 ==
-                                              widget.songs.songs.length
-                                          ? () {
-                                              _service
-                                                  .playAudio(
-                                                    AudioArguments(
-                                                      songsUrl: songUrls,
-                                                      index: index.value,
-                                                      onEnd: (int num) {
-                                                        index.value = num;
-                                                      },
-                                                    ),
-                                                  )
-                                                  .then((v) =>
-                                                      isPlaying.value = true);
-                                            }
-                                          : () {
-                                              if (index.value <
-                                                  widget.songs.songs.length) {
-                                                index.value = index.value + 1;
-
-                                                _service.nextSong().then((val) {
-                                                  isPlaying.value = true;
-                                                });
-                                              }
-                                            },
+                                      onTap:(){
+                                        _service.nextSong().then((val) {
+                                          // No need to manually update index or check bounds here
+                                          isPlaying.value = true;
+                                        });
+                                      }
+                                      // index.value + 1 ==
+                                      //         widget.songs.songs.length
+                                      //     ? () {
+                                      //         _service
+                                      //             .playAudio(
+                                      //               AudioArguments(
+                                      //                 songsUrl: songUrls,
+                                      //                 index: index.value,
+                                      //                 onEnd: (int num) {
+                                      //                   index.value = num;
+                                      //                 },
+                                      //               ),
+                                      //             )
+                                      //             .then((v) =>
+                                      //                 isPlaying.value = true);
+                                      //       }
+                                      //     : () {
+                                      //         if (index.value <
+                                      //             widget.songs.songs.length) {
+                                      //           index.value = index.value + 1;
+                                      //
+                                      //           _service.nextSong().then((val) {
+                                      //             isPlaying.value = true;
+                                      //           });
+                                      //         }
+                                      //       },
                                     ),
                                   ),
                                   ValueListenableBuilder(
@@ -348,10 +385,13 @@ class _SongPlayerState extends State<SongPlayer>
                                           icon: SvgIcons.repeatIcon,
                                           color: val ? Colors.red : null,
                                           onTap: () {
-                                            isRepeatPlaying.value =
-                                                !isRepeatPlaying.value;
-                                            _service.repeatAudio(
-                                                isRepeatPlaying.value);
+                                            // isRepeatPlaying.value =
+                                            //     !isRepeatPlaying.value;
+                                            // _service.repeatAudio(
+                                            //     isRepeatPlaying.value);
+                                            isRepeatPlaying.value = !isRepeatPlaying.value;
+                                            // Updated to pass the boolean state
+                                            _service.repeatAudio(isRepeatPlaying.value);
                                           },
                                         );
                                       }),

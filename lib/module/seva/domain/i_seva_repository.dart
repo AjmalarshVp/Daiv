@@ -17,6 +17,7 @@ import '../../store/cart/data/model/order_model.dart';
 import '../../store/cart/data/model/payment_verify_model.dart';
 import '../data/get_deiti_id.dart';
 import '../data/get_temple_by_id.dart';
+import '../data/my_donations_model.dart';
 import '../data/seva_cart.dart';
 import '../data/single_temple_community_info_model.dart';
 
@@ -102,4 +103,6 @@ abstract interface class ISevaRepository {
       int cartId, int hundiAmound, bool isRedeemed);
 
   Future<VerifyPaymentModel> verifyPayment(String orderId);
+
+  Future<MyDonationModel> getAllUserDonation();
 }

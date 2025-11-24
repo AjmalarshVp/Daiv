@@ -6,6 +6,7 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 part 'main_tab_event.dart';
+
 part 'main_tab_state.dart';
 
 class MainTabBloc extends Bloc<MainTabEvent, MainBlocState> {
@@ -25,6 +26,8 @@ class MainTabBloc extends Bloc<MainTabEvent, MainBlocState> {
             {
               path = Routes.profileLandingPage;
               query = event.data.queryParameters['token'] ?? '';
+              print("...........deepLinkquery....$query");
+              print("...........deepLinkquery....$query");
             }
             break;
           case 'reelScreen':
@@ -40,10 +43,12 @@ class MainTabBloc extends Bloc<MainTabEvent, MainBlocState> {
             break;
         }
         if (path.isNotEmpty) {
-          emit(RouteByDeepLinkState(
-            path: path,
-            extra: query,
-          ),);
+          emit(
+            RouteByDeepLinkState(
+              path: path,
+              extra: query,
+            ),
+          );
         }
       }
     }

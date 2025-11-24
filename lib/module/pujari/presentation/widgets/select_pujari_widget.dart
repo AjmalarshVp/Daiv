@@ -100,7 +100,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                 selectedPreference: selectedPreference,
                 getPujariCart: state.data,
                 dateTime: isoDateTime,
-                isOnline: widget.mode == "OFFLINE",
+                isOnline: widget.mode.toLowerCase() == "ONLINE".toLowerCase(),
               ),
             );
           }
