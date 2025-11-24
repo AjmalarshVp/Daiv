@@ -1,12 +1,12 @@
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/constants/routes_name.dart';
 import 'logout_dailog.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class HamburgerMenu {
   static void show(BuildContext context) {
