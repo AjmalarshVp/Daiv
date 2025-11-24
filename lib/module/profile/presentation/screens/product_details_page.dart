@@ -2,6 +2,8 @@ import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/module/tax_invoice/product_tax_screen.dart';
+import 'package:daiv/utils/common_widgets/custom_button.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -267,21 +269,24 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       ),
 
                       const SizedBox(height: 20),
-                      ElevatedButton(
-                        style: ElevatedButton.styleFrom(
-                            minimumSize: const Size(double.infinity, 48),
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10)),
-                            backgroundColor: Colors.deepOrange),
+                      CommonElevatedButton(
+                        label: 'Download Receipt',
                         onPressed: () async {
-                          final pdf = await generateProductPdf(state.details);
-                          await saveProductPdfToDownloads(pdf);
+                          final pdf =
+                              await generateProductPdf(state.details.invoices);
+                          await saveProductPdfToDownloads(pdf).then((onValue) {
+                            if (onValue) {
+                              CustomSnackBar(
+                                      message: 'Invoice Download',
+                                      context: context)
+                                  .showSuccess();
+                            } else {
+                              CustomSnackBar(message: 'Error', context: context)
+                                  .showSuccess();
+                            }
+                          });
                         },
-                        child: const Text(
-                          "Download Receipt",
-                          style: TextStyle(color: Colors.white),
-                        ),
-                      )
+                      ),
                     ],
                   ),
                 );
