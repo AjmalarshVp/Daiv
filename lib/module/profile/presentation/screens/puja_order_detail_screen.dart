@@ -6,6 +6,7 @@ import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -70,7 +71,26 @@ class _PujaOrderDetailScreenState extends State<PujaOrderDetailScreen> {
             padding: const EdgeInsets.all(16.0),
             child: BlocProvider(
               create: (context) => profileBloc,
-              child: BlocBuilder<ProfileBloc, ProfileState>(
+              child: BlocConsumer<ProfileBloc, ProfileState>(
+                buildWhen: (pre, cur) {
+                  return (cur is BookedPujaDetailState);
+                },
+                listenWhen: (pre, cur) {
+                  return (cur is CancelBookedPujaState);
+                },
+                listener: (context, state) {
+                  if (state is CancelBookedPujaState) {
+                    if (state.pujaStatus) {
+                      CustomSnackBar(
+                              message: 'Booking cancelled', context: context)
+                          .showSuccess();
+                      profileBloc.add(GetBookedPujaDetails(id: widget.orderId));
+                    } else {
+                      CustomSnackBar(message: 'Not cancelled', context: context)
+                          .showWarning();
+                    }
+                  }
+                },
                 builder: (context, state) {
                   if (state is BookedPujaDetailState) {
                     return Column(
@@ -89,7 +109,9 @@ class _PujaOrderDetailScreenState extends State<PujaOrderDetailScreen> {
                         20.hGap,
 
                         // Shipping Address
-                        _buildShippingAddress(state.pujaDetails),
+                        if (state.pujaDetails.bookingAddress != null &&
+                            state.pujaDetails.bookingAddress != '')
+                          _buildShippingAddress(state.pujaDetails),
                         20.hGap,
 
                         // User Details
@@ -97,7 +119,8 @@ class _PujaOrderDetailScreenState extends State<PujaOrderDetailScreen> {
                         20.hGap,
 
                         // Call and Booking Button
-                        _buildCallAndBookingButton(),
+                        if (!state.pujaDetails.cancelled)
+                          _buildCallAndBookingButton(state.pujaDetails),
                         16.hGap,
 
                         const Center(
@@ -113,7 +136,8 @@ class _PujaOrderDetailScreenState extends State<PujaOrderDetailScreen> {
                         30.hGap,
 
                         // Download Invoice Button
-                        _buildDownloadInvoiceButton(context),
+                        if (!state.pujaDetails.cancelled)
+                          _buildDownloadInvoiceButton(context),
                         30.hGap,
                       ],
                     );
@@ -311,15 +335,23 @@ class _PujaOrderDetailScreenState extends State<PujaOrderDetailScreen> {
             'Date:${DateFormat("dd-MM-yyyy").format(data.bookingDate ?? DateTime.now())}',
             data.specialPujaBookingStatues?.first.currentStatus ?? false,
             false),
-        _buildStatusItem(
-            'Puja Completed',
-            'Date:${DateFormat("dd-MM-yyyy").format(data.bookingDate ?? DateTime.now())}',
-            data.specialPujaBookingStatues?[1].currentStatus ?? false,
-            false),
-        _buildStatusItem('Prasadam Dispatched', '',
-            data.specialPujaBookingStatues?[2].currentStatus ?? false, false),
-        _buildStatusItem('Prasadam Delivered', '',
-            data.specialPujaBookingStatues?[3].currentStatus ?? false, true),
+        if (data.cancelled)
+          _buildStatusItem(
+              'Puja Cancelled',
+              'Date:${DateFormat("dd-MM-yyyy").format(data.bookingDate ?? DateTime.now())}',
+              data.specialPujaBookingStatues?[1].currentStatus ?? false,
+              data.cancelled),
+        if (!data.cancelled) ...[
+          _buildStatusItem(
+              'Puja Completed',
+              'Date:${DateFormat("dd-MM-yyyy").format(data.bookingDate ?? DateTime.now())}',
+              data.specialPujaBookingStatues?[1].currentStatus ?? false,
+              false),
+          _buildStatusItem('Prasadam Dispatched', '',
+              data.specialPujaBookingStatues?[2].currentStatus ?? false, false),
+          _buildStatusItem('Prasadam Delivered', '',
+              data.specialPujaBookingStatues?[3].currentStatus ?? false, true),
+        ]
       ],
     );
   }
@@ -490,7 +522,7 @@ class _PujaOrderDetailScreenState extends State<PujaOrderDetailScreen> {
   }
 
   // Call and Booking Button
-  Widget _buildCallAndBookingButton() {
+  Widget _buildCallAndBookingButton(PujaOrderDetails data) {
     return Container(
       width: 170,
       height: 50,
@@ -500,7 +532,7 @@ class _PujaOrderDetailScreenState extends State<PujaOrderDetailScreen> {
       ),
       child: ElevatedButton(
         onPressed: () {
-          // Call and booking action
+          profileBloc.add(CancelPuja(id: data.bookingId ?? 0));
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: Colors.white,

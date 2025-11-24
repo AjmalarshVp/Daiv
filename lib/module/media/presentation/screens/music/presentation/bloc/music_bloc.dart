@@ -66,6 +66,8 @@ class MusicBloc extends Bloc<MusicEvent, MusicState> {
             songResponseList: response, id: event.id));
       } else {
         emit(HideLoadingIndicator());
+        emit(FetchMusicCategoryByIdState(
+            songResponseList: response, id: event.id));
       }
     } on NetworkResponseModel {
       emit(HideLoadingIndicator());

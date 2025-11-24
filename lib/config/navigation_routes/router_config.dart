@@ -178,6 +178,7 @@ import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/screens/booked_pujari_details.dart';
 import 'package:daiv/module/profile/presentation/screens/product_details_page.dart';
 import 'package:daiv/module/profile/presentation/screens/puja_order_detail_screen.dart';
+import '../../module/profile/presentation/arguments/profile_args.dart';
 import '../../module/seva/data/explore_temple_model.dart' as exploretemple;
 import '../../module/seva/presentation/args/add_seva_details_args.dart';
 import '../../module/seva/presentation/args/ecplore_temple_by_id.dart';
@@ -192,6 +193,13 @@ import '../../module/terms_conditions/test_mandir/mandir.dart';
 
 final router = GoRouter(
   initialLocation: Routes.root,
+  redirect: (context, state) {
+    // deep link coming from app_links
+    if (state.uri.toString().startsWith("https://daiv-pro.web.app")) {
+      return "/"; // force ignore
+    }
+    return null;
+  },
   routes: [
     GoRoute(
         path: Routes.root, builder: (context, state) => const SplashScreen()),
@@ -568,7 +576,10 @@ final router = GoRouter(
     GoRoute(
       path: Routes.profileLandingPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-          key: state.pageKey, child: const ProfileLandingPage()),
+          key: state.pageKey,
+          child: ProfileLandingPage(
+            args: ProfileArgs(value: (state.extra ?? '') as String),
+          )),
     ),
     GoRoute(
       path: Routes.notificationAllPage,

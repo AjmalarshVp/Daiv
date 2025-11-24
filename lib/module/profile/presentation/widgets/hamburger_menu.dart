@@ -31,6 +31,7 @@ class HamburgerMenu {
     // ];
     final buttonData1 = [
       {'label': appLocalization.myOrder, 'icon': SvgIcons.myorders},
+      {'label': appLocalization.myDonations, 'icon': SvgIcons.donations},
       {'label': appLocalization.saved, 'icon': SvgIcons.heart},
       {'label': appLocalization.communityChannels, 'icon': SvgIcons.languages},
       {'label': appLocalization.languages, 'icon': SvgIcons.languageIcon},

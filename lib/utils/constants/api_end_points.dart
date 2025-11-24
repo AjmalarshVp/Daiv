@@ -98,6 +98,7 @@ class ApiEndPoints {
   static const eCommDeleteFavourite = "e-commerce/favourites/delete";
   static const eCommProductDetails = "e-commerce/product/details";
   static const eCommCategories = "e-commerce/product/category";
+  static const eCommGetSubCategories = "e-commerce/product/category/categories/dropdown";
 
   static String eCommSubCategories(int categoryId) =>
       'e-commerce/product/category/$categoryId/sub-categories';
@@ -127,6 +128,7 @@ class ApiEndPoints {
   static const getSevaByItem = 'temple/get/seva/templates';
   static const getDonationByItem = 'temple/get/donation/templates';
   static const getStateByItem = 'temple/get/states';
+  static const getAllUserDonations = "temple/user/order/my/donations";
 
   static const eCommerceBanner = 'e-commerce/banner';
   static const getTemplesByItem = 'temple/user/order/by-selected-item';
@@ -183,6 +185,7 @@ class ApiEndPoints {
   static const bookSeva = "temple/user/order/seva";
   static String getOrderDetails = 'e-commerce/order/create';
   static String sevaListSearch = 'temple/search';
+  static String verifyEmail = 'auth/email/verified';
 
   static String bookDonation(int id) => 'temple/user/order/donate/$id';
 
@@ -215,4 +218,7 @@ class ApiEndPoints {
 
   static String fetchBookedPujariDetails(int id) =>
       'purohit/booking/booking/details/$id';
+
+  static String cancelPuja(int id) => 'specialPuja/user/refund/$id';
+
 }

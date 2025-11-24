@@ -1,2 +1,0 @@
-/Users/admin/Documents/daiv/android/app/.cxx/RelWithDebInfo/4a5x1jdn/armeabi-v7a/CMakeFiles/edit_cache.dir
-/Users/admin/Documents/daiv/android/app/.cxx/RelWithDebInfo/4a5x1jdn/armeabi-v7a/CMakeFiles/rebuild_cache.dir

@@ -1,13 +1,16 @@
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:go_router/go_router.dart';
+
 import '../../../../config/ui_themes/style/text_style_theme_extension.dart';
 import '../../../../utils/common_widgets/custom_app_bar.dart';
 import '../../../../utils/common_widgets/custom_button.dart';
 import '../../../../utils/common_widgets/custom_svg_icons.dart';
 import '../../../../utils/common_widgets/custom_text_widget.dart';
 import '../../../../utils/constants/assets_path.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class PoojaDetailsPage extends StatefulWidget {
   final List<Map<String, String>> statusDetails;
@@ -294,8 +297,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
-                              // Action for the Message container
-                              print("Message button clicked");
+                              context.push(Routes.raisedIssueScreen);
                             },
                             child: Container(
                               height: 60, // Fixed height
@@ -561,8 +563,7 @@ class _PoojaDetailsPageState extends State<PoojaDetailsPage> {
                         Expanded(
                           child: GestureDetector(
                             onTap: () {
-                              // Action for the Message container
-                              print("Message button clicked");
+                              context.push(Routes.raisedIssueScreen);
                             },
                             child: Container(
                               height: 35, // Fixed height

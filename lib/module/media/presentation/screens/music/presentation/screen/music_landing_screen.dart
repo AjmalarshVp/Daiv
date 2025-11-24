@@ -113,11 +113,14 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                       artists = state.artists;
                   }
                   if (state is FetchMusicCategoryByIdState) {
+                    songResponseList = [];
+
                     songResponseList = state.songResponseList;
-                    if(songResponseList.isNotEmpty){
+                     // if(songResponseList.isNotEmpty){
                       showCategoryMusic = true;
-                    }
+                     // }
                     isCategoryLoading = false;
+
                   }
                   // else if (state is ShowLoadingIndicator) {
                   //   isCategoryLoading = true;
@@ -151,12 +154,20 @@ class _MusicLandingScreenState extends State<MusicLandingScreen> {
                                   ),
                                 ),
                                 // CreatePlaylistWidget
-                                if (showCategoryMusic) ...[
+                                if (showCategoryMusic && songResponseList.isNotEmpty) ...[
                                    MusicList(
                                     categoryName: "",
                                     musicData: songResponseList,
                                   ),
                                 ],
+                                if(showCategoryMusic &&songResponseList.isEmpty)...[
+                                  const    Padding(
+                                  padding:  EdgeInsets.only(top:100.0),
+                                  child:   Center(child: Text("No Songs Found!")),
+                                )
+
+                                ],
+
 
                                 if (!showCategoryMusic) ...[
                                   Padding(

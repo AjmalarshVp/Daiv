@@ -21,6 +21,7 @@ import 'package:daiv/module/store/cart/data/model/payment_verify_model.dart';
 import 'package:daiv/utils/constants/api_end_points.dart';
 
 import '../data/get_temple_by_id.dart';
+import '../data/my_donations_model.dart';
 import '../data/single_temple_community_info_model.dart';
 import '../data/verify_payment_model.dart';
 
@@ -360,5 +361,16 @@ final class SevaRepositoryImpl implements ISevaRepository {
       throw response;
     }
     return PymnetOrderDetailsModel.fromJson(response.body);
+  }
+
+   @override
+  Future<MyDonationModel> getAllUserDonation()async {
+    final res = await _networkService.get(
+      endpoint: ApiEndPoints.getAllUserDonations,
+    );
+    if (res.error) {
+      throw res;
+    }
+    return MyDonationModel.fromJson(res.body);
   }
 }
