@@ -54,6 +54,13 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
     super.initState();
   }
 
+  void _showOutOfStockSnackBar(String error) {
+    CustomSnackBar(
+      context: context,
+      message: error,
+    ).showWarning();
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -71,7 +78,6 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
       child: CustomScaffold(
         backgroundColor: const Color(0xfff4d5cf),
         appBar: CustomAppBar(
-
           title: 'My Cart ',
           backGroundColor: Colors.white70,
         ),
@@ -91,6 +97,12 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                 padding: EdgeInsets.only(right: 6.w, left: 6.w),
                 child: BlocListener<PujariBloc, PujariState>(
                   listener: (context, state) {
+                    print("......pujariState............$state");
+                    print("......pujariState............$state");
+                    print("......pujariState............$state");
+                    if (state is BookingPujariErrorState) {
+                      _showOutOfStockSnackBar(state.error);
+                    }
                     if (state is PaymentVerificationPujaState) {
                       if (mounted) {
                         showDialog(
@@ -109,6 +121,8 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                           },
                         ).then((val) {
                           if (state.data.orderStatus == 'PAID') {
+                            context.pop();
+                            context.pop();
                             context.pop();
                           }
                         });

@@ -210,10 +210,10 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
         child: ListView.builder(
           controller: _scrollController,
           scrollDirection: Axis.horizontal,
-          itemCount: _shuffledIndexes.length + 1,
+          itemCount: _shuffledIndexes.length < 4 ? _shuffledIndexes.length : 5,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           itemBuilder: (context, index) {
-            if (index == _shuffledIndexes.length) return _buildCTA();
+            if (index >3) return _buildCTA();
 
             final dataIndex = _shuffledIndexes[index];
             _initializeController(dataIndex);

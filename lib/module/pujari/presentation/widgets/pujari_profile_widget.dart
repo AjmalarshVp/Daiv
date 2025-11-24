@@ -212,41 +212,85 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
             ),
           ),
           const SizedBox(height: 8),
-          ...widget.languages.take(visibleTextCount).map((text) {
-            return Padding(
-              padding: const EdgeInsets.only(bottom: 12),
-              child: Text(
-                text,
-                style: const TextStyle(
-                  fontFamily: 'CabinetGrotesk',
-                  fontWeight: FontWeight.w500,
-                  fontSize: 13,
-                  color: Color(0xFF67687C),
-                ),
-              ),
+
+          Builder(builder: (context) {
+            int visibleTextCount = showMore ? widget.languages.length : 3;
+
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ...widget.languages.take(visibleTextCount).map((text) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 1),
+                    child: Text(
+                      text,
+                      style: const TextStyle(
+                        fontFamily: 'CabinetGrotesk',
+                        fontWeight: FontWeight.w500,
+                        fontSize: 13,
+                        color: Color(0xFF67687C),
+                      ),
+                    ),
+                  );
+                }),
+                if (widget.languages.length > 3)
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton(
+                      onPressed: () {
+                        setState(() {
+                          showMore = !showMore;
+                        });
+                      },
+                      child: Text(
+                        showMore ? 'See Less' : 'See More',
+                        style: const TextStyle(
+                          fontFamily: 'CabinetGrotesk',
+                          fontWeight: FontWeight.w500,
+                          fontSize: 14,
+                          color: Color(0xFFA06329),
+                        ),
+                      ),
+                    ),
+                  ),
+              ],
             );
           }),
-          if (widget.languages.length > 3)
-            Align(
-              alignment: Alignment.centerRight,
-              child: TextButton(
-                onPressed: () {
-                  setState(() {
-                    showMore = !showMore;
-                  });
-                },
-                child: Text(
-                  showMore ? '' : 'See More',
-                  style: const TextStyle(
-                    fontFamily: 'Cabinet Grotesk',
-                    fontWeight: FontWeight.w500,
-                    fontSize: 14,
-                    color: Color(0xFFA06329),
-                  ),
-                ),
-              ),
-            ),
-          const SizedBox(height: 12),
+          // ...widget.languages.take(visibleTextCount).map((text) {
+          //   return Padding(
+          //     padding: const EdgeInsets.only(bottom: 12),
+          //     child: Text(
+          //       text,
+          //       style: const TextStyle(
+          //         fontFamily: 'CabinetGrotesk',
+          //         fontWeight: FontWeight.w500,
+          //         fontSize: 13,
+          //         color: Color(0xFF67687C),
+          //       ),
+          //     ),
+          //   );
+          // }),
+          // if (widget.languages.length > 3)
+          //   Align(
+          //     alignment: Alignment.centerRight,
+          //     child: TextButton(
+          //       onPressed: () {
+          //         setState(() {
+          //           showMore = !showMore;
+          //         });
+          //       },
+          //       child: Text(
+          //         showMore ? '' : 'See More',
+          //         style: const TextStyle(
+          //           fontFamily: 'Cabinet Grotesk',
+          //           fontWeight: FontWeight.w500,
+          //           fontSize: 14,
+          //           color: Color(0xFFA06329),
+          //         ),
+          //       ),
+          //     ),
+          //   ),
+          const SizedBox(height: 1),
           Text(
             widget.headline2,
             style: const TextStyle(
@@ -325,11 +369,11 @@ class _PujariProfileWidgetState extends State<PujariProfileWidget> {
           ),
           const SizedBox(height: 8),
 
-          ...List.generate(widget.lineage.length, (ind){
+          ...List.generate(widget.lineage.length, (ind) {
             return Padding(
               padding: const EdgeInsets.only(bottom: 12),
               child: Text(
-                widget.lineage[ind].lineAgeOrTradition??'',
+                widget.lineage[ind].lineAgeOrTradition ?? '',
                 style: const TextStyle(
                   fontFamily: 'CabinetGrotesk',
                   fontWeight: FontWeight.w500,
