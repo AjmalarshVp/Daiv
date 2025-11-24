@@ -95,9 +95,9 @@ class PujariBloc extends Bloc<PujariEvent, PujariState> {
       final GetPujariCart data =
           await repository.bookingPooja(event.bookingPuja);
       emit(BookingPujaSuccessState(data: data));
-    } on NetworkResponseModel catch (e) {
+    } catch (e) {
       print("......error");
-      emit(BookingPujariErrorState(error: e.message));
+      emit(BookingPujariErrorState(error: e.toString()));
     }
   }
 
