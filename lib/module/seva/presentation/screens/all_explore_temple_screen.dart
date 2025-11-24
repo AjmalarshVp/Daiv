@@ -106,7 +106,7 @@ class _AllExploreTempleScreenState extends State<AllExploreTempleScreen> {
               },
             ),
             notificationIcon: true,
-            cartIcon: true,
+            cartIcon: false,
           ),
           body: PopScope(
             canPop: false,
