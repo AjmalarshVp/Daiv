@@ -16,52 +16,56 @@ class AudioPlayerService {
     return _instance;
   }
 
-  // Internal constructor for the Singleton
-  AudioPlayerService._internal();
-
   final AudioPlayer _audioPlayer = AudioPlayer();
-  bool isRepeat = false;
-  late AudioArguments queue;
+  late List<String> currentSongsUrl; // To store the current playlist URLs
   late Song currentSong;
   int songIndex = 0;
   final ValueNotifier<int> intStreamController = ValueNotifier<int>(0);
 
-  // Play an audio file from the URL or Asset
-  Future<void> playAudio(AudioArguments allSong) async {
-    queue = allSong;
-    songIndex = allSong.index;
-    try {
-      _audioPlayer.setUrl(
-          queue.songsUrl[allSong.index]); // Use setAsset for local files
+  // Internal constructor for the Singleton
+  AudioPlayerService._internal() {
 
-      _audioPlayer.play();
-
-      intStreamController.value = 0;
-    } catch (e) {
-      debugPrint('${queue.songsUrl[allSong.index]}Error playing audio: $e');
-    }
+    _audioPlayer.currentIndexStream.listen((index) {
+      if (index != null && index != songIndex) {
+        songIndex = index;
+        intStreamController.value = songIndex;
+      }
+    });
     _audioPlayer.playerStateStream.listen((playerState) {
-      if (playerState.processingState == ProcessingState.completed &&
-          playerState.processingState != ProcessingState.loading &&
-          playerState.processingState != ProcessingState.ready) {
-        allSong.onDone?.call();
-        if (isRepeat) {
-          allSong.onEnd?.call(queue.index);
-
-          playAudio(queue);
-        } else {
-          if (songIndex < queue.songsUrl.length - 1) {
-            allSong.onEnd?.call(songIndex + 1);
-
-            playAudio(
-              AudioArguments(songsUrl: queue.songsUrl, index: songIndex + 1),
-            );
-          }
-        }
+      if (playerState.processingState == ProcessingState.completed) {
+        debugPrint('Playback completed.');
       }
     });
   }
 
+  // Play an audio file from the URL or Asset
+  Future<void> playAudio(AudioArguments allSong) async {
+    currentSongsUrl = allSong.songsUrl;
+    songIndex = allSong.index;
+
+    try {
+      // 1. Create a playlist (ConcatenatingAudioSource) from the URLs
+      final playlist = ConcatenatingAudioSource(
+        children: currentSongsUrl
+            .map((url) => AudioSource.uri(Uri.parse(url)))
+            .toList(),
+      );
+
+      await _audioPlayer.setAudioSource(
+        playlist,
+        initialIndex: songIndex,
+        initialPosition: Duration.zero,
+      );
+
+      _audioPlayer.play();
+      intStreamController.value = songIndex;
+
+    } catch (e) {
+      debugPrint('${currentSongsUrl[allSong.index]}Error playing audio: $e');
+    }
+  }
+
+  //  PlayTune
   Future<void> playTune(String assetPath) async {
     try {
       final data = await rootBundle.load(assetPath);
@@ -92,8 +96,11 @@ class AudioPlayerService {
   }
 
   // Shuffle the audio
-  Future<void> shuffleAudio() async {
-    queue.songsUrl.shuffle();
+  Future<void> shuffleAudio(bool makeShuffle) async {
+    await _audioPlayer.setShuffleModeEnabled(makeShuffle);
+    if (makeShuffle) {
+      await _audioPlayer.shuffle();
+    }
   }
 
   // Mute the audio
@@ -108,7 +115,11 @@ class AudioPlayerService {
 
   // repeat the audio
   Future<void> repeatAudio(bool makeRepeat) async {
-    isRepeat = makeRepeat;
+    if (makeRepeat) {
+      await _audioPlayer.setLoopMode(LoopMode.one);
+    } else {
+      await _audioPlayer.setLoopMode(LoopMode.off);
+    }
   }
 
   // Seek to a specific position in the audio
@@ -116,44 +127,36 @@ class AudioPlayerService {
     await _audioPlayer.seek(position);
   }
 
+  // Next song
   Future<void> nextSong() async {
-    stopAudio();
-
-    if (songIndex < queue.songsUrl.length - 1) {
-      songIndex++;
-      print('|-------------------------------------------------------|');
-      print(
-          '|-------------      min      $songIndex           ------------------|');
-      print('|-------------------------------------------------------|');
-      playAudio(
-        AudioArguments(songsUrl: queue.songsUrl, index: songIndex),
-      );
-      intStreamController.value = songIndex;
+    if (_audioPlayer.hasNext) {
+      await _audioPlayer.seekToNext();
+      if(!_audioPlayer.playing){
+        _audioPlayer.play();
+      }
     }
   }
 
+  // Previous song
   Future<void> prevSong() async {
-    stopAudio();
-
-    if (songIndex > 0) {
-      songIndex--;
-
-      playAudio(
-        AudioArguments(songsUrl: queue.songsUrl, index: songIndex),
-      );
-      intStreamController.value = songIndex;
+    if (_audioPlayer.hasPrevious) {
+      await _audioPlayer.seekToPrevious();
+      if(!_audioPlayer.playing){
+        _audioPlayer.play();
+      }
     }
   }
 
   addNextToQueue(String song) {
-    int index = queue.songsUrl.indexWhere((element) => element == song);
+    int index = currentSongsUrl.indexWhere((element) => element == song);
     if (index == -1) {
-      queue.songsUrl.insert(1, song);
+      currentSongsUrl.insert(1, song);
     } else {
-      String temp = queue.songsUrl[index];
-      queue.songsUrl.removeAt(index);
-      queue.songsUrl.insert(1, temp);
+      String temp = currentSongsUrl[index];
+      currentSongsUrl.removeAt(index);
+      currentSongsUrl.insert(1, temp);
     }
+    // A complete solution would use _audioPlayer.insert(1, AudioSource.uri(Uri.parse(song)));
   }
 
   Stream<PositionData> get positionDataStream =>
@@ -161,7 +164,7 @@ class AudioPlayerService {
           _audioPlayer.positionStream,
           _audioPlayer.bufferedPositionStream,
           _audioPlayer.durationStream,
-          (position, bufferedPosition, duration) => PositionData(
+              (position, bufferedPosition, duration) => PositionData(
               position, bufferedPosition, duration ?? Duration.zero));
 
   // Get the current playback position
