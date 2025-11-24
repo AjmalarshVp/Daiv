@@ -60,48 +60,55 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       ...List.generate(productDetails?.length ?? 0, (indx) {
-                        return Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              width: 120,
-                              height: 120,
-                              child: Image.network(
-                                productDetails?[indx].image ?? "",
-                                width: 190,
-                                height: 90,
-                                fit: BoxFit.cover,
+                        return Padding(
+                          padding: const EdgeInsets.only(bottom: 8.0),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(
+                                width: 120,
+                                height: 120,
+                                child: Image.network(
+                                  productDetails?[indx].image ?? "",
+                                  width: 190,
+                                  height: 90,
+                                  fit: BoxFit.cover,
+                                ),
                               ),
-                            ),
-                            const SizedBox(width: 12),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(productDetails?[indx].productName ?? '',
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .titleMedium
-                                        ?.copyWith(
-                                            fontWeight: FontWeight.bold)),
-                                5.hGap,
-                                Text(
-                                    'Quantity: ${productDetails?[indx].quantity}',
-                                    style:
-                                        Theme.of(context).textTheme.bodySmall),
-                                5.hGap,
-                                Text('Rating: ${productDetails?[indx].rating}',
-                                    style:
-                                        Theme.of(context).textTheme.bodySmall),
-                                5.hGap,
-                                Text('Rate: ${productDetails?[indx].price}',
-                                    style:
-                                        Theme.of(context).textTheme.bodySmall),
-                                5.hGap,
-                                Text(
-                                    "Order ID: '${productDetails?[indx].orderId ?? ""}"),
-                              ],
-                            )
-                          ],
+                              const SizedBox(width: 12),
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(productDetails?[indx].productName ?? '',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .titleMedium
+                                          ?.copyWith(
+                                              fontWeight: FontWeight.bold)),
+                                  5.hGap,
+                                  Text(
+                                      'Quantity: ${productDetails?[indx].quantity}',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall),
+                                  5.hGap,
+                                  Text(
+                                      'Rating: ${productDetails?[indx].rating}',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall),
+                                  5.hGap,
+                                  Text('Rate: ${productDetails?[indx].price}',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .bodySmall),
+                                  5.hGap,
+                                  Text(
+                                      "Order ID: '${productDetails?[indx].orderId ?? ""}"),
+                                ],
+                              )
+                            ],
+                          ),
                         );
                       }),
                       const SizedBox(height: 16),
