@@ -4,8 +4,10 @@ import 'package:daiv/module/profile/data/domain/profile_repository_impl.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
+import 'package:daiv/module/tax_invoice/seva_invoice.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -238,7 +240,24 @@ class _SevaDetailsPageState extends State<SevaDetailsPage> {
                         ),
                       ),
                       20.hGap,
-                      CommonElevatedButton(label: 'Download Receipt'),
+                      CommonElevatedButton(
+                        label: 'Download Receipt',
+                        onPressed: () async {
+                          final pdf =
+                              await generateSevaPdf(state.sevaDetails.invoice);
+                          await saveSevaPdfToDownloads(pdf).then((onValue) {
+                            if (onValue) {
+                              CustomSnackBar(
+                                      message: 'Invoice Download',
+                                      context: context)
+                                  .showSuccess();
+                            } else {
+                              CustomSnackBar(message: 'Error', context: context)
+                                  .showSuccess();
+                            }
+                          });
+                        },
+                      ),
                     ],
                   ),
                 );

@@ -4,6 +4,7 @@ import 'package:daiv/module/profile/data/model/puja_order_detail.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
+import 'package:daiv/module/tax_invoice/seva_invoice.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
@@ -137,7 +138,8 @@ class _PujaOrderDetailScreenState extends State<PujaOrderDetailScreen> {
 
                         // Download Invoice Button
                         if (!state.pujaDetails.cancelled)
-                          _buildDownloadInvoiceButton(context),
+                          _buildDownloadInvoiceButton(
+                              context, state.pujaDetails.invoiceData),
                         30.hGap,
                       ],
                     );
@@ -207,6 +209,9 @@ class _PujaOrderDetailScreenState extends State<PujaOrderDetailScreen> {
                   ),
                 ),
                 4.hGap,
+                _buildInfoRow('Booked on:',
+                    '${data.bookingDate?.day}/${data.bookingDate?.month}/${data.bookingDate?.year}'),
+                2.hGap,
                 _buildInfoRow('Total Amount Paid:', '₹${data.paidAmount}'),
                 2.hGap,
                 _buildInfoRow(
@@ -554,11 +559,19 @@ class _PujaOrderDetailScreenState extends State<PujaOrderDetailScreen> {
   }
 
   // Download Invoice Button
-  Widget _buildDownloadInvoiceButton(BuildContext context) {
+  Widget _buildDownloadInvoiceButton(BuildContext context, InvoiceData data) {
     return CommonElevatedButton(
       width: MediaQuery.of(context).size.width,
-      onPressed: () {
-        // Download invoice action
+      onPressed: () async {
+        final pdf = await generatePujaPdf(data);
+        await saveSevaPdfToDownloads(pdf).then((onValue) {
+          if (onValue) {
+            CustomSnackBar(message: 'Invoice Download', context: context)
+                .showSuccess();
+          } else {
+            CustomSnackBar(message: 'Error', context: context).showSuccess();
+          }
+        });
       },
       label: 'Download Invoice',
     );

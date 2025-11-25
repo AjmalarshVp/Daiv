@@ -1,7 +1,10 @@
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/pujari/presentation/widgets/my_cart_widget.dart';
+import 'package:daiv/module/tax_invoice/samagiri_pdf.dart';
+import 'package:daiv/module/tax_invoice/seva_invoice.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -77,7 +80,6 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
               child: BlocBuilder<ProfileBloc, ProfileState>(
                 builder: (context, state) {
                   if (state is BookedPujariDetailState) {
-                    print('${state.pujariDetails.contactNumber}');
                     return Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
@@ -103,7 +105,8 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
 
                         _buildSectionTitle('Puja Samagri'),
                         12.hGap,
-                        _buildSamagriCard(context),
+                        _buildSamagriCard(
+                            context, state.pujariDetails.samagriList ?? ''),
                         24.hGap,
 
                         _buildSectionTitle('Puja Location'),
@@ -162,7 +165,22 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
                         // Download Receipt Button
                         CommonElevatedButton(
                           width: MediaQuery.of(context).size.width,
-                          onPressed: () {},
+                          onPressed: () async {
+                            final pdf = await generatePujariPdf(
+                                state.pujariDetails.invoiceData);
+                            await saveSevaPdfToDownloads(pdf).then((onValue) {
+                              if (onValue) {
+                                CustomSnackBar(
+                                        message: 'Invoice Download',
+                                        context: context)
+                                    .showSuccess();
+                              } else {
+                                CustomSnackBar(
+                                        message: 'Error', context: context)
+                                    .showSuccess();
+                              }
+                            });
+                          },
                           label: 'Download Receipt',
                         ),
 
@@ -195,48 +213,63 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
     );
   }
 
-  Widget _buildSamagriCard(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      padding: EdgeInsets.all(16.w),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(8),
-        // border: Border.all(color: Colors.grey.shade300),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text(
-                'Download Samagri List',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  fontFamily: "Manrope",
-                  color: Color(0xFF020101),
+  Widget _buildSamagriCard(BuildContext context, String samarigi) {
+    return GestureDetector(
+      onTap: () async {
+        if (samarigi.isNotEmpty) {
+          final pdf = await generateSamagiriPdf(samarigi);
+          await saveSamagiriPdfToDownloads(pdf).then((onValue) {
+            if (onValue) {
+              CustomSnackBar(message: 'Samagiri Download', context: context)
+                  .showSuccess();
+            } else {
+              CustomSnackBar(message: 'Error', context: context).showSuccess();
+            }
+          });
+        }
+      },
+      child: Container(
+        width: double.infinity,
+        padding: EdgeInsets.all(16.w),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(8),
+          // border: Border.all(color: Colors.grey.shade300),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text(
+                  'Download Samagri List',
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w400,
+                    fontFamily: "Manrope",
+                    color: Color(0xFF020101),
+                  ),
                 ),
-              ),
-              CustomSvgIcons(
-                onTap: () async {
-                  // Handle download samagri list
-                  // if (args.samagriList.isNotEmpty) {
-                  //   // You can implement download logic here
-                  //   final Uri url = Uri.parse(args.samagriList);
-                  //   if (await canLaunchUrl(url)) {
-                  //     await launchUrl(url);
-                  //   }
-                  // }
-                },
-                icon: SvgIcons.downloadicon, // Using existing download icon
-                height: 20.h,
-                width: 20.w,
-              ),
-            ],
-          ),
-        ],
+                CustomSvgIcons(
+                  onTap: () async {
+                    // Handle download samagri list
+                    // if (args.samagriList.isNotEmpty) {
+                    //   // You can implement download logic here
+                    //   final Uri url = Uri.parse(args.samagriList);
+                    //   if (await canLaunchUrl(url)) {
+                    //     await launchUrl(url);
+                    //   }
+                    // }
+                  },
+                  icon: SvgIcons.downloadicon, // Using existing download icon
+                  height: 20.h,
+                  width: 20.w,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }

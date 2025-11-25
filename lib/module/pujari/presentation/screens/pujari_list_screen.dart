@@ -97,7 +97,7 @@ class PujariListLandingScreenState extends State<PujariListLandingScreen> {
           ),
         ),
       ),
-      bottomNavigationBar: const FilterWidget(),
+      // bottomNavigationBar: const FilterWidget(),
     );
   }
 }
