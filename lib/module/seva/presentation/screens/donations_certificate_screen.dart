@@ -54,7 +54,7 @@ class _DonationsCertificateScreenState
             },
             builder: (context, state) {
               if (state is UserDonationsLoading) {
-                return const  CircularProgressIndicator();
+                // return const  CircularProgressIndicator();
               }
               if (state is UserDonationsLoaded) {
                 donations = state.donations;

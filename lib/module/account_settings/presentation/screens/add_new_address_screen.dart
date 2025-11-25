@@ -105,7 +105,7 @@ class _AddNewAddressScreenState extends State<AddNewAddressScreen> {
                             color: theme.disabledColor,
                           ),
                         ),
-                        padding: EdgeInsets.all(8),
+                        padding: const EdgeInsets.all(8),
                         child: Row(
                           children: [
                             Icon(
