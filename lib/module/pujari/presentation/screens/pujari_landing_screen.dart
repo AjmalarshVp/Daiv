@@ -49,10 +49,10 @@ class PujariLandingScreenState extends State<PujariLandingScreen> {
             icon: SvgIcons.heart,
             onTap: () => context.push(Routes.savedItemsScreen),
           ),
-          10.wGap,
-          CustomSvgIcons(
-            icon: SvgIcons.cart_icon,
-          ),
+          // 10.wGap,
+          // CustomSvgIcons(
+          //   icon: SvgIcons.cart_icon,
+          // ),
           15.wGap,
         ],
       ),
