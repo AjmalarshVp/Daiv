@@ -99,7 +99,7 @@ class CartScreen extends StatefulWidget {
 }
 
 class _CartScreenState extends State<CartScreen> {
-  ValueNotifier<bool> isDisabled = ValueNotifier(true);
+  // ValueNotifier<bool> isButtonLoading = ValueNotifier(false);
   bool isChecked = true;
   double mudraCoin = 0;
   late CartModel localCartItems;
@@ -109,8 +109,11 @@ class _CartScreenState extends State<CartScreen> {
   late CartBloc cartBloc;
   int addressIdPayment = 0;
 
-  // bool isButtonEnable = true;
-  final ValueNotifier<bool> isButtonEnable = ValueNotifier(false);
+  final ValueNotifier<bool> isButtonLoading = ValueNotifier(false);
+  final ValueNotifier<bool> isButtonEnabled = ValueNotifier(false);
+
+  // // bool isButtonEnable = true;
+  // final ValueNotifier<bool> isButtonEnable = ValueNotifier(false);
 
   @override
   void initState() {
@@ -133,6 +136,12 @@ class _CartScreenState extends State<CartScreen> {
     context.read<PriceupdateBloc>().add(
           UpdateProductPrice(totalPrice: totalPrice, totalTax: totalTax),
         );
+  }
+
+  void _updateButtonEnabled() {
+    final hasItems = cartItems.isNotEmpty;
+    final hasAddress = addressIdPayment != 0;
+    isButtonEnabled.value = hasItems && hasAddress;
   }
 
   @override
@@ -161,11 +170,13 @@ class _CartScreenState extends State<CartScreen> {
             child: BlocListener<CartBloc, CartState>(
               listener: (context, state) async {
                 if (state is PaymentSession) {
+                  isButtonLoading.value = true;
                   CashFreePaymentService service = CashFreePaymentService();
                   service.startPayment(
                     orderId: state.data.cashFreeOrderId ?? "",
                     sessionId: state.data.paymentSessionId ?? "",
                     onSuccess: (String text) {
+                      isButtonLoading.value = false;
                       cartBloc.add(
                         VerifyPaymentEvent(
                           id: state.data.cashFreeOrderId ?? "",
@@ -173,6 +184,7 @@ class _CartScreenState extends State<CartScreen> {
                       );
                     },
                     onError: (_, text) {
+                      isButtonLoading.value = false;
                       if (mounted) {
                         CustomSnackBar(
                                 message: 'Payment Cancelled', context: context)
@@ -206,7 +218,7 @@ class _CartScreenState extends State<CartScreen> {
 
                 if (state is Cart) {
                   if (state.data.cartItems.isNotEmpty) {
-                    isButtonEnable.value = true;
+                    isButtonEnabled.value = false;
                   }
                   if (isCartLoading) {
                     cartItems = List.from(state.data.cartItems);
@@ -219,6 +231,7 @@ class _CartScreenState extends State<CartScreen> {
                       localQuantities[key] = item.quantity;
                     }
                     _updatePriceTotals();
+                    _updateButtonEnabled();
                   } else {
                     for (var item in state.data.cartItems) {
                       final key = "${item.productId}-${item.productType}";
@@ -234,7 +247,7 @@ class _CartScreenState extends State<CartScreen> {
                   }
 
                   if (cartItems.isEmpty) {
-                    isButtonEnable.value = false;
+                    isButtonEnabled.value = false;
 
                     return const Center(child: Text("No item Found"));
                   }
@@ -331,11 +344,12 @@ class _CartScreenState extends State<CartScreen> {
 
                                         // ✅ Disable checkout button when no items remain
                                         if (cartItems.isEmpty) {
-                                          isButtonEnable.value = false;
+                                          isButtonEnabled.value = false;
                                         }
                                       });
 
                                       _updatePriceTotals();
+                                      _updateButtonEnabled();
 
                                       // Inform backend about removal
                                       context.read<CartBloc>().add(AddToCart(
@@ -367,6 +381,7 @@ class _CartScreenState extends State<CartScreen> {
                                 "Redeem ${localCartItems.mudraSavings ?? 0} Mudras",
                             onAddressFetched: (addressId) {
                               addressIdPayment = int.parse(addressId);
+                              _updateButtonEnabled();
                             },
                           ),
                         ),
@@ -543,38 +558,44 @@ class _CartScreenState extends State<CartScreen> {
           floatingActionButtonLocation:
               FloatingActionButtonLocation.centerDocked,
           bottomNavigationBar: ValueListenableBuilder<bool>(
-            valueListenable: isButtonEnable,
-            builder: (context, isEnabled, _) {
-              return Container(
-                height: 110.h,
-                decoration: const BoxDecoration(
-                  borderRadius: BorderRadius.only(
-                    topRight: Radius.circular(15),
-                    topLeft: Radius.circular(15),
-                  ),
-                  color: Colors.white,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Center(
-                    child: CommonElevatedButton(
-                      isDisable: !isEnabled,
-                      width: MediaQuery.of(context).size.width,
-                      onPressed: isEnabled
-                          ? () {
-                              cartBloc.add(InitiatePayment(
-                                cartId: localCartItems.cartId ?? 0,
-                                addressId: addressIdPayment,
-                              ));
-                            }
-                          : null,
-                      label: 'Proceed to Checkout',
-                    ),
-                  ),
-                ),
-              );
-            },
-          ),
+              valueListenable: isButtonLoading,
+              builder: (context, loading, _) {
+                return ValueListenableBuilder<bool>(
+                  valueListenable: isButtonEnabled,
+                  builder: (context, enabled, _) {
+                    return Container(
+                      height: 110.h,
+                      decoration: const BoxDecoration(
+                        borderRadius: BorderRadius.only(
+                          topRight: Radius.circular(15),
+                          topLeft: Radius.circular(15),
+                        ),
+                        color: Colors.white,
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Center(
+                          child: CommonElevatedButton(
+                            isDisable: !enabled || loading,
+                            width: MediaQuery.of(context).size.width,
+                            onPressed: (!enabled || loading)
+                                ? null
+                                : () {
+                                    cartBloc.add(
+                                      InitiatePayment(
+                                        cartId: localCartItems.cartId ?? 0,
+                                        addressId: addressIdPayment,
+                                      ),
+                                    );
+                                  },
+                            label: 'Proceed to Checkout',
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                );
+              }),
 
           // bottomNavigationBar: BlocBuilder<CartBloc, CartState>(
           //   builder: (context, state) {

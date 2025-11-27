@@ -48,9 +48,10 @@ class _DailyMixButtonCardState extends State<DailyMixButtonCard> {
             width: cardWidth,
             margin: const EdgeInsets.all(1),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [ Colors.white.withOpacity(0.6),  Colors.white.withOpacity(0.1)], // Your gradient colors// Ending point
-              ),
+              color: Colors.white54,
+              // gradient: LinearGradient(
+              //   colors: [ Colors.white.withOpacity(0.6),  Colors.white.withOpacity(0.1)], // Your gradient colors// Ending point
+              // ),
               // color: Colors.white.withOpacity(0.6),
               border: Border.all(width: 1,color: Colors.white.withOpacity(0.5)),
               borderRadius: BorderRadius.circular(12),

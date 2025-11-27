@@ -413,18 +413,25 @@ class ProductDetailScreenState extends State<PujariDetailScreen> {
   final ValueNotifier<String> mode = ValueNotifier<String>('');
   final ValueNotifier<bool> isFormValid = ValueNotifier<bool>(false);
 
-  Future<void> _pickDateTime(BuildContext context) async {
-    DateTime today = DateTime.now();
+  showPopUp() async {
+    return ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text("Please select a time at least 30 minutes from now."),
+      ),
+    );
+  }
 
-    // ✔ Allow today and future dates
+  Future<void> _pickDateTime(BuildContext context) async {
+    DateTime now = DateTime.now();
+
+    // --------- DATE PICKER ---------
     DateTime? pickedDate = await showDatePicker(
       context: context,
       helpText: "Choose Date",
-      initialDate: today,
-      firstDate: today,
-      // allow current date
+      initialDate: now,
+      firstDate: now,
       lastDate: DateTime(2100),
-      builder: (context, _) {
+      builder: (context, child) {
         return Theme(
           data: Theme.of(context).copyWith(
             colorScheme: const ColorScheme.light(
@@ -438,63 +445,185 @@ class ProductDetailScreenState extends State<PujariDetailScreen> {
               ),
             ),
           ),
-          child: _!,
+          child: child!,
         );
       },
     );
 
-    if (pickedDate != null) {
-      TimeOfDay? pickedTime = await showTimePicker(
-        context: context,
-        initialTime: TimeOfDay.now(),
-        builder: (context, child) {
-          return Theme(
-            data: Theme.of(context).copyWith(
-              colorScheme: const ColorScheme.light(
-                primary: Color(0xffD0CBBD),
-                onPrimary: Color(0xffAE6F29),
-                onSurface: Colors.black,
-                surface: Colors.white,
-              ),
-              timePickerTheme: TimePickerThemeData(
-                dayPeriodColor: MaterialStateColor.resolveWith((states) {
-                  if (states.contains(MaterialState.selected)) {
-                    return Color(0xffD0CBBD);
-                  }
-                  return Colors.grey.shade200;
-                }),
-                dayPeriodTextColor: MaterialStateColor.resolveWith((states) {
-                  if (states.contains(MaterialState.selected)) {
-                    return Color(0xffAE6F29);
-                  }
-                  return Colors.black;
-                }),
-              ),
-              textButtonTheme: TextButtonThemeData(
-                style: TextButton.styleFrom(
-                  foregroundColor: Color(0xffAE6F29),
-                ),
+    if (pickedDate == null) return;
+
+    // --------- TIME PICKER ---------
+    TimeOfDay initialTime = TimeOfDay.now();
+
+    bool isToday = pickedDate.year == now.year &&
+        pickedDate.month == now.month &&
+        pickedDate.day == now.day;
+
+    if (isToday) {
+      DateTime after30 = now.add(const Duration(minutes: 30));
+      initialTime = TimeOfDay(hour: after30.hour, minute: after30.minute);
+    }
+
+    TimeOfDay? pickedTime = await showTimePicker(
+      context: context,
+      initialTime: initialTime,
+      builder: (context, child) {
+        return Theme(
+          data: Theme.of(context).copyWith(
+            colorScheme: const ColorScheme.light(
+              primary: Color(0xffD0CBBD),
+              onPrimary: Color(0xffAE6F29),
+              onSurface: Colors.black,
+              surface: Colors.white,
+            ),
+            timePickerTheme: TimePickerThemeData(
+              dayPeriodColor: MaterialStateColor.resolveWith((states) {
+                if (states.contains(MaterialState.selected)) {
+                  return Color(0xffD0CBBD);
+                }
+                return Colors.grey.shade200;
+              }),
+              dayPeriodTextColor: MaterialStateColor.resolveWith((states) {
+                if (states.contains(MaterialState.selected)) {
+                  return Color(0xffAE6F29);
+                }
+                return Colors.black;
+              }),
+            ),
+            textButtonTheme: TextButtonThemeData(
+              style: TextButton.styleFrom(
+                foregroundColor: Color(0xffAE6F29),
               ),
             ),
-            child: child!,
-          );
-        },
-      );
-
-      if (pickedTime != null) {
-        DateTime combinedDateTime = DateTime(
-          pickedDate.year,
-          pickedDate.month,
-          pickedDate.day,
-          pickedTime.hour,
-          pickedTime.minute,
+          ),
+          child: child!,
         );
+      },
+    );
 
-        dateTime.value =
-            DateFormat("dd/MM/yyyy - hh:mm a").format(combinedDateTime);
+    if (pickedTime == null) return;
+
+    // --------- VALIDATION ---------
+    DateTime selectedDateTime = DateTime(
+      pickedDate.year,
+      pickedDate.month,
+      pickedDate.day,
+      pickedTime.hour,
+      pickedTime.minute,
+    );
+
+    if (isToday) {
+      // 👉 IMPORTANT FIX: use fresh time
+      DateTime freshNow = DateTime.now();
+      DateTime after30 = freshNow.add(const Duration(minutes: 30));
+
+      if (selectedDateTime.isBefore(after30)) {
+        showDialog(
+          context: context,
+          builder: (_) => AlertDialog(
+            title: const Text("Invalid Time"),
+            content: const Text(
+              "Please select a time at least 30 minutes from now.",
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text("OK", style: TextStyle(color: Colors.black)),
+              ),
+            ],
+          ),
+        );
+        return;
       }
     }
+
+    // -------- SAVE DATE & TIME --------
+    dateTime.value =
+        DateFormat("dd/MM/yyyy - hh:mm a").format(selectedDateTime);
   }
+
+  // Future<void> _pickDateTime(BuildContext context) async {
+  //   DateTime today = DateTime.now();
+  //
+  //   // ✔ Allow today and future dates
+  //   DateTime? pickedDate = await showDatePicker(
+  //     context: context,
+  //     helpText: "Choose Date",
+  //     initialDate: today,
+  //     firstDate: today,
+  //     // allow current date
+  //     lastDate: DateTime(2100),
+  //     builder: (context, _) {
+  //       return Theme(
+  //         data: Theme.of(context).copyWith(
+  //           colorScheme: const ColorScheme.light(
+  //             primary: Color(0xffD0CBBD),
+  //             onPrimary: Colors.white,
+  //             onSurface: Colors.black,
+  //           ),
+  //           textButtonTheme: TextButtonThemeData(
+  //             style: TextButton.styleFrom(
+  //               foregroundColor: Color(0xffAE6F29),
+  //             ),
+  //           ),
+  //         ),
+  //         child: _!,
+  //       );
+  //     },
+  //   );
+  //
+  //   if (pickedDate != null) {
+  //     TimeOfDay? pickedTime = await showTimePicker(
+  //       context: context,
+  //       initialTime: TimeOfDay.now(),
+  //       builder: (context, child) {
+  //         return Theme(
+  //           data: Theme.of(context).copyWith(
+  //             colorScheme: const ColorScheme.light(
+  //               primary: Color(0xffD0CBBD),
+  //               onPrimary: Color(0xffAE6F29),
+  //               onSurface: Colors.black,
+  //               surface: Colors.white,
+  //             ),
+  //             timePickerTheme: TimePickerThemeData(
+  //               dayPeriodColor: MaterialStateColor.resolveWith((states) {
+  //                 if (states.contains(MaterialState.selected)) {
+  //                   return Color(0xffD0CBBD);
+  //                 }
+  //                 return Colors.grey.shade200;
+  //               }),
+  //               dayPeriodTextColor: MaterialStateColor.resolveWith((states) {
+  //                 if (states.contains(MaterialState.selected)) {
+  //                   return Color(0xffAE6F29);
+  //                 }
+  //                 return Colors.black;
+  //               }),
+  //             ),
+  //             textButtonTheme: TextButtonThemeData(
+  //               style: TextButton.styleFrom(
+  //                 foregroundColor: Color(0xffAE6F29),
+  //               ),
+  //             ),
+  //           ),
+  //           child: child!,
+  //         );
+  //       },
+  //     );
+  //
+  //     if (pickedTime != null) {
+  //       DateTime combinedDateTime = DateTime(
+  //         pickedDate.year,
+  //         pickedDate.month,
+  //         pickedDate.day,
+  //         pickedTime.hour,
+  //         pickedTime.minute,
+  //       );
+  //
+  //       dateTime.value =
+  //           DateFormat("dd/MM/yyyy - hh:mm a").format(combinedDateTime);
+  //     }
+  //   }
+  // }
 
   void _validateForm() {
     isFormValid.value = dateTime.value != 'DD/MM/YYYY - HH,AM/PM' &&

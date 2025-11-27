@@ -687,12 +687,12 @@ class _GreetingHeaderState extends State<GreetingHeader> {
                 ),
               ),
               15.wGap,
-              // if (!widget.showCalender!)
-              //   BlocProvider(
-              //     create: (context) =>
-              //         CartBloc(cartApi: CartApiImpl())..add(GetCart()),
-              //     child: const CartIcon(),
-              //   ),
+              if (!widget.showCalender!)
+                BlocProvider(
+                  create: (context) =>
+                      CartBloc(cartApi: CartApiImpl())..add(GetCart()),
+                  child: const CartIcon(),
+                ),
               8.wGap,
             ],
           ),

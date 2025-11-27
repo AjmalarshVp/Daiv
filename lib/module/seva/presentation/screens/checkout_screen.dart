@@ -52,6 +52,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   bool isChecked = true;
   double totalPrice = 0.0;
   double hundiAmount = 0.0;
+  ValueNotifier<bool> buttonLoading = ValueNotifier(false);
 
   @override
   void initState() {
@@ -109,23 +110,30 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         listener: (context, state) {
           print("....statacart........$state");
           if (state is PaymentSessionSeva) {
+            buttonLoading.value = true;
             CashFreePaymentService service = CashFreePaymentService();
             service.startPayment(
                 orderId: state.data.cashFreeOrderId ?? "",
                 sessionId: state.data.paymentSessionId ?? "",
                 onSuccess: (String orderId) {
+                  buttonLoading.value = false;
                   print("Payment Success for order: $orderId");
                   if (mounted) {
-                    CustomSnackBar(message: "Payment Successful", context: context)
+                    CustomSnackBar(
+                            message: "Payment Successful", context: context)
                         .showSuccess();
                   }
 
                   _sevaBloc.add(VerifyPaymentEventSeva(
                       id: state.data.cashFreeOrderId ?? ""));
                 },
-                onError: (dynamic error , String orderId) {
+                onError: (dynamic error, String orderId) {
+                  buttonLoading.value = false;
                   if (mounted) {
-                    CustomSnackBar(message: "Payment unsuccessful "+totalPrice.toString()+" "+state.data.totalAmount.toString(), context: context).showError();
+                    CustomSnackBar(
+                            message: "Payment unsuccessful $totalPrice ${state.data.totalAmount}",
+                            context: context)
+                        .showError();
                   }
                   if (mounted) {
                     showDialog(
@@ -138,7 +146,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         });
 
                         return CustomSuccessDialog(
-                          amount:totalAmount.toString(),
+                          amount: totalAmount.toString(),
                           isSuccess: false,
                         );
                       },
@@ -149,7 +157,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       // }
                     });
                   }
-                  print("Payment cancelled - Status: ${error.status}, Message: ${error.message}");
+                  print(
+                      "Payment cancelled - Status: ${error.status}, Message: ${error.message}");
                 });
           }
           if (state is PaymentVerificationSevaState) {
@@ -176,9 +185,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               });
             }
           }
-          if(state is PaymentErrorStateSeva){
-
-          }
+          if (state is PaymentErrorStateSeva) {}
           if (state is GetSevaCartState) {
             isCartLoading = false;
             sevaCart = state.sevaCart;
@@ -509,19 +516,23 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           ),
           bottomNavigationBar: Padding(
             padding: const EdgeInsets.all(8.0),
-            child: CommonElevatedButton(
-              label: AppLocalizations.of(context)!.proceed,
-              isDisable: false,
-              bgColor: null,
-              onPressed: () {
-                _sevaBloc.add(InitiatePaymentSeva(
-                    id: sevaCart?.cartId ?? 0,
-                    mudraUsed: isChecked,
-                    hundiAmount: _hundiController.text.isNotEmpty
-                        ? int.parse(_hundiController.text)
-                        : 0));
-              },
-            ),
+            child: ValueListenableBuilder<bool>(
+                valueListenable: buttonLoading,
+                builder: (context, loading, _) {
+                  return CommonElevatedButton(
+                    label: AppLocalizations.of(context)!.proceed,
+                    isDisable: buttonLoading.value,
+                    bgColor: null,
+                    onPressed: () {
+                      _sevaBloc.add(InitiatePaymentSeva(
+                          id: sevaCart?.cartId ?? 0,
+                          mudraUsed: isChecked,
+                          hundiAmount: _hundiController.text.isNotEmpty
+                              ? int.parse(_hundiController.text)
+                              : 0));
+                    },
+                  );
+                }),
           ),
         ),
       ),
