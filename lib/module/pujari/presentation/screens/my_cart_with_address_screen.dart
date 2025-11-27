@@ -44,6 +44,7 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
   late PujariBloc _bloc;
 
   late AddressBloc _addressBloc;
+  final ValueNotifier<bool> isButtonLoading = ValueNotifier(false);
 
   @override
   void initState() {
@@ -97,9 +98,6 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                 padding: EdgeInsets.only(right: 6.w, left: 6.w),
                 child: BlocListener<PujariBloc, PujariState>(
                   listener: (context, state) {
-                    print("......pujariState............$state");
-                    print("......pujariState............$state");
-                    print("......pujariState............$state");
                     if (state is BookingPujariErrorState) {
                       _showOutOfStockSnackBar(state.error);
                     }
@@ -129,6 +127,7 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                       }
                     }
                     if (state is BookingPujaSuccessState) {
+                      isButtonLoading.value = true;
                       CashFreePaymentService service = CashFreePaymentService();
                       service.startPayment(
                           orderId: state.data.orderId ?? '',
@@ -139,8 +138,10 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
 
                             _bloc.add(VerifyPaymentEventPuja(
                                 id: state.data.orderId ?? ''));
+                            isButtonLoading.value = false;
                           },
                           onError: (_, text) {
+                            isButtonLoading.value = false;
                             print(
                                 'object------------------------------------------------------09');
                             CustomSnackBar(
@@ -637,35 +638,50 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Center(
-                    child: CommonElevatedButton(
-                      isDisable: widget.args.isOnline && selectedId == -1,
-                      width: MediaQuery.of(context).size.width,
-                      onPressed: () {
-                        _bloc.add(BookingPujaEvent(
-                            bookingPuja: BookingPooja(
-                                price: widget.args.getPujariCart.totalAmount!
-                                        .toInt() ??
-                                    0,
-                                availabilityMode:
-                                    widget.args.getPujariCart.availabilityMode ??
-                                        "",
-                                purohitId:
-                                    widget.args.getPujariCart.purohitId ?? 0,
-                                selectedPujaId:
-                                    widget.args.getPujariCart.selectedPujaId ??
-                                        0,
-                                purohitSamagriStatus:
-                                    widget.args.getPujariCart.samagriStatus ??
-                                        "",
-                                bookingAddress: selectedId,
-                                samagriDetails: '',
-                                pujaDescription: '',
-                                specialInstructions: '',
-                                bookingDate:
-                                    widget.args.dateTime.toString() ?? "")));
-                      },
-                      label: 'Proceed to Checkout',
-                    ),
+                    child: ValueListenableBuilder<bool>(
+                        valueListenable: isButtonLoading,
+                        builder: (context, loading, _) {
+                          return CommonElevatedButton(
+                            isDisable: widget.args.isOnline && selectedId == -1,
+                            width: MediaQuery.of(context).size.width,
+                            isLoading: loading,
+                            onPressed: loading
+                                ? null
+                                : () {
+                                    _bloc.add(BookingPujaEvent(
+                                        bookingPuja: BookingPooja(
+                                            price: widget.args.getPujariCart
+                                                    .totalAmount!
+                                                    .toInt() ??
+                                                0,
+                                            availabilityMode: widget
+                                                    .args
+                                                    .getPujariCart
+                                                    .availabilityMode ??
+                                                "",
+                                            purohitId: widget.args.getPujariCart
+                                                    .purohitId ??
+                                                0,
+                                            selectedPujaId: widget
+                                                    .args
+                                                    .getPujariCart
+                                                    .selectedPujaId ??
+                                                0,
+                                            purohitSamagriStatus: widget
+                                                    .args
+                                                    .getPujariCart
+                                                    .samagriStatus ??
+                                                "",
+                                            bookingAddress: selectedId,
+                                            samagriDetails: '',
+                                            pujaDescription: '',
+                                            specialInstructions: '',
+                                            bookingDate:
+                                                widget.args.dateTime.toString() ?? "")));
+                                  },
+                            label: 'Proceed to Checkout',
+                          );
+                        }),
                   ),
                 ),
               ),
