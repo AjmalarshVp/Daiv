@@ -56,4 +56,5 @@ abstract class IProfileRepository {
 
   Future<bool> cancelPuja(int id);
   Future<void> emailVerified(String value);
+  Future<bool> rateAProduct(FeedbackProductQuery item);
 }

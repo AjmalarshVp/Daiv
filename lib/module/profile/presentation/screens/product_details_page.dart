@@ -1,3 +1,4 @@
+import 'package:daiv/module/profile/data/model/product_order_details.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_bloc.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_event.dart';
 import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
@@ -26,6 +27,7 @@ class ProductDetailsPage extends StatefulWidget {
 
 class _ProductDetailsPageState extends State<ProductDetailsPage> {
   late ProfileBloc profileBloc;
+  ProductList? product;
 
   @override
   void initState() {
@@ -45,6 +47,21 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         body: SafeArea(
           child: BlocBuilder<ProfileBloc, ProfileState>(
             builder: (context, state) {
+              if (state is ProductFeedBackAdded) {
+                if (state.feedbackStatus){
+                  profileBloc.add(FetchProductOrderDetails(id: widget.orderId));
+                  CustomSnackBar(
+                    message: 'Thank you for your review!',
+                    context: context,
+                  ).showSuccess();
+                }else{
+                  CustomSnackBar(
+                    message: 'Please try again!',
+                    context: context,
+                  ).showError();
+                }
+
+              }
               if (state is ProductDetailsLoading) {
                 return const Center(child: CircularProgressIndicator());
               } else if (state is ProductDetailsLoaded) {
@@ -52,6 +69,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
                 final productDetails = order.productList;
                 final statuses = order.orderStatuses ?? [];
+                product= productDetails?.first;
                 // final participants = order.sevaParticipants ?? [];
 
                 return SingleChildScrollView(
@@ -60,6 +78,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       ...List.generate(productDetails?.length ?? 0, (indx) {
+
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 8.0),
                           child: Row(
@@ -205,7 +224,9 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                 padding:
                                     const EdgeInsets.symmetric(vertical: 16),
                               ),
-                              onPressed: () {},
+                              onPressed: () {
+                                _showRatingDialog(context);
+                              },
                               child: const Text(
                                 "Rate the Product",
                                 style: TextStyle(
@@ -306,6 +327,207 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
         ),
       ),
     );
+  }
+
+  void _showRatingDialog(BuildContext context) {
+    int selectedRating = 0;
+    final TextEditingController reviewController = TextEditingController();
+
+    showDialog(
+      context: context,
+      builder: (BuildContext dialogContext) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+
+    return Dialog(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Container(
+                padding: const EdgeInsets.all(20),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Close button
+                      Align(
+                        alignment: Alignment.topRight,
+                        child: IconButton(
+                          icon: const Icon(Icons.close, color: Colors.grey),
+                          onPressed: () => Navigator.pop(dialogContext),
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      // Star Rating
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: List.generate(5, (index) {
+                          return GestureDetector(
+                            onTap: () {
+                              setDialogState(() {
+                                selectedRating = index + 1;
+                              });
+                            },
+                            child: Icon(
+                              Icons.star,
+                              size: 48,
+                              color: index < selectedRating
+                                  ? const Color(0xFFF4A300)
+                                  : Colors.grey.shade300,
+                            ),
+                          );
+                        }),
+                      ),
+
+                      const SizedBox(height: 16),
+
+                      // Prompt message
+                      const Text(
+                        "Please rate us according to your experience.",
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontSize: 14,
+                          color: Colors.black87,
+                        ),
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      // Review section
+                      const Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text(
+                          "Write a Review :",
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      // Text field with character count
+                      Stack(
+                        children: [
+                          TextField(
+                            controller: reviewController,
+                            maxLines: 4,
+                            maxLength: 300,
+                            decoration: InputDecoration(
+                              hintText: "Write your review here...",
+                              border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              enabledBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: BorderSide(color: Colors.grey.shade300),
+                              ),
+                              focusedBorder: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(8),
+                                borderSide: const BorderSide(color: Color(0xFFF4A300)),
+                              ),
+                              counterText: "",
+                              contentPadding: const EdgeInsets.all(12),
+                            ),
+                            onChanged: (value) {
+                              setDialogState(() {});
+                            },
+                          ),
+                          Positioned(
+                            bottom: 8,
+                            right: 8,
+                            child: Text(
+                              "${reviewController.text.length}/300",
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: Colors.grey.shade600,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 24),
+
+                      // Submit button
+                      CommonElevatedButton(
+                        label: "Submit",
+                        onPressed: () async {
+                              if (selectedRating == 0) {
+                      CustomSnackBar(
+                        message: 'Please select a rating',
+                        context: context,
+                      ).showError();
+                      return;
+                    }
+                              FeedbackProductQuery? query= FeedbackProductQuery(productId: product?.productId,productType: product?.productType ?? "",comments: reviewController.text,raiting: selectedRating);
+
+
+                    // Handle submit logic here
+                    // You can add API call to submit rating and review
+                              profileBloc.add(FeedBackEvent(item:query ));
+                              context.pop();
+                    // CustomSnackBar(
+                    //   message: 'Thank you for your review!',
+                    //   context: context,
+                    // ).showSuccess();
+                        },
+                      ),
+                      // SizedBox(
+                      //   width: double.infinity,
+                      //   child: ElevatedButton(
+                      //     style: ElevatedButton.styleFrom(
+                      //       backgroundColor: const Color(0xFFF4A300),
+                      //       shape: RoundedRectangleBorder(
+                      //         borderRadius: BorderRadius.circular(12),
+                      //       ),
+                      //       padding: const EdgeInsets.symmetric(vertical: 16),
+                      //       elevation: 0,
+                      //     ),
+                      //     onPressed: () {
+                      //       if (selectedRating == 0) {
+                      //         CustomSnackBar(
+                      //           message: 'Please select a rating',
+                      //           context: context,
+                      //         ).showError();
+                      //         return;
+                      //       }
+                      //
+                      //       // Handle submit logic here
+                      //       // You can add API call to submit rating and review
+                      //
+                      //       Navigator.pop(dialogContext);
+                      //       CustomSnackBar(
+                      //         message: 'Thank you for your review!',
+                      //         context: context,
+                      //       ).showSuccess();
+                      //     },
+                      //     child: const Text(
+                      //       "Submit",
+                      //       style: TextStyle(
+                      //         color: Colors.white,
+                      //         fontSize: 18,
+                      //         fontWeight: FontWeight.bold,
+                      //       ),
+                      //     ),
+                      //   ),
+                      // ),
+                    ],
+                  ),
+                ),
+              ),
+            );
+  },
+);
+          },
+        );
+
   }
 
   Widget _statusTile(String title, String subtitle, bool isDone, bool isLast) {
