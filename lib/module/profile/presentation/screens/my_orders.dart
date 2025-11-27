@@ -284,7 +284,7 @@ class MyOrderCard extends StatelessWidget {
                   ),
                   child: Center(
                     child: Text(
-                      data.status ?? "Unknown",
+                      data.status ?? "Pending",
                       style: const TextStyle(
                         color: Colors.black,
                         fontSize: 12,

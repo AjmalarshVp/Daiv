@@ -1,3 +1,5 @@
+import 'package:daiv/module/profile/data/model/product_order_details.dart';
+
 import '../../data/model/ph_otp_verify_model.dart';
 import '../../data/model/user_profile_post_model.dart';
 
@@ -100,4 +102,9 @@ class EmailVerified extends ProfileEvent {
   final String value;
 
   EmailVerified({required this.value});
+}
+
+class FeedBackEvent extends ProfileEvent{
+  final FeedbackProductQuery item;
+  FeedBackEvent({required this.item});
 }

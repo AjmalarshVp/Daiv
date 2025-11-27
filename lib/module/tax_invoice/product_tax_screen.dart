@@ -421,16 +421,16 @@ Future<pw.Document> generateProductPdf(List<ProductsInvoice> details) async {
 
 Future<bool> saveProductPdfToDownloads(pw.Document pdf) async {
   try {
-    if (!await Permission.storage.isGranted) {
-      await Permission.storage.request();
+    if (!await Permission.manageExternalStorage.isGranted) {
+      await Permission.manageExternalStorage.request();
     }
 
     // if (await Permission.storage.isGranted) {
     Directory dir;
 
     if (Platform.isAndroid) {
-      if (!await Permission.storage.isGranted) {
-        await Permission.storage.request();
+      if (!await Permission.manageExternalStorage.isGranted) {
+        await Permission.manageExternalStorage.request();
       }
 
       dir = Directory("/storage/emulated/0/Download");

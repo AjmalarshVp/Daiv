@@ -30,6 +30,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     on<FetchSevaOrderDetails>(_fetchSevaOrderDetails);
     on<GetBookedPujariDetails>(_getBookedPujariDetails);
     on<GetBookedPujaDetails>(_getBookedPujaDetails);
+    on<FeedBackEvent>(_addFeedBackToProduct);
     on<CancelPuja>(_cancelPuja);
     on<EmailVerified>(emailVerified);
   }
@@ -237,6 +238,16 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     try {
       final data = await profileRepository.fetchProductOrderDetails(event.id);
       emit(ProductDetailsLoaded(details: data));
+    } catch (e) {
+      return;
+    }
+  }
+
+  Future<void> _addFeedBackToProduct(
+      FeedBackEvent event, Emitter<ProfileState> emit) async {
+    try {
+      final data = await profileRepository.rateAProduct(event.item);
+      emit(ProductFeedBackAdded(feedbackStatus: data));
     } catch (e) {
       return;
     }

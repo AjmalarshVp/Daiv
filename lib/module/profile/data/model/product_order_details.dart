@@ -189,7 +189,7 @@ class ProductList {
         productType: json["productType"],
         productName: json["productName"],
         quantity: json["quantity"],
-        rating: json["rating"],
+        rating: json["rating"] ?? 0.0,
         price: json["price"]?.toDouble(),
         orderId: json["orderId"],
         image: json["image"],
@@ -205,6 +205,14 @@ class ProductList {
         "orderId": orderId,
         "image": image,
       };
+}
+
+class FeedbackProductQuery{
+  int? productId;
+  String? productType;
+  int? raiting;
+  String? comments;
+  FeedbackProductQuery({this.productId,this.comments,this.productType,this.raiting});
 }
 
 class ProductsInvoice {

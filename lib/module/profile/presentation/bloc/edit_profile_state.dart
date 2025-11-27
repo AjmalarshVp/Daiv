@@ -216,3 +216,7 @@ class SevaDetailsLoading extends ProfileState {}
 class ProductDetailsLoading extends ProfileState {}
 class EmailVerifiedState extends ProfileState {
 }
+class ProductFeedBackAdded extends ProfileState{
+  final bool feedbackStatus;
+  ProductFeedBackAdded({required this.feedbackStatus});
+}

@@ -267,6 +267,24 @@ class ProfileRepository implements IProfileRepository {
   }
 
   @override
+  Future<bool> rateAProduct( FeedbackProductQuery item) async {
+    final res = await _networkService.post(
+        endpoint: ApiEndPoints.rateAProduct,
+        data: {"productId":item.productId,"productType":item.productType,"rating":item.raiting,"comments":item.comments}
+    );
+    if (res.error) {
+      throw res;
+    }
+    if (res.code == 201) {
+      return true;
+    }else{
+      return false;
+    }
+  }
+
+
+
+  @override
   Future<PujariBookedModel> fetchBookedPujariDetails(int id) async {
     final res = await _networkService.get(
         endpoint: ApiEndPoints.fetchBookedPujariDetails(id));
