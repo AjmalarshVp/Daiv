@@ -166,7 +166,7 @@ class _MyOrdersState extends State<MyOrders> {
           },
           child: Text(
             text,
-            style: style.regular12!.copyWith(
+            style: style.regular11!.copyWith(
               color: isSelected ? Color(0xffAE6F29) : Colors.black,
             ),
           ),
@@ -284,7 +284,7 @@ class MyOrderCard extends StatelessWidget {
                   ),
                   child: Center(
                     child: Text(
-                      data.status ?? "Unknown",
+                      data.status ?? "Pending",
                       style: const TextStyle(
                         color: Colors.black,
                         fontSize: 12,

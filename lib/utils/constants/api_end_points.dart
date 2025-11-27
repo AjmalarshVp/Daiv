@@ -207,6 +207,7 @@ class ApiEndPoints {
   static String homePujaPaymentVerification = 'specialPuja/user/booking/status';
   static String fetchOrderList = 'e-commerce/order/orders';
   static String commonBanner = 'home/banners/user/all';
+  static String rateAProduct ='e-commerce/product/feedback/add';
 
   static String fetchSevaOrderDetails(int id) =>
       'temple/user/order/seva/order/$id';

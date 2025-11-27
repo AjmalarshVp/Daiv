@@ -185,7 +185,7 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                           );
                         },
                       ),
-                      widget.args.isOnline
+                      !widget.args.isOnline
                           ? Padding(
                               padding: EdgeInsets.symmetric(horizontal: 1.w),
                               child: BlocListener<AddressBloc, AddressState>(
@@ -464,22 +464,22 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                           ),
                         ),
                       ),
-                      12.hGap,
+                      // 12.hGap,
 
-                      const Padding(
-                        padding: EdgeInsets.only(left: 12.0),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'Bill Summary',
-                            style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w700,
-                                color: Colors.black,
-                                fontFamily: "CabinetGrotesk"),
-                          ),
-                        ),
-                      ),
+                      // const Padding(
+                      //   padding: EdgeInsets.only(left: 12.0),
+                      //   child: Align(
+                      //     alignment: Alignment.centerLeft,
+                      //     child: Text(
+                      //       'Bill Summary',
+                      //       style: TextStyle(
+                      //           fontSize: 18,
+                      //           fontWeight: FontWeight.w700,
+                      //           color: Colors.black,
+                      //           fontFamily: "CabinetGrotesk"),
+                      //     ),
+                      //   ),
+                      // ),
                       const SizedBox(height: 12),
 
                       Padding(

@@ -154,14 +154,17 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                   ],
                 ),
                 4.hGap,
-                Text("Scheduled for ${widget.scheduleDate}",
-                    style:
-                        style.regular12!.copyWith(fontWeight: FontWeight.w500)),
-                4.hGap,
                 Text(
-                  "Time : ${widget.timeslot}",
+                  "Scheduled for ${formatDate(widget.scheduleDate)}",
                   style: style.regular12!.copyWith(fontWeight: FontWeight.w500),
                 ),
+
+                4.hGap,
+                Text(
+                  "Time : ${formatTime(widget.timeslot)}",
+                  style: style.regular12!.copyWith(fontWeight: FontWeight.w500),
+                ),
+
                 // Text(widget.scheduleDate,
                 //     style:
                 //         style.regular12!.copyWith(fontWeight: FontWeight.w500)),
