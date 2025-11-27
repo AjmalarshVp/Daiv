@@ -261,49 +261,52 @@ class _MediaLandingPageState extends State<MediaLandingPage> {
                                                   ],
                                                 ))
                                           else
-                                            Container(
-                                              color: Colors.red,
-                                              height: 128.h,
-                                               // margin: const EdgeInsets.only(left: -2),
-                                              child: ListView.separated(
-                                                // padding: EdgeInsets.only(left: -4),
+                                            Padding(
+                                              padding: const EdgeInsets.only(right: 60.0),
+                                              child: Container(
+                                                // color: Colors.red,
+                                                height: 128.h,
+                                                 // margin: const EdgeInsets.only(left: -2),
+                                                child: ListView.separated(
+                                                  // padding: EdgeInsets.only(left: -4),
 
-                                                shrinkWrap: true,
-                                                itemCount: state.continueReadBooks
-                                                    .continueReadingResponses.length,
-                                                scrollDirection: Axis.horizontal,
-                                                itemBuilder: (ctx, idx) {
-                                                  final item = state.continueReadBooks
-                                                      .continueReadingResponses[idx];
-                                                  return BookButtonCard(
-                                                    onPressed: () {
-                                                      context.push(
-                                                        Routes.chapterListScreen,
-                                                        extra: ChapterScreenArgs(
-                                                          bookName:
-                                                          item.book?.bookName ??
-                                                              '',
-                                                          bookId: item.book?.bookId
-                                                              .toString() ??
-                                                              '',
-                                                          continueChapter:
-                                                          item.chapterId,
-                                                        ),
-                                                      );
-                                                    },
-                                                    thumbnail:
-                                                    item.book?.thumbnailUrl ??
-                                                        '',
-                                                    bookname:
-                                                    item.book?.bookName ?? '',
-                                                    author:
-                                                    item.book?.authorName ?? '',
-                                                    chapters:
-                                                    'Chapter ${item.chapterNumber.toString()}',
-                                                  );
-                                                },
-                                                separatorBuilder: (ctx, idx) =>
-                                                20.wGap,
+                                                  shrinkWrap: true,
+                                                  itemCount: state.continueReadBooks
+                                                      .continueReadingResponses.length,
+                                                  scrollDirection: Axis.horizontal,
+                                                  itemBuilder: (ctx, idx) {
+                                                    final item = state.continueReadBooks
+                                                        .continueReadingResponses[idx];
+                                                    return BookButtonCard(
+                                                      onPressed: () {
+                                                        context.push(
+                                                          Routes.chapterListScreen,
+                                                          extra: ChapterScreenArgs(
+                                                            bookName:
+                                                            item.book?.bookName ??
+                                                                '',
+                                                            bookId: item.book?.bookId
+                                                                .toString() ??
+                                                                '',
+                                                            continueChapter:
+                                                            item.chapterId,
+                                                          ),
+                                                        );
+                                                      },
+                                                      thumbnail:
+                                                      item.book?.thumbnailUrl ??
+                                                          '',
+                                                      bookname:
+                                                      item.book?.bookName ?? '',
+                                                      author:
+                                                      item.book?.authorName ?? '',
+                                                      chapters:
+                                                      'Chapter ${item.chapterNumber.toString()}',
+                                                    );
+                                                  },
+                                                  separatorBuilder: (ctx, idx) =>
+                                                  20.wGap,
+                                                ),
                                               ),
                                             ),
                                         ],

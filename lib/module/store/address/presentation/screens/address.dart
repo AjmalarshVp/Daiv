@@ -36,6 +36,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   final ValueNotifier<bool> isDefaultAddress = ValueNotifier<bool>(false);
   final ValueNotifier<bool> isButtonEnabled = ValueNotifier<bool>(false);
   final ValueNotifier<String?> pincodeError = ValueNotifier<String?>(null);
+  final ValueNotifier<String?> phoneError = ValueNotifier<String?>(null);
 
   late AddressBloc _addressBloc;
   bool locationLoadingIndicator = false;
@@ -75,6 +76,13 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     }
     return true;
   }
+  bool _isPhoneNumberValid(String value) {
+    if (value.isEmpty) return false;
+    if (value.length != 10 || !RegExp(r'^[0-9]+$').hasMatch(value)) {
+      return false;
+    }
+    return true;
+  }
 
   void _validateFields() {
     // Check if all required fields are not empty
@@ -85,7 +93,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         locality.text.isNotEmpty &&
         contactName.text.isNotEmpty &&
         phnNumber.text.isNotEmpty;
-    pincodeError.value == null;
+    pincodeError.value = null;
   }
 
   @override
@@ -156,7 +164,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                 color: theme.disabledColor,
                               ),
                             ),
-                            padding: EdgeInsets.all(8),
+                            padding: const EdgeInsets.all(8),
                             child: Row(
                               children: [
                                 locationLoadingIndicator
@@ -286,17 +294,41 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                           keyboardType: TextInputType.name,
                         ),
                         const SizedBox(height: 16),
-                        PhoneNumberField(
-                          label: appLocalization.phoneNumber,
-                          isRequired: false,
-                          keyboardType: TextInputType.phone,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return appLocalization.enterPhoneNumber;
-                            }
-                            return null;
-                          },
-                          controller: phnNumber,
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            PhoneNumberField(
+                              label: appLocalization.phoneNumber,
+                              isRequired: false,
+                              keyboardType: TextInputType.phone,
+                              validator: (value) {
+                                if (value == null || value.isEmpty) {
+                                  return appLocalization.enterPhoneNumber;
+                                }
+                                return null;
+                              },
+                              controller: phnNumber,
+                            ),
+                            ValueListenableBuilder<String?>(
+                              valueListenable: phoneError,
+                              builder: (context, error, _) {
+                                if (error != null) {
+                                  return Padding(
+                                    padding: const EdgeInsets.only(
+                                        top: 4.0, left: 4.0),
+                                    child: Text(
+                                      error,
+                                      style: const TextStyle(
+                                        color: Colors.red,
+                                        fontSize: 12,
+                                      ),
+                                    ),
+                                  );
+                                }
+                                return const SizedBox.shrink();
+                              },
+                            ),
+                          ],
                         ),
                       ],
                     );
@@ -321,10 +353,19 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                             if (!_isPincodeValid(pinCode.text)) {
                               pincodeError.value =
                                   'Enter a valid 6 digit Pincode';
+                              isLoading = false;
                               return;
                             }
 
                             pincodeError.value = null;
+                            if (!_isPhoneNumberValid(phnNumber.text)) {
+                              phoneError.value =
+                              'Please Add 10 digit Phone Number';
+                              isLoading = false;
+                              return;
+                            }
+
+                            phoneError.value = null;
                             if (widget.address != null) {
                               _addressBloc.add(
                                 UpdateAddress(
@@ -390,6 +431,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     isDefaultAddress.dispose();
     isButtonEnabled.dispose();
     pincodeError.dispose();
+    phoneError.dispose();
     _addressBloc.close();
     super.dispose();
   }

@@ -87,95 +87,98 @@ class _BooksState extends State<Books> {
                     children: [
                       Visibility(
                         visible: continueReadBooks != null,
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
-                                children: [
-                                  Image.asset(
-                                    AssetsPath.diyaImage,
-                                    height: 20,
-                                    width: 20,
-                                    fit: BoxFit.cover,
-                                  ),
-                                  const SizedBox(width: 5),
-                                  Text(
-                                    appLocalizations.continueReading,
-                                    style: style.bold16,
-                                  ),
-                                ],
-                              ),
-                              10.hGap,
-                              if (continueReadBooks
-                                      ?.continueReadingResponses.isNotEmpty ??
-                                  false)
-                                SizedBox(
-                                  height: size.height * 0.16,
-                                  child: ListView.separated(
-                                    scrollDirection: Axis.horizontal,
-                                    shrinkWrap: true,
-                                    itemCount: continueReadBooks!
-                                        .continueReadingResponses.length,
-                                    itemBuilder: (ctx, idx) => BookPreviewWidget(
-                                      style: style,
-                                      name: continueReadBooks!
-                                              .continueReadingResponses[idx]
-                                              .book
-                                              ?.bookName ??
-                                          '',
-                                      image: continueReadBooks!
-                                              .continueReadingResponses[idx]
-                                              .book
-                                              ?.thumbnailUrl ??
-                                          '',
-                                      author: continueReadBooks!
-                                              .continueReadingResponses[idx]
-                                              .book
-                                              ?.authorName ??
-                                          '',
-                                      onTap: () {
-                                        final bookPreview = BooksResponse(
-                                          bookName: continueReadBooks!
-                                              .continueReadingResponses[idx]
-                                              .book
-                                              ?.bookName,
-                                          bookId: continueReadBooks!
-                                              .continueReadingResponses[idx]
-                                              .book
-                                              ?.bookId,
-                                          authorName: continueReadBooks!
-                                              .continueReadingResponses[idx]
-                                              .book
-                                              ?.authorName,
-                                          thumbnailUrl: continueReadBooks!
-                                              .continueReadingResponses[idx]
-                                              .book
-                                              ?.thumbnailUrl,
-                                          favourite: continueReadBooks!
-                                              .continueReadingResponses[idx]
-                                              .book
-                                              ?.favourite,
-                                          continueChapter: continueReadBooks!
-                                              .continueReadingResponses[idx]
-                                              .chapterId,
-                                        );
-                                        context.push(
-                                          Routes.aboutBookScreen,
-                                          extra: bookPreview,
-                                        );
-                                      },
+                        child: Transform.translate(
+                          offset: Offset(-8.w, 0),
+                          child: Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Image.asset(
+                                      AssetsPath.diyaImage,
+                                      height: 20,
+                                      width: 20,
+                                      fit: BoxFit.cover,
                                     ),
-                                    separatorBuilder: (ctx, idx) => 20.wGap,
-                                  ),
-                                )
-                              else
-                                Text(
-                                  appLocalizations.noBooksAvailable,
-                                  style: style.regular14lightGrey,
-                                )
-                            ],
+                                    const SizedBox(width: 5),
+                                    Text(
+                                      appLocalizations.continueReading,
+                                      style: style.bold16,
+                                    ),
+                                  ],
+                                ),
+                                10.hGap,
+                                if (continueReadBooks
+                                        ?.continueReadingResponses.isNotEmpty ??
+                                    false)
+                                  SizedBox(
+                                    height: size.height * 0.16,
+                                    child: ListView.separated(
+                                      scrollDirection: Axis.horizontal,
+                                      shrinkWrap: true,
+                                      itemCount: continueReadBooks!
+                                          .continueReadingResponses.length,
+                                      itemBuilder: (ctx, idx) => BookPreviewWidget(
+                                        style: style,
+                                        name: continueReadBooks!
+                                                .continueReadingResponses[idx]
+                                                .book
+                                                ?.bookName ??
+                                            '',
+                                        image: continueReadBooks!
+                                                .continueReadingResponses[idx]
+                                                .book
+                                                ?.thumbnailUrl ??
+                                            '',
+                                        author: continueReadBooks!
+                                                .continueReadingResponses[idx]
+                                                .book
+                                                ?.authorName ??
+                                            '',
+                                        onTap: () {
+                                          final bookPreview = BooksResponse(
+                                            bookName: continueReadBooks!
+                                                .continueReadingResponses[idx]
+                                                .book
+                                                ?.bookName,
+                                            bookId: continueReadBooks!
+                                                .continueReadingResponses[idx]
+                                                .book
+                                                ?.bookId,
+                                            authorName: continueReadBooks!
+                                                .continueReadingResponses[idx]
+                                                .book
+                                                ?.authorName,
+                                            thumbnailUrl: continueReadBooks!
+                                                .continueReadingResponses[idx]
+                                                .book
+                                                ?.thumbnailUrl,
+                                            favourite: continueReadBooks!
+                                                .continueReadingResponses[idx]
+                                                .book
+                                                ?.favourite,
+                                            continueChapter: continueReadBooks!
+                                                .continueReadingResponses[idx]
+                                                .chapterId,
+                                          );
+                                          context.push(
+                                            Routes.aboutBookScreen,
+                                            extra: bookPreview,
+                                          );
+                                        },
+                                      ),
+                                      separatorBuilder: (ctx, idx) => 20.wGap,
+                                    ),
+                                  )
+                                else
+                                  Text(
+                                    appLocalizations.noBooksAvailable,
+                                    style: style.regular14lightGrey,
+                                  )
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -371,61 +374,67 @@ class BookPreviewWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
-      child: Container(
-        width:263.w,
-        // height:80.h,
-        alignment:Alignment.center,
-        margin: const EdgeInsets.symmetric(vertical: 10),
-        decoration: BoxDecoration(
-          // color: Colors.white,
-          border: Border.all(
-            color: Colors.white, // or any color
-            width: 1.0,         // 1px border
-          ),
-          borderRadius: BorderRadius.circular(12),
-          boxShadow: const [
-            BoxShadow(
-              color: Colors.black12,
-              blurRadius: 2,
-              spreadRadius: 2,
+      child: Padding(
+        padding: const EdgeInsets.only(right: 85.0),
+        child: Container(
+          width:263.w,
+          // height:80.h,
+          alignment:Alignment.center,
+          margin: const EdgeInsets.symmetric(vertical: 10),
+          decoration: BoxDecoration(
+             color: Colors.white70,
+            // gradient: LinearGradient(
+            //   colors: [ Colors.white.withOpacity(0.6),  Colors.white.withOpacity(0.1)], // Your gradient colors// Ending point
+            // ),
+            border: Border.all(
+              color: Colors.white, // or any color
+              width: 1.0,         // 1px border
             ),
-          ],
-        ),
-        padding: const EdgeInsets.all(10),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.network(
-                image,
-                width: 80.w,
-                height:80.h,
-                fit: BoxFit.cover,
+            borderRadius: BorderRadius.circular(12),
+            boxShadow: const [
+              BoxShadow(
+                color: Colors.black12,
+                blurRadius: 1,
+                spreadRadius: 1,
               ),
-            ),
-            10.wGap,
-            Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: style.bold16?.copyWith(
-                    fontSize: 17,
-                    fontWeight: FontWeight.bold,
+            ],
+          ),
+          padding: const EdgeInsets.all(10),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.network(
+                  image,
+                  width: 80.w,
+                  height:80.h,
+                  fit: BoxFit.cover,
+                ),
+              ),
+              10.wGap,
+              Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    name,
+                    maxLines: 1,
                     overflow: TextOverflow.ellipsis,
+                    style: style.bold16?.copyWith(
+                      fontSize: 17,
+                      fontWeight: FontWeight.bold,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                ),
-                4.hGap,
-                Text(
-                  author,
-                  style: style.mediumGrey11,
-                ),
-              ],
-            ),
-          ],
+                  4.hGap,
+                  Text(
+                    author,
+                    style: style.mediumGrey11,
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
