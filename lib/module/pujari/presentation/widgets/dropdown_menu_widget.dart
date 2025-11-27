@@ -48,12 +48,16 @@ class DropdownMenuItemContent extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            Text(
-              text,
-              style: const TextStyle(
-                  color: Colors.black,
-                  fontWeight: FontWeight.normal,
-                  fontFamily: "Manrope"),
+            Expanded(
+              child: Text(
+                text,
+                style: const TextStyle(
+                    color: Colors.black,
+                    fontWeight: FontWeight.normal,
+                    fontFamily: "Manrope"),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+              ),
             ),
           ],
         ),
