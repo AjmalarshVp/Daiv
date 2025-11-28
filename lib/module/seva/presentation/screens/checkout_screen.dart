@@ -110,7 +110,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         listener: (context, state) {
           print("....statacart........$state");
           if (state is PaymentSessionSeva) {
-            buttonLoading.value = true;
+            buttonLoading.value = false;
             CashFreePaymentService service = CashFreePaymentService();
             service.startPayment(
                 orderId: state.data.cashFreeOrderId ?? "",
@@ -131,7 +131,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   buttonLoading.value = false;
                   if (mounted) {
                     CustomSnackBar(
-                            message: "Payment unsuccessful $totalPrice ${state.data.totalAmount}",
+                            message:
+                                "Payment unsuccessful $totalPrice ${state.data.totalAmount}",
                             context: context)
                         .showError();
                   }
@@ -524,6 +525,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     isDisable: buttonLoading.value,
                     bgColor: null,
                     onPressed: () {
+                      buttonLoading.value = true;
                       _sevaBloc.add(InitiatePaymentSeva(
                           id: sevaCart?.cartId ?? 0,
                           mudraUsed: isChecked,

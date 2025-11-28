@@ -460,7 +460,7 @@ class ProductDetailScreenState extends State<PujariDetailScreen> {
         pickedDate.day == now.day;
 
     if (isToday) {
-      DateTime after30 = now.add(const Duration(minutes: 30));
+      DateTime after30 = now.add(const Duration(minutes: 60));
       initialTime = TimeOfDay(hour: after30.hour, minute: after30.minute);
     }
 
@@ -515,7 +515,7 @@ class ProductDetailScreenState extends State<PujariDetailScreen> {
     if (isToday) {
       // 👉 IMPORTANT FIX: use fresh time
       DateTime freshNow = DateTime.now();
-      DateTime after30 = freshNow.add(const Duration(minutes: 30));
+      DateTime after30 = freshNow.add(const Duration(minutes: 60));
 
       if (selectedDateTime.isBefore(after30)) {
         showDialog(
@@ -523,7 +523,7 @@ class ProductDetailScreenState extends State<PujariDetailScreen> {
           builder: (_) => AlertDialog(
             title: const Text("Invalid Time"),
             content: const Text(
-              "Please select a time at least 30 minutes from now.",
+              "Please select a time at least 1 Hour from now.",
             ),
             actions: [
               TextButton(

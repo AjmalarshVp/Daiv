@@ -53,6 +53,8 @@ class CartBloc extends Bloc<CartEvent, CartState> {
 
   _initiatePayment(InitiatePayment event, Emitter<CartState> emit) async {
     print(".........payment${event.cartId},${event.addressId}");
+
+    emit(PaymentLoadingState());
     try {
       PymnetOrderDetailsModel res =
           await cartApi.initiatePayment(event.cartId, event.addressId);
