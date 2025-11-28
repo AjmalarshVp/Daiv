@@ -351,7 +351,6 @@
 //   }
 // }
 
-
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/module/store/address/data/model/address_model.dart';
 import 'package:daiv/module/store/address/domain/address_repo_impl.dart';
@@ -491,8 +490,8 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
 
                           /// Set selected default addressId ONCE when loaded
                           WidgetsBinding.instance.addPostFrameCallback((_) {
-                            final defaultAddr =
-                            addresses.firstWhere((e) => e.isDefault,
+                            final defaultAddr = addresses.firstWhere(
+                                (e) => e.isDefault,
                                 orElse: () => addresses.first);
 
                             _selectedAddressId.value =
@@ -500,7 +499,6 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                           });
 
                           return Expanded(
-
                             child: ListView.separated(
                               shrinkWrap: true,
                               itemCount: addresses.length,
@@ -535,43 +533,41 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.start,
                                     crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                                        CrossAxisAlignment.start,
                                     children: [
                                       10.wGap,
                                       Container(
                                         decoration: BoxDecoration(
                                           color: Colors.white,
                                           borderRadius:
-                                          BorderRadius.circular(12),
+                                              BorderRadius.circular(12),
                                         ),
                                         width:
-                                        MediaQuery.of(context).size.width -
-                                            40,
+                                            MediaQuery.of(context).size.width -
+                                                40,
                                         child: Padding(
                                           padding: const EdgeInsets.all(8.0),
                                           child: Column(
                                             crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-
+                                                CrossAxisAlignment.start,
                                             children: [
                                               Row(
                                                 children: [
                                                   Padding(
                                                     padding:
-                                                    EdgeInsets.symmetric(
-                                                        horizontal: 1.w,
-                                                        vertical: 10.h),
+                                                        EdgeInsets.symmetric(
+                                                            horizontal: 1.w,
+                                                            vertical: 10.h),
                                                     child:
-                                                    ValueListenableBuilder(
+                                                        ValueListenableBuilder(
                                                       valueListenable:
-                                                      _selectedAddressId,
+                                                          _selectedAddressId,
                                                       builder: (context, val,
                                                           child) {
                                                         return CircularSelectButton(
-                                                          isSelected:
-                                                          val == data
-                                                              .addressId
-                                                              .toString(),
+                                                          isSelected: val ==
+                                                              data.addressId
+                                                                  .toString(),
                                                         );
                                                       },
                                                     ),
@@ -581,7 +577,7 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                                     "Set as default",
                                                     style: TextStyle(
                                                       fontWeight:
-                                                      FontWeight.w600,
+                                                          FontWeight.w600,
                                                       color: Color(0xffCD9738),
                                                     ),
                                                   )
@@ -590,7 +586,8 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
 
                                               /// Name + Edit
                                               Row(
-                                                mainAxisAlignment: MainAxisAlignment.start,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.start,
                                                 children: [
                                                   TextWidget(
                                                     textContent: data.name,
@@ -600,12 +597,11 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                                   GestureDetector(
                                                     onTap: () async {
                                                       await context.push(
-                                                        Routes
-                                                            .addAddressScreen,
+                                                        Routes.addAddressScreen,
                                                         extra: data,
                                                       );
-                                                      _bloc.add(
-                                                          GetAllAddress());
+                                                      _bloc
+                                                          .add(GetAllAddress());
                                                     },
                                                     child: CustomSvgIcons(
                                                       icon: SvgIcons.editIcon,
@@ -619,17 +615,16 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                               /// Address line
                                               SizedBox(
                                                 width: MediaQuery.of(context)
-                                                    .size
-
-                                                    .width -
+                                                        .size
+                                                        .width -
                                                     40,
                                                 child: TextWidget(
                                                   textContent:
-                                                  '${data.addressLine1}, ${data.addressLine2} ${data.pinCode}',
+                                                      '${data.addressLine1}, ${data.addressLine2} ${data.pinCode}',
                                                   tAlign: TextAlign.start,
                                                   tStyle: style.medium14Black!
                                                       .copyWith(
-                                                      color: Colors.black),
+                                                          color: Colors.black),
                                                 ),
                                               ),
 
@@ -644,7 +639,7 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                               /// Delete
                                               Align(
                                                 alignment:
-                                                Alignment.centerRight,
+                                                    Alignment.centerRight,
                                                 child: GestureDetector(
                                                   onTap: () {
                                                     _bloc.add(DeleteAddress(
