@@ -142,156 +142,156 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                       ? const Center(
                           child: CircularProgressIndicator(),
                         )
-                      : Column(
-                          children: [
-                            Column(
+                      : Expanded(
+                          child: SingleChildScrollView(
+                            child: Column(
                               children: [
                                 12.hGap,
-                                SizedBox(
-                                  height: 420.h,
-                                  child: ListView.builder(
-                                      padding: EdgeInsets.zero,
-                                      itemCount: playlist.length,
-                                      itemBuilder: (context, index) {
-                                        return GestureDetector(
-                                          onTap: widget.args.songId != null
-                                              ? () {
-                                                  _bloc.add(AddSongToPlayList(
-                                                      playListId:
-                                                          playlist[index].id ??
-                                                              0,
-                                                      songId:
-                                                          widget.args.songId ??
-                                                              0));
-                                                }
-                                              : () {
-                                                  context.push(
-                                                      Routes.playListSongs,
-                                                      extra: PlaySongsListArgs(
-                                                          id: playlist[index]
-                                                                  .id ??
-                                                              0,
-                                                          appBar: playlist[
-                                                                      index]
-                                                                  .playlistName ??
-                                                              "",
-                                                          songResponseList:
-                                                              playlist[index]
-                                                                      .songs ??
-                                                                  []));
-                                                },
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(10.0),
-                                            child: Container(
-                                              width: 343.h,
-                                              height: 67.w,
-                                              // padding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 12.0.h),
-                                              decoration: BoxDecoration(
-                                                color: Colors.white,
-                                                borderRadius:
-                                                    BorderRadius.circular(12),
-                                                border: Border.all(
-                                                    width: 1,
-                                                    color:
-                                                        Colors.grey.shade300),
-                                                // boxShadow: [
-                                                //   BoxShadow(
-                                                //     color: Colors.grey.withOpacity(0.3),
-                                                //     spreadRadius: 4,
-                                                //     blurRadius: 2,
-                                                //     offset: const Offset(0, 4),
-                                                //   ),
-                                                // ],
-                                              ),
-                                              child: Padding(
-                                                padding: EdgeInsets.all(10.0.w),
-                                                child: Row(
-                                                  children: [
-                                                    (playlist[index].songs !=
-                                                                null &&
+                                ListView.builder(
+                                    shrinkWrap: true,
+                                    physics: NeverScrollableScrollPhysics(),
+                                    padding: EdgeInsets.zero,
+                                    itemCount: playlist.length,
+                                    itemBuilder: (context, index) {
+                                      return GestureDetector(
+                                        onTap: widget.args.songId != null
+                                            ? () {
+                                                _bloc.add(AddSongToPlayList(
+                                                    playListId:
+                                                        playlist[index].id ?? 0,
+                                                    songId:
+                                                        widget.args.songId ??
+                                                            0));
+                                              }
+                                            : () {
+                                                context.push(
+                                                    Routes.playListSongs,
+                                                    extra: PlaySongsListArgs(
+                                                        id: playlist[index]
+                                                                .id ??
+                                                            0,
+                                                        appBar: playlist[index]
+                                                                .playlistName ??
+                                                            "",
+                                                        songResponseList:
                                                             playlist[index]
-                                                                .songs!
-                                                                .isNotEmpty &&
-                                                            playlist[index]
-                                                                    .songs!
-                                                                    .first
-                                                                    .songImage
-                                                                    ?.filePath !=
-                                                                null)
-                                                        ? Container(
-                                                            height: 51.h,
-                                                            width: 51.h,
-                                                            decoration:
-                                                                BoxDecoration(
-                                                                    borderRadius:
-                                                                        BorderRadius
-                                                                            .circular(
-                                                                                8),
-                                                                    image:
-                                                                        DecorationImage(
-                                                                      image: (playlist[index].songs != null &&
-                                                                              playlist[index].songs!.isNotEmpty &&
-                                                                              playlist[index].songs!.first.songImage?.filePath != null)
-                                                                          ? NetworkImage(
-                                                                              playlist[index].songs!.first.songImage!.filePath!,
-                                                                            )
-                                                                          : const AssetImage(AssetsPath.music_image) as ImageProvider,
-                                                                      fit: BoxFit
-                                                                          .fill,
-                                                                    )),
-                                                          )
-                                                        : Container(
-                                                            height: 51.h,
-                                                            width: 51.h,
-                                                            child:
-                                                                CustomSvgIcons(
-                                                              icon: SvgIcons
-                                                                  .musicIcon,
-                                                              height: 30,
-                                                            )),
-                                                    10.wGap,
-                                                    Column(
-                                                      crossAxisAlignment:
-                                                          CrossAxisAlignment
-                                                              .start,
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment
-                                                              .center,
-                                                      children: [
-                                                        TextWidget(
-                                                          textContent: playlist[
-                                                                      index]
-                                                                  .playlistName ??
-                                                              "",
-                                                          tStyle: theme
-                                                              .extension<
-                                                                  TextStyleThemeExtension>()!
-                                                              .bold14!,
-                                                        ),
-                                                        TextWidget(
-                                                          textContent:
-                                                              appLocalization
-                                                                  .songs,
-                                                          tStyle: theme
-                                                              .extension<
-                                                                  TextStyleThemeExtension>()!
-                                                              .regular12!,
-                                                        ),
-                                                      ],
-                                                    ),
-                                                    const Spacer(),
-                                                    10.wGap
-                                                  ],
-                                                ),
+                                                                    .songs ??
+                                                                []));
+                                              },
+                                        child: Padding(
+                                          padding: const EdgeInsets.all(10.0),
+                                          child: Container(
+                                            width: 343.h,
+                                            height: 67.w,
+                                            // padding: EdgeInsets.symmetric(horizontal: 12.0.w, vertical: 12.0.h),
+                                            decoration: BoxDecoration(
+                                              color: Colors.white,
+                                              borderRadius:
+                                                  BorderRadius.circular(12),
+                                              border: Border.all(
+                                                  width: 1,
+                                                  color: Colors.grey.shade300),
+                                              // boxShadow: [
+                                              //   BoxShadow(
+                                              //     color: Colors.grey.withOpacity(0.3),
+                                              //     spreadRadius: 4,
+                                              //     blurRadius: 2,
+                                              //     offset: const Offset(0, 4),
+                                              //   ),
+                                              // ],
+                                            ),
+                                            child: Padding(
+                                              padding: EdgeInsets.all(10.0.w),
+                                              child: Row(
+                                                children: [
+                                                  (playlist[index].songs !=
+                                                              null &&
+                                                          playlist[index]
+                                                              .songs!
+                                                              .isNotEmpty &&
+                                                          playlist[index]
+                                                                  .songs!
+                                                                  .first
+                                                                  .songImage
+                                                                  ?.filePath !=
+                                                              null)
+                                                      ? Container(
+                                                          height: 51.h,
+                                                          width: 51.h,
+                                                          decoration:
+                                                              BoxDecoration(
+                                                                  borderRadius:
+                                                                      BorderRadius
+                                                                          .circular(
+                                                                              8),
+                                                                  image:
+                                                                      DecorationImage(
+                                                                    image: (playlist[index].songs !=
+                                                                                null &&
+                                                                            playlist[index]
+                                                                                .songs!
+                                                                                .isNotEmpty &&
+                                                                            playlist[index].songs!.first.songImage?.filePath !=
+                                                                                null)
+                                                                        ? NetworkImage(
+                                                                            playlist[index].songs!.first.songImage!.filePath!,
+                                                                          )
+                                                                        : const AssetImage(AssetsPath.music_image)
+                                                                            as ImageProvider,
+                                                                    fit: BoxFit
+                                                                        .fill,
+                                                                  )),
+                                                        )
+                                                      : Container(
+                                                          height: 51.h,
+                                                          width: 51.h,
+                                                          child: CustomSvgIcons(
+                                                            icon: SvgIcons
+                                                                .musicIcon,
+                                                            height: 30,
+                                                          )),
+                                                  10.wGap,
+                                                  Column(
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      TextWidget(
+                                                        textContent: playlist[
+                                                                    index]
+                                                                .playlistName ??
+                                                            "",
+                                                        tStyle: theme
+                                                            .extension<
+                                                                TextStyleThemeExtension>()!
+                                                            .bold14!,
+                                                      ),
+                                                      TextWidget(
+                                                        textContent:
+                                                            appLocalization
+                                                                .songs,
+                                                        tStyle: theme
+                                                            .extension<
+                                                                TextStyleThemeExtension>()!
+                                                            .regular12!,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  const Spacer(),
+                                                  10.wGap
+                                                ],
                                               ),
                                             ),
                                           ),
-                                        );
-                                      }),
-                                ),
+                                        ),
+                                      );
+                                    }),
                               ],
-                            )
-                          ],
+                            ),
+                          ),
                         );
                 },
               )
@@ -325,7 +325,8 @@ class _ListOfPlaylistScreenState extends State<ListOfPlaylistScreen> {
                 children: [
                   TextWidget(
                     textContent: appLocalizations.giveYourPlaylistName,
-                    tStyle: TextStyle(fontSize: 15,fontWeight: FontWeight.bold),
+                    tStyle:
+                        TextStyle(fontSize: 15, fontWeight: FontWeight.bold),
                   ),
                   Container(
                     height: 60.h,

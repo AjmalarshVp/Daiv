@@ -169,8 +169,13 @@ class _CartScreenState extends State<CartScreen> {
             ],
             child: BlocListener<CartBloc, CartState>(
               listener: (context, state) async {
+                if (state is PaymentLoadingState) {
+                  print("..........loading................");
+                  print("..........loading................");
+                  print("..........loading................");
+                }
                 if (state is PaymentSession) {
-                  isButtonLoading.value = true;
+                  isButtonLoading.value = false;
                   CashFreePaymentService service = CashFreePaymentService();
                   service.startPayment(
                     orderId: state.data.cashFreeOrderId ?? "",
@@ -581,6 +586,7 @@ class _CartScreenState extends State<CartScreen> {
                             onPressed: (!enabled || loading)
                                 ? null
                                 : () {
+                                    isButtonLoading.value = true;
                                     cartBloc.add(
                                       InitiatePayment(
                                         cartId: localCartItems.cartId ?? 0,

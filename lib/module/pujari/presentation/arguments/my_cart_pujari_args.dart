@@ -8,6 +8,7 @@ class MyCartPujariArgs {
   final GetPujariCart getPujariCart;
   final String dateTime;
   final bool isOnline;
+  final String poojaName;
 
   MyCartPujariArgs(
       {required this.pujariName,
@@ -16,5 +17,6 @@ class MyCartPujariArgs {
       required this.selectedPreference,
       required this.getPujariCart,
       required this.dateTime,
-      required this.isOnline});
+      required this.isOnline,
+      required this.poojaName});
 }
