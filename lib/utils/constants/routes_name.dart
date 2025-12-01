@@ -55,7 +55,7 @@ class Routes {
   static const tarotCardScreen = '/tarotCardScreen';
   static const sacredCardsScreen = '/sacredCardsScreen';
   static const sacredNumbersScreen = '/sacredNumbersScreen';
-  static const templeExploreLandingScreen = '/templeExploreLandingScreen';
+  // static const templeExploreLandingScreen = '/templeExploreLandingScreen';
   static const myReelsScreen = '/myReelsScreen';
   static const reelsLandingScreen = '/reelsLandingScreen';
   static const productDetailScreen = '/productDetailScreen';
@@ -65,7 +65,7 @@ class Routes {
   static const myCartScreen = '/MyCartScreen';
   static const addNewAddressScreen = '/AddAddressScreen';
 
-  static const sevaTemple = '/sevaTemple';
+  // static const sevaTemple = '/sevaTemple';
   static const helpCenterScreen = '/helpCenterScreen';
   static const raisedIssueScreen = '/raisedIssueScreen';
   static const orderRelatedIssues = '/orderRelatedIssues';
