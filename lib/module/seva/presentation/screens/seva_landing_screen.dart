@@ -10,7 +10,6 @@ import 'package:daiv/module/seva/bloc/seva_bloc.dart';
 import 'package:daiv/module/seva/data/all_deity_model.dart';
 import 'package:daiv/module/seva/data/explore_temple_model.dart';
 import 'package:daiv/module/seva/domain/seva_repository_impl.dart';
-import 'package:daiv/module/seva/presentation/screens/dummy_temple/d_temple_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/seva_category_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_explore_widget.dart';
 import 'package:daiv/module/seva/presentation/widgets/temple_widgets.dart';
@@ -34,63 +33,6 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../store/landing_page/data/model/banners_model.dart';
 import '../../../store/landing_page/domain/repository/store_landing_page_api_impl.dart';
 import '../args/ecplore_temple_by_id.dart';
-import 'dummy_temple/dummy_json.dart';
-
-// String jsonData = '''
-//   {
-//     "data": {
-//       "en": [
-//         {
-//           "name": "Meenakshi Temple",
-//           "desc": "A famous historic temple in India.",
-//           "images": [ "assets/images/arati.jpeg", "assets/images/arati.jpeg" ],
-//           "cultural_description": "The temple has been mentioned in Durga Saptashati.",
-//           "youtube_link": "https://youtube.com/shorts/coIJe3PuSy4?si=IrEw5RFwHe0RPHuW",
-//           "mandir_website": "www.vindhyachalmata.com",
-//           "mandir_timings": "5:00 AM to 12:00 PM, 1:30 PM to 7:15 PM, 8:15 PM to 9:30 PM, 10:30 PM to Midnight"
-//         },
-//          {
-//           "name": "Meenakshi Temple",
-//           "desc": "A famous historic temple in India.",
-//           "images": [ "assets/images/arati.jpeg", "assets/images/arati.jpeg" ],
-//           "cultural_description": "The temple has been mentioned in Durga Saptashati.",
-//           "youtube_link": "https://youtube.com/shorts/coIJe3PuSy4?si=IrEw5RFwHe0RPHuW",
-//           "mandir_website": "www.vindhyachalmata.com",
-//           "mandir_timings": "5:00 AM to 12:00 PM, 1:30 PM to 7:15 PM, 8:15 PM to 9:30 PM, 10:30 PM to Midnight"
-//         } ,
-//          {
-//           "name": "Meenakshi Temple",
-//           "desc": "A famous historic temple in India.",
-//           "images": [ "assets/images/arati.jpeg", "assets/images/arati.jpeg" ],
-//           "cultural_description": "The temple has been mentioned in Durga Saptashati.",
-//           "youtube_link": "https://youtube.com/shorts/coIJe3PuSy4?si=IrEw5RFwHe0RPHuW",
-//           "mandir_website": "www.vindhyachalmata.com",
-//           "mandir_timings": "5:00 AM to 12:00 PM, 1:30 PM to 7:15 PM, 8:15 PM to 9:30 PM, 10:30 PM to Midnight"
-//         } ,
-//          {
-//           "name": "Meenakshi Temple",
-//           "desc": "A famous historic temple in India.",
-//           "images": [ "assets/images/arati.jpeg", "assets/images/arati.jpeg" ],
-//           "cultural_description": "The temple has been mentioned in Durga Saptashati.",
-//           "youtube_link": "https://youtube.com/shorts/coIJe3PuSy4?si=IrEw5RFwHe0RPHuW",
-//           "mandir_website": "www.vindhyachalmata.com",
-//           "mandir_timings": "5:00 AM to 12:00 PM, 1:30 PM to 7:15 PM, 8:15 PM to 9:30 PM, 10:30 PM to Midnight"
-//         }
-//       ],
-//       "hi": [
-//         {
-//           "name": "मीनाक्षी मंदिर",
-//           "desc": "भारत का एक प्रसिद्ध ऐतिहासिक मंदिर।",
-//           "images": [ "assets/images/arati.jpeg.jpg", "assets/images/arati.jpeg" ],
-//           "cultural_description": "इस मंदिर का उल्लेख दुर्गा सप्तशती में किया गया है।",
-//           "youtube_link": "https://youtube.com/shorts/coIJe3PuSy4?si=IrEw5RFwHe0RPHuW",
-//           "mandir_website": "www.vindhyachalmata.com",
-//           "mandir_timings": "5:00 AM to 12:00 PM, 1:30 PM to 7:15 PM, 8:15 PM to 9:30 PM, 10:30 PM to Midnight"
-//         }
-//       ]
-//     }
-//   }
-//   ''';
 
 class SevaLandingScreen extends StatefulWidget {
   const SevaLandingScreen(
@@ -139,8 +81,6 @@ class _SevaLandingScreenState extends State<SevaLandingScreen> {
       // }
     });
   }
-
-  TempleData templeData = TempleData.fromJson(json.decode(jsonDummyTemple));
 
   findLanguage() async {
     language = await SecureStorage().read(

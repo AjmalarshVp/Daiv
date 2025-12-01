@@ -136,8 +136,6 @@ import 'package:daiv/module/seva/presentation/screens/selectseva_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_explore_landing_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_landing_screen.dart';
 import 'package:daiv/module/seva/presentation/screens/seva_preview_screen.dart';
-import 'package:daiv/module/seva/presentation/screens/seva_temple.dart';
-import 'package:daiv/module/seva/presentation/screens/temple_explore_screen.dart';
 import 'package:daiv/module/spinning_screen/presentation/screen/bhagya_chakra_screen.dart';
 import 'package:daiv/module/store/address/presentation/screens/shipping_address_screen.dart';
 import 'package:daiv/module/store/cart/presentation/screens/arguments/cart_screen_args.dart';
@@ -564,15 +562,15 @@ final router = GoRouter(
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
           key: state.pageKey, child: PrivacyPolicy()),
     ),
-    GoRoute(
-      path: Routes.templeExploreLandingScreen,
-      pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-        key: state.pageKey,
-        child: TempleExploreScreen(
-          args: state.extra as TempleExploreArgs,
-        ),
-      ),
-    ),
+    // GoRoute(
+    //   path: Routes.templeExploreLandingScreen,
+    //   pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+    //     key: state.pageKey,
+    //     child: TempleExploreScreen(
+    //       args: state.extra as TempleExploreArgs,
+    //     ),
+    //   ),
+    // ),
     GoRoute(
       path: Routes.profileLandingPage,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
@@ -652,14 +650,14 @@ final router = GoRouter(
               ),
             )),
 
-    GoRoute(
-        path: Routes.sevaTemple,
-        pageBuilder: (context, state) => _buildPageWithDefaultTransition(
-              key: state.pageKey,
-              child: SevaTempleScreen(
-                sevaArgs: state.extra as SevaTempleScreenArgs,
-              ),
-            )),
+    // GoRoute(
+    //     path: Routes.sevaTemple,
+    //     pageBuilder: (context, state) => _buildPageWithDefaultTransition(
+    //           key: state.pageKey,
+    //           child: SevaTempleScreen(
+    //             sevaArgs: state.extra as SevaTempleScreenArgs,
+    //           ),
+    //         )),
     GoRoute(
       path: Routes.accountSettingsScreen,
       pageBuilder: (context, state) => _buildPageWithDefaultTransition(
