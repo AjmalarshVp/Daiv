@@ -71,10 +71,19 @@
 
 // help_center_state.dart
 // HelpCenter States
+import 'dart:math';
+
+import 'package:equatable/equatable.dart';
+
 import '../../data/model/faq_model.dart';
 import '../../data/model/report_issue_model.dart';
 
-abstract class HelpCenterState {}
+abstract class HelpCenterState extends Equatable {
+  const HelpCenterState();
+
+  @override
+  List<Object> get props => [];
+}
 
 class HelpCenterInitialState extends HelpCenterState {}
 
@@ -120,11 +129,17 @@ class ReportAnIssueErrorState extends HelpCenterState {
 class SaveReportIssueInitialState extends HelpCenterState {}
 
 class SaveReportIssueSuccessState extends HelpCenterState {
-  SaveReportIssueSuccessState();
+  const SaveReportIssueSuccessState();
+
+  @override
+  List<Object> get props => [Random().nextDouble()];
 }
 
 class SaveReportIssueErrorState extends HelpCenterState {
   final String error;
 
-  SaveReportIssueErrorState({required this.error});
+  const SaveReportIssueErrorState({required this.error});
+
+  @override
+  List<Object> get props => [Random().nextDouble()];
 }

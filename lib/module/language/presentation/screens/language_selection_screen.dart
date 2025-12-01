@@ -11,7 +11,6 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
 class LanguageSelectionScreen extends StatefulWidget {
   const LanguageSelectionScreen({super.key});
@@ -28,6 +27,11 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsFlutterBinding.ensureInitialized().addPostFrameCallback((callback) {
+      final lang = AppLocalizations.of(context)!.localeName;
+
+      selectedLanguage.value = insertLocale[lang] ?? '';
+    });
 
     // if (context.mounted) {
     //   context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent('en_US'));
@@ -35,11 +39,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   }
 
   void _handleTap(int index, BuildContext context, String item) async {
-
-
     final appLocalization = AppLocalizations.of(context)!;
-
-
 
     final locale = getLocale[item.toLowerCase()];
     if (locale != null && context.mounted) {
@@ -48,7 +48,9 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
       context.read<ChangeLanguageBloc>().add(OnLanguageSelectionEvent(locale));
     } else {
       if (context.mounted) {
-        CustomSnackBar(context: context, message: appLocalization.thelanguagenotavailable)
+        CustomSnackBar(
+                context: context,
+                message: appLocalization.thelanguagenotavailable)
             .showError();
       }
     }
@@ -66,6 +68,12 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
     'english': 'en_US',
     'हिन्दी': 'hi_IN',
     'ಕನ್ನಡ': 'kn_IN',
+  };
+
+  var insertLocale = <String, String>{
+    'en': 'English',
+    'hi': 'हिन्दी',
+    'kn': 'ಕನ್ನಡ',
   };
 
   @override
@@ -98,7 +106,6 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                               behavior: HitTestBehavior.opaque,
                               onTap: () {
                                 _handleTap(index, context, item);
-                                // context.push(Routes.boardingScreen);
                               },
                               child: SizedBox(
                                 width: double.maxFinite,
@@ -164,7 +171,6 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                                 context.pop();
                               }
                               context.pop();
-
                             });
                       }),
                   20.hGap,

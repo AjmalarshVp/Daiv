@@ -2,10 +2,9 @@ import 'package:daiv/common_import.dart';
 import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
-import 'package:daiv/utils/constants/assets_path.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
@@ -34,6 +33,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
   int? _selectReporAnIssueID;
   final TextEditingController _otherReasonController = TextEditingController();
   final FocusNode otherReason = FocusNode();
+  bool loading = false;
 
   @override
   void initState() {
@@ -137,7 +137,7 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
     );
   }
 
-  void _showSuccessBottomSheet(BuildContext context) {
+  Future _showSuccessBottomSheet(BuildContext context) async {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
     showModalBottomSheet(
@@ -190,12 +190,17 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
 
     return BlocProvider(
       create: (context) => _bloc,
-      child: BlocConsumer<HelpCenterBloc, HelpCenterState>(
+      child: BlocListener<HelpCenterBloc, HelpCenterState>(
+        listenWhen: (pre, cur) {
+          return (cur is SaveReportIssueSuccessState) ||
+              (cur is SaveReportIssueErrorState);
+        },
         listener: (context, state) {
           if (state is SaveReportIssueSuccessState) {
-            _showSuccessBottomSheet(context);
-            _otherReasonController.clear(); // Clear the input fields
-            _otherReasonController.clear();
+            CustomSnackBar(message: 'Your issue has been noted and will be\n resolved within 48 hours',context: context).showSuccess()
+            // _showSuccessBottomSheet(context);
+            // _otherReasonController.text = '';
+            context.pop();
           }
 
           if (state is SaveReportIssueErrorState) {
@@ -203,125 +208,124 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
                 'Failed to save your issue report. Please try again.');
           }
         },
-        builder: (context, state) {
-          return CustomScaffold(
-            appBar: CustomAppBar(title: appLocalization.raiseAnIssue),
-            body: SafeArea(
-              child: Container(
-                // decoration: const BoxDecoration(
-                //   image: DecorationImage(
-                //       image: AssetImage(AssetsPath.bg), fit: BoxFit.fill),
-                // ),
-                child: SingleChildScrollView(
-                  child: SafeArea(
-                    child: Padding(
-                      padding: const EdgeInsets.all(15),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                        children: [
-                          10.hGap,
-                          Padding(
-                            padding: EdgeInsets.symmetric(horizontal: 34.w),
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: TextWidget(
-                                textContent:
-                                    appLocalization.pleaseSelectAnIssue,
-                                tStyle: style.bold16!
-                                    .copyWith(color: const Color(0xff363B4B)),
-                              ),
-                            ),
-                          ),
-                          24.hGap,
-                          SizedBox(
-                            height: 400,
-                            child: ReportAnIssuesListWidget(
-                              selectedReasonId: _selectReporAnIssueID,
-                              onReasonSelected: (int? value) {
-                                setState(() {
-                                  _selectReporAnIssueID = value;
-                                  _otherReasonController.clear();
-                                });
-                              },
-                            ),
-                          ),
-                          if (_selectReporAnIssueID != null &&
-                              _selectReporAnIssueID == 10)
-                            TextWidget(
-                              textContent: appLocalization.reason,
-                              tStyle: style.medium16!
+        child: CustomScaffold(
+          appBar: CustomAppBar(title: appLocalization.raiseAnIssue),
+          body: SafeArea(
+            child: Container(
+              // decoration: const BoxDecoration(
+              //   image: DecorationImage(
+              //       image: AssetImage(AssetsPath.bg), fit: BoxFit.fill),
+              // ),
+              child: SingleChildScrollView(
+                child: SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.all(15),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        10.hGap,
+                        Padding(
+                          padding: EdgeInsets.symmetric(horizontal: 34.w),
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextWidget(
+                              textContent: appLocalization.pleaseSelectAnIssue,
+                              tStyle: style.bold16!
                                   .copyWith(color: const Color(0xff363B4B)),
                             ),
-                          if (_selectReporAnIssueID != null &&
-                              _selectReporAnIssueID == 10)
-                            Padding(
-                              padding: const EdgeInsets.all(1.0),
-                              child: SizedBox(
-                                height: 105.h,
-                                width: MediaQuery.sizeOf(context).width,
-                                child: TextField(
-                                  controller: _otherReasonController,
-                                  style: style.medium14!
-                                      .copyWith(color: Colors.black),
-                                  maxLines: 8,
-                                  decoration: InputDecoration(
-                                    enabledBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: const BorderSide(
-                                        color: Colors.grey,
-                                      ),
+                          ),
+                        ),
+                        24.hGap,
+                        SizedBox(
+                          height: 400,
+                          child: ReportAnIssuesListWidget(
+                            selectedReasonId: _selectReporAnIssueID,
+                            onReasonSelected: (int? value) {
+                              setState(() {
+                                _selectReporAnIssueID = value;
+                                _otherReasonController.clear();
+                              });
+                            },
+                          ),
+                        ),
+                        if (_selectReporAnIssueID != null &&
+                            _selectReporAnIssueID == 10)
+                          TextWidget(
+                            textContent: appLocalization.reason,
+                            tStyle: style.medium16!
+                                .copyWith(color: const Color(0xff363B4B)),
+                          ),
+                        if (_selectReporAnIssueID != null &&
+                            _selectReporAnIssueID == 10)
+                          Padding(
+                            padding: const EdgeInsets.all(1.0),
+                            child: SizedBox(
+                              height: 105.h,
+                              width: MediaQuery.sizeOf(context).width,
+                              child: TextField(
+                                controller: _otherReasonController,
+                                style: style.medium14!
+                                    .copyWith(color: Colors.black),
+                                maxLines: 8,
+                                decoration: InputDecoration(
+                                  enabledBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                    borderSide: const BorderSide(
+                                      color: Colors.grey,
                                     ),
-                                    border: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: const BorderSide(
-                                        color: Colors.transparent,
-                                      ),
-                                    ),
-                                    focusedBorder: OutlineInputBorder(
-                                      borderRadius: BorderRadius.circular(8),
-                                      borderSide: const BorderSide(
-                                        color: Color(0xffEC9F4F),
-                                      ),
-                                    ),
-                                    disabledBorder: InputBorder.none,
                                   ),
-                                  // inputFormatters: [
-                                    // FilteringTextInputFormatter.allow(
-                                    //     RegExp(r'[a-zA-Z0-9]')),
-                                    // FilteringTextInputFormatter.deny(
-                                    //     RegExp(r'^\d+$')),
-                                   // ],
+                                  border: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                    borderSide: const BorderSide(
+                                      color: Colors.transparent,
+                                    ),
+                                  ),
+                                  focusedBorder: OutlineInputBorder(
+                                    borderRadius: BorderRadius.circular(8),
+                                    borderSide: const BorderSide(
+                                      color: Color(0xffEC9F4F),
+                                    ),
+                                  ),
+                                  disabledBorder: InputBorder.none,
                                 ),
+                                // inputFormatters: [
+                                // FilteringTextInputFormatter.allow(
+                                //     RegExp(r'[a-zA-Z0-9]')),
+                                // FilteringTextInputFormatter.deny(
+                                //     RegExp(r'^\d+$')),
+                                // ],
                               ),
                             ),
-                          if (_selectReporAnIssueID != null &&
-                              _selectReporAnIssueID == 10)
-                            15.hGap
-                          else
-                            150.hGap,
-                          CommonElevatedButton(
-                            onPressed: (_selectReporAnIssueID != null &&
-                                    (_selectReporAnIssueID != 10 ||
-                                        _otherReasonController.text
-                                            .trim()
-                                            .isNotEmpty))
-                                ? () => _handleSaveReportIssue(context)
-                                : null,
-                            label: appLocalization.submit,
-                            isDisable: _selectReporAnIssueID == null ||
-                                (_selectReporAnIssueID == 10 &&
-                                    _otherReasonController.text.trim().isEmpty),
                           ),
-                        ],
-                      ),
+                        if (_selectReporAnIssueID != null &&
+                            _selectReporAnIssueID == 10)
+                          15.hGap
+                        else
+                          150.hGap,
+                        CommonElevatedButton(
+                          onPressed: (_selectReporAnIssueID != null &&
+                                  (_selectReporAnIssueID != 10 ||
+                                      _otherReasonController.text
+                                          .trim()
+                                          .isNotEmpty))
+                              ? () {
+                                  _handleSaveReportIssue(context);
+                                }
+                              : null,
+                          label: appLocalization.submit,
+                          isDisable: _selectReporAnIssueID == null ||
+                              (_selectReporAnIssueID == 10 &&
+                                  _otherReasonController.text.trim().isEmpty),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
             ),
-          );
-        },
+          ),
+        ),
       ),
     );
   }

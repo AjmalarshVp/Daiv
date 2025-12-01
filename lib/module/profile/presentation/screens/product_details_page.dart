@@ -5,6 +5,7 @@ import 'package:daiv/module/profile/presentation/bloc/edit_profile_state.dart';
 import 'package:daiv/module/tax_invoice/product_tax_screen.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 import 'package:daiv/utils/constants/routes_name.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
@@ -48,19 +49,18 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
           child: BlocBuilder<ProfileBloc, ProfileState>(
             builder: (context, state) {
               if (state is ProductFeedBackAdded) {
-                if (state.feedbackStatus){
+                if (state.feedbackStatus) {
                   profileBloc.add(FetchProductOrderDetails(id: widget.orderId));
                   CustomSnackBar(
                     message: 'Thank you for your review!',
                     context: context,
                   ).showSuccess();
-                }else{
+                } else {
                   CustomSnackBar(
                     message: 'Please try again!',
                     context: context,
                   ).showError();
                 }
-
               }
               if (state is ProductDetailsLoading) {
                 return const Center(child: CircularProgressIndicator());
@@ -69,7 +69,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
 
                 final productDetails = order.productList;
                 final statuses = order.orderStatuses ?? [];
-                product= productDetails?.first;
+                product = productDetails?.first;
                 // final participants = order.sevaParticipants ?? [];
 
                 return SingleChildScrollView(
@@ -78,7 +78,6 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       ...List.generate(productDetails?.length ?? 0, (indx) {
-
                         return Padding(
                           padding: const EdgeInsets.only(bottom: 8.0),
                           child: Row(
@@ -95,36 +94,49 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                                 ),
                               ),
                               const SizedBox(width: 12),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(productDetails?[indx].productName ?? '',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleMedium
-                                          ?.copyWith(
-                                              fontWeight: FontWeight.bold)),
-                                  5.hGap,
-                                  Text(
-                                      'Quantity: ${productDetails?[indx].quantity}',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall),
-                                  5.hGap,
-                                  Text(
-                                      'Rating: ${productDetails?[indx].rating}',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall),
-                                  5.hGap,
-                                  Text('Rate: ${productDetails?[indx].price}',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .bodySmall),
-                                  5.hGap,
-                                  Text(
-                                      "Order ID: '${productDetails?[indx].orderId ?? ""}"),
-                                ],
+                              Container(
+                                width: 235.w,
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                        productDetails?[indx].productName ?? '',
+                                        overflow: TextOverflow.ellipsis,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .titleMedium
+                                            ?.copyWith(
+                                                fontWeight: FontWeight.bold)),
+                                    5.hGap,
+                                    Text(
+                                        'Quantity: ${productDetails?[indx].quantity}',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall),
+                                    5.hGap,
+                                    Row(
+                                      children: [
+                                        Text(
+                                            'Rating: ${productDetails?[indx].rating}',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .bodySmall),
+                                        5.wGap,
+                                        CustomSvgIcons(
+                                          icon: SvgIcons.starIcon,
+                                        ),
+                                      ],
+                                    ),
+                                    5.hGap,
+                                    Text('Rate: ${productDetails?[indx].price}',
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .bodySmall),
+                                    5.hGap,
+                                    Text(
+                                        "Order ID: '${productDetails?[indx].orderId ?? ""}"),
+                                  ],
+                                ),
                               )
                             ],
                           ),
@@ -147,9 +159,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        statuses.isNotEmpty
-                            ? DateFormat("dd MMMM yyyy").format(
-                                state.details.deliveryDate ?? DateTime.now())
+                        statuses.isNotEmpty &&
+                                state.details.deliveryDate != null
+                            ? DateFormat("dd MMMM yyyy")
+                                .format(state.details.deliveryDate)
                             : "-",
                         style: const TextStyle(
                           fontSize: 16,
@@ -194,7 +207,8 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(state.details.address?.addressLine1 ?? ''),
+                            Text(
+                                '${state.details.address?.addressLine2}, ${state.details.address?.addressLine1}, ${state.details.address?.city}, ${state.details.address?.state}, ${state.details.address?.country}, ${state.details.address?.pinCode} '),
                             Text(
                                 "Contact - ${state.details.address?.phoneNumber}"),
                           ],
@@ -338,8 +352,7 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
       builder: (BuildContext dialogContext) {
         return StatefulBuilder(
           builder: (context, setDialogState) {
-
-    return Dialog(
+            return Dialog(
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
@@ -422,15 +435,18 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                               hintText: "Write your review here...",
                               border: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(8),
-                                borderSide: BorderSide(color: Colors.grey.shade300),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300),
                               ),
                               enabledBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(8),
-                                borderSide: BorderSide(color: Colors.grey.shade300),
+                                borderSide:
+                                    BorderSide(color: Colors.grey.shade300),
                               ),
                               focusedBorder: OutlineInputBorder(
                                 borderRadius: BorderRadius.circular(8),
-                                borderSide: const BorderSide(color: Color(0xFFF4A300)),
+                                borderSide:
+                                    const BorderSide(color: Color(0xFFF4A300)),
                               ),
                               counterText: "",
                               contentPadding: const EdgeInsets.all(12),
@@ -459,24 +475,27 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                       CommonElevatedButton(
                         label: "Submit",
                         onPressed: () async {
-                              if (selectedRating == 0) {
-                      CustomSnackBar(
-                        message: 'Please select a rating',
-                        context: context,
-                      ).showError();
-                      return;
-                    }
-                              FeedbackProductQuery? query= FeedbackProductQuery(productId: product?.productId,productType: product?.productType ?? "",comments: reviewController.text,raiting: selectedRating);
+                          if (selectedRating == 0) {
+                            CustomSnackBar(
+                              message: 'Please select a rating',
+                              context: context,
+                            ).showError();
+                            return;
+                          }
+                          FeedbackProductQuery? query = FeedbackProductQuery(
+                              productId: product?.productId,
+                              productType: product?.productType ?? "",
+                              comments: reviewController.text,
+                              raiting: selectedRating);
 
-
-                    // Handle submit logic here
-                    // You can add API call to submit rating and review
-                              profileBloc.add(FeedBackEvent(item:query ));
-                              context.pop();
-                    // CustomSnackBar(
-                    //   message: 'Thank you for your review!',
-                    //   context: context,
-                    // ).showSuccess();
+                          // Handle submit logic here
+                          // You can add API call to submit rating and review
+                          profileBloc.add(FeedBackEvent(item: query));
+                          context.pop();
+                          // CustomSnackBar(
+                          //   message: 'Thank you for your review!',
+                          //   context: context,
+                          // ).showSuccess();
                         },
                       ),
                       // SizedBox(
@@ -523,11 +542,10 @@ class _ProductDetailsPageState extends State<ProductDetailsPage> {
                 ),
               ),
             );
-  },
-);
           },
         );
-
+      },
+    );
   }
 
   Widget _statusTile(String title, String subtitle, bool isDone, bool isLast) {
