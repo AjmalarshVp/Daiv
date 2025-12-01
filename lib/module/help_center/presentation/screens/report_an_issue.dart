@@ -197,7 +197,11 @@ class _ReportAnIssueScreenState extends State<ReportAnIssueScreen> {
         },
         listener: (context, state) {
           if (state is SaveReportIssueSuccessState) {
-            CustomSnackBar(message: 'Your issue has been noted and will be\n resolved within 48 hours',context: context).showSuccess()
+            CustomSnackBar(
+                    message:
+                        'Your issue has been noted and will be\n resolved within 48 hours',
+                    context: context)
+                .showSuccess();
             // _showSuccessBottomSheet(context);
             // _otherReasonController.text = '';
             context.pop();
