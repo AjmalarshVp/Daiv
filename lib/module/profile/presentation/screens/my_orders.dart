@@ -253,12 +253,16 @@ class MyOrderCard extends StatelessWidget {
                             width: 20,
                           ),
                           const SizedBox(width: 8),
-                          Text(
-                            data.location!,
-                            style: const TextStyle(
-                              fontSize: 14,
-                              fontWeight: FontWeight.bold,
-                              color: Color(0xFFAE6F29),
+                          SizedBox(
+                            width: 235.w,
+                            child: Text(
+                              data.location!,
+                              style: const TextStyle(
+                                overflow: TextOverflow.ellipsis,
+                                fontSize: 14,
+                                fontWeight: FontWeight.bold,
+                                color: Color(0xFFAE6F29),
+                              ),
                             ),
                           ),
                         ],

@@ -237,6 +237,7 @@ class ProfileBloc extends Bloc<ProfileEvent, ProfileState> {
     emit(ProductDetailsLoading());
     try {
       final data = await profileRepository.fetchProductOrderDetails(event.id);
+      print('------------------123421-------${data.deliveryDate}');
       emit(ProductDetailsLoaded(details: data));
     } catch (e) {
       return;

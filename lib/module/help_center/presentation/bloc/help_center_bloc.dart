@@ -205,7 +205,7 @@ class HelpCenterBloc extends Bloc<HelpCenterEvent, HelpCenterState> {
       if (success) {
         print('object--------------2');
 
-        emit(SaveReportIssueSuccessState());
+        emit(const SaveReportIssueSuccessState());
       } else {
         emit(SaveReportIssueErrorState(error: 'Failed to save report issue'));
       }
