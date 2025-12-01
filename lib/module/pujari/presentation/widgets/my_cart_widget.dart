@@ -12,16 +12,17 @@ class MyCartWidget extends StatefulWidget {
   final String scheduleDate;
   final String timeslot;
   final String mode;
+  final String pujaName;
 
-  MyCartWidget({
-    required this.cartImage,
-    required this.PujariName,
-    required this.selectedPrize,
-    required this.selectedPreference,
-    required this.mode,
-    required this.timeslot,
-    required this.scheduleDate,
-  });
+  MyCartWidget(
+      {required this.cartImage,
+      required this.PujariName,
+      required this.selectedPrize,
+      required this.selectedPreference,
+      required this.mode,
+      required this.timeslot,
+      required this.scheduleDate,
+      required this.pujaName});
 
   @override
   _MyCartWidgetState createState() => _MyCartWidgetState();
@@ -194,7 +195,7 @@ class _MyCartWidgetState extends State<MyCartWidget> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       Text(
-                        'Bhaglamukhi Pooja Havan',
+                        widget.pujaName,
                         style: style.regular12!
                             .copyWith(fontWeight: FontWeight.w600),
                       ),

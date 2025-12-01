@@ -101,6 +101,7 @@ class _SelectPujariWidgetState extends State<SelectPujariWidget> {
                 getPujariCart: state.data,
                 dateTime: isoDateTime,
                 isOnline: widget.mode.toLowerCase() == "ONLINE".toLowerCase(),
+                poojaName: state.data.pujaName ?? "",
               ),
             );
           }

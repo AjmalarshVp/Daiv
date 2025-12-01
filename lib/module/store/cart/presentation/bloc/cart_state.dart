@@ -42,3 +42,4 @@ class PaymentVerificationState extends CartState {
   @override
   List<Object> get props => [Random().nextDouble()];
 }
+class PaymentLoadingState extends CartState {}
