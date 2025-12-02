@@ -13,7 +13,6 @@ import 'package:daiv/module/store/products/presentation/widgets/product_grids_wi
 import 'package:daiv/module/store/sort_and_filter/domain/repositories/sort_and_filter_api_impl.dart';
 import 'package:daiv/module/store/sort_and_filter/presentation/bloc/sort_and_filter/sort_and_filter_bloc.dart';
 import 'package:daiv/module/store/sort_and_filter/presentation/screens/store_filter_screen.dart';
-import 'package:daiv/module/store/sort_and_filter/presentation/widgets/store_sort_filter_widget.dart';
 import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/common_widgets/custom_snack_bar.dart'
@@ -76,7 +75,7 @@ class _ProductsScreenState extends State<ProductsScreen>
   Widget build(BuildContext context) {
     final themeData = Theme.of(context);
     return BlocProvider.value(
-      value: BlocProvider.of<CartBloc>(widget.args.context!),
+      value: BlocProvider.of<CartBloc>(widget.args.context),
       child: CustomScaffold(
         appBar: CustomAppBar(
           title: widget.args.name,
@@ -133,8 +132,6 @@ class _ProductsScreenState extends State<ProductsScreen>
                     builder: (context, state) {
                   favouriteContext = context;
 
-                  // if (state is Products) {
-
                   return isLoading
                       ? const Expanded(
                           child: Center(child: CircularProgressIndicator()))
@@ -163,11 +160,6 @@ class _ProductsScreenState extends State<ProductsScreen>
                                   ),
                                 );
 
-                  // }
-                  if (state is ProductError) {
-                    return Text(state.errorMessage);
-                  }
-                  return const SizedBox();
                 }),
                 BlocBuilder<ProductsBloc, ProductsState>(
                     builder: (context, state) {
@@ -239,14 +231,7 @@ class _ProductsScreenState extends State<ProductsScreen>
                                                     categoryId:
                                                         widget.args.category,
                                                     sortBy: sortingKey[index]));
-                                            // productsBloc.add(
-                                            //     GetProductsByCategory(
-                                            //         categoryId:
-                                            //         selectedCategory.value,
-                                            //         isProduct: index == 0
-                                            //             ? false
-                                            //             : true,
-                                            //         sortBy: sortingKey[index]));
+
 
                                             selectedIndex = index;
                                             // });
@@ -281,7 +266,7 @@ class _ProductsScreenState extends State<ProductsScreen>
                                               widget.args.subCategoryId,
                                         );
                                       });
-                                  // context.push(Routes.productFilterScreen);
+
                                 }),
                               ],
                             )

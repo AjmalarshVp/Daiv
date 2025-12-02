@@ -1,5 +1,4 @@
 import 'package:daiv/module/store/cart/presentation/bloc/cart_bloc.dart';
-import 'package:daiv/module/store/categories/data/model/categories_model.dart';
 import 'package:daiv/module/store/categories/domain/repositories/category_api_impl.dart';
 import 'package:daiv/module/store/categories/presentation/bloc/category/category_bloc.dart';
 import 'package:daiv/module/store/categories/presentation/bloc/sub_category/sub_category_bloc.dart';
@@ -215,8 +214,7 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
                                                             widget.args.context,
                                                         category:
                                                             selectedCategory
-                                                                    .value.id ??
-                                                                0));
+                                                                    .value.id));
                                               },
                                               child: CategoriesList(
                                                 selectedCategory: state
@@ -239,11 +237,11 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
                               ],
                             ),
                           )
-                        : Center(
+                        : const Center(
                             child: Text("No item Found"),
                           ));
             // }
-            // return Container();
+
           }),
         ),
       ),

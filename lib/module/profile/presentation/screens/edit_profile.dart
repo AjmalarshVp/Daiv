@@ -464,24 +464,27 @@ class _EditProfilePageState extends State<EditProfilePage> {
                                                   },
                                             child: isChange
                                                 ? SizedBox()
-                                                : TextWidget(
-                                                    textContent:
-                                                        appLocalization.sendOtp,
-                                                    tStyle: themeData
-                                                        .extension<
-                                                            TextStyleThemeExtension>()!
-                                                        .semiBold12!
-                                                        .copyWith(
-                                                          color: const Color(
-                                                              0xff8C5E26),
-                                                          decoration:
-                                                              TextDecoration
-                                                                  .underline,
-                                                          decorationColor:
-                                                              const Color(
-                                                                  0xff8C5E26),
-                                                        ),
-                                                  ),
+                                                : Padding(
+                                                  padding: const EdgeInsets.only(left: 2.0),
+                                                  child: TextWidget(
+                                                      textContent:
+                                                          appLocalization.sendOtp,
+                                                      tStyle: themeData
+                                                          .extension<
+                                                              TextStyleThemeExtension>()!
+                                                          .semiBold12!
+                                                          .copyWith(
+                                                            color: const Color(
+                                                                0xff8C5E26),
+                                                            decoration:
+                                                                TextDecoration
+                                                                    .underline,
+                                                            decorationColor:
+                                                                const Color(
+                                                                    0xff8C5E26),
+                                                          ),
+                                                    ),
+                                                ),
                                           ),
                                         ),
 

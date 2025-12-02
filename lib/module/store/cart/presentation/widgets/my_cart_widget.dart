@@ -106,9 +106,9 @@ class MyCartWidgetState extends State<MyCartWidget> {
         updateProductTotalsList();
         BlocProvider.of<CartBloc>(context).add(
           AddToCart(
-              productId: widget.productId ?? 0,
+              productId: widget.productId,
               quantity: quantity,
-              productType: widget.productType ?? ""),
+              productType: widget.productType),
         );
       });
     }
@@ -120,9 +120,9 @@ class MyCartWidgetState extends State<MyCartWidget> {
       updateProductTotalsList();
       BlocProvider.of<CartBloc>(context).add(
         AddToCart(
-            productId: widget.productId ?? 0,
+            productId: widget.productId,
             quantity: quantity,
-            productType: widget.productType ?? ""),
+            productType: widget.productType),
       );
     });
   }
@@ -141,7 +141,7 @@ class MyCartWidgetState extends State<MyCartWidget> {
             borderRadius: BorderRadius.circular(16),
             color: Colors.transparent,
           ),
-          padding: EdgeInsets.all(15),
+          padding: const EdgeInsets.all(15),
           child: Row(
             children: [
               Container(
@@ -220,9 +220,9 @@ class MyCartWidgetState extends State<MyCartWidget> {
                                 decrementQuantity();
                                 BlocProvider.of<CartBloc>(context).add(
                                   AddToCart(
-                                      productId: widget.productId ?? 0,
+                                      productId: widget.productId,
                                       quantity: quantity,
-                                      productType: widget.productType ?? ""),
+                                      productType: widget.productType),
                                 );
                               }
                             : null,
@@ -272,9 +272,9 @@ class MyCartWidgetState extends State<MyCartWidget> {
                                 incrementQuantity();
                                 BlocProvider.of<CartBloc>(context).add(
                                   AddToCart(
-                                      productId: widget.productId ?? 0,
+                                      productId: widget.productId,
                                       quantity: quantity,
-                                      productType: widget.productType ?? ""),
+                                      productType: widget.productType),
                                 );
                               }
                             : null,

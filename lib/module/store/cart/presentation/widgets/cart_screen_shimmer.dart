@@ -142,7 +142,6 @@ class CartShimmer extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Address type + select button row
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -176,7 +175,7 @@ class CartShimmer extends StatelessWidget {
                           color: Colors.grey[300],
                         ),
                         SizedBox(height: 4.h),
-                        // City, State, Pincode
+
                         Container(
                           height: 14.h,
                           width: 150.w,
@@ -190,8 +189,6 @@ class CartShimmer extends StatelessWidget {
             ),
           ),
           40.hGap,
-
-          // Mudra Coin Redemption Shimmer
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12.0),
             child: Shimmer.fromColors(
@@ -224,7 +221,6 @@ class CartShimmer extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          // Mudra icon
                           Container(
                             width: 20.w,
                             height: 20.h,
@@ -234,7 +230,6 @@ class CartShimmer extends StatelessWidget {
                             ),
                           ),
                           SizedBox(width: 8.w),
-                          // Text
                           Container(
                             height: 16.h,
                             width: 150.w,
@@ -242,7 +237,6 @@ class CartShimmer extends StatelessWidget {
                           ),
                         ],
                       ),
-                      // Checkbox
                       Container(
                         width: 24.w,
                         height: 24.h,
@@ -258,8 +252,6 @@ class CartShimmer extends StatelessWidget {
             ),
           ),
           30.hGap,
-
-          // Bill Summary Shimmer
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12.0),
             child: Shimmer.fromColors(

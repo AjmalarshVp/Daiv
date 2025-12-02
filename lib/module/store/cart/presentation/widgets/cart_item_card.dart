@@ -142,7 +142,7 @@ class _ProductItemWidgetState extends State<ProductItemWidget> {
                             ),
                             child: Icon(
                               size: 20.h,
-                              Icons.remove,
+                              Icons.add,
                             ),
                           ),
                         ),

@@ -12,6 +12,7 @@ import 'package:daiv/utils/extensions/num_extensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../utils/common_widgets/custom_button.dart';
 
@@ -290,16 +291,34 @@ class _PujaOrderDetailScreenState extends State<PujaOrderDetailScreen> {
                       ),
                     ),
                     4.hGap,
-                    Text(
-                      data.whatsappLink ?? '',
-                      style: const TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w400,
-                        color: Color(0xFF8C5E26),
-                        decoration: TextDecoration.underline,
+                    GestureDetector(
+                      onTap: () async {
+                        final whatsappUrl = data.whatsappLink ?? '';
+                        if (whatsappUrl.isNotEmpty) {
+                          final uri = Uri.parse(whatsappUrl);
+                          if (await canLaunchUrl(uri)) {
+                            await launchUrl(uri, mode: LaunchMode.externalApplication);
+                          } else {
+                            if (context.mounted) {
+                              CustomSnackBar(
+                                message: 'Could not open WhatsApp link',
+                                context: context,
+                              ).showWarning();
+                            }
+                          }
+                        }
+                      },
+                      child: Text(
+                        data.whatsappLink ?? '',
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w400,
+                          color: Color(0xFF8C5E26),
+                          decoration: TextDecoration.underline,
+                        ),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
                       ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
                     ),
                     4.hGap,
                     Text(

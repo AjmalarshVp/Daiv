@@ -7,12 +7,12 @@ class AddAddressWidget extends StatelessWidget {
   final String fieldType; // "pincode", "name", "other"
 
   const AddAddressWidget({
-    Key? key,
+    super.key,
     required this.text,
     required this.controller,
     required this.fieldType,
     required TextInputType keyboardType,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
