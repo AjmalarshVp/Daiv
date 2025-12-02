@@ -51,7 +51,7 @@ class _CartWithoutAddressScreenState extends State<CartWithoutAddressScreen> {
   Widget build(BuildContext context) {
     return CustomScaffold(
       appBar: CustomAppBar(
-        title: 'My Cart',
+        title: 'My Car',
       ),
       body: SingleChildScrollView(
         child: SafeArea(
@@ -74,7 +74,7 @@ class _CartWithoutAddressScreenState extends State<CartWithoutAddressScreen> {
                           selectedPreference: widget.args.selectedPreference,
                           mode: itemDetails[2],
                           timeslot: itemDetails[1],
-                          scheduleDate: itemDetails[0],
+                          scheduleDate: itemDetails[0], pujaName: '',
                         ),
                         SizedBox(height: 12),
                       ],

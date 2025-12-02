@@ -127,7 +127,7 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                       }
                     }
                     if (state is BookingPujaSuccessState) {
-                      isButtonLoading.value = true;
+                      isButtonLoading.value = false;
                       CashFreePaymentService service = CashFreePaymentService();
                       service.startPayment(
                           orderId: state.data.orderId ?? '',
@@ -178,6 +178,7 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                                   scheduleDate: widget.args.getPujariCart.date
                                           .toString() ??
                                       "",
+                                  pujaName: widget.args.poojaName,
                                 ),
                                 const SizedBox(height: 12),
                               ],
@@ -648,6 +649,7 @@ class _MyCartPujariScreenState extends State<MyCartPujariScreen> {
                             onPressed: loading
                                 ? null
                                 : () {
+                                    isButtonLoading.value = true;
                                     _bloc.add(BookingPujaEvent(
                                         bookingPuja: BookingPooja(
                                             price: widget.args.getPujariCart

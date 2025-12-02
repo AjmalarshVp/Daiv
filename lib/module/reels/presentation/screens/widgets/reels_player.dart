@@ -2131,7 +2131,7 @@ class _ReelsPlayerState extends State<ReelsPlayer> {
                               const SizedBox(height: 2),
 
                               // Follow / Book Now
-                              if (!widget.isAdmin)
+                              if (widget.isAdmin)
                                 BlocListener<ReelBloc, ReelState>(
                                   listener: (context, state) {
                                     if (state is FollowState) {

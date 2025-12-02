@@ -120,8 +120,10 @@ class _PujaOrderDetailScreenState extends State<PujaOrderDetailScreen> {
                         _buildUserDetails(state.pujaDetails),
                         20.hGap,
 
-                        // Call and Booking Button
-                        if (!state.pujaDetails.cancelled)
+                        if (!state.pujaDetails.cancelled &&
+                            !(state.pujaDetails.specialPujaBookingStatues?[1]
+                                    .currentStatus ??
+                                true))
                           _buildCallAndBookingButton(state.pujaDetails),
                         16.hGap,
 

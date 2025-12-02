@@ -99,6 +99,9 @@ class _BookedPujariDetailsPageState extends State<BookedPujariDetailsPage> {
                           timeslot:
                               'Time: ${state.pujariDetails.purohitDetails?.bookingTime}',
                           mode: state.pujariDetails.purohitDetails?.mode ?? '',
+                          pujaName:
+                              state.pujariDetails.purohitDetails?.pujaName ??
+                                  "",
                         ),
 
                         24.hGap,

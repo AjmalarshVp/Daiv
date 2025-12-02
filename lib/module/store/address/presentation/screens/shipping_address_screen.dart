@@ -143,7 +143,9 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                               itemCount: state.addresses.addresses.length,
                               itemBuilder: (context, index) {
                                 final data = state.addresses.addresses[index];
-
+                                // if (data.isDefault) {
+                                //   _isSwitched.value = index;
+                                // }
                                 return GestureDetector(
                                   onTap: () {
                                     _isSwitched.value = index;
@@ -223,6 +225,26 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                                     tStyle: style.bold14!,
                                                   ),
                                                   7.wGap,
+                                                  // Visibility(
+                                                  //   visible: data.isDefault,
+                                                  //   child: Container(
+                                                  //     padding:
+                                                  //         const EdgeInsets.all(5),
+                                                  //     decoration: BoxDecoration(
+                                                  //       color: const Color(
+                                                  //           0xFFE4E4E4),
+                                                  //       borderRadius:
+                                                  //           BorderRadius.circular(
+                                                  //               8),
+                                                  //     ),
+                                                  //     child: TextWidget(
+                                                  //       textContent:
+                                                  //           appLocalization
+                                                  //               .byDefault,
+                                                  //       tStyle: style.regular14!,
+                                                  //     ),
+                                                  //   ),
+                                                  // ),
                                                   const Spacer(),
                                                   Align(
                                                     alignment:
@@ -244,7 +266,15 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
                                                       ),
                                                     ),
                                                   ),
-
+                                                  // if (data.isDefault)
+                                                  //   TextWidget(
+                                                  //     textContent: "Default",
+                                                  //     tStyle: style
+                                                  //         .semiBold12GrayPrimary!
+                                                  //         .copyWith(
+                                                  //             color:
+                                                  //                 Colors.red),
+                                                  //   ),
                                                 ],
                                               ),
                                               5.hGap,
@@ -309,8 +339,15 @@ class _ShippingAddressScreenState extends State<ShippingAddressScreen> {
             ),
           ),
         ),
-
+        // bottomNavigationBar: Padding(
+        //   padding: const EdgeInsets.all(12.0),
+        //   child: CommonElevatedButton(
+        //     label: appLocalizations.shipToThisAddress,
+        //     width: MediaQuery.of(context).size.width,
+        //   ),
+        // ),
       ),
     );
   }
 }
+
