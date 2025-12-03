@@ -5,14 +5,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../../../../../utils/common_widgets/custom_border_widget.dart';
 
 class ChangeAddressWidget extends StatefulWidget {
-  const ChangeAddressWidget({Key? key}) : super(key: key);
+  const ChangeAddressWidget({super.key});
 
   @override
-  _ChangeAddressWidgetState createState() => _ChangeAddressWidgetState();
+  ChangeAddressWidgetState createState() => ChangeAddressWidgetState();
 }
 
-class _ChangeAddressWidgetState extends State<ChangeAddressWidget> {
-  final TextEditingController _controller = TextEditingController();
+class ChangeAddressWidgetState extends State<ChangeAddressWidget> {
 
   @override
   Widget build(BuildContext context) {

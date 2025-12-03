@@ -8,14 +8,14 @@ class AddedAddressWidget extends StatefulWidget {
   final String addressLine2;
   final String mobno;
 
-  const AddedAddressWidget({Key? key,
-    required this.name, required this.addressLine1, required this.addressLine2, required this.mobno}) : super(key: key);
+  const AddedAddressWidget({super.key,
+    required this.name, required this.addressLine1, required this.addressLine2, required this.mobno});
 
   @override
-  _AddedAddressWidgetState createState() => _AddedAddressWidgetState();
+  AddedAddressWidgetState createState() => AddedAddressWidgetState();
 }
 
-class _AddedAddressWidgetState extends State<AddedAddressWidget> {
+class AddedAddressWidgetState extends State<AddedAddressWidget> {
   bool isDeleted = false;
 
   void deleteAddress() {
@@ -27,7 +27,7 @@ class _AddedAddressWidgetState extends State<AddedAddressWidget> {
   @override
   Widget build(BuildContext context) {
     if (isDeleted) {
-      return SizedBox();
+      return const SizedBox();
     }
 
     return Padding(
@@ -78,7 +78,7 @@ class _AddedAddressWidgetState extends State<AddedAddressWidget> {
                 ),
                  Text(
                     widget.addressLine2,
-                  style: TextStyle(fontSize: 14),
+                  style: const TextStyle(fontSize: 14),
                 ),
               ],
             ),
@@ -89,23 +89,23 @@ class _AddedAddressWidgetState extends State<AddedAddressWidget> {
               mainAxisAlignment: MainAxisAlignment.start, // Aligns the text to the left
               children: [
                 // Text widget for 'Mob no :'
-                Text(
+                const Text(
                   'Mob no :',
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                SizedBox(width: 8), // Adds a small gap between the first and second text
+                const SizedBox(width: 8), // Adds a small gap between the first and second text
                 // Text widget for the mobile number
                 Text(
                   widget.mobno,
-                  style: TextStyle(
+                  style: const TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
-                Spacer(),
+                const Spacer(),
                 GestureDetector(
                   onTap: deleteAddress,
                   child: SvgPicture.asset(

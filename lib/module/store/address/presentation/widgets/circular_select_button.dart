@@ -12,7 +12,7 @@ class CircularSelectButton extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(
-          color: isSelected ? Color(0xffCD9738) : const Color(0xff67687C),
+          color: isSelected ? const Color(0xffCD9738) : const Color(0xff67687C),
         ),
       ),
       child: Padding(
@@ -20,7 +20,7 @@ class CircularSelectButton extends StatelessWidget {
         child: Icon(
           Icons.circle,
           size: 10, // Adjust icon size to fit inside the smaller container
-          color: isSelected ? Color(0xffCD9738) : Colors.transparent,
+          color: isSelected ? const Color(0xffCD9738) : Colors.transparent,
         ),
       ),
     );

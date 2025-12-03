@@ -16,11 +16,11 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../../utils/common_widgets/common_border.dart';
-import '../../../../../utils/constants/routes_name.dart';
-import '../../../../pujari/presentation/widgets/custom_success_dialog_widget.dart';
-import '../../../product_details/presentation/screens/arguments/product_details_screen_args.dart';
-import '../widgets/cart_screen_shimmer.dart';
+import 'package:daiv/utils/common_widgets/common_border.dart';
+import 'package:daiv/utils/constants/routes_name.dart';
+import 'package:daiv/module/pujari/presentation/widgets/custom_success_dialog_widget.dart';
+import 'package:daiv/module/store/product_details/presentation/screens/arguments/product_details_screen_args.dart';
+import 'package:daiv/module/store/cart/presentation/widgets/cart_screen_shimmer.dart';
 import 'arguments/cart_screen_args.dart';
 
 class CircularButtonColorChange extends StatefulWidget {
@@ -60,7 +60,7 @@ class _CircularButtonColorChangeState extends State<CircularButtonColorChange> {
           color: Color(0xff181822),
           borderRadius: BorderRadius.all(
             Radius.circular(
-                6), // Adjust the corner radius to match smaller size
+                6),
           ),
         ),
         child: Container(
@@ -111,9 +111,6 @@ class _CartScreenState extends State<CartScreen> {
 
   final ValueNotifier<bool> isButtonLoading = ValueNotifier(false);
   final ValueNotifier<bool> isButtonEnabled = ValueNotifier(false);
-
-  // // bool isButtonEnable = true;
-  // final ValueNotifier<bool> isButtonEnable = ValueNotifier(false);
 
   @override
   void initState() {
@@ -347,7 +344,7 @@ class _CartScreenState extends State<CartScreen> {
                                             e.productType == item.productType);
                                         localQuantities.remove(key);
 
-                                        // ✅ Disable checkout button when no items remain
+
                                         if (cartItems.isEmpty) {
                                           isButtonEnabled.value = false;
                                         }
@@ -377,8 +374,6 @@ class _CartScreenState extends State<CartScreen> {
                         ),
 
                         20.hGap,
-
-                        // --- Address Section ---
                         Padding(
                           padding: EdgeInsets.symmetric(horizontal: 1.w),
                           child: ShippingAddressScreen(
@@ -390,8 +385,6 @@ class _CartScreenState extends State<CartScreen> {
                             },
                           ),
                         ),
-
-                        // --- Redeem Mudras ---
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12.0),
                           child: Container(
@@ -462,8 +455,6 @@ class _CartScreenState extends State<CartScreen> {
                         ),
 
                         30.hGap,
-
-                        // --- Bill Summary ---
                         const Padding(
                           padding: EdgeInsets.only(left: 12.0),
                           child: Align(
@@ -558,8 +549,6 @@ class _CartScreenState extends State<CartScreen> {
               ),
             ),
           ),
-
-          // --- Bottom Button ---
           floatingActionButtonLocation:
               FloatingActionButtonLocation.centerDocked,
           bottomNavigationBar: ValueListenableBuilder<bool>(
@@ -602,43 +591,6 @@ class _CartScreenState extends State<CartScreen> {
                   },
                 );
               }),
-
-          // bottomNavigationBar: BlocBuilder<CartBloc, CartState>(
-          //   builder: (context, state) {
-          //     if (state is Cart && state.data.cartItems.isEmpty) {
-          //       isButtonEnable = false;
-          //     }
-          //
-          //     return Container(
-          //       color: Colors.transparent,
-          //       child: Container(
-          //         height: 110.h,
-          //         decoration: const BoxDecoration(
-          //           borderRadius: BorderRadius.only(
-          //               topRight: Radius.circular(15),
-          //               topLeft: Radius.circular(15)),
-          //           color: Colors.white,
-          //         ),
-          //         child: Padding(
-          //           padding: const EdgeInsets.all(8.0),
-          //           child: Center(
-          //             child: CommonElevatedButton(
-          //               isDisable: !isButtonEnable,
-          //               width: MediaQuery.of(context).size.width,
-          //               onPressed: () {
-          //                 cartBloc.add(InitiatePayment(
-          //                   cartId: localCartItems.cartId ?? 0,
-          //                   addressId: addressIdPayment,
-          //                 ));
-          //               },
-          //               label: 'Proceed to Checkout',
-          //             ),
-          //           ),
-          //         ),
-          //       ),
-          //     );
-          //   },
-          // ),
         ),
       ),
     );

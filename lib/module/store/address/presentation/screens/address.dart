@@ -5,15 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 import 'package:go_router/go_router.dart';
-
-import '../../../../../config/ui_themes/style/text_style_theme_extension.dart';
-import '../../../../../utils/common_widgets/custom_app_bar.dart';
-import '../../../../../utils/common_widgets/custom_scaffold.dart';
-import '../../../../../utils/common_widgets/custom_snack_bar.dart';
-import '../../data/model/address_model.dart';
-import '../../domain/address_repo_impl.dart';
-import '../bloc/address_bloc.dart';
-import '../widgets/add_address_widget.dart';
+import 'package:daiv/config/ui_themes/style/text_style_theme_extension.dart';
+import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
+import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
+import 'package:daiv/utils/common_widgets/custom_snack_bar.dart';
+import 'package:daiv/module/store/address/data/model/address_model.dart';
+import 'package:daiv/module/store/address/domain/address_repo_impl.dart';
+import 'package:daiv/module/store/address/presentation/bloc/address_bloc.dart';
+import 'package:daiv/module/store/address/presentation/widgets/add_address_widget.dart';
 
 class AddAddressScreen extends StatefulWidget {
   const AddAddressScreen({super.key, this.address});
@@ -21,10 +20,10 @@ class AddAddressScreen extends StatefulWidget {
   final Address? address;
 
   @override
-  _AddAddressScreenState createState() => _AddAddressScreenState();
+  AddAddressScreenState createState() => AddAddressScreenState();
 }
 
-class _AddAddressScreenState extends State<AddAddressScreen> {
+class AddAddressScreenState extends State<AddAddressScreen> {
   String id = '';
   final TextEditingController pinCode = TextEditingController();
   final TextEditingController city = TextEditingController();
@@ -100,7 +99,6 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final style = theme.extension<TextStyleThemeExtension>()!;
-    final size = MediaQuery.sizeOf(context);
 
     final appLocalization = AppLocalizations.of(context)!;
     return BlocProvider.value(

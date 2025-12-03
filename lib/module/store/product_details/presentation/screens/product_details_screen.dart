@@ -28,8 +28,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../../../store_module/presentation/widget/similar_product_widget.dart';
-import '../../../products/domain/repositories/product_api_impl.dart'
+import 'package:daiv/module/store_module/presentation/widget/similar_product_widget.dart';
+import 'package:daiv/module/store/products/domain/repositories/product_api_impl.dart'
     show ProductApiImpl;
 import 'arguments/product_details_screen_args.dart';
 
@@ -51,8 +51,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   ValueNotifier<bool> viewAllReview = ValueNotifier<bool>(false);
   ValueNotifier<int> quantity = ValueNotifier<int>(1);
   bool existsInCart = false;
-
-  // bool isFav = false;
   bool isFav = false;
   bool _isSharing = false;
   final ProductsBloc productsBloc = ProductsBloc(productApi: ProductApiImpl());
@@ -63,9 +61,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     }
     BlocProvider.of<CartBloc>(context).add(
       AddToCart(
-        productId: widget.args.productId ?? 0,
+        productId: widget.args.productId,
         quantity: quantity.value,
-        productType: widget.args.productType ?? "",
+        productType: widget.args.productType,
       ),
     );
   }
@@ -74,9 +72,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
     quantity.value++;
     BlocProvider.of<CartBloc>(context).add(
       AddToCart(
-        productId: widget.args.productId ?? 0,
+        productId: widget.args.productId,
         quantity: quantity.value,
-        productType: widget.args.productType ?? "",
+        productType: widget.args.productType,
       ),
     );
   }
@@ -144,9 +142,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                 leadingWidget: BackButton(
                   onPressed: () {
                     context.pop(true);
-                    // widget.args.productsBloc?.add(
-                    //     GetProductsByCategory(categoryId: 7, isProduct: true));
-                    // context.pop();
+
                   },
                 ),
                 title: '',
@@ -178,12 +174,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                             ),
                           );
 
-                          // detailsBloc.close(); // dispose old bloc
-                          // detailsBloc = ProductDetailsBloc(
-                          //     productDetailsApi: ProductDetailsApiImpl())
-                          //   ..add(GetProductDetails(
-                          //       productId: widget.args.productId,
-                          //       productType: widget.args.productType));
                         },
                       );
                     },
@@ -368,10 +358,10 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                       const SizedBox(
                                         width: 20,
                                       ),
-                                      //links and all need to update
+
                                       GestureDetector(
                                         onTap: () async {
-                                          // Prevent multiple taps
+
                                           if (_isSharing) return;
 
                                           _isSharing = true;
@@ -383,8 +373,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                               ${details.description ?? ""}
                                               '''
                                                 .trim();
-
-                                            // If you want to include the product image
                                             if (details.imageUrls != null &&
                                                 details.imageUrls!.isNotEmpty) {
                                               await Share.shareUri(
@@ -496,57 +484,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                     ],
                                   ),
                                   8.hGap,
-                                  //const SizedBox(height: 3),
-                                  // Row(
-                                  //   children: [
-                                  //     Expanded(
-                                  //       // width: 240,
-                                  //       child: CustomTextField(
-                                  //         label: "Check Delivery",
-                                  //         keyboardType: TextInputType.number,
-                                  //         maxLength: 6,
-                                  //       ),
-                                  //     ),
-                                  //     8.wGap,
-                                  //     Padding(
-                                  //       padding: EdgeInsets.only(top: 15.h),
-                                  //       child: Container(
-                                  //         width: 95.w,
-                                  //         height: 50,
-                                  //         decoration: BoxDecoration(
-                                  //           borderRadius:
-                                  //               BorderRadius.circular(12),
-                                  //           gradient:
-                                  //               const LinearGradient(colors: [
-                                  //             Color(0xffAE6F29),
-                                  //             Color(0xffF2CF66),
-                                  //             Color(0xffFFD55D),
-                                  //             Color(0xffCD9738),
-                                  //           ]),
-                                  //           boxShadow: [
-                                  //             BoxShadow(
-                                  //               color: Colors.white
-                                  //                   .withOpacity(0.3),
-                                  //               spreadRadius: 2,
-                                  //               blurRadius: 8,
-                                  //               offset: const Offset(0, 3),
-                                  //             ),
-                                  //           ],
-                                  //         ),
-                                  //         child: const Center(
-                                  //           child: Text(
-                                  //             'Check',
-                                  //             style: TextStyle(
-                                  //               // color: Color(0xFFACAEC3),
-                                  //               fontSize: 14,
-                                  //               fontWeight: FontWeight.w700,
-                                  //             ),
-                                  //           ),
-                                  //         ),
-                                  //       ),
-                                  //     ),
-                                  //   ],
-                                  // ),
+
                                   Row(
                                     children: [
                                       SvgPicture.asset(
@@ -616,7 +554,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                       ValueListenableBuilder(
                                           valueListenable: quantity,
                                           builder: (context, value, _) {
-                                            String total = "${quantity.value}";
                                             return SizedBox(
                                               width: 35.w,
                                               height: 35.w,
@@ -638,7 +575,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                       ValueListenableBuilder(
                                           valueListenable: quantity,
                                           builder: (context, value, _) {
-                                            String total = "${quantity.value}";
                                             return GestureDetector(
                                               onTap: quantity.value >=
                                                       details.totalStock!
@@ -725,7 +661,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                       ),
                                       8.hGap,
                                       Text(
-                                        details!.description!,
+                                        details.description!,
                                         style: const TextStyle(
                                           fontSize: 13,
                                           fontWeight: FontWeight.normal,
@@ -781,7 +717,7 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                                 : review.length;
 
                                             return review.isEmpty
-                                                ? Text("No Review yet")
+                                                ? const Text("No Review yet")
                                                 : ListView.builder(
                                                     shrinkWrap: true,
                                                     physics:
@@ -931,8 +867,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                                                     index]
                                                                 .productType ??
                                                             "",
-                                                        // categoryId: 7,
-                                                        // productsBloc: widget.bloc,
                                                       ));
                                                 },
                                                 productData: state.details
@@ -940,13 +874,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                                         index] ??
                                                     SimilarProduct(),
                                                 onFavUpdated: () {
-                                                  // productsBloc.add(
-                                                  //     GetProductsBySubCategory(
-                                                  //         subCategoryId: widget
-                                                  //             .args
-                                                  //             .subCategoryId,
-                                                  //         categoryId: widget
-                                                  //             .args.category));
                                                 },
                                                 favList: state
                                                     .details.similarProducts!
@@ -999,9 +926,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                   child: BlocBuilder<CartBloc, CartState>(
                     builder: (context, cartState) {
                       existsInCart = false;
-                      // if (cartState is Cart) {
-                      //   existsInCart = true;
-                      // }
                       if (cartState is Cart) {
                         existsInCart = cartState.data.cartItems.indexWhere(
                                 (c) => c.productId == widget.args.productId) >
@@ -1048,31 +972,8 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 },
                               ),
                             ),
-                          // ValueListenableBuilder(
-                          //     valueListenable: quantity,
-                          //     builder: (context, value, _) {
-                          //       String total =
-                          //           "₹${state.details.sellingPrice! * quantity.value}";
-                          //       return Text(
-                          //         total,
-                          //         style: const TextStyle(
-                          //             fontSize: 24,
-                          //             color: Colors.black,
-                          //             fontWeight: FontWeight.bold),
-                          //       );
-                          //     }),
-                          // if (state.details.inStock)
+
                           15.wGap,
-                          // BlocBuilder<CartBloc, CartState>(
-                          //   builder: (context, cartState) {
-                          //     bool existsInCart = false;
-                          //     if (cartState is Cart) {
-                          //       existsInCart = cartState.data.cartItems.indexWhere(
-                          //               (c) =>
-                          //                   c.productId == widget.args.productId) >
-                          //           -1;
-                          //     }
-                          //     return
 
                           if (state.details.totalStock != 0)
                             Expanded(
@@ -1082,16 +983,6 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
                                 label: "Buy Now",
                                 // existsInCart ? "Go To Cart" : "Add To Cart",
                                 onPressed: () {
-                                  //
-                                  // BlocProvider.of<CartBloc>(context).add(
-                                  //   AddToCart(
-                                  //       productId: state.details.id ?? 0,
-                                  //       quantity: quantity.value,
-                                  //       productType:
-                                  //           state.details.productType ?? ""),
-                                  // );
-                                  // context.push(Routes.cartScreen,
-                                  //     extra: CartScreenArgs(context: context));
 
                                   if (existsInCart) {
                                     context.push(Routes.cartScreen,

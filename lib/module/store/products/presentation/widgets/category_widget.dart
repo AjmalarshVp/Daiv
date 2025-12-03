@@ -39,18 +39,6 @@ class CategoryWidget extends StatelessWidget {
             color: !isSelected ? Colors.white : const Color(0xffFFE498),
             borderRadius: BorderRadius.circular(8),
 
-            // gradient: isSelected
-            //     ?  LinearGradient(
-            //         colors: [
-            //           // Color(0xffFFE498).withOpacity(0.8),
-            //           // Color(0xffF4BC42).withOpacity(0.8),
-            //           // Color(0xffCD9738).withOpacity(0.8),
-            //           // Color(0xffFFEAAE),
-            //           // Color(0xffCD9738)
-            //         ],
-            //         begin: Alignment.topCenter,
-            //       )
-            //     : null,
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,

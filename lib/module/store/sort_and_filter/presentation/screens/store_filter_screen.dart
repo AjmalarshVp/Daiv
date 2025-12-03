@@ -7,10 +7,11 @@ import 'package:daiv/utils/common_widgets/custom_app_bar.dart';
 import 'package:daiv/utils/common_widgets/custom_button.dart';
 import 'package:daiv/utils/common_widgets/custom_scaffold.dart';
 import 'package:daiv/utils/extensions/num_extensions.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../data/model/filter_categories_model.dart';
+import 'package:daiv/module/store/sort_and_filter/data/model/filter_categories_model.dart';
 
 class StoreFilterScreen extends StatefulWidget {
   final ProductsBloc bloc;
@@ -39,18 +40,9 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
 
   List<String> categories = ["Price", "Category", "Discounts"];
   int selectedCategoryIndex = 0;
-
-  // Store dynamic categories from API
   List<Categories> apiCategories = [];
 
    Map<String, List<Map<String, String>>> categoryOptions = {
-  //   /*"Category": [
-  //     {"name": "Daily Puja Kit"},
-  //     {"name": "Idols Combo Kit"},
-  //     {"name": "Festival Kits"},
-  //     {"name": "Puja Utensils"},
-  //     {"name": "Flowers Kit"},
-  //   ],*/
     "Discounts": [
       {"name": "50% & above "},
       {"name": "40% & above "},
@@ -72,10 +64,6 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
     super.initState();
     assignFilters();
     sortAndFilterBloc.add(GetFilterCategories());
-    // dev.log("_priceRange end :"+_priceRange.end.toString());
-    // categoryOptions.forEach((key, value) {
-    //   categorySelection[key] = List.generate(value.length, (index) => false);
-    // });
   }
 
   assignFilters() {
@@ -91,20 +79,18 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
       if (widget.filtersValues?["SubCategories"] != null) {
             selectedSubCategories = widget.filtersValues!["SubCategories"];
       }
-      // Initialize selection map
       categoryOptions.forEach((key, value) {
         categorySelection[key] = List.generate(value.length, (index) => false);
 
-        //  Check for Category or Discounts matches
         if (widget.filtersValues?[key] != null &&
             widget.filtersValues?[key] is List &&
             widget.filtersValues![key].isNotEmpty) {
 
-          // Convert selected filters list to List<String>
+
           List<String> selectedValues =
           List<String>.from(widget.filtersValues![key]);
 
-          // Compare with available options
+
           for (int i = 0; i < value.length; i++) {
             String optionName = value[i]['name'] ?? '';
             if (selectedValues.contains(optionName)) {
@@ -115,7 +101,9 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
       });
     }
 
-    print("widget.filtersValues?=="+(widget.filtersValues?["Category"]).toString());
+    if (kDebugMode) {
+      print("widget.filtersValues?==${widget.filtersValues?["Category"]}");
+    }
   }
 
   void applyFilters(BuildContext context) {
@@ -149,7 +137,9 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
           selectedSubCategories.map((id) => id.toString()).toList(),
       };
 
-      print(".........widget.categoryId..${widget.categoryId}");
+      if (kDebugMode) {
+        print(".........widget.categoryId..${widget.categoryId}");
+      }
       widget.bloc.add(GetProductsByCategory(
           categoryId: widget.categoryId ?? 0,
           isProduct: widget.isProduct ? true : false,
@@ -172,8 +162,8 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
           categoryId: widget.categoryId,
           queryParameters: queryParameters));
     }
-    dev.log("_priceRange start :" + _priceRange.start.toString());
-    dev.log("_priceRange end :" + _priceRange.end.toString());
+    dev.log("_priceRange start :${_priceRange.start}");
+    dev.log("_priceRange end :${_priceRange.end}");
     context.pop({"filters": selectedFilters});
   }
 
@@ -278,97 +268,6 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
                             ],
                           ),
                         ),
-
-                      // if (categories[selectedCategoryIndex] != "Price")
-                      //   Expanded(
-                      //     child: Column(
-                      //       children: [
-                      //         categories[selectedCategoryIndex] == "Category"
-                      //             ? SizedBox()
-                      //             : const Padding(
-                      //                 padding: EdgeInsets.all(8.0),
-                      //               ),
-                      //         Expanded(
-                      //           child: ListView.builder(
-                      //             itemCount: categoryOptions[
-                      //                     categories[selectedCategoryIndex]]!
-                      //                 .where((option) => option['name']!
-                      //                     .toLowerCase()
-                      //                     .contains(searchController.text
-                      //                         .toLowerCase()))
-                      //                 .length,
-                      //             itemBuilder: (context, index) {
-                      //               var filteredOptions = categoryOptions[
-                      //                       categories[selectedCategoryIndex]]!
-                      //                   .where((option) => option['name']!
-                      //                       .toLowerCase()
-                      //                       .contains(searchController.text
-                      //                           .toLowerCase()))
-                      //                   .toList();
-                      //               var option = filteredOptions[index];
-                      //               int optionIndex = categoryOptions[
-                      //                       categories[selectedCategoryIndex]]!
-                      //                   .indexOf(option);
-                      //
-                      //               bool isMultiSelectionCategory =
-                      //                   categories[selectedCategoryIndex] ==
-                      //                           "Category" ||
-                      //                       categories[selectedCategoryIndex] ==
-                      //                           "Discounts";
-                      //               return InkWell(
-                      //                 child: Container(
-                      //                   margin: const EdgeInsets.symmetric(
-                      //                       vertical: 4.0, horizontal: 8.0),
-                      //                   padding: const EdgeInsets.all(8.0),
-                      //                   child: Row(
-                      //                     children: [
-                      //                       if (isMultiSelectionCategory)
-                      //                         Checkbox(
-                      //                           activeColor:
-                      //                               const Color(0xffcd9738),
-                      //                           checkColor: Colors.white,
-                      //                           shape: RoundedRectangleBorder(
-                      //                             borderRadius:
-                      //                                 BorderRadius.circular(5),
-                      //                           ),
-                      //                           value: categorySelection[categories[
-                      //                                   selectedCategoryIndex]]![
-                      //                               optionIndex],
-                      //                           onChanged: (bool? value) {
-                      //                             setState(() {
-                      //                               categorySelection[categories[
-                      //                                       selectedCategoryIndex]]![
-                      //                                   optionIndex] = value!;
-                      //                             });
-                      //                           },
-                      //                         ),
-                      //                       const SizedBox(width: 5),
-                      //                       Expanded(
-                      //                         child: Text(
-                      //                           option['name']!,
-                      //                           style: const TextStyle(
-                      //                             fontSize: 18,
-                      //                             // Increased font size for better visibility
-                      //                             fontWeight: FontWeight.w500,
-                      //                             // Slightly bolder text for emphasis
-                      //                             color: Colors
-                      //                                 .black, // Text color
-                      //                           ),
-                      //                         ),
-                      //                       ),
-                      //                     ],
-                      //                   ),
-                      //                 ),
-                      //               );
-                      //             },
-                      //           ),
-                      //         ),
-                      //       ],
-                      //     ),
-                      //   ),
-                      // Bottom buttons
-
-                      // Category and Discounts List
                       if (categories[selectedCategoryIndex] != "Price")
                         Expanded(
                           child: categories[selectedCategoryIndex] == "Category"
@@ -391,7 +290,6 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
                                 itemCount: apiCategories.length,
                                 itemBuilder: (context, categoryIndex) {
                                   var category = apiCategories[categoryIndex];
-                                  int categoryId = category.categoryId!;
 
                                   return ExpansionTile(
                                     tilePadding: const EdgeInsets.symmetric(
@@ -471,69 +369,6 @@ class _StoreFilterScreenState extends State<StoreFilterScreen> {
                                         ),
                                       ),
                                     ],
-
-                                    // children: category.subCategories?.map((subCategory) {
-                                    //   int subCategoryId = subCategory.subCategoryId!;
-                                    //   // bool isSelected = selectedSubCategories[categoryId]
-                                    //   //     ?.contains(subCategoryId) ??
-                                    //   //     false;
-                                    //   bool isSelected =
-                                    //       selectedSubCategories.contains(subCategoryId.toString()) ?? false;
-                                    //
-                                    //   return InkWell(
-                                    //     onTap: () {
-                                    //       setState(() {
-                                    //         if (isSelected) {
-                                    //           selectedSubCategories
-                                    //               .remove(subCategoryId.toString());
-                                    //         } else {
-                                    //           selectedSubCategories
-                                    //               .add(subCategoryId.toString());
-                                    //         }
-                                    //       });
-                                    //     },
-                                    //     child: Container(
-                                    //    decoration: BoxDecoration(color: Colors.white,borderRadius: BorderRadius.circular(8)),
-                                    //       margin: const EdgeInsets.only(
-                                    //           left: 16.0, right: 8.0, top: 0.0, bottom: 0.0),
-                                    //       // padding: const EdgeInsets.all(8.0),
-                                    //       child: Row(
-                                    //         children: [
-                                    //           Checkbox(
-                                    //             activeColor: const Color(0xffcd9738),
-                                    //             checkColor: Colors.white,
-                                    //             shape: RoundedRectangleBorder(
-                                    //               borderRadius: BorderRadius.circular(5),
-                                    //             ),
-                                    //             value: isSelected,
-                                    //             onChanged: (bool? value) {
-                                    //               setState(() {
-                                    //                 if (value == true) {
-                                    //                   selectedSubCategories
-                                    //                       .add(subCategoryId.toString());
-                                    //                 } else {
-                                    //                   selectedSubCategories
-                                    //                       .remove(subCategoryId.toString());
-                                    //                 }
-                                    //               });
-                                    //             },
-                                    //           ),
-                                    //           const SizedBox(width: 5),
-                                    //           Expanded(
-                                    //             child: Text(
-                                    //               subCategory.subCategoryName ?? '',
-                                    //               style: const TextStyle(
-                                    //                 fontSize: 15,
-                                    //                 fontWeight: FontWeight.w400,
-                                    //                 color: Colors.black87,
-                                    //               ),
-                                    //             ),
-                                    //           ),
-                                    //         ],
-                                    //       ),
-                                    //     ),
-                                    //   );
-                                    // }).toList() ?? [],
                                   );
                                 },
                               );

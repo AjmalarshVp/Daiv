@@ -79,10 +79,7 @@ class _FavouriteScreenState extends State<FavouriteScreen> {
                     context: widget.args.context!,
                     onFavUpdated: () {
                       favouriteBloc.add(GetFavourites());
-                      // widget.args.bloc.add(GetProductsByCategory(
-                      //   categoryId: selectedCategory.value.id,
-                      //   isProduct: true,
-                      // ));
+
                     },
                   ),
                 );

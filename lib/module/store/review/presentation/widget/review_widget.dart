@@ -2,7 +2,7 @@ import 'package:daiv/utils/constants/assets_path.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
-import '../../../../../utils/common_widgets/custom_svg_icons.dart';
+import 'package:daiv/utils/common_widgets/custom_svg_icons.dart';
 
 class ReviewWidget extends StatefulWidget {
   final int rating;
