@@ -717,16 +717,16 @@ class _HeroScopeWidgetsState extends State<HeroScopeWidgets> {
                         : context.push(Routes.tarotCardScreen),
                   ),
                   DashboardItem(
-                      title: "Bhagya Chakra",
+                      title: "Spritual Music",
                       description:
-                          "Spin the sacred wheel and uncover your future!",
-                      iconPath: AssetsPath.bhagya_Chakra_Icon,
+                          "Begin your soulful journey by listening music",
+                      iconPath: AssetsPath.musicicon,
                       bg: AssetsPath.daily_left_bottom,
                       isTopIcon: true,
                       isRightSide: false,
                       onTap: () => !AuthService.isLoggedIn
                           ? showLoginPromptDialog(context)
-                          : context.push(Routes.bhagyaChakraLandingPage)),
+                          : context.push(Routes.musicLandingPage)),
                   DashboardItem(
                     title: "Ask a Question",
                     description: "Divine answers to life's biggest questions!",
