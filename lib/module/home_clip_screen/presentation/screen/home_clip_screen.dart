@@ -71,8 +71,10 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
   }
 
   void _preloadInitialVideos() {
-    for (var i in _shuffledIndexes) {
-      _initializeController(i);
+    if (_shuffledIndexes.isEmpty) return;
+    _initializeController(_shuffledIndexes[0]);
+    if (_shuffledIndexes.length > 1) {
+      _initializeController(_shuffledIndexes[1]);
     }
   }
 
@@ -138,6 +140,20 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
     for (int i = currentIndex - 1; i <= currentIndex + 1; i++) {
       if (i >= 0 && i < _shuffledIndexes.length && i != currentIndex) {
         _initializeController(_shuffledIndexes[i]);
+      }
+    }
+
+    // Dispose faraway controllers to free up native player instances
+    final keys = _controllers.keys.toList();
+    for (final k in keys) {
+      final indexInShuffled = _shuffledIndexes.indexOf(k);
+      if (indexInShuffled != -1 &&
+          (indexInShuffled < currentIndex - 2 ||
+              indexInShuffled > currentIndex + 2)) {
+        try {
+          _controllers[k]?.dispose();
+        } catch (_) {}
+        _controllers.remove(k);
       }
     }
 
@@ -213,7 +229,7 @@ class _ClipsRailWidgetState extends State<ClipsRailWidget> {
           itemCount: _shuffledIndexes.length < 4 ? _shuffledIndexes.length : 5,
           padding: const EdgeInsets.symmetric(horizontal: 12),
           itemBuilder: (context, index) {
-            if (index >3) return _buildCTA();
+            if (index > 3) return _buildCTA();
 
             final dataIndex = _shuffledIndexes[index];
             _initializeController(dataIndex);

@@ -484,7 +484,9 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
           isLoading = false;
           response = state.data;
 
-          // Append API reels after external URL
+          final initialLength = reels.length;
+
+          // Append API reels
           for (final reel in response!.content) {
             reels.add(reel);
             favData.add(FavData(
@@ -493,8 +495,10 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
             ));
           }
 
-          // Preload first few reels (0..2)
-          for (int i = 0; i < 3 && i < reels.length; i++) {
+          // Preload first few newly added reels
+          for (int i = initialLength;
+              i < initialLength + 3 && i < reels.length;
+              i++) {
             _initializeController(i);
           }
         });
@@ -515,10 +519,23 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
 
     final url = reels[idx].reels.reelsVideo.filePath;
     try {
-      // Fetch file from cache (or network and then cache)
-      final file = await DefaultCacheManager().getSingleFile(url);
+      VideoPlayerController controller;
 
-      final controller = VideoPlayerController.file(file);
+      // Check if file is already cached to avoid waiting for full download
+      final fileInfo = await DefaultCacheManager().getFileFromCache(url);
+
+      if (fileInfo != null) {
+        controller = VideoPlayerController.file(fileInfo.file);
+      } else {
+        // Stream immediately for instant playback
+        controller = VideoPlayerController.networkUrl(Uri.parse(url));
+        // Download in background for future plays
+        DefaultCacheManager().downloadFile(url).then(
+              (_) {},
+              onError: (e) => debugPrint('Background download failed: $e'),
+            );
+      }
+
       _controllers[idx] = controller;
 
       await controller.initialize();
@@ -527,8 +544,11 @@ class _ReelsLandingPageState extends State<ReelsLandingPage> {
       controller.setLooping(true);
       controller.setVolume(isMuted ? 0 : 1);
 
-      // Autoplay if it's the current index
-      if (idx == currentIndex) {
+      // Autoplay if it's the current index, or if it's the initial reel (index 0) upon launch
+      if (idx == currentIndex ||
+          (idx == 0 &&
+              widget.initialReelUrl != null &&
+              widget.initialReelUrl!.isNotEmpty)) {
         // ensure others paused
         _pauseAllExcept(idx);
         controller.play();
