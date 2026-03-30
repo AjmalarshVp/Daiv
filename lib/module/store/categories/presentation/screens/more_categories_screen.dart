@@ -126,26 +126,26 @@ class MoreCategoriesScreenState extends State<MoreCategoriesScreen> {
                                               (buildContext, value, child) {
                                             return GestureDetector(
                                               onTap: () {
-                                                selectedCategory.value =
-                                                    SelectedCategoryModel(
-                                                  id: productCategories![index]
-                                                          .id ??
-                                                      0,
-                                                  type:
-                                                      productCategories![index]
-                                                              .productType ??
-                                                          "",
-                                                );
-
-                                                BlocProvider.of<
-                                                            SubCategoryBloc>(
-                                                        context)
-                                                    .add(GetSubCategories(
-                                                        categoryId:
-                                                            productCategories![
-                                                                        index]
-                                                                    .id ??
-                                                                0));
+                                                // selectedCategory.value =
+                                                //     SelectedCategoryModel(
+                                                //   id: productCategories![index]
+                                                //           .id ??
+                                                //       0,
+                                                //   type:
+                                                //       productCategories![index]
+                                                //               .productType ??
+                                                //           "",
+                                                // );
+                                                //
+                                                // BlocProvider.of<
+                                                //             SubCategoryBloc>(
+                                                //         context)
+                                                //     .add(GetSubCategories(
+                                                //         categoryId:
+                                                //             productCategories![
+                                                //                         index]
+                                                //                     .id ??
+                                                //                 0));
                                               },
                                               child: MoreCategoryPage(
                                                 imagePath:
